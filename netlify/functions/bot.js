@@ -8,7 +8,7 @@ exports.handler = async (event) => {
   const BOT_TOKEN = process.env.BOT_TOKEN;
   const GH_TOKEN = process.env.GH_TOKEN;
   const REPO = "Humoyun-max/binafsha-apteka";
-  const SECRET_PASS = "binafsha2026"; // <-- MAXFIY PAROL (xohlaganingizga o'zgartiring)
+  const SECRET_PASS = "binafsha2026";
 
   try {
     const update = JSON.parse(event.body || "{}");
@@ -17,8 +17,11 @@ exports.handler = async (event) => {
 
     const chatId = msg.chat.id;
     const userId = msg.from.id;
-    const tgBase = ["https://", "api.telegram.org/bot", BOT_TOKEN].join("");
-    const ghBase = ["https://", "https://github.com", REPO, "/contents/"].join("");
+
+    const tgHost = ["api", "telegram", "org"].join(".");
+    const ghHost = ["api", "github", "com"].join(".");
+    const tgBase = "https://" + tgHost + "/bot" + BOT_TOKEN;
+    const ghBase = "https://" + ghHost + "/repos/" + REPO + "/contents/";
 
     const sendReply = async (text) => {
       await fetch(tgBase + "/sendMessage", {
@@ -28,7 +31,6 @@ exports.handler = async (event) => {
       });
     };
 
-    // GitHub'dan ruxsat berilgan foydalanuvchilar ro'yxatini (auth.json) o'qish
     const authRes = await fetch(ghBase + "auth.json", {
       headers: { Authorization: "Bearer " + GH_TOKEN, Accept: "application/vnd.github.v3+json" }
     });
@@ -40,7 +42,6 @@ exports.handler = async (event) => {
 
     const isAuthorized = allowedUsers.includes(userId);
 
-    // 1. Agar foydalanuvchi hali parol kiritmagan bo'lsa
     if (!isAuthorized) {
       const text = (msg.text || "").trim();
       if (text === SECRET_PASS) {
@@ -70,7 +71,6 @@ exports.handler = async (event) => {
       return { statusCode: 200, body: "OK" };
     }
 
-    // 2. Parol kiritib bo'lgan foydalanuvchi uchun asosiy menyu
     if (msg.text === "/start") {
       await sendReply(
         "Assalomu alaykum! Binafsha Apteka bazasini yangilash uchun menga Excel (.xlsx) fayl yuboring.\n\nUstunlar tartibi:\n1-ustun: Dori nomi\n2-ustun: Narxi\n3-ustun: Qolgani soni"
@@ -89,7 +89,7 @@ exports.handler = async (event) => {
     const fileInfo = await fileInfoRes.json();
     const filePath = fileInfo.result.file_path;
 
-    const tgFileUrl = ["https://", "api.telegram.org/file/bot", BOT_TOKEN, "/", filePath].join("");
+    const tgFileUrl = "https://" + tgHost + "/file/bot" + BOT_TOKEN + "/" + filePath;
     const fileRes = await fetch(tgFileUrl);
     const arrayBuffer = await fileRes.arrayBuffer();
 
