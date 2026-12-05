@@ -1,5 +1,16 @@
 const XLSX = require("xlsx");
 
+function detectCategory(name) {
+  const n = name.toLowerCase();
+  if (/таб\.|таб |капс\.|капс |драже|пастилк|леденц/.test(n)) return "💊 Tabletka va kapsulalar";
+  if (/р-р д\/ин|пор\. д\/ин|пор\. лиоф|лиоф|амп\.|шприц|система инф|катетер/.test(n)) return "💉 Ukol va eritmalar";
+  if (/мазь|крем|гель|бальзам|линимент|пластыр/.test(n)) return "🧴 Maz, krem va gellar";
+  if (/сироп|капли|капля|спрей|сусп\.|аэрозоль|р-р д\/приема/.test(n)) return "💧 Sirop, tomchi va sprey";
+  if (/детск|бэби|беби|кидс|kids|baby|подгузник|памперс|прокладк|тампон|салфетк|соска|бутыл|каша|смесь|пюре|мыло|шампунь|зубн|дезодорант|антиперспирант/.test(n)) return "👶 Bolalar va gigiyena";
+  if (/витамин|vitamin|омега|omega|магн|кальц|цинк|zinc|чай|фиточай|ф\/п|масло|саше|коллаген|мелатонин/.test(n)) return "🌿 Vitamin va choylar";
+  return "🩹 Boshqa vositalar";
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 200, body: "Bot ishlamoqda!" };
@@ -63,7 +74,7 @@ exports.handler = async (event) => {
 
         await sendReply("✅ Bo'ldi, siz rejimga muvaffaqiyatli kirdingiz!");
         await sendReply(
-          "Assalomu alaykum! Binafsha Apteka bazasini yangilash uchun menga Excel (.xlsx / .xls) fayl yuboring.\n\nUstunlar tartibi:\n1-ustun: Наименование (Dori nomi)\n2-ustun: Производитель (Ishlab chiqaruvchi)\n3-ustun: Розничная цена (Narxi)"
+          "Assalomu alaykum! Binafsha Apteka bazasini yangilash uchun menga Excel (.xlsx / .xls) fayl yuboring."
         );
       } else {
         await sendReply("🔐 Tizimga kirish uchun maxfiy parolni kiriting:");
@@ -73,7 +84,7 @@ exports.handler = async (event) => {
 
     if (msg.text === "/start") {
       await sendReply(
-        "Assalomu alaykum! Binafsha Apteka bazasini yangilash uchun menga Excel (.xlsx / .xls) fayl yuboring.\n\nUstunlar tartibi:\n1-ustun: Наименование (Dori nomi)\n2-ustun: Производитель (Ishlab chiqaruvchi)\n3-ustun: Розничная цена (Narxi)"
+        "Assalomu alaykum! Binafsha Apteka bazasini yangilash uchun menga Excel (.xlsx / .xls) fayl yuboring."
       );
       return { statusCode: 200, body: "OK" };
     }
@@ -83,7 +94,7 @@ exports.handler = async (event) => {
       return { statusCode: 200, body: "OK" };
     }
 
-    await sendReply("⏳ Excel fayl o'qilmoqda va sayt yangilanmoqda...");
+    await sendReply("⏳ Excel fayl o'qilmoqda va dorilar bo'limlarga ajratilmoqda...");
 
     const fileInfoRes = await fetch(tgBase + "/getFile?file_id=" + msg.document.file_id);
     const fileInfo = await fileInfoRes.json();
@@ -97,37 +108,35 @@ exports.handler = async (event) => {
     const sheet = workbook.Sheets[workbook.SheetNames[0]];
     const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
 
-    const uniqueMap = new Map();
+    const medicines = [];
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i];
       if (!row || !row[0]) continue;
 
       const name = String(row[0]).trim();
       const maker = String(row[1] ?? "").trim();
-      const rawPrice = String(row[2] ?? "").replace(/[^\d.]/g, "");
 
-      // Sarlavha va "Всего" qatorlarini tashlab o'tish
       if (name.toLowerCase().includes("наименование") || name.toLowerCase() === "всего") continue;
-      if (!rawPrice && isNaN(Number(row[2]))) continue;
 
-      const price = Number(rawPrice) || 0;
+      let price = 0;
+      if (typeof row[2] === "number") {
+        price = Math.round(row[2]);
+      } else {
+        const cleaned = String(row[2] ?? "").replace(/\s+/g, "").replace(",", ".");
+        price = Math.round(parseFloat(cleaned)) || 0;
+      }
+
       if (price <= 0) continue;
 
-      // Bir xil nomdagi dorilarni yangilash (takrorlanishni oldini olish)
-      const key = name.toLowerCase();
-      uniqueMap.set(key, {
+      medicines.push({
+        id: medicines.length + 1,
         name: name,
-        category: "Barchasi",
+        category: detectCategory(name),
         price: price,
         stock: 99,
-        desc: maker ? "🏭 " + maker : "Dorixonada mavjud"
+        desc: maker ? "🏭 " + maker : ""
       });
     }
-
-    const medicines = Array.from(uniqueMap.values()).map((item, idx) => ({
-      id: idx + 1,
-      ...item
-    }));
 
     if (medicines.length === 0) {
       await sendReply("❌ Excel ichidan dorilar topilmadi. Ustunlarni tekshiring.");
@@ -148,7 +157,7 @@ exports.handler = async (event) => {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        message: "Excel orqali dorilar yangilandi",
+        message: "Excel orqali dorilar bo'limlarga ajratilib yangilandi",
         content: contentBase64,
         sha: ghFileData.sha
       })
@@ -156,7 +165,7 @@ exports.handler = async (event) => {
 
     if (putRes.ok) {
       await sendReply(
-        "✅ Tayyor! Jami " + medicines.length + " xil dori saytga yuklandi (takroriy qatorlar tozalandi).\n\nSayt 15–20 soniyada yangilanadi!"
+        "✅ Tayyor! Barcha " + medicines.length + " ta mahsulot 7 ta bo'limga avtomatik ajratilib saytga yuklandi.\n\nSayt 15–20 soniyada yangilanadi!"
       );
     } else {
       await sendReply("❌ GitHub'ga yozishda xatolik yuz berdi.");
