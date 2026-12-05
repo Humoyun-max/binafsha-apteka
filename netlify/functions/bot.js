@@ -8,8 +8,7 @@ exports.handler = async (event) => {
   const BOT_TOKEN = process.env.BOT_TOKEN;
   const GH_TOKEN = process.env.GH_TOKEN;
   const REPO = "Humoyun-max/binafsha-apteka";
-  const TG_HOST = "api.telegram.org";
-  const GH_HOST = "https://github.com";
+  const SECRET_PASS = "binafsha2026"; // <-- MAXFIY PAROL (xohlaganingizga o'zgartiring)
 
   try {
     const update = JSON.parse(event.body || "{}");
@@ -17,16 +16,61 @@ exports.handler = async (event) => {
     if (!msg) return { statusCode: 200, body: "OK" };
 
     const chatId = msg.chat.id;
-    const tgBase = `https://${TG_HOST}/bot${BOT_TOKEN}`;
+    const userId = msg.from.id;
+    const tgBase = ["https://", "api.telegram.org/bot", BOT_TOKEN].join("");
+    const ghBase = ["https://", "https://github.com", REPO, "/contents/"].join("");
 
     const sendReply = async (text) => {
-      await fetch(`${tgBase}/sendMessage`, {
+      await fetch(tgBase + "/sendMessage", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: chatId, text })
+        body: JSON.stringify({ chat_id: chatId, text: text })
       });
     };
 
+    // GitHub'dan ruxsat berilgan foydalanuvchilar ro'yxatini (auth.json) o'qish
+    const authRes = await fetch(ghBase + "auth.json", {
+      headers: { Authorization: "Bearer " + GH_TOKEN, Accept: "application/vnd.github.v3+json" }
+    });
+    const authData = await authRes.json();
+    let allowedUsers = [];
+    if (authData.content) {
+      allowedUsers = JSON.parse(Buffer.from(authData.content, "base64").toString("utf8"));
+    }
+
+    const isAuthorized = allowedUsers.includes(userId);
+
+    // 1. Agar foydalanuvchi hali parol kiritmagan bo'lsa
+    if (!isAuthorized) {
+      const text = (msg.text || "").trim();
+      if (text === SECRET_PASS) {
+        allowedUsers.push(userId);
+        const newAuthBase64 = Buffer.from(JSON.stringify(allowedUsers)).toString("base64");
+        await fetch(ghBase + "auth.json", {
+          method: "PUT",
+          headers: {
+            Authorization: "Bearer " + GH_TOKEN,
+            Accept: "application/vnd.github.v3+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "Yangi admin qo'shildi",
+            content: newAuthBase64,
+            sha: authData.sha
+          })
+        });
+
+        await sendReply("✅ Bo'ldi, siz rejimga muvaffaqiyatli kirdingiz!");
+        await sendReply(
+          "Assalomu alaykum! Binafsha Apteka bazasini yangilash uchun menga Excel (.xlsx) fayl yuboring.\n\nUstunlar tartibi:\n1-ustun: Dori nomi\n2-ustun: Narxi\n3-ustun: Qolgani soni"
+        );
+      } else {
+        await sendReply("🔐 Tizimga kirish uchun maxfiy parolni kiriting:");
+      }
+      return { statusCode: 200, body: "OK" };
+    }
+
+    // 2. Parol kiritib bo'lgan foydalanuvchi uchun asosiy menyu
     if (msg.text === "/start") {
       await sendReply(
         "Assalomu alaykum! Binafsha Apteka bazasini yangilash uchun menga Excel (.xlsx) fayl yuboring.\n\nUstunlar tartibi:\n1-ustun: Dori nomi\n2-ustun: Narxi\n3-ustun: Qolgani soni"
@@ -41,11 +85,12 @@ exports.handler = async (event) => {
 
     await sendReply("⏳ Excel fayl o'qilmoqda va sayt yangilanmoqda...");
 
-    const fileInfoRes = await fetch(`${tgBase}/getFile?file_id=${msg.document.file_id}`);
+    const fileInfoRes = await fetch(tgBase + "/getFile?file_id=" + msg.document.file_id);
     const fileInfo = await fileInfoRes.json();
     const filePath = fileInfo.result.file_path;
 
-    const fileRes = await fetch(`https://${TG_HOST}/file/bot${BOT_TOKEN}/${filePath}`);
+    const tgFileUrl = ["https://", "api.telegram.org/file/bot", BOT_TOKEN, "/", filePath].join("");
+    const fileRes = await fetch(tgFileUrl);
     const arrayBuffer = await fileRes.arrayBuffer();
 
     const workbook = XLSX.read(Buffer.from(arrayBuffer), { type: "buffer" });
@@ -72,7 +117,7 @@ exports.handler = async (event) => {
         category: "Barchasi",
         price: price,
         stock: stock,
-        desc: stock > 0 ? `Omborda mavjud: ${stock} dona` : "Sotuvda tugagan"
+        desc: stock > 0 ? "Omborda mavjud: " + stock + " dona" : "Sotuvda tugagan"
       });
     }
 
@@ -81,17 +126,16 @@ exports.handler = async (event) => {
       return { statusCode: 200, body: "OK" };
     }
 
-    const ghUrl = `https://${GH_HOST}/repos/${REPO}/contents/dorilar.json`;
-    const getFileRes = await fetch(ghUrl, {
-      headers: { Authorization: `Bearer ${GH_TOKEN}`, Accept: "application/vnd.github.v3+json" }
+    const getFileRes = await fetch(ghBase + "dorilar.json", {
+      headers: { Authorization: "Bearer " + GH_TOKEN, Accept: "application/vnd.github.v3+json" }
     });
     const ghFileData = await getFileRes.json();
 
     const contentBase64 = Buffer.from(JSON.stringify(medicines, null, 2)).toString("base64");
-    const putRes = await fetch(ghUrl, {
+    const putRes = await fetch(ghBase + "dorilar.json", {
       method: "PUT",
       headers: {
-        Authorization: `Bearer ${GH_TOKEN}`,
+        Authorization: "Bearer " + GH_TOKEN,
         Accept: "application/vnd.github.v3+json",
         "Content-Type": "application/json"
       },
@@ -105,7 +149,7 @@ exports.handler = async (event) => {
     if (putRes.ok) {
       const outCount = medicines.filter(m => m.stock <= 0).length;
       await sendReply(
-        `✅ Tayyor! Jami ${medicines.length} ta dori saytga yuklandi.\n🔴 Tugagan (SOLD OUT): ${outCount} ta\n\nSayt 10 soniyada yangilanadi!`
+        "✅ Tayyor! Jami " + medicines.length + " ta dori saytga yuklandi.\n🔴 Tugagan (SOLD OUT): " + outCount + " ta\n\nSayt 15–20 soniyada yangilanadi!"
       );
     } else {
       await sendReply("❌ GitHub'ga yozishda xatolik yuz berdi.");
