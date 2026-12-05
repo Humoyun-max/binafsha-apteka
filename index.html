@@ -73,7 +73,7 @@ header{background:rgba(11,7,24,.95);backdrop-filter:blur(10px);border-bottom:1px
 <div class="wrap">
   <div class="photo-box" id="photoBox">
     <button class="exit-btn" onclick="hidePhoto()">✕ Chiqish</button>
-    <img src="/download.jpg" alt="Binafsha Apteka">
+    <img src="./download.jpg" alt="Binafsha Apteka">
     <div class="photo-cap">
       <span>🏥 Binafsha Apteka — 24/7 Xizmat</span>
       <span>📍 Sifatli dorilar markazi</span>
@@ -102,7 +102,7 @@ function showPhoto(){document.getElementById('photoBox').style.display='block';d
 let meds=[],shown=[],cat="Barchasi",vis=60,cart=[];
 async function init(){
   try{
-    const r=await fetch('/dorilar.json?v='+Date.now());
+    const r=await fetch('./dorilar.json?v='+Date.now());
     meds=await r.json();
     drawCats();filter();
   }catch(e){info.innerText="Ma'lumot yuklanmadi"}
