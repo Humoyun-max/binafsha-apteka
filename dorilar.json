@@ -1,1 +1,66 @@
-[]
+[
+  {
+    "id": 2,
+    "name": "Paratsetamol 500mg",
+    "category": "Barchasi",
+    "price": 5000,
+    "stock": 30,
+    "desc": "Omborda mavjud: 30 dona"
+  },
+  {
+    "id": 3,
+    "name": "Amoksitsillin 500mg",
+    "category": "Barchasi",
+    "price": 28000,
+    "stock": 15,
+    "desc": "Omborda mavjud: 15 dona"
+  },
+  {
+    "id": 4,
+    "name": "Ambroksol Sirop",
+    "category": "Barchasi",
+    "price": 22000,
+    "stock": 0,
+    "desc": "Sotuvda tugagan"
+  },
+  {
+    "id": 5,
+    "name": "Vitamin D3 2000 IU",
+    "category": "Barchasi",
+    "price": 45000,
+    "stock": 20,
+    "desc": "Omborda mavjud: 20 dona"
+  },
+  {
+    "id": 6,
+    "name": "Diklofenak Gel 5%",
+    "category": "Barchasi",
+    "price": 18000,
+    "stock": 0,
+    "desc": "Sotuvda tugagan"
+  },
+  {
+    "id": 7,
+    "name": "Nurofen Sirop",
+    "category": "Barchasi",
+    "price": 36000,
+    "stock": 10,
+    "desc": "Omborda mavjud: 10 dona"
+  },
+  {
+    "id": 8,
+    "name": "Trimol",
+    "category": "Barchasi",
+    "price": 12000,
+    "stock": 50,
+    "desc": "Omborda mavjud: 50 dona"
+  },
+  {
+    "id": 9,
+    "name": "Sitramon P",
+    "category": "Barchasi",
+    "price": 4000,
+    "stock": 40,
+    "desc": "Omborda mavjud: 40 dona"
+  }
+]
