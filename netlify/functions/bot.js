@@ -63,7 +63,7 @@ exports.handler = async (event) => {
 
         await sendReply("✅ Bo'ldi, siz rejimga muvaffaqiyatli kirdingiz!");
         await sendReply(
-          "Assalomu alaykum! Binafsha Apteka bazasini yangilash uchun menga Excel (.xlsx) fayl yuboring.\n\nUstunlar tartibi:\n1-ustun: Dori nomi\n2-ustun: Narxi\n3-ustun: Qolgani soni"
+          "Assalomu alaykum! Binafsha Apteka bazasini yangilash uchun menga Excel (.xlsx / .xls) fayl yuboring.\n\nUstunlar tartibi:\n1-ustun: Наименование (Dori nomi)\n2-ustun: Производитель (Ishlab chiqaruvchi)\n3-ustun: Розничная цена (Narxi)"
         );
       } else {
         await sendReply("🔐 Tizimga kirish uchun maxfiy parolni kiriting:");
@@ -73,7 +73,7 @@ exports.handler = async (event) => {
 
     if (msg.text === "/start") {
       await sendReply(
-        "Assalomu alaykum! Binafsha Apteka bazasini yangilash uchun menga Excel (.xlsx) fayl yuboring.\n\nUstunlar tartibi:\n1-ustun: Dori nomi\n2-ustun: Narxi\n3-ustun: Qolgani soni"
+        "Assalomu alaykum! Binafsha Apteka bazasini yangilash uchun menga Excel (.xlsx / .xls) fayl yuboring.\n\nUstunlar tartibi:\n1-ustun: Наименование (Dori nomi)\n2-ustun: Производитель (Ishlab chiqaruvchi)\n3-ustun: Розничная цена (Narxi)"
       );
       return { statusCode: 200, body: "OK" };
     }
@@ -97,29 +97,37 @@ exports.handler = async (event) => {
     const sheet = workbook.Sheets[workbook.SheetNames[0]];
     const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
 
-    const medicines = [];
+    const uniqueMap = new Map();
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i];
       if (!row || !row[0]) continue;
 
       const name = String(row[0]).trim();
-      const rawPrice = String(row[1] ?? "").replace(/[^\d.]/g, "");
-      const rawStock = String(row[2] ?? "").replace(/[^\d]/g, "");
+      const maker = String(row[1] ?? "").trim();
+      const rawPrice = String(row[2] ?? "").replace(/[^\d.]/g, "");
 
-      if (i === 0 && !rawPrice && isNaN(Number(row[1]))) continue;
+      // Sarlavha va "Всего" qatorlarini tashlab o'tish
+      if (name.toLowerCase().includes("наименование") || name.toLowerCase() === "всего") continue;
+      if (!rawPrice && isNaN(Number(row[2]))) continue;
 
       const price = Number(rawPrice) || 0;
-      const stock = rawStock !== "" ? Number(rawStock) : 0;
+      if (price <= 0) continue;
 
-      medicines.push({
-        id: i + 1,
+      // Bir xil nomdagi dorilarni yangilash (takrorlanishni oldini olish)
+      const key = name.toLowerCase();
+      uniqueMap.set(key, {
         name: name,
         category: "Barchasi",
         price: price,
-        stock: stock,
-        desc: stock > 0 ? "Omborda mavjud: " + stock + " dona" : "Sotuvda tugagan"
+        stock: 99,
+        desc: maker ? "🏭 " + maker : "Dorixonada mavjud"
       });
     }
+
+    const medicines = Array.from(uniqueMap.values()).map((item, idx) => ({
+      id: idx + 1,
+      ...item
+    }));
 
     if (medicines.length === 0) {
       await sendReply("❌ Excel ichidan dorilar topilmadi. Ustunlarni tekshiring.");
@@ -147,9 +155,8 @@ exports.handler = async (event) => {
     });
 
     if (putRes.ok) {
-      const outCount = medicines.filter(m => m.stock <= 0).length;
       await sendReply(
-        "✅ Tayyor! Jami " + medicines.length + " ta dori saytga yuklandi.\n🔴 Tugagan (SOLD OUT): " + outCount + " ta\n\nSayt 15–20 soniyada yangilanadi!"
+        "✅ Tayyor! Jami " + medicines.length + " xil dori saytga yuklandi (takroriy qatorlar tozalandi).\n\nSayt 15–20 soniyada yangilanadi!"
       );
     } else {
       await sendReply("❌ GitHub'ga yozishda xatolik yuz berdi.");
