@@ -1,1008 +1,152 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Binafsha Apteka — 24/7 Onlayn Dorixona</title>
-  <style>
-    :root {
-      --primary: #7c3aed;
-      --primary-dark: #5b21b6;
-      --primary-light: #ede9fe;
-      --bg-gradient: linear-gradient(135deg, #c4b5fd 0%, #ddd6fe 45%, #a78bfa 100%);
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --text-main: #1f2937;
-      --text-muted: #6b7280;
-      --border-color: rgba(124, 58, 237, 0.22);
-      --input-bg: #f9fafb;
-    }
-
-    body.theme-emerald {
-      --primary: #059669;
-      --primary-dark: #047857;
-      --primary-light: #d1fae5;
-      --bg-gradient: linear-gradient(135deg, #6ee7b7 0%, #a7f3d0 45%, #34d399 100%);
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --text-main: #1f2937;
-      --text-muted: #6b7280;
-      --border-color: rgba(5, 150, 105, 0.25);
-      --input-bg: #f9fafb;
-    }
-
-    body.theme-dark {
-      --primary: #8b5cf6;
-      --primary-dark: #7c3aed;
-      --primary-light: #2e1065;
-      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #090d16 100%);
-      --card-bg: rgba(30, 41, 59, 0.92);
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-      --border-color: rgba(139, 92, 246, 0.35);
-      --input-bg: #0f172a;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      background: var(--bg-gradient);
-      color: var(--text-main);
-      position: relative;
-      overflow-x: hidden;
-      padding-bottom: 85px;
-    }
-
-    .bg-decor {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background-image: radial-gradient(rgba(124, 58, 237, 0.18) 1.5px, transparent 1.5px);
-      background-size: 26px 26px;
-    }
-
-    .bg-orb-1, .bg-orb-2 {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(70px);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.55;
-    }
-
-    .bg-orb-1 {
-      width: 340px;
-      height: 340px;
-      background: var(--primary);
-      top: -80px;
-      left: -80px;
-    }
-
-    .bg-orb-2 {
-      width: 380px;
-      height: 380px;
-      background: #ec4899;
-      bottom: -100px;
-      right: -80px;
-    }
-
-    .side-stripe-left, .side-stripe-right {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 7px;
-      background: linear-gradient(to bottom, var(--primary), #ec4899, var(--primary));
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .side-stripe-left { left: 0; }
-    .side-stripe-right { right: 0; }
-
-    #login-screen {
-      position: relative;
-      z-index: 10;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .login-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 28px;
-      width: 100%;
-      max-width: 410px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
-      text-align: center;
-    }
-
-    .badge-247 {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .login-photo {
-      width: 100%;
-      height: 165px;
-      object-fit: cover;
-      border-radius: 16px;
-      margin-bottom: 16px;
-      border: 2px solid var(--border-color);
-    }
-
-    .login-card h1 {
-      font-size: 26px;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .login-card p.subtitle {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    .form-group {
-      text-align: left;
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-color);
-      background: var(--input-bg);
-      color: var(--text-main);
-      font-size: 15px;
-      outline: none;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    #app-screen {
-      display: none;
-      position: relative;
-      z-index: 10;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 18px;
-    }
-
-    header {
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
-    }
-
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 2px solid var(--primary);
-    }
-
-    .brand-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .welcome-text {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pill-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-color);
-      background: var(--input-bg);
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pill-btn:hover {
-      border-color: var(--primary);
-    }
-
-    .theme-dropdown {
-      position: relative;
-      display: inline-block;
-    }
-
-    .theme-menu {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: calc(100% + 6px);
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
-      min-width: 185px;
-      z-index: 50;
-      overflow: hidden;
-    }
-
-    .theme-menu.open {
-      display: block;
-    }
-
-    .theme-option {
-      width: 100%;
-      padding: 11px 14px;
-      border: none;
-      background: transparent;
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .theme-option:hover {
-      background: var(--primary-light);
-    }
-
-    .hero-banner {
-      background: linear-gradient(120deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      border-radius: 22px;
-      padding: 22px 26px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.25);
-    }
-
-    .hero-text {
-      flex: 1;
-      min-width: 260px;
-    }
-
-    .hero-text h2 {
-      font-size: 23px;
-      margin-bottom: 8px;
-    }
-
-    .hero-text p {
-      font-size: 14px;
-      line-height: 1.5;
-      opacity: 0.95;
-    }
-
-    .hero-img {
-      width: 245px;
-      height: 140px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.45);
-    }
-
-    .categories {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .cat-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border-color);
-      background: var(--card-bg);
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .cat-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 14px;
-      border: 1px solid var(--border-color);
-      background: var(--card-bg);
-      color: var(--text-main);
-      font-size: 15px;
-      margin-bottom: 18px;
-      outline: none;
-    }
-
-    .med-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-      gap: 16px;
-    }
-
-    .med-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-    }
-
-    .med-cat {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      width: fit-content;
-    }
-
-    .med-name {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .med-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      line-height: 1.4;
-    }
-
-    .med-stock {
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #059669;
-    }
-
-    .med-stock.out {
-      color: #dc2626;
-    }
-
-    .med-price {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .sold-out-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    body.theme-dark .sold-out-overlay {
-      background: rgba(15, 23, 42, 0.62);
-    }
-
-    .sold-out-stamp {
-      width: 145px;
-      height: 145px;
-      object-fit: contain;
-      transform: rotate(-12deg);
-    }
-
-    .bottom-bar {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 1084px;
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 22px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 700;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-      cursor: pointer;
-      z-index: 40;
-    }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(4px);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--card-bg);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      border-radius: 22px;
-      padding: 24px;
-      width: 100%;
-      max-width: 440px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .close-btn {
-      background: none;
-      border: none;
-      font-size: 24px;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .cart-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border-color);
-      font-size: 14px;
-    }
-
-    .action-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 14px;
-    }
-
-    .btn-sms { background: #2563eb; color: #fff; }
-    .btn-tg { background: #0284c7; color: #fff; }
-    .btn-call { background: #059669; color: #fff; }
-    .btn-danger { background: #dc2626; color: #fff; }
-    .btn-cancel { background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border-color); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binafsha Apteka — Onlayn Dorixona</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#0b0718;color:#f8fafc;padding-bottom:60px}
+header{background:rgba(11,7,24,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(168,85,247,.25);position:sticky;top:0;z-index:50;padding:14px 18px}
+.wrap{max-width:1140px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#a855f7,#6d28d9);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+.brand h1{font-size:21px;font-weight:800}
+.brand p{font-size:12.5px;color:#c4b5fd}
+.tel{background:#160f2e;border:1px solid rgba(168,85,247,.3);color:#fff;text-decoration:none;padding:9px 14px;border-radius:11px;font-size:13px;font-weight:600}
+.tel:hover{background:#8b5cf6}
+.srow{display:flex;gap:10px}
+.sinp{flex:1;background:#160f2e;border:1px solid rgba(168,85,247,.3);color:#fff;padding:12px 15px;border-radius:12px;font-size:15px;outline:none}
+.sinp:focus{border-color:#a855f7}
+.cbtn{background:linear-gradient(135deg,#9333ea,#6d28d9);color:#fff;border:none;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.photo-box{position:relative;margin:16px 18px 4px;border-radius:18px;overflow:hidden;border:1px solid rgba(168,85,247,.35);box-shadow:0 8px 25px rgba(0,0,0,.5)}
+.photo-box img{width:100%;max-height:340px;object-fit:cover;display:block}
+.photo-cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(11,7,24,.92));padding:28px 18px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.photo-cap span{font-size:14px;font-weight:600;color:#e9d5ff}
+.exit-btn{position:absolute;top:12px;right:12px;background:rgba(15,10,30,.85);border:1px solid rgba(255,255,255,.3);color:#fff;padding:7px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
+.exit-btn:hover{background:#ef4444;border-color:#ef4444}
+.show-photo-btn{display:none;margin:12px 18px 0;background:#160f2e;border:1px solid rgba(168,85,247,.35);color:#d8b4fe;padding:7px 14px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{background:#160f2e;border:1px solid rgba(168,85,247,.25);color:#c4b5fd;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.cat.act,.cat:hover{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
+.stat{padding:10px 18px 4px;display:flex;justify-content:space-between;font-size:13.5px;color:#c4b5fd}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:15px;padding:12px 18px}
+.card{background:#160f2e;border:1px solid rgba(168,85,247,.25);border-radius:16px;padding:17px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.card:hover{background:#201642;border-color:#a855f7}
+.mcat{font-size:11px;color:#d8b4fe;background:rgba(139,92,246,.18);display:inline-block;padding:3px 9px;border-radius:6px;margin-bottom:8px}
+.mname{font-size:15.5px;font-weight:600;line-height:1.4;margin-bottom:6px}
+.mdesc{font-size:12.5px;color:#c4b5fd}
+.bot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.price{font-size:17px;font-weight:700;color:#f3e8ff}
+.add{background:rgba(139,92,246,.24);border:1px solid #8b5cf6;color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
+.add:hover{background:#8b5cf6}
+.more{text-align:center;margin-top:18px}
+.more button{background:#160f2e;border:1px solid #8b5cf6;color:#fff;padding:12px 28px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;align-items:center;justify-content:center;padding:16px}
+.box{background:#160f2e;border:1px solid rgba(168,85,247,.35);border-radius:18px;width:100%;max-width:440px;padding:22px;max-height:86vh;overflow-y:auto}
+.mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.x{background:none;border:none;color:#c4b5fd;font-size:22px;cursor:pointer}
+.crow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(168,85,247,.2);gap:10px;font-size:14px}
+.qb{width:28px;height:28px;border-radius:8px;border:1px solid rgba(168,85,247,.35);background:#23184a;color:#fff;cursor:pointer}
+.finp{width:100%;background:#0b0718;border:1px solid rgba(168,85,247,.3);color:#fff;padding:11px 14px;border-radius:10px;margin-top:10px;font-size:14px}
+.ok{width:100%;margin-top:14px;background:#10b981;color:#fff;border:none;padding:13px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+</style>
 </head>
 <body>
-  <div class="bg-decor"></div>
-  <div class="bg-orb-1"></div>
-  <div class="bg-orb-2"></div>
-  <div class="side-stripe-left"></div>
-  <div class="side-stripe-right"></div>
-
-  <div id="login-screen">
-    <div class="login-card">
-      <div class="badge-247">24/7 OCHIQ</div>
-      <img id="login-img" class="login-photo" src="data:image/png;base64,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" alt="Binafsha Apteka" />
-      <h1>Binafsha Apteka</h1>
-      <p class="subtitle">24/7 Onlayn Dorixona • Tezkor Buyurtma</p>
-      <div class="form-group">
-        <label>Ismingiz</label>
-        <input type="text" id="user-name" placeholder="Ismingizni kiriting" />
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">✚</div>
+        <div><h1>Binafsha Apteka</h1><p>Onlayn dorixona katalogi</p></div>
       </div>
-      <div class="form-group">
-        <label>Telefon raqamingiz</label>
-        <input type="tel" id="user-phone" placeholder="+998 90 123 45 67" />
-      </div>
-      <button type="button" class="btn-primary" onclick="doLogin()">Dorixonaga kirish</button>
+      <a href="tel:+998901234567" class="tel">📞 +998 90 123-45-67</a>
+    </div>
+    <div class="srow">
+      <input id="q" class="sinp" placeholder="Dori nomini yozing...">
+      <button class="cbtn" onclick="openCart()">🛒 Savat (<span id="cc">0</span>)</button>
     </div>
   </div>
-
-  <div id="app-screen">
-    <header>
-      <div class="brand-box">
-        <img id="header-img" class="brand-logo" src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAoHBwkIEAgJCQkHCAgHCA0HCAcHCB0JCgcYFx8ZGBYfFhUmHysjGh0oKRUiJDUlKC0vMjIyGS44PTcwPCsxMi8BCgsLDw0PEBAPFS8eFh8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vL//AABEIALkA9gMBIgACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAADBAACBQEGB//EAEYQAAEDAgMEBwQECwcFAAAAAAEAAgMREgQTISIxMkEFFCNRUmJyQmGCkkNTotEzY3FzgZGTobHB4RUkVIOywvAGlMPS4v/EABgBAQEBAQEAAAAAAAAAAAAAAAACAQME/8QAIhEBAAMAAgIDAAMBAAAAAAAAAAECESExAxIEE0EUUXEi/9oADAMBAAIRAxEAPwDzBhRBHVsgTAjVo4zro5dkayzCqZKffBv9SoYVLSBj7lWw806+FUMKBLLV37gEfJXMpAvSqsyO5HEauxlOSCuXf8Kpl1TUYPcrPjpoqSUyldkaNaiMCBaWPcgmFaMrNyGWDmECGWqvj0KeLFR8eiDOy1MtN5arlqQrYqvjTpjUMOiKJCNBy960MtCy96JCZGoY03HDVSSPkqURy1MtNZatkozSeWplpzLVctMNLBiiYMaiGvUCNXZGa6p0M0rRq4GDwLcQzpo9SgGNamJh1KWMaYrSBjVSz0px8apljuWYaSLKrhYmixnMfaXDCwby4IFLFcMTJhG8VouWBDVGM96IIy+vO1dYwJ2HCvfrGHEe0tGdl+5qJHDXkn39HvYdGOVWQHvRMlZYTpohGE9y0n4Z53aoXVn+FyDOMfuVDGnXxob2IaSMfuauZaay1yxFRJcQqZdNEdEbHfqgQyd6Hk71p5PNCEO9ACKFR8KcZGqmNAlkqZady1Uxqgnlrj2JosQyxAoWKJkxqLMHsCyjQ8bnKlx7mokeosPi+ZdMdOStAEorqfCl3sT0rDpolnsWNJvZRDp3hMSBDsPPQLAAsruZ9pXZhc2SOOtM11t3hVnjkEbo6N+dhidLZ2rnfirLTlR5OhSWkiR1G/TTQFsHzCqSGBxIeIMp2ddkWr0GhfhpcwDq7cS2VubtOurbspegOJMYHa/2Z1Z3mfl0p/JeDx+e+Wm3PGvB4/PeYtNueNJf2PNxh+HkMuy1rXHaPqpT96b6IhNJQ85drmtdc7hP/GpmRkl80pfKcI7DNga265rjQaflrVdNLukCC0lssDnO9+qyfPf1n941sfJtWJnuc0xHBfVjDFKW3bMMoc75UHCwBkWZJaLXOd5qVpwo8kzw8yVzDh3Suiu7e7Xa393chxkMZUsaf7nLs/5gW08l8r/q6/LvmzH7gQwz7y8Ds3RNdd/8okmGLPwjHD1NXcK57WxmNmYdrIhd7TPa/fu99VQPfnQsZ+Cb27XO+nO/X9Kr77Ta1c6dK/L/AOrVzpkTYGftJOrYnL4s7INtO9KjDPlqI45ZC3itbdavQh78yMcnYZ2JdPbdPWla3b9DpSqoGAPxoZ2RlbhnOyW22kkap/KmI2Y/Ncf5UxFpmPzXnXwPAJDHEN4nNbwoJjO6jl62SCONkzAW1mbiZ5Wt4fwVKpfoPDCMSyi4GV2R2LrXUGrrafo/Wtj5cTSZzpVPlxNJn+nmslWYKLZ6egIeJaHtW2uc7adULKAXq8Xk+ykS9Xj8n2V0XIrpySxhoSKLRw9NxXMRBQjTiXZRNkei4Y06I9FQxoEzGqkJos9yGYyeSBQhDITRhJ0op1V53sQIkV3BRP5AHuUWap6Jkd/JPw4UvowjVHbgo+RctDBiGIjMfW1J2CJZU3RjwNQVm4jBPHsOX0odTlZuicGtXnMe+BhNGaLnW3Kph5IYJ/JjpD/pUOBP0i2JcbENLJSEpLjWco3Ls5M84YM3BCILNRoW+0mpMWD9GUrJOTujd8qiWuvxeJ9iRw9PEgMJBr4dpQl59h3yrljz7DlMVrHTPWsdHB0hiRufr4rRcpFMWZlLaS7LmuSwjk7qIscL3bw5I8dOsR60jiINRzyCpGUdpztpvM8SbjL5WWBjaN2eHapvScUEnct3ojAvkcBRVMRnRFIklNmUGjRa1rbm9w5JeaR78ujBGYnXNc3vXtsd0JAyOtaWrzGIfDh62Mr6lFYpM7jZ8dIncKskkIo+MAO2nNuLW/Kh35WYaZhlc1ztrmCuS46vJJS4olPopHUOceKkfghxpYJGFjZLopYGuuttqD/7Kg6UfFHHDHHEJIm/h+LnXh/ckpJKoRJUfR4+sPqp1h3FdIDFMjjMdJGuudM13+1J0ahivciCvc5daeOKRkOtKRSMgeL3LRZH1htKdo1IQsJ5L0PRGFvIeqmcdIhnDBGnB7SE/Cv7l9BHQkYbebddpY2Nw2Fh1fQ+VrVMW2W48mMJI/cEYdGHfIaBP4jpOKOojjoPDasybpN7uVF0Qu+OOKoaK+ZJSv8AGUKXFSH23JKSR53lYoaR7FEqT6lFLcev6y873uKJHNJyNEnGExGqY0YsdIwSVNUu/EvmBKG80bJ6ULDnT4lPrHbdDlS5TkgqlnhGBFcFO5WK5+RYOgM7kxCGa6JVHw536qQ48MtOw1GhLA0aNAa1JYiajJKeFVhvewVPEqhEw0uvRjVtp+FWi6UI1v4fZaswQPFWDc5MxRntdhtHRWt8q06bMvTT5mRsc/ThWPiXs52q5jfbFTe1UkhfJQkNq1IiCbSXeGHSjau8qUxDAHw6N9KafC8OzOd136EHE8eGqgIYI/q4vlSsrI6aQjitutCcvZ42oMkYANXty82625c9XBZsDDTs27XlCbhwkehMenpCAJI2c67PiXDPI8UD6D2lcDUZ1OHexpLfZa1O4XpNjNI4Wxi7ia1efAG6/idxJuD3SaOdc5q2Ww9Z/bZLLNorF6Rnu1I0dwoLDTbzK2+y5UreMtx4XXNURCpmCMj4t9PZucltg17P5kxiMNZoDTZ2vMltATQrqgvimC0kBot8KzCtTEEWSLKeVmmIaKKhKixT1LJmdzvlRWTM7nfKlRjZByh+VdGKmfwCI+lqzU4ZknZQs1q5qkJ0+JL4x5DxXXZ8NqvhjVq3eAclAl0qVcoGJ1aVGhd7JH0PJD22agq0ch5DRyFLI8g7FAiRo5rwCmcNrVJYYUaPMnsNzWSoSYCyRVw89GgGHEaN4rUTEfg5Ez0RDDNl5hh4XcVVsdJAGJOnY4hFGJI1EOI+VasnR+EqQJYq+FrirR9GYYOLHjMGVxZ/NZM4MvrX4vEfIhjF/isR8qJJlsfIJBQXOdbdyTsmFwvZ9lMNnPb2qbBjMkxNPocR8qSmmvfh+zlj2rdpbnVYCKkS12tm5YONox8dOU7mqdhWHwdx8XmWPL0rJIKBkQWsNzT5ViYmHCQmSMTTZjfxWyqrmguGmfLW63Twpj3BJ4YMZqwuNfEmL6GMeJXMsdlmkh4BF8TVfDdISPcGERUc5rdmqUxJe/SjvhaqxViIeQ6jXN4mrdY9AXgCn2kt1kDU+JLsxYl0AcEs95INDwuWapqSTMlGh7T2VkTNeypvqfCixPO4lvChyUfsENEjkmW4XxDzaailzfEs0vT+MFmnltWQ+SiNFvUQC9RSPWDFVzMsNAa6V2zTml45q1INNpZ4xJZUV4lXPI0CwbXSU9Xgk65Stg5LmfEs3pGbbH5r+ZTGDfsfEgZnmIyxWgc7ad4UAzVrWX7Ss8jmK2oTiwfRt9nuU6yYSrOb+zb5gq3MA1e2t1rtoKz5IxpZFw+5Uz2aHLiJc63hTWYheBQGSkf51OdGyPfnVNQ221360kZ2AB4jHyp7BvGtPKktg1iX0jlPlR+h33g1ZFJ/dnbLmpPHPpDMfKhYCcMZGTudA7hUzPBPDfxWNkYAyNmXM67PuiDefsq+CmLKvleK5VrnZtyypJI5c4szeH394RYmDKkAOmy5361z9uOXP25BxEjHySVflx5rm51t3NPYmQMdIwyU/u0LonObc3+ixJKElnmWjj6veARxYOFXMtmWlhzVsdTmSObLc6227ULznSJ29f8AGO/ivQYMCgtO7N/ivMdLvo41/wAY7+Kys8r/ABqs1ZGPE1J4wSFhBMXwpiJ4yo311bE1ZeOxL9Q66Ou1arhqsRLNCKh3tXKSv24fUlhNJJlmP6LiXcQ8h2GpvzfuVh3rUTCGF9JPCuvZHJxitzVgY17w+QHWS65q1Y5id9uzs7K0NRBkQo35vElGTGkoGvaob8cKllYqt9lyHh5Ac2/61YGGTB+jnujk8qX67HX6XyuVMS+NgkLd9qSJoyxiDSxhqIzfUObsrEmNFoYmSxsQrW3ZWdM9j6rYFHSDRRKSEhRBr53vXRN70jmO711km71LBudJyUkA/EN/iUzgX1YFl9KvJkjt+o/mU3gp2BgBe0FYo/eoXgpfPZ42/MpnMUgxIOpXaocz4WHsnyyR2t2nRHehZ4G8S/siiTN/JM4M1zFl9aYOUv7Io+G6QjZW4O2vKg0Okn0hn/NJfARvxDIWM+o+5L43pCOaOWKMOzJW27VGp3/pw0dTTssC7au94WTxA0sNBOzMrk0d4mlOYdmkmaG0tt7GIoxJID9nL9l1yl43HJAd+NLVwmW5DAhZGcQY5NIs+b9VVrYl+Dl3mptyLm1baFixvHWZAS0AYmZt12zSpTDBGfbC6TyZDVjxeGYKCRo2nfRFeV6bk1v3jrnF+lbsrMJEyF5liJluub4aLz3S8jHigJAbLdstDrltYxO61cLZiIQx7MwW2ua5dxkIyyxjNGt2V5vrI5GX5f6qr52HQmWnp/qtNPRMyhYTUXXJbG4kMMNCCWuuSTsn6yb9kPvUAwuofLjvhgY7/wAio2TMmJY8ZhZFVEgxQIAL27LtpZzzhhoDiD6mj71W+DumPxBbpy1Jo4HkPeYatdc53iS+GxLKzAvaLnXNuckTJB9XNs/jR9ypmQGoEeI/7kfctOT+NxMZ0aYj8SUe8UIqPmQTJBzjm/bj7lA/DP8Ao5v24+5G8jYjFB7IxXVqQMxFRVM4gMiOXJC6ORvFC6fh/clHiM+xQ+pbDcQvBUSmdboVFrHoR0WPrvsq46MjGuc42+VFqoXrlqgp55GPkF7tHeJU6zIN0ko/zSg4mTbk9SHVaGhi5uU2IB/OlTrUr63STH1SlK3roegYL1A/3UQcwblzMQMX21UZIShCRczEDIetTBSPYyMtNNm1YbJFq4V/ZxelZIcOJk73fMq5zyl6rt6kNB+lVQTHvQxJoqXrQczvPNK455LNSu3pbHP2Atg6K3hUe/uQS9VMi0HzFR5QcxVMiC5euXoReqXoCmRcMiAXrl6At6mYly9cvVBiWYv23PMh8TnXIV4Qi9UvQDc/UqIROpUWpevvXSUv1qPud8qqcaPA5cddAJn7cn51yHegvve6R4B4l0CTwKtSLVdD1xmGmfuYr9SxI3sb8y3RW9dzGrnVJuYap1Kbl/pWaLZimYiDo+U7no8XRVK5kzU0wrmclrYGSscYqgjoiE/SO+ZGjwWGZoJeH8qmZbhg6c0MkDUvap1SDfVdGFgPvWaY4JmHS9qhkjH0iuMLCOX2VU4aJNMCfiYx7aSx2JY8UYXLSEce6jvlUyxuy6+pNMeczDWzVSrzwslPwr0PU97xG308TmqB1n0QW+5jzvaE0DJq+lEGGxP1ExW/xaiJtUMl4Olqe5jIHR2KOpjaK+Jyqei8SN+SP81a5fId5aPhuVRGX1raU9lYx39HYkc4qepD6jNzfF8y2n4XuCqMKTvCexjFOCk8cSqcFJ3tK2jhPchnCkbgnsYxThZBvKH1Z/PT0rafhu/RU6oCnsYxzhD5lFrnCdyie6cMCF7+COvpVOrP5Rtr6k7e8CjdI/Krx10ILqqF4WZ0dOdTG2MeKZyIyOSPSkJ8zYk8CX9mNfE5GjwsbNXs1WaYWEZNCT8MWG+8oZwsj+HN+Jy0RATwmiMIGDm5NVjKGEkHiqidRfvIaFqBjByqrFhJ7gs0xljBe8BE6l76rRFB4lKj8qaYRZghzRGYJg1TWp3q4TTCWQxVEI1on6A71Cxm9DGeIPcplkewnSK7lAAhhMM8i4WJ4hUfrogDCPJ2iY6rC8XtZL6Xd6XGwUyHslHZnLlb4vaWJJSQ2EpaWFh0WhLGTrv8TfClXsPctgKZNNBuVxBXSiIQrMYPHRaAmOi6GE7iuyacZr8SrcEHcsePVUsA36XeVWtG8Kad1UA5MKTziNfC5LvgLNCmn2M3HiQzJyJagVsHNRN0jO4uCiAowo5/ZRdKWC6npVY9/wASLyKwdYI2agaogeDrRDk5elSNFGWEHQb1ah76JaLemTvRqxIHOpUqTyVCiMQcBI5OUY+ta3Kz9yGFIvUcgu3qq4qFw8c1HycuSGFx6MEv96peqD/auoCXqhp3lRRyCqpHIWOqNR5l1u9URJ8SMfqC3MQpgXeGvpVIOfpRZd5/5yRRGRvjBQnxspUSfaTOI3OST+GP4kHKSDe9uWh38ufiRn7mpV++JakS+u57VNvmUDkPU5GduiQVL6byql58qrJxH1LhQS6vNRDUQf/Z" alt="Logo" />
-        <div>
-          <div class="brand-title">Binafsha Apteka</div>
-          <div class="welcome-text" id="welcome-msg">Xush kelibsiz!</div>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <div class="theme-dropdown">
-          <button type="button" class="pill-btn" id="theme-toggle-btn" onclick="toggleThemeMenu(event)">
-            <span id="current-theme-label">🎨 Binafsha dizayn</span> ▼
-          </button>
-          <div class="theme-menu" id="theme-menu">
-            <button type="button" class="theme-option" onclick="setTheme('purple')">
-              <span>🎨 Binafsha dizayn</span><span id="chk-purple">✓</span>
-            </button>
-            <button type="button" class="theme-option" onclick="setTheme('emerald')">
-              <span>🌿 Zumrad yashil</span><span id="chk-emerald"></span>
-            </button>
-            <button type="button" class="theme-option" onclick="setTheme('dark')">
-              <span>🌙 Tungi rejim</span><span id="chk-dark"></span>
-            </button>
-          </div>
-        </div>
-
-        <a href="tel:+998732264858" class="pill-btn">📞 +998 (73) 226-48-58</a>
-        <button type="button" class="pill-btn" onclick="openModal('add-modal')">+ Dori qo'shish</button>
-        <button type="button" class="pill-btn" onclick="openModal('cart-modal')">🛒 Savatcha (<span id="top-cart-count">0</span>)</button>
-        <button type="button" class="pill-btn" onclick="openModal('logout-modal')">Chiqish</button>
-      </div>
-    </header>
-
-    <div class="hero-banner">
-      <div class="hero-text">
-        <h2>Binafsha Apteka — Sifatli dorilar manzili</h2>
-        <p>Kerakli dorilarni tanlang, savatchaga qo'shing va <strong>+998 (73) 226-48-58</strong> raqamiga qo'ng'iroq qiling yoki <strong>+998 90 040 00 11</strong> raqamiga SMS / Telegram orqali tezkor buyurtma bering.</p>
-      </div>
-      <img id="banner-img" class="hero-img" src="data:image/png;base64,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" alt="Dorixona binosi" />
-    </div>
-
-    <div class="categories" id="category-bar">
-      <button type="button" class="cat-btn active" onclick="filterCategory('Barchasi', this)">Barchasi</button>
-      <button type="button" class="cat-btn" onclick="filterCategory('Sirop', this)">Siroplar</button>
-      <button type="button" class="cat-btn" onclick="filterCategory('Antibiotik', this)">Antibiotiklar</button>
-      <button type="button" class="cat-btn" onclick="filterCategory('Og'riq va Isitma', this)">Og'riq va Isitma</button>
-      <button type="button" class="cat-btn" onclick="filterCategory('Vitamin', this)">Vitaminlar</button>
-      <button type="button" class="cat-btn" onclick="filterCategory('Maz va Gel', this)">Maz va Gellar</button>
-    </div>
-
-    <input type="text" class="search-box" id="search-input" placeholder="Dori nomini qidiring..." oninput="renderMedicines()" />
-
-    <div class="med-grid" id="med-grid"></div>
-  </div>
-
-  <div class="bottom-bar" id="bottom-bar" style="display:none;" onclick="openModal('cart-modal')">
-    <span>🛒 Savatchada: <span id="bot-cart-count">0</span> ta dori</span>
-    <span><span id="bot-cart-total">0</span> so'm → Ochish</span>
-  </div>
-
-  <div class="modal-backdrop" id="cart-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>🛒 Sizning savatchangiz</h3>
-        <button type="button" class="close-btn" onclick="closeModal('cart-modal')">×</button>
-      </div>
-      <div id="cart-items-list"></div>
-      <div style="margin:14px 0; font-weight:800; font-size:16px;">
-        Jami summa: <span id="modal-total">0</span> so'm
-      </div>
-      <div class="form-group">
-        <input type="text" id="delivery-address" placeholder="Yetkazib berish manzili (ixtiyoriy)" />
-      </div>
-      <div class="action-stack">
-        <button type="button" class="btn-primary btn-sms" onclick="orderViaSMS()">📩 SMS orqali buyurtma (+998 90 040 00 11)</button>
-        <button type="button" class="btn-primary btn-tg" onclick="orderViaTelegram()">✈ Telegram orqali yuborish (+998 90 040 00 11)</button>
-        <a href="tel:+998732264858" class="btn-primary btn-call" style="text-align:center; text-decoration:none;">📞 Qo'ng'iroq qilish (+998 (73) 226-48-58)</a>
-      </div>
+</header>
+<div class="wrap">
+  <div class="photo-box" id="photoBox">
+    <button class="exit-btn" onclick="hidePhoto()">✕ Chiqish</button>
+    <img src="/download.jpg" alt="Binafsha Apteka">
+    <div class="photo-cap">
+      <span>🏥 Binafsha Apteka — 24/7 Xizmat</span>
+      <span>📍 Sifatli dorilar markazi</span>
     </div>
   </div>
-
-  <div class="modal-backdrop" id="add-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>➕ Yangi dori qo'shish</h3>
-        <button type="button" class="close-btn" onclick="closeModal('add-modal')">×</button>
-      </div>
-      <div class="form-group">
-        <label>Dori nomi</label>
-        <input type="text" id="new-med-name" placeholder="Masalan: Sitramon" />
-      </div>
-      <div class="form-group">
-        <label>Bo'limi</label>
-        <select id="new-med-cat">
-          <option value="Sirop">Sirop</option>
-          <option value="Antibiotik">Antibiotik</option>
-          <option value="Og'riq va Isitma">Og'riq va Isitma</option>
-          <option value="Vitamin">Vitamin</option>
-          <option value="Maz va Gel">Maz va Gel</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Narxi (so'mda)</label>
-        <input type="number" id="new-med-price" placeholder="15000" />
-      </div>
-      <div class="form-group">
-        <label>Qoldiq soni (nechta bor)</label>
-        <input type="number" id="new-med-stock" value="10" />
-      </div>
-      <div class="form-group">
-        <label>Qisqacha ta'rifi</label>
-        <input type="text" id="new-med-desc" placeholder="Og'riq qoldiruvchi vosita" />
-      </div>
-      <button type="button" class="btn-primary" onclick="addNewMedicine()">Ro'yxatga qo'shish</button>
-    </div>
+  <button class="show-photo-btn" id="showPhotoBtn" onclick="showPhoto()">🖼 Dorixona rasmini koʻrish</button>
+  <div class="cats" id="cats"></div>
+  <div class="stat"><span id="info">Yuklanmoqda...</span><span>24/7 Xizmat</span></div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button id="mbtn" style="display:none" onclick="vis+=60;draw()">Yana koʻrsatish</button></div>
+</div>
+<div class="ov" id="ov">
+  <div class="box">
+    <div class="mtop"><h3>🛒 Sizning savatingiz</h3><button class="x" onclick="ov.style.display='none'">✕</button></div>
+    <div id="clist"></div>
+    <div style="margin-top:14px;font-weight:700;font-size:17px">Jami: <span id="tot">0</span> soʻm</div>
+    <input id="un" class="finp" placeholder="Ismingiz">
+    <input id="up" class="finp" placeholder="Telefon raqamingiz (+998...)">
+    <input id="ua" class="finp" placeholder="Manzilingiz">
+    <button class="ok" onclick="send()">Buyurtma berish</button>
   </div>
-
-  <div class="modal-backdrop" id="logout-modal">
-    <div class="modal-box" style="text-align:center;">
-      <h3 style="margin-bottom:10px;">Akkauntdan chiqish</h3>
-      <p style="font-size:14px; color:var(--text-muted); margin-bottom:20px;">
-        Rostdan ham <strong>Binafsha Apteka</strong> akkauntingizdan chiqmoqchimisiz?
-      </p>
-      <div style="display:flex; gap:10px;">
-        <button type="button" class="btn-primary btn-cancel" onclick="closeModal('logout-modal')">Bekor qilish</button>
-        <button type="button" class="btn-primary btn-danger" onclick="confirmLogout()">Ha, chiqish</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    var SOLD_OUT_IMG = "data:image/png;base64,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";
-    var memStore = {};
-    var safeStorage = {
-      get: function(k) {
-        try { return localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
-      },
-      set: function(k, v) {
-        memStore[k] = v;
-        try { localStorage.setItem(k, v); } catch (e) {}
-      },
-      remove: function(k) {
-        delete memStore[k];
-        try { localStorage.removeItem(k); } catch (e) {}
-      }
-    };
-
-    var defaultMedicines = [
-      { id: 1, name: "Paratsetamol 500mg", category: "Og'riq va Isitma", price: 5000, stock: 25, desc: "Isitma tushiruvchi va og'riq qoldiruvchi vosita." },
-      { id: 2, name: "Amoksitsillin 500mg", category: "Antibiotik", price: 28000, stock: 12, desc: "Keng ta'sir doirasiga ega antibiotik." },
-      { id: 3, name: "Ambroksol Sirop", category: "Sirop", price: 22000, stock: 8, desc: "Yo'tal va balg'am ko'chiruvchi sirop." },
-      { id: 4, name: "Vitamin D3 2000 IU", category: "Vitamin", price: 45000, stock: 15, desc: "Immunitet va suyaklar mustahkamligi uchun." },
-      { id: 5, name: "Diklofenak Gel 5%", category: "Maz va Gel", price: 18000, stock: 0, desc: "Bo'g'im va mushak og'riqlariga qarshi gel." },
-      { id: 6, name: "Nurofen Sirop", category: "Sirop", price: 36000, stock: 10, desc: "Bolalar uchun isitma va og'riq qoldiruvchi sirop." }
-    ];
-
-    var medicines = JSON.parse(safeStorage.get("binafsha_meds") || "null") || defaultMedicines;
-    var cart = [];
-    var activeCategory = "Barchasi";
-
-    function loadExternalMedicines() {
-      fetch("dorilar.json?t=" + Date.now())
-        .then(function(res) { return res.ok ? res.json() : null; })
-        .then(function(data) {
-          if (Array.isArray(data) && data.length > 0) {
-            medicines = data.map(function(item, idx) {
-              return {
-                id: item.id || (idx + 1),
-                name: item.name || item.nomi || "Nomsiz dori",
-                category: item.category || item.bolim || "Barchasi",
-                price: Number(item.price || item.narxi || 0),
-                stock: Number(item.stock !== undefined ? item.stock : (item.soni !== undefined ? item.soni : 10)),
-                desc: item.desc || item.tarif || "Sifatli dori vositasi"
-              };
-            });
-            safeStorage.set("binafsha_meds", JSON.stringify(medicines));
-            updateDynamicCategories();
-            renderMedicines();
-          }
-        })
-        .catch(function() {});
-    }
-
-    function updateDynamicCategories() {
-      var bar = document.getElementById("category-bar");
-      var cats = ["Barchasi"];
-      medicines.forEach(function(m) {
-        if (cats.indexOf(m.category) === -1) cats.push(m.category);
-      });
-      bar.innerHTML = cats.map(function(c) {
-        var cls = (c === activeCategory) ? "cat-btn active" : "cat-btn";
-        return '<button type="button" class="' + cls + '" onclick="filterCategory(\'' + c.replace(/'/g, "\\'") + '\', this)">' + c + '</button>';
-      }).join("");
-    }
-
-    function doLogin() {
-      var name = document.getElementById("user-name").value.trim();
-      var phone = document.getElementById("user-phone").value.trim();
-      if (!name || !phone) {
-        alert("Iltimos, ismingiz va telefon raqamingizni kiriting!");
-        return;
-      }
-      var userObj = { name: name, phone: phone };
-      safeStorage.set("binafsha_user", JSON.stringify(userObj));
-      showApp(userObj);
-    }
-
-    function showApp(user) {
-      document.getElementById("login-screen").style.display = "none";
-      document.getElementById("app-screen").style.display = "block";
-      document.getElementById("bottom-bar").style.display = "flex";
-      document.getElementById("welcome-msg").textContent = "Xush kelibsiz, " + user.name + " (" + user.phone + ")!";
-      renderMedicines();
-    }
-
-    function confirmLogout() {
-      safeStorage.remove("binafsha_user");
-      closeModal("logout-modal");
-      document.getElementById("app-screen").style.display = "none";
-      document.getElementById("bottom-bar").style.display = "none";
-      document.getElementById("login-screen").style.display = "flex";
-    }
-
-    function toggleThemeMenu(e) {
-      e.stopPropagation();
-      document.getElementById("theme-menu").classList.toggle("open");
-    }
-
-    document.addEventListener("click", function() {
-      var menu = document.getElementById("theme-menu");
-      if (menu) menu.classList.remove("open");
-    });
-
-    function setTheme(theme) {
-      document.body.classList.remove("theme-emerald", "theme-dark");
-      document.getElementById("chk-purple").textContent = "";
-      document.getElementById("chk-emerald").textContent = "";
-      document.getElementById("chk-dark").textContent = "";
-
-      if (theme === "emerald") {
-        document.body.classList.add("theme-emerald");
-        document.getElementById("current-theme-label").textContent = "🌿 Zumrad yashil";
-        document.getElementById("chk-emerald").textContent = "✓";
-      } else if (theme === "dark") {
-        document.body.classList.add("theme-dark");
-        document.getElementById("current-theme-label").textContent = "🌙 Tungi rejim";
-        document.getElementById("chk-dark").textContent = "✓";
-      } else {
-        document.getElementById("current-theme-label").textContent = "🎨 Binafsha dizayn";
-        document.getElementById("chk-purple").textContent = "✓";
-      }
-      safeStorage.set("binafsha_theme", theme);
-    }
-
-    function filterCategory(cat, btn) {
-      activeCategory = cat;
-      var btns = document.querySelectorAll(".cat-btn");
-      for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
-      if (btn) btn.classList.add("active");
-      renderMedicines();
-    }
-
-    function renderMedicines() {
-      var query = document.getElementById("search-input").value.toLowerCase();
-      var grid = document.getElementById("med-grid");
-      grid.innerHTML = "";
-
-      medicines.forEach(function(med) {
-        var matchCat = (activeCategory === "Barchasi" || med.category === activeCategory);
-        var matchSearch = med.name.toLowerCase().indexOf(query) !== -1;
-        if (!matchCat || !matchSearch) return;
-
-        var isOut = Number(med.stock) <= 0;
-        var card = document.createElement("div");
-        card.className = "med-card";
-
-        var soldOutHtml = isOut
-          ? '<div class="sold-out-overlay"><img src="' + SOLD_OUT_IMG + '" class="sold-out-stamp" alt="SOLD OUT"/></div>'
-          : '';
-
-        var stockText = isOut
-          ? '<div class="med-stock out">● Tugagan (0 dona)</div>'
-          : '';
-
-        var btnHtml = isOut
-          ? '<button type="button" class="btn-primary" style="opacity:0.45; cursor:not-allowed;" disabled>Tugagan</button>'
-          : '<button type="button" class="btn-primary" onclick="addToCart(' + med.id + ')">+ Savatchaga qo\'shish</button>';
-
-        card.innerHTML =
-          soldOutHtml +
-          '<div>' +
-            '<span class="med-cat">' + med.category + '</span>' +
-            '<div class="med-name">' + med.name + '</div>' +
-            '<div class="med-desc">' + med.desc + '</div>' +
-          '</div>' +
-          '<div>' +
-            stockText +
-            '<div class="med-price">' + Number(med.price).toLocaleString() + ' so\'m</div>' +
-            btnHtml +
-          '</div>';
-
-        grid.appendChild(card);
-      });
-    }
-
-    function addToCart(id) {
-      var med = medicines.find(function(m) { return m.id === id; });
-      if (!med || med.stock <= 0) return;
-
-      var existing = cart.find(function(c) { return c.id === id; });
-      if (existing) {
-        if (existing.qty < med.stock) existing.qty++;
-      } else {
-        cart.push({ id: med.id, name: med.name, price: med.price, qty: 1 });
-      }
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      var totalCount = 0;
-      var totalSum = 0;
-      var listEl = document.getElementById("cart-items-list");
-      listEl.innerHTML = "";
-
-      cart.forEach(function(item, idx) {
-        totalCount += item.qty;
-        totalSum += item.price * item.qty;
-        var row = document.createElement("div");
-        row.className = "cart-item";
-        row.innerHTML =
-          '<span>' + item.name + ' × ' + item.qty + '</span>' +
-          '<span>' + (item.price * item.qty).toLocaleString() + ' so\'m <button type="button" onclick="removeCartItem(' + idx + ')" style="margin-left:6px; color:#dc2626; border:none; background:none; cursor:pointer; font-weight:bold;">✕</button></span>';
-        listEl.appendChild(row);
-      });
-
-      if (cart.length === 0) {
-        listEl.innerHTML = '<p style="color:var(--text-muted); font-size:14px;">Savatchangiz bo\'sh.</p>';
-      }
-
-      document.getElementById("top-cart-count").textContent = totalCount;
-      document.getElementById("bot-cart-count").textContent = totalCount;
-      document.getElementById("bot-cart-total").textContent = totalSum.toLocaleString();
-      document.getElementById("modal-total").textContent = totalSum.toLocaleString();
-    }
-
-    function removeCartItem(idx) {
-      cart.splice(idx, 1);
-      updateCartUI();
-    }
-
-    function buildOrderMessage() {
-      var user = JSON.parse(safeStorage.get("binafsha_user") || '{"name":"Mijoz","phone":""}');
-      var addr = document.getElementById("delivery-address").value.trim();
-      var lines = ["Assalomu alaykum! Binafsha Apteka buyurtma:", "Mijoz: " + user.name + " (" + user.phone + ")"];
-      var total = 0;
-      cart.forEach(function(item, i) {
-        var sub = item.price * item.qty;
-        total += sub;
-        lines.push((i + 1) + ". " + item.name + " - " + item.qty + " ta (" + sub.toLocaleString() + " so'm)");
-      });
-      lines.push("Jami: " + total.toLocaleString() + " so'm");
-      if (addr) lines.push("Manzil: " + addr);
-      return lines.join("\n");
-    }
-
-    function orderViaSMS() {
-      if (cart.length === 0) { alert("Avval savatchaga dori qo'shing!"); return; }
-      var msg = encodeURIComponent(buildOrderMessage());
-      window.location.href = "sms:+998900400011?body=" + msg;
-    }
-
-    function orderViaTelegram() {
-      if (cart.length === 0) { alert("Avval savatchaga dori qo'shing!"); return; }
-      var msg = encodeURIComponent(buildOrderMessage());
-      window.open("https://t.me/+998900400011?text=" + msg, "_blank");
-    }
-
-    function addNewMedicine() {
-      var name = document.getElementById("new-med-name").value.trim();
-      var category = document.getElementById("new-med-cat").value;
-      var price = Number(document.getElementById("new-med-price").value);
-      var stock = Number(document.getElementById("new-med-stock").value);
-      var desc = document.getElementById("new-med-desc").value.trim() || "Sifatli dori vositasi";
-
-      if (!name || !price) {
-        alert("Dori nomi va narxini kiriting!");
-        return;
-      }
-
-      medicines.unshift({
-        id: Date.now(),
-        name: name,
-        category: category,
-        price: price,
-        stock: stock,
-        desc: desc
-      });
-
-      safeStorage.set("binafsha_meds", JSON.stringify(medicines));
-      updateDynamicCategories();
-      renderMedicines();
-      closeModal("add-modal");
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-    (function init() {
-      var savedTheme = safeStorage.get("binafsha_theme");
-      if (savedTheme) setTheme(savedTheme);
-
-      var savedUser = safeStorage.get("binafsha_user");
-      if (savedUser) {
-        try { showApp(JSON.parse(savedUser)); } catch (e) {}
-      }
-      updateCartUI();
-      loadExternalMedicines();
-    })();
-  </script>
+</div>
+<script>
+function hidePhoto(){document.getElementById('photoBox').style.display='none';document.getElementById('showPhotoBtn').style.display='inline-block'}
+function showPhoto(){document.getElementById('photoBox').style.display='block';document.getElementById('showPhotoBtn').style.display='none'}
+let meds=[],shown=[],cat="Barchasi",vis=60,cart=[];
+async function init(){
+  try{
+    const r=await fetch('/dorilar.json?v='+Date.now());
+    meds=await r.json();
+    drawCats();filter();
+  }catch(e){info.innerText="Ma'lumot yuklanmadi"}
+}
+function drawCats(){
+  const list=["Barchasi",...new Set(meds.map(x=>x.category).filter(c=>c&&c!=="Barchasi"))];
+  cats.innerHTML=list.map(c=>`<button class="cat ${c===cat?'act':''}" onclick="cat='${c}';vis=60;drawCats();filter()">${c}</button>`).join('');
+}
+function filter(){
+  const s=q.value.toLowerCase().trim();
+  shown=meds.filter(m=>(cat==="Barchasi"||m.category===cat)&&(!s||(m.name&&m.name.toLowerCase().includes(s))||(m.desc&&m.desc.toLowerCase().includes(s))));
+  draw();
+}
+function draw(){
+  info.innerText="Topildi: "+shown.length+" xil mahsulot";
+  grid.innerHTML=shown.slice(0,vis).map(m=>`<div class="card"><div><span class="mcat">${m.category||'Dorilar'}</span><div class="mname">${m.name}</div>${m.desc?`<div class="mdesc">${m.desc}</div>`:''}</div><div class="bot"><div class="price">${Number(m.price||0).toLocaleString('uz-UZ')} soʻm</div><button class="add" onclick="add(${m.id})">+ Savatga</button></div></div>`).join('');
+  mbtn.style.display=shown.length>vis?'inline-block':'none';
+}
+q.oninput=()=>{vis=60;filter()};
+function add(id){
+  const m=meds.find(x=>x.id===id);if(!m)return;
+  const e=cart.find(x=>x.id===id);e?e.qty++:cart.push({...m,qty:1});
+  cc.innerText=cart.reduce((a,b)=>a+b.qty,0);
+}
+function chg(id,d){
+  const e=cart.find(x=>x.id===id);if(!e)return;
+  e.qty+=d;if(e.qty<=0)cart=cart.filter(x=>x.id!==id);
+  openCart();
+}
+function openCart(){
+  cc.innerText=cart.reduce((a,b)=>a+b.qty,0);
+  if(!cart.length){clist.innerHTML='<p style="color:#c4b5fd">Savatingiz boʻsh</p>';tot.innerText='0';ov.style.display='flex';return}
+  let s=0;
+  clist.innerHTML=cart.map(i=>{s+=i.price*i.qty;return `<div class="crow"><span style="flex:1">${i.name}</span><div><button class="qb" onclick="chg(${i.id},-1)">-</button> <b style="margin:0 6px">${i.qty}</b> <button class="qb" onclick="chg(${i.id},1)">+</button></div></div>`}).join('');
+  tot.innerText=s.toLocaleString('uz-UZ');
+  ov.style.display='flex';
+}
+function send(){
+  if(!cart.length)return alert("Savat boʻsh!");
+  if(!un.value.trim()||!up.value.trim())return alert("Ism va telefon raqamni kiriting!");
+  alert("Rahmat, "+un.value+"! Buyurtmangiz qabul qilindi.");
+  cart=[];ov.style.display='none';cc.innerText='0';
+}
+init();
+</script>
 </body>
 </html>
