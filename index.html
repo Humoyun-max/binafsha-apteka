@@ -6,27 +6,34 @@
 <title>Binafsha Apteka — Onlayn Dorixona</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#0b0718;color:#f8fafc;padding-bottom:60px}
-header{background:rgba(11,7,24,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(168,85,247,.25);position:sticky;top:0;z-index:50;padding:14px 18px}
-.wrap{max-width:1140px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#a855f7,#6d28d9);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
-.brand h1{font-size:21px;font-weight:800}
-.brand p{font-size:12.5px;color:#c4b5fd}
-.tel{background:#160f2e;border:1px solid rgba(168,85,247,.3);color:#fff;text-decoration:none;padding:9px 14px;border-radius:11px;font-size:13px;font-weight:600}
-.tel:hover{background:#8b5cf6}
+body{background:#0b0718;color:#f8fafc;padding-bottom:70px}
+.wrap{max-width:1160px;margin:0 auto}
+nav{background:rgba(11,7,24,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(168,85,247,.25);padding:12px 18px}
+.nav-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#a855f7,#6d28d9);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800}
+.brand h1{font-size:20px;font-weight:800}
+.brand p{font-size:12px;color:#c4b5fd}
+.nav-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-top{background:#160f2e;border:1px solid rgba(168,85,247,.35);color:#fff;padding:8px 13px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn-top:hover{background:#8b5cf6}
+.btn-out{background:rgba(239,68,68,.18);border-color:rgba(239,68,68,.45);color:#fca5a5}
+.btn-out:hover{background:#ef4444;color:#fff}
+.hero{position:relative;margin:16px 18px 8px;border-radius:20px;overflow:hidden;border:1px solid rgba(168,85,247,.35);min-height:260px;display:flex;align-items:flex-end;background:#160f2e}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,7,24,.95) 0%,rgba(11,7,24,.65) 60%,rgba(11,7,24,.35) 100%)}
+.hero-body{position:relative;z-index:2;padding:26px 24px;max-width:650px}
+.hero-badge{display:inline-block;background:rgba(168,85,247,.3);border:1px solid rgba(192,132,252,.4);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600;margin-bottom:10px;color:#f3e8ff}
+.hero-body h2{font-size:25px;font-weight:800;line-height:1.25;margin-bottom:8px}
+.hero-body p{font-size:14px;color:#e9d5ff;line-height:1.45;margin-bottom:16px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.call-hero{background:#10b981;color:#fff;text-decoration:none;padding:10px 16px;border-radius:11px;font-size:13.5px;font-weight:700}
+.tg-hero{background:#0ea5e9;color:#fff;text-decoration:none;padding:10px 16px;border-radius:11px;font-size:13.5px;font-weight:700}
+.sticky{position:sticky;top:0;z-index:40;background:rgba(11,7,24,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(168,85,247,.25);padding:12px 18px}
 .srow{display:flex;gap:10px}
 .sinp{flex:1;background:#160f2e;border:1px solid rgba(168,85,247,.3);color:#fff;padding:12px 15px;border-radius:12px;font-size:15px;outline:none}
 .sinp:focus{border-color:#a855f7}
 .cbtn{background:linear-gradient(135deg,#9333ea,#6d28d9);color:#fff;border:none;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
-.photo-box{position:relative;margin:16px 18px 4px;border-radius:18px;overflow:hidden;border:1px solid rgba(168,85,247,.35);box-shadow:0 8px 25px rgba(0,0,0,.5)}
-.photo-box img{width:100%;max-height:340px;object-fit:cover;display:block}
-.photo-cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(11,7,24,.92));padding:28px 18px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.photo-cap span{font-size:14px;font-weight:600;color:#e9d5ff}
-.exit-btn{position:absolute;top:12px;right:12px;background:rgba(15,10,30,.85);border:1px solid rgba(255,255,255,.3);color:#fff;padding:7px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
-.exit-btn:hover{background:#ef4444;border-color:#ef4444}
-.show-photo-btn{display:none;margin:12px 18px 0;background:#160f2e;border:1px solid rgba(168,85,247,.35);color:#d8b4fe;padding:7px 14px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 6px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .cat{background:#160f2e;border:1px solid rgba(168,85,247,.25);color:#c4b5fd;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
@@ -44,42 +51,53 @@ header{background:rgba(11,7,24,.95);backdrop-filter:blur(10px);border-bottom:1px
 .add:hover{background:#8b5cf6}
 .more{text-align:center;margin-top:18px}
 .more button{background:#160f2e;border:1px solid #8b5cf6;color:#fff;padding:12px 28px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer}
-.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;align-items:center;justify-content:center;padding:16px}
-.box{background:#160f2e;border:1px solid rgba(168,85,247,.35);border-radius:18px;width:100%;max-width:440px;padding:22px;max-height:86vh;overflow-y:auto}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:100;align-items:center;justify-content:center;padding:16px}
+.box{background:#160f2e;border:1px solid rgba(168,85,247,.35);border-radius:18px;width:100%;max-width:450px;padding:22px;max-height:88vh;overflow-y:auto}
 .mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .x{background:none;border:none;color:#c4b5fd;font-size:22px;cursor:pointer}
 .crow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(168,85,247,.2);gap:10px;font-size:14px}
 .qb{width:28px;height:28px;border-radius:8px;border:1px solid rgba(168,85,247,.35);background:#23184a;color:#fff;cursor:pointer}
 .finp{width:100%;background:#0b0718;border:1px solid rgba(168,85,247,.3);color:#fff;padding:11px 14px;border-radius:10px;margin-top:10px;font-size:14px}
-.ok{width:100%;margin-top:14px;background:#10b981;color:#fff;border:none;padding:13px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+.ord-btns{display:grid;grid-template-columns:1fr;gap:9px;margin-top:14px}
+.obtn{border:none;padding:12px;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;color:#fff;text-align:center;text-decoration:none}
+.o-tg{background:#0ea5e9}
+.o-sms{background:#8b5cf6}
+.o-call{background:#10b981}
+.toast{position:fixed;bottom:20px;right:20px;background:#10b981;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;display:none;z-index:200}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="top">
-      <div class="brand">
-        <div class="logo">✚</div>
-        <div><h1>Binafsha Apteka</h1><p>Onlayn dorixona katalogi</p></div>
-      </div>
-      <a href="tel:+998901234567" class="tel">📞 +998 90 123-45-67</a>
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">
+      <div class="logo">✚</div>
+      <div><h1>Binafsha Apteka</h1><p>Ishonchli onlayn dorixona</p></div>
     </div>
-    <div class="srow">
-      <input id="q" class="sinp" placeholder="Dori nomini yozing...">
-      <button class="cbtn" onclick="openCart()">🛒 Savat (<span id="cc">0</span>)</button>
-    </div>
+    <div class="nav-btns" id="authArea"></div>
   </div>
-</header>
+</nav>
 <div class="wrap">
-  <div class="photo-box" id="photoBox">
-    <button class="exit-btn" onclick="hidePhoto()">✕ Chiqish</button>
+  <div class="hero">
     <img src="./download.jpg" alt="Binafsha Apteka">
-    <div class="photo-cap">
-      <span>🏥 Binafsha Apteka — 24/7 Xizmat</span>
-      <span>📍 Sifatli dorilar markazi</span>
+    <div class="hero-grad"></div>
+    <div class="hero-body">
+      <span class="hero-badge">🏥 24/7 Dorixona va Yetkazib berish</span>
+      <h2>Binafsha Apteka — Salomatligingiz ishonchli qoʻllarda</h2>
+      <p>3 200 dan ortiq sertifikatlangan dori vositalari. Kerakli dorini qidiring, savatga qoʻshing va Telegram, SMS yoki qoʻngʻiroq orqali tezkor buyurtma bering.</p>
+      <div class="hero-actions">
+        <a href="tel:+998901234567" class="call-hero">📞 Qoʻngʻiroq qilish</a>
+        <a href="https://t.me" target="_blank" class="tg-hero">✈️ Telegram orqali yozish</a>
+      </div>
     </div>
   </div>
-  <button class="show-photo-btn" id="showPhotoBtn" onclick="showPhoto()">🖼 Dorixona rasmini koʻrish</button>
+</div>
+<div class="sticky">
+  <div class="wrap srow">
+    <input id="q" class="sinp" placeholder="Dori nomini yozing (masalan: Nimesil, Paratsetamol)...">
+    <button class="cbtn" onclick="openCart()">🛒 Savat (<span id="cc">0</span>)</button>
+  </div>
+</div>
+<div class="wrap">
   <div class="cats" id="cats"></div>
   <div class="stat"><span id="info">Yuklanmoqda...</span><span>24/7 Xizmat</span></div>
   <div class="grid" id="grid"></div>
@@ -93,60 +111,84 @@ header{background:rgba(11,7,24,.95);backdrop-filter:blur(10px);border-bottom:1px
     <input id="un" class="finp" placeholder="Ismingiz">
     <input id="up" class="finp" placeholder="Telefon raqamingiz (+998...)">
     <input id="ua" class="finp" placeholder="Manzilingiz">
-    <button class="ok" onclick="send()">Buyurtma berish</button>
+    <div class="ord-btns">
+      <button class="obtn o-tg" onclick="orderTG()">✈️ Telegram orqali buyurtma berish</button>
+      <button class="obtn o-sms" onclick="orderSMS()">💬 SMS orqali buyurtma berish</button>
+      <a href="tel:+998901234567" class="obtn o-call">📞 Qoʻngʻiroq orqali buyurtma</a>
+    </div>
   </div>
 </div>
+<div class="ov" id="regOv">
+  <div class="box">
+    <div class="mtop"><h3>👤 Registratsiya / Kirish</h3><button class="x" onclick="regOv.style.display='none'">✕</button></div>
+    <input id="rName" class="finp" placeholder="Ismingiz">
+    <input id="rPhone" class="finp" placeholder="Telefon raqamingiz (+998...)">
+    <input id="rAddr" class="finp" placeholder="Manzilingiz">
+    <div class="ord-btns"><button class="obtn o-sms" onclick="saveUser()">Saqlash va kirish</button></div>
+  </div>
+</div>
+<div class="toast" id="toast">✅ Savatga qoʻshildi!</div>
 <script>
-function hidePhoto(){document.getElementById('photoBox').style.display='none';document.getElementById('showPhotoBtn').style.display='inline-block'}
-function showPhoto(){document.getElementById('photoBox').style.display='block';document.getElementById('showPhotoBtn').style.display='none'}
+const PHONE_NUM="+998901234567",TG_USER="binafsha_apteka_uz_bot";
 let meds=[],shown=[],cat="Barchasi",vis=60,cart=[];
+function renderAuth(){
+  const u=JSON.parse(localStorage.getItem('ba_user')||'null'),a=document.getElementById('authArea');
+  if(u){a.innerHTML=`<span class="btn-top">👤 ${u.name}</span><button class="btn-top btn-out" onclick="logout()">🚪 Akkauntdan chiqish</button>`;un.value=u.name||'';up.value=u.phone||'';ua.value=u.addr||'';}
+  else{a.innerHTML=`<a href="tel:${PHONE_NUM}" class="btn-top">📞 Qoʻngʻiroq</a><button class="btn-top" onclick="regOv.style.display='flex'">👤 Registratsiya</button>`;}
+}
+function saveUser(){
+  const name=rName.value.trim(),phone=rPhone.value.trim(),addr=rAddr.value.trim();
+  if(!name||!phone)return alert("Ism va telefon raqamingizni kiriting!");
+  localStorage.setItem('ba_user',JSON.stringify({name,phone,addr}));
+  regOv.style.display='none';renderAuth();showToast("✅ Roʻyxatdan oʻtdingiz!");
+}
+function logout(){
+localStorage.removeItem('ba_user');un.value='';up.value='';ua.value='';renderAuth();showToast("🚪 Akkauntdan chiqdingiz");
+}
+function showToast(t){toast.innerText=t;toast.style.display='block';setTimeout(()=>toast.style.display='none',2000);}
 async function init(){
-  try{
-    const r=await fetch('./dorilar.json?v='+Date.now());
-    meds=await r.json();
-    drawCats();filter();
-  }catch(e){info.innerText="Ma'lumot yuklanmadi"}
+renderAuth();
+try{const r=await fetch('./dorilar.json?v='+Date.now());meds=await r.json();drawCats();filter();}
+catch(e){info.innerText="Ma'lumot yuklanmadi";}
 }
 function drawCats(){
-  const list=["Barchasi",...new Set(meds.map(x=>x.category).filter(c=>c&&c!=="Barchasi"))];
-  cats.innerHTML=list.map(c=>`<button class="cat ${c===cat?'act':''}" onclick="cat='${c}';vis=60;drawCats();filter()">${c}</button>`).join('');
+const list=["Barchasi",...new Set(meds.map(x=>x.category).filter(c=>c&&c!=="Barchasi"))];
+cats.innerHTML=list.map(c=><button class="cat ${c===cat?'act':''}" onclick="cat='${c}';vis=60;drawCats();filter()">${c}</button>).join('');
 }
 function filter(){
-  const s=q.value.toLowerCase().trim();
-  shown=meds.filter(m=>(cat==="Barchasi"||m.category===cat)&&(!s||(m.name&&m.name.toLowerCase().includes(s))||(m.desc&&m.desc.toLowerCase().includes(s))));
-  draw();
+const s=q.value.toLowerCase().trim();
+shown=meds.filter(m=>(cat==="Barchasi"||m.category===cat)&&(!s||(m.name&&m.name.toLowerCase().includes(s))||(m.desc&&m.desc.toLowerCase().includes(s))));
+draw();
 }
 function draw(){
-  info.innerText="Topildi: "+shown.length+" xil mahsulot";
-  grid.innerHTML=shown.slice(0,vis).map(m=>`<div class="card"><div><span class="mcat">${m.category||'Dorilar'}</span><div class="mname">${m.name}</div>${m.desc?`<div class="mdesc">${m.desc}</div>`:''}</div><div class="bot"><div class="price">${Number(m.price||0).toLocaleString('uz-UZ')} soʻm</div><button class="add" onclick="add(${m.id})">+ Savatga</button></div></div>`).join('');
-  mbtn.style.display=shown.length>vis?'inline-block':'none';
+info.innerText="Topildi: "+shown.length+" xil mahsulot";
+grid.innerHTML=shown.slice(0,vis).map(m=><div class="card"><div><span class="mcat">${m.category||'Dorilar'}</span><div class="mname">${m.name}</div>${m.desc?${m.desc}:''}</div><div class="bot"><div class="price">${Number(m.price||0).toLocaleString('uz-UZ')} soʻm</div><button class="add" onclick="add(${m.id})">+ Savatga</button></div></div>).join('');
+mbtn.style.display=shown.length>vis?'inline-block':'none';
 }
 q.oninput=()=>{vis=60;filter()};
 function add(id){
-  const m=meds.find(x=>x.id===id);if(!m)return;
-  const e=cart.find(x=>x.id===id);e?e.qty++:cart.push({...m,qty:1});
-  cc.innerText=cart.reduce((a,b)=>a+b.qty,0);
+const m=meds.find(x=>x.id===id);if(!m)return;
+const e=cart.find(x=>x.id===id);e?e.qty++:cart.push({...m,qty:1});
+cc.innerText=cart.reduce((a,b)=>a+b.qty,0);showToast("✅ Savatga qoʻshildi!");
 }
 function chg(id,d){
-  const e=cart.find(x=>x.id===id);if(!e)return;
-  e.qty+=d;if(e.qty<=0)cart=cart.filter(x=>x.id!==id);
-  openCart();
+const e=cart.find(x=>x.id===id);if(!e)return;
+e.qty+=d;if(e.qty<=0)cart=cart.filter(x=>x.id!==id);openCart();
 }
 function openCart(){
-  cc.innerText=cart.reduce((a,b)=>a+b.qty,0);
-  if(!cart.length){clist.innerHTML='<p style="color:#c4b5fd">Savatingiz boʻsh</p>';tot.innerText='0';ov.style.display='flex';return}
-  let s=0;
-  clist.innerHTML=cart.map(i=>{s+=i.price*i.qty;return `<div class="crow"><span style="flex:1">${i.name}</span><div><button class="qb" onclick="chg(${i.id},-1)">-</button> <b style="margin:0 6px">${i.qty}</b> <button class="qb" onclick="chg(${i.id},1)">+</button></div></div>`}).join('');
-  tot.innerText=s.toLocaleString('uz-UZ');
-  ov.style.display='flex';
+cc.innerText=cart.reduce((a,b)=>a+b.qty,0);
+if(!cart.length){clist.innerHTML='Savatingiz boʻsh';tot.innerText='0';ov.style.display='flex';return;}
+let s=0;
+clist.innerHTML=cart.map(i=>{s+=i.pricei.qty;return <div class="crow"><span style="flex:1">${i.name}</span><div><button class="qb" onclick="chg(${i.id},-1)">-</button><b style="margin:0 6px">${i.qty}</b><button class="qb" onclick="chg(${i.id},1)">+</button></div></div>;}).join('');
+tot.innerText=s.toLocaleString('uz-UZ');ov.style.display='flex';
 }
-function send(){
-  if(!cart.length)return alert("Savat boʻsh!");
-  if(!un.value.trim()||!up.value.trim())return alert("Ism va telefon raqamni kiriting!");
-  alert("Rahmat, "+un.value+"! Buyurtmangiz qabul qilindi.");
-  cart=[];ov.style.display='none';cc.innerText='0';
+function buildMsg(){
+if(!cart.length){alert("Savat boʻsh!");return null;}
+const n=un.value.trim(),p=up.value.trim(),a=ua.value.trim();
+if(!n||!p){alert("Ism va telefon raqamingizni kiriting!");return null;}
+let s=0;const l=cart.map((i,x)=>{s+=i.pricei.qty;return ${x+1}. ${i.name} x${i.qty} = ${(i.price*i.qty).toLocaleString('uz-UZ')} so'm;});
+return 🏥 Binafsha Apteka buyurtma:\n👤 ${n}\n📞 ${p}\n📍 ${a||'Manzil yoq'}\n\n${l.join('\n')}\n\n💰 Jami: ${s.toLocaleString('uz-UZ')} so'm;
 }
+function orderTG(){const m=buildMsg();if(m)window.open(https://t.me{TG_USER}?text=${encodeURIComponent(m)},'_blank');}
+function orderSMS(){const m=buildMsg();if(m)window.location.href=sms:${PHONE_NUM}?body=${encodeURIComponent(m)};}
 init();
-</script>
-</body>
-</html>
