@@ -2,12 +2,14 @@ const XLSX = require("xlsx");
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
-    return { statusCode: 200, body: "Binafsha Apteka Bot ishlamoqda!" };
+    return { statusCode: 200, body: "Bot ishlamoqda!" };
   }
 
   const BOT_TOKEN = process.env.BOT_TOKEN;
   const GH_TOKEN = process.env.GH_TOKEN;
   const REPO = "Humoyun-max/binafsha-apteka";
+  const TG_HOST = "api.telegram.org";
+  const GH_HOST = "https://github.com";
 
   try {
     const update = JSON.parse(event.body || "{}");
@@ -15,13 +17,13 @@ exports.handler = async (event) => {
     if (!msg) return { statusCode: 200, body: "OK" };
 
     const chatId = msg.chat.id;
-    const tgApi = ["https://", "api.telegram.org/bot", BOT_TOKEN].join("");
+    const tgBase = `https://${TG_HOST}/bot${BOT_TOKEN}`;
 
     const sendReply = async (text) => {
-      await fetch(tgApi + "/sendMessage", {
+      await fetch(`${tgBase}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: chatId, text: text })
+        body: JSON.stringify({ chat_id: chatId, text })
       });
     };
 
@@ -39,12 +41,11 @@ exports.handler = async (event) => {
 
     await sendReply("⏳ Excel fayl o'qilmoqda va sayt yangilanmoqda...");
 
-    const fileInfoRes = await fetch(tgApi + "/getFile?file_id=" + msg.document.file_id);
+    const fileInfoRes = await fetch(`${tgBase}/getFile?file_id=${msg.document.file_id}`);
     const fileInfo = await fileInfoRes.json();
     const filePath = fileInfo.result.file_path;
 
-    const tgFileUrl = ["https://", "api.telegram.org/file/bot", BOT_TOKEN, "/", filePath].join("");
-    const fileRes = await fetch(tgFileUrl);
+    const fileRes = await fetch(`https://${TG_HOST}/file/bot${BOT_TOKEN}/${filePath}`);
     const arrayBuffer = await fileRes.arrayBuffer();
 
     const workbook = XLSX.read(Buffer.from(arrayBuffer), { type: "buffer" });
@@ -71,7 +72,7 @@ exports.handler = async (event) => {
         category: "Barchasi",
         price: price,
         stock: stock,
-        desc: stock > 0 ? "Omborda mavjud: " + stock + " dona" : "Sotuvda tugagan"
+        desc: stock > 0 ? `Omborda mavjud: ${stock} dona` : "Sotuvda tugagan"
       });
     }
 
@@ -80,9 +81,9 @@ exports.handler = async (event) => {
       return { statusCode: 200, body: "OK" };
     }
 
-    const ghUrl = ["https://", "https://github.com", REPO, "/contents/dorilar.json"].join("");
+    const ghUrl = `https://${GH_HOST}/repos/${REPO}/contents/dorilar.json`;
     const getFileRes = await fetch(ghUrl, {
-      headers: { Authorization: "Bearer " + GH_TOKEN, Accept: "application/vnd.github.v3+json" }
+      headers: { Authorization: `Bearer ${GH_TOKEN}`, Accept: "application/vnd.github.v3+json" }
     });
     const ghFileData = await getFileRes.json();
 
@@ -90,7 +91,7 @@ exports.handler = async (event) => {
     const putRes = await fetch(ghUrl, {
       method: "PUT",
       headers: {
-        Authorization: "Bearer " + GH_TOKEN,
+        Authorization: `Bearer ${GH_TOKEN}`,
         Accept: "application/vnd.github.v3+json",
         "Content-Type": "application/json"
       },
@@ -103,9 +104,8 @@ exports.handler = async (event) => {
 
     if (putRes.ok) {
       const outCount = medicines.filter(m => m.stock <= 0).length;
-      const siteUrl = ["https://", "binafsha-apteka.netlify.app"].join("");
       await sendReply(
-        "✅ Tayyor! Jami " + medicines.length + " ta dori saytga yuklandi.\n🔴 Tugagan (SOLD OUT): " + outCount + " ta\n\nSayt 10 soniyada yangilanadi: " + siteUrl
+        `✅ Tayyor! Jami ${medicines.length} ta dori saytga yuklandi.\n🔴 Tugagan (SOLD OUT): ${outCount} ta\n\nSayt 10 soniyada yangilanadi!`
       );
     } else {
       await sendReply("❌ GitHub'ga yozishda xatolik yuz berdi.");
