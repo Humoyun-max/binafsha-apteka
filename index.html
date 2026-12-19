@@ -183,29 +183,69 @@
   <div class="aurora"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
   <div id="root"></div>
   <script>
-        const CATS = [
+            const CATS = [
       "Barchasi",
-      "Suyuq dori shakllari",
-      "Qattiq dori shakllari",
-      "Yumshoq dori shakllari",
-      "Maxsus va boshqa shakllar"
+      "Sirop",
+      "Sprey",
+      "Aerozol",
+      "Tomchi",
+      "Suspenziya",
+      "Emulsiya",
+      "Nastoyka",
+      "Ekstrakt",
+      "In'eksiya (ukol)",
+      "Infuziya (kapelnitsa)",
+      "Tabletka",
+      "Kapsula",
+      "Draje",
+      "Kukun (poroshok)",
+      "Granula",
+      "Pastilka",
+      "Ledenets",
+      "Maz (malham)",
+      "Gel",
+      "Krem",
+      "Suppazitoriy (shamcha)",
+      "Pasta",
+      "Transdermal plastir",
+      "Ingalyator",
+      "Chayish eritmasi"
+    ];
+
+    const FORM_RULES = [
+      ["Transdermal plastir", /(трансдерм|пластыр|plastir)/],
+      ["Ingalyator", /(ингалятор|ingalyator)/],
+      ["Chayish eritmasi", /(полоскан|ополаскив|промыван|раствор для наруж|для полост|chayish)/],
+      ["Suppazitoriy (shamcha)", /(суппозитор|свеч|shamcha)/],
+      ["Pasta", /(паста|pasta)/],
+      ["Maz (malham)", /(мазь|маз\b|malham|\bmaz\b)/],
+      ["Gel", /(гель|\bgel\b)/],
+      ["Krem", /(крем|\bkrem\b)/],
+      ["Sirop", /(сироп|sirop)/],
+      ["Sprey", /(спрей|sprey)/],
+      ["Aerozol", /(аэрозол|aerozol)/],
+      ["Tomchi", /(капл|tomchi)/],
+      ["Suspenziya", /(суспенз|suspenz)/],
+      ["Emulsiya", /(эмульс|emuls)/],
+      ["Nastoyka", /(настойк|nastoyk)/],
+      ["Ekstrakt", /(экстракт|ekstrakt)/],
+      ["Infuziya (kapelnitsa)", /(инфуз|капельниц|infuz|kapelnits)/],
+      ["In'eksiya (ukol)", /(инъекц|амп\.|ампул|р-р д\/ин|р-р для ин|в\/в|в\/м|укол|ukol)/],
+      ["Pastilka", /(пастил|pastil)/],
+      ["Ledenets", /(леденц|leden)/],
+      ["Draje", /(драже|draje)/],
+      ["Granula", /(гранул|granul)/],
+      ["Kukun (poroshok)", /(порош|саше|porosh|sashe|kukun)/],
+      ["Kapsula", /(капс|kaps)/],
+      ["Tabletka", /(таб\.|таблет|\btab\b)/]
     ];
 
     function detectFormGroup(name) {
       const s = String(name || "").toLowerCase();
-      if (/(трансдерм|пластыр|plastir|ингалятор|ingalyator|полоскан|ополаскив|промыван|раствор для наруж|для полост)/.test(s)) {
-        return "Maxsus va boshqa shakllar";
+      for (const [label, re] of FORM_RULES) {
+        if (re.test(s)) return label;
       }
-      if (/(мазь|маз\b|maz\b|гель|gel\b|крем|krem|суппозитор|свеч|shamcha|паста|pasta)/.test(s)) {
-        return "Yumshoq dori shakllari";
-      }
-      if (/(сироп|sirop|спрей|sprey|аэрозол|aerozol|капл|tomchi|суспенз|эмульс|suspenz|emuls|настойк|экстракт|nastoyk|ekstrakt|инъекц|амп\.|ампул|р-р д\/ин|р-р для ин|лидокаин|инфуз|капельниц|флак|фл\.)/.test(s)) {
-        return "Suyuq dori shakllari";
-      }
-      if (/(таб\.|таблет|tab\b|капс|kaps|драже|draje|порош|porosh|саше|гранул|granul|пастил|леденц|pastil|leden)/.test(s)) {
-        return "Qattiq dori shakllari";
-      }
-      return "Maxsus va boshqa shakllar";
+      return "Boshqa";
     }
 
     const STEP = 48;
