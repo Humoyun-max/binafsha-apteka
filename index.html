@@ -7,23 +7,23 @@
   <style>
     :root, html[data-theme="neon"] {
       --bg: #04010c; --o1: #6d28d9; --o2: #d946ef; --o3: #2563eb;
-      --card: rgba(19, 10, 42, .78); --card-h: rgba(34, 17, 68, .94);
-      --bd: rgba(216, 180, 254, .26); --a1: #9333ea; --a2: #f0abfc;
-      --tg: #229ed9; --txt: #faf5ff; --mut: #c4b5fd;
+      --card: rgba(19, 10, 42, .8); --card-h: rgba(34, 17, 68, .95);
+      --bd: rgba(216, 180, 254, .28); --a1: #9333ea; --a2: #f0abfc;
+      --txt: #faf5ff; --mut: #c4b5fd;
       --pill: rgba(168, 85, 247, .16); --spot: rgba(232, 121, 249, .22);
     }
     html[data-theme="dark"] {
       --bg: #050810; --o1: #334155; --o2: #6d28d9; --o3: #0f766e;
-      --card: rgba(15, 23, 42, .84); --card-h: rgba(26, 36, 58, .96);
-      --bd: rgba(148, 163, 184, .22); --a1: #7c3aed; --a2: #a78bfa;
-      --tg: #229ed9; --txt: #f8fafc; --mut: #94a3b8;
+      --card: rgba(15, 23, 42, .86); --card-h: rgba(26, 36, 58, .96);
+      --bd: rgba(148, 163, 184, .24); --a1: #7c3aed; --a2: #a78bfa;
+      --txt: #f8fafc; --mut: #94a3b8;
       --pill: rgba(148, 163, 184, .14); --spot: rgba(167, 139, 250, .16);
     }
     html[data-theme="light"] {
       --bg: #f5f1ff; --o1: #d8b4fe; --o2: #fbcfe8; --o3: #bfdbfe;
-      --card: rgba(255, 255, 255, .9); --card-h: #fff;
-      --bd: rgba(124, 58, 237, .2); --a1: #7c3aed; --a2: #c026d3;
-      --tg: #0284c7; --txt: #1e1b4b; --mut: #64748b;
+      --card: rgba(255, 255, 255, .92); --card-h: #fff;
+      --bd: rgba(124, 58, 237, .22); --a1: #7c3aed; --a2: #c026d3;
+      --txt: #1e1b4b; --mut: #64748b;
       --pill: rgba(124, 58, 237, .09); --spot: rgba(147, 51, 234, .12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", system-ui, -apple-system, sans-serif; }
@@ -62,12 +62,40 @@
       padding: 8px 14px; border-radius: 999px; border: 1px solid var(--bd);
       background: var(--pill); color: var(--txt); text-decoration: none;
       font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s ease;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
     .pill:hover { border-color: var(--a2); transform: translateY(-1px); }
-    select.pill option { background: #120926; color: #fff; }
+    .theme-wrap { position: relative; }
+    .theme-trigger {
+      background: linear-gradient(135deg, rgba(168, 85, 247, .24), rgba(232, 121, 249, .14));
+      border-color: rgba(240, 171, 252, .45);
+      text-shadow: 0 0 12px rgba(240, 171, 252, .45);
+    }
+    .theme-menu {
+      position: absolute; top: calc(100% + 8px); right: 0; min-width: 152px;
+      padding: 6px; border-radius: 18px; display: none; flex-direction: column; gap: 4px; z-index: 45;
+      background: rgba(16, 8, 36, .96); border: 1px solid rgba(240, 171, 252, .42);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, .55), 0 0 24px rgba(168, 85, 247, .28);
+      backdrop-filter: blur(18px);
+    }
+    html[data-theme="light"] .theme-menu { background: rgba(255, 255, 255, .98); }
+    .theme-menu.open { display: flex; }
+    .theme-opt {
+      width: 100%; border: none; background: transparent; color: var(--txt);
+      padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      text-align: left; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: .15s;
+    }
+    .theme-opt:hover, .theme-opt.active {
+      background: linear-gradient(135deg, rgba(147, 51, 234, .34), rgba(217, 70, 239, .24));
+      color: var(--a2);
+      text-shadow: 0 0 10px rgba(240, 171, 252, .5);
+    }
     .pri { background: linear-gradient(135deg, var(--a1), #c026d3, var(--a2)); color: #fff; border: none; box-shadow: 0 10px 26px rgba(168, 85, 247, .44); }
     .tg-btn { background: linear-gradient(135deg, #0088cc, #29b6f6); color: #fff; border: none; box-shadow: 0 10px 24px rgba(34, 158, 217, .38); }
+    .sms-btn { background: linear-gradient(135deg, #9333ea, #e879f9); color: #fff; border: none; box-shadow: 0 10px 24px rgba(192, 38, 211, .38); }
+    .call-btn { background: linear-gradient(135deg, rgba(34, 197, 94, .24), rgba(16, 185, 129, .14)); border-color: rgba(74, 222, 128, .42); color: var(--txt); }
+    .action-stack { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .action-stack .pill { width: 100%; padding: 13px 16px; border-radius: 16px; font-size: 14px; font-weight: 700; }
     .hero { margin-top: 20px; padding: 30px; border-radius: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
     .hero-left { display: flex; align-items: center; gap: 22px; max-width: 710px; }
     .hero h1 { font-size: 32px; font-weight: 900; line-height: 1.15; letter-spacing: -.6px; background: linear-gradient(120deg, var(--txt) 28%, var(--a2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -92,11 +120,11 @@
     .price { font-size: 17px; font-weight: 800; color: var(--a2); }
     .back { position: fixed; inset: 0; background: rgba(4, 1, 14, .84); backdrop-filter: blur(14px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
     .back.open { display: flex; }
-    .modal { width: 100%; max-width: 500px; padding: 24px; border-radius: 28px; max-height: 88vh; overflow-y: auto; border: 1px solid rgba(232, 121, 249, .38); }
+    .modal { width: 100%; max-width: 500px; padding: 24px; border-radius: 28px; max-height: 90vh; overflow-y: auto; border: 1px solid rgba(232, 121, 249, .38); }
     .citem { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 15px; margin: 9px 0; border-radius: 18px; background: linear-gradient(135deg, rgba(168, 85, 247, .16), rgba(34, 158, 217, .08)); border: 1px solid var(--bd); font-size: 13px; }
-    .qty-bar { display: inline-flex; align-items: center; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(0, 0, 0, .28); border: 1px solid var(--bd); flex-shrink: 0; }
+        .qty-bar { display: inline-flex; align-items: center; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(0, 0, 0, .28); border: 1px solid var(--bd); flex-shrink: 0; }
     .qty-bar .pill { width: 28px; height: 28px; padding: 0; font-size: 15px; }
-    .sum-box { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; margin: 16px 0; border-radius: 18px; background: linear-gradient(135deg, rgba(147, 51, 234, .26), rgba(217, 70, 239, .16)); border: 1px solid rgba(240, 171, 252, .35); font-size: 16px; font-weight: 800; }
+    .sum-box { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; margin: 14px 0; border-radius: 18px; background: linear-gradient(135deg, rgba(147, 51, 234, .26), rgba(217, 70, 239, .16)); border: 1px solid rgba(240, 171, 252, .35); font-size: 16px; font-weight: 800; }
     .field { width: 100%; padding: 13px 16px; border-radius: 15px; border: 1px solid var(--bd); background: rgba(0, 0, 0, .26); color: var(--txt); font-size: 14px; outline: none; margin-bottom: 11px; }
     .field:focus { border-color: var(--a2); box-shadow: 0 0 0 3px var(--spot); }
     @media (max-width: 680px) { .hero { padding: 20px; } .hero-left { flex-direction: column; align-items: flex-start; } .hero h1 { font-size: 24px; } }
@@ -105,16 +133,29 @@
 <body>
   <div class="aurora"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
   <div id="root"></div>
-    <script>
+  <script>
     const CATS = ["Barchasi", "Vitaminlar", "Tibbiy asboblar", "Gigiyena", "Dori vositalari"];
     const STEP = 48;
-    const TG_ORDER_URL = "https://t.me";
+    const SVG_NS = "http://w3.org";
     const mk = (t, c, x) => {
       const e = document.createElement(t);
       if (c) e.className = c;
       if (x !== undefined) e.textContent = x;
       return e;
     };
+    const mkIcon = (pathD) => {
+      const s = document.createElementNS(SVG_NS, "svg");
+      s.setAttribute("viewBox", "0 0 24 24");
+      s.setAttribute("width", "18");
+      s.setAttribute("height", "18");
+      s.setAttribute("fill", "currentColor");
+      const p = document.createElementNS(SVG_NS, "path");
+      p.setAttribute("d", pathD);
+      s.append(p);
+      return s;
+    };
+    const TG_PATH = "M21.9 4.6 18.7 19.8c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.5 1.4 12c-1-.3-1.1-1 .2-1.5L20.5 3.2c.9-.3 1.6.2 1.4 1.4z";
+    const SMS_PATH = "M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm3 5v2h10V9H7zm0 4v2h7v-2H7z";
 
     const getUser = () => {
       const r = (localStorage.getItem("binafsha_user") || "").trim();
@@ -122,12 +163,18 @@
       if (r[0] === "{") {
         try {
           const o = JSON.parse(r);
-          return o && o.name ? { name: String(o.name).trim(), phone: String(o.phone || "").trim() } : null;
+          return o && o.name
+            ? {
+                name: String(o.name).trim(),
+                phone: String(o.phone || "").trim(),
+                addr: String(o.addr || "").trim()
+              }
+            : null;
         } catch {
           return null;
         }
       }
-      return { name: r, phone: "" };
+      return { name: r, phone: "", addr: "" };
     };
 
     const root = document.getElementById("root");
@@ -153,19 +200,49 @@
     const p2 = mk("a", "pill", "+998 90 040 00 11");
     p2.href = "tel:+998900400011";
     const userBadge = mk("span", "pill", "Mijoz");
-    const themeSel = mk("select", "pill");
-    [["neon", "Neon"], ["dark", "Tungi"], ["light", "Yorugʻ"]].forEach(([v, l]) => {
-      const opt = mk("option", "", l);
-      opt.value = v;
-      themeSel.append(opt);
+
+    const THEMES = [
+      ["neon", "✦ Neon"],
+      ["dark", "☾ Tungi"],
+      ["light", "☀ Yorugʻ"]
+    ];
+    const themeWrap = mk("div", "theme-wrap");
+    const themeBtn = mk("button", "pill theme-trigger", "✦ Neon ▾");
+    themeBtn.type = "button";
+    const themeMenu = mk("div", "theme-menu");
+    const applyTheme = (val) => {
+      document.documentElement.dataset.theme = val;
+      localStorage.setItem("binafsha_theme", val);
+      const cur = THEMES.find((x) => x[0] === val) || THEMES[0];
+      themeBtn.textContent = cur[1] + " ▾";
+      themeMenu.querySelectorAll(".theme-opt").forEach((b) => {
+        b.classList.toggle("active", b.dataset.t === val);
+      });
+    };
+    THEMES.forEach(([v, label]) => {
+      const opt = mk("button", "theme-opt", label);
+      opt.type = "button";
+      opt.dataset.t = v;
+      opt.onclick = () => {
+        applyTheme(v);
+        themeMenu.classList.remove("open");
+      };
+      themeMenu.append(opt);
     });
+    themeBtn.onclick = (e) => {
+      e.stopPropagation();
+      themeMenu.classList.toggle("open");
+    };
+    document.addEventListener("click", () => themeMenu.classList.remove("open"));
+    themeWrap.append(themeBtn, themeMenu);
+
     const openCart = mk("button", "pill pri");
     openCart.type = "button";
     const cCount = mk("span", "", "0");
     openCart.append("Savatcha (", cCount, ")");
     const logoutBtn = mk("button", "pill", "Chiqish");
     logoutBtn.type = "button";
-    hAct.append(p1, p2, userBadge, themeSel, openCart, logoutBtn);
+    hAct.append(p1, p2, userBadge, themeWrap, openCart, logoutBtn);
     header.append(brand, hAct);
 
     const hero = mk("section", "hero glass");
@@ -206,7 +283,6 @@
     more.type = "button";
     more.style.display = "none";
     moreWrap.append(more);
-
     app.append(header, hero, controls, tabs, grid, moreWrap);
 
     const gate = mk("div", "back");
@@ -220,18 +296,20 @@
     const gTitle = mk("h2", "", "Binafsha Apteka");
     gTitle.style.marginBottom = "6px";
     const gSub = mk("p", "mut", "Saytga kirish va buyurtma berish uchun roʻyxatdan oʻting");
-    gSub.style.marginBottom = "16px";
+    gSub.style.marginBottom = "14px";
     const gName = mk("input", "field");
     gName.placeholder = "Ismingiz (masalan: Humoyun)";
     const gPhone = mk("input", "field");
     gPhone.type = "tel";
     gPhone.placeholder = "Telefon raqamingiz (+998 90 123 45 67)";
+    const gAddr = mk("input", "field");
+    gAddr.placeholder = "Manzilingiz (koʻcha, uy, moʻljal)";
     const gErr = mk("p", "mut", "");
     gErr.style.cssText = "color:#fb7185;min-height:18px;margin-bottom:8px";
     const gBtn = mk("button", "pill pri", "Roʻyxatdan oʻtish va kirish");
     gBtn.type = "button";
-    gBtn.style.cssText = "width:100%;padding:12px 16px;font-size:14px";
-    gateBox.append(gRing, gTitle, gSub, gName, gPhone, gErr, gBtn);
+    gBtn.style.cssText = "width:100%;padding:13px 16px;font-size:14px";
+    gateBox.append(gRing, gTitle, gSub, gName, gPhone, gAddr, gErr, gBtn);
     gate.append(gateBox);
 
     const cModal = mk("div", "back");
@@ -242,21 +320,30 @@
     closeCart.type = "button";
     cHead.append(mk("h3", "", "Savatcha"), closeCart);
     const cItems = mk("div");
+    const addrInput = mk("input", "field");
+    addrInput.placeholder = "Yetkazib berish manzili (koʻcha, uy, moʻljal)";
+    addrInput.style.marginTop = "12px";
     const sumBox = mk("div", "sum-box");
     const cTotal = mk("span", "", "0 soʻm");
     sumBox.append(mk("span", "", "Jami summa"), cTotal);
-    const cFoot = mk("div", "row");
-    const tgBtn = mk("a", "pill tg-btn", "Telegram buyurtma");
+
+    const cStack = mk("div", "action-stack");
+    const tgBtn = mk("a", "pill tg-btn");
     tgBtn.target = "_blank";
     tgBtn.rel = "noopener";
-    const smsBtn = mk("a", "pill pri", "SMS buyurtma");
-    smsBtn.href = "sms:+998900400011";
-    const callBtn = mk("a", "pill", "Qoʻngʻiroq");
-    callBtn.href = "tel:+998900400011";
+    tgBtn.append(mkIcon(TG_PATH), "Telegram orqali buyurtma");
+
+    const smsBtn = mk("a", "pill sms-btn");
+    smsBtn.append(mkIcon(SMS_PATH), "SMS orqali buyurtma");
+
+    const callBtn = mk("a", "pill call-btn", "📞 (73) 226-48-58");
+    callBtn.href = "tel:+998732264858";
+
     const clearCart = mk("button", "pill", "Tozalash");
     clearCart.type = "button";
-    cFoot.append(tgBtn, smsBtn, callBtn, clearCart);
-    cBox.append(cHead, cItems, sumBox, cFoot);
+
+    cStack.append(tgBtn, smsBtn, callBtn, clearCart);
+    cBox.append(cHead, cItems, addrInput, sumBox, cStack);
     cModal.append(cBox);
 
     root.append(app, gate, cModal);
@@ -264,12 +351,41 @@
     let all = [], filt = [], cat = "Barchasi", lim = STEP;
     let cart = JSON.parse(localStorage.getItem("binafsha_cart") || "[]");
 
+    const fmt = (n) => Number(n || 0).toLocaleString("en-US") + " soʻm";
+
+    const updateOrderLinks = () => {
+      const u = getUser() || { name: "", phone: "", addr: "" };
+      const addr = addrInput.value.trim() || u.addr || "";
+      const sum = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const list = cart.length
+        ? cart.map((x) => x.name + " - " + x.qty + " ta pachka").join(", ")
+        : "tanlanmagan";
+      const msg =
+        "Assalomu alaykum. Meni buyurtmam bor edi Sardor aka:\n" +
+        "Dori nomi: " + list + "\n" +
+        "Narxi bo'ldi: " + fmt(sum) + "\n" +
+        "Manzil: " + (addr || "kiritilmagan") + "\n" +
+        "Telefon raqamim: " + (u.phone || "kiritilmagan");
+      tgBtn.href = "https://t.me" + encodeURIComponent("https://binafsha-apteka.uz") + "&text=" + encodeURIComponent(msg);
+      smsBtn.href = "sms:+998732264858?body=" + encodeURIComponent(msg);
+    };
+
+    addrInput.oninput = () => {
+      const u = getUser();
+      if (u) {
+        u.addr = addrInput.value.trim();
+        localStorage.setItem("binafsha_user", JSON.stringify(u));
+      }
+      updateOrderLinks();
+    };
+
     const syncAuth = () => {
       const u = getUser();
       if (u) {
         gate.classList.remove("open");
         app.style.display = "block";
         userBadge.textContent = u.phone ? u.name + " · " + u.phone : u.name;
+        addrInput.value = u.addr || "";
       } else {
         app.style.display = "none";
         gate.classList.add("open");
@@ -279,16 +395,17 @@
     const submitGate = () => {
       const name = gName.value.trim();
       const phone = gPhone.value.trim();
+      const addr = gAddr.value.trim();
       if (name.length < 2 || phone.replace(/\D/g, "").length < 7) {
         gErr.textContent = "Ism va telefon raqamingizni toʻliq kiriting";
         return;
       }
       gErr.textContent = "";
-      localStorage.setItem("binafsha_user", JSON.stringify({ name, phone }));
+      localStorage.setItem("binafsha_user", JSON.stringify({ name, phone, addr }));
       syncAuth();
     };
     gBtn.onclick = submitGate;
-    gPhone.onkeydown = (e) => { if (e.key === "Enter") submitGate(); };
+    gAddr.onkeydown = (e) => { if (e.key === "Enter") submitGate(); };
     logoutBtn.onclick = () => {
       localStorage.removeItem("binafsha_user");
       cModal.classList.remove("open");
@@ -310,23 +427,14 @@
     setInterval(tick, 30000);
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement !== q && app.style.display !== "none") {
+      if (e.key === "/" && document.activeElement !== q && document.activeElement !== addrInput && app.style.display !== "none") {
         e.preventDefault();
         q.focus();
       } else if (e.key === "Escape") {
         cModal.classList.remove("open");
+        themeMenu.classList.remove("open");
       }
     });
-
-    const th = localStorage.getItem("binafsha_theme") || "neon";
-    document.documentElement.dataset.theme = th;
-    themeSel.value = th;
-    themeSel.onchange = (e) => {
-      document.documentElement.dataset.theme = e.target.value;
-      localStorage.setItem("binafsha_theme", e.target.value);
-    };
-
-    const fmt = (n) => Number(n || 0).toLocaleString("en-US") + " soʻm";
 
     function drawTabs() {
       tabs.textContent = "";
@@ -417,12 +525,7 @@
         cItems.append(r);
       });
       cTotal.textContent = fmt(sum);
-      const u = getUser();
-      const head = u ? "Mijoz: " + u.name + (u.phone ? " (" + u.phone + ")" : "") + "\n" : "";
-      const body = cart.map((x) => "- " + x.name + " x" + x.qty + " = " + fmt(x.price * x.qty)).join("\n");
-      const msg = "Binafsha Apteka buyurtma:\n" + head + (body || "Savatcha boʻsh") + "\nJami: " + fmt(sum);
-      tgBtn.href = TG_ORDER_URL + "?url=" + encodeURIComponent("https://binafsha-apteka.uz") + "&text=" + encodeURIComponent(msg);
-      smsBtn.href = "sms:+998900400011?body=" + encodeURIComponent(msg);
+      updateOrderLinks();
     }
 
     q.oninput = () => { lim = STEP; filter(); };
@@ -432,6 +535,7 @@
     cModal.onclick = (e) => { if (e.target === cModal) cModal.classList.remove("open"); };
     clearCart.onclick = () => { cart = []; saveCart(); drawCart(); };
 
+    applyTheme(localStorage.getItem("binafsha_theme") || "neon");
     syncAuth();
     saveCart();
     fetch("./baza.json?t=" + Date.now(), { cache: "no-store" })
