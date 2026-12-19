@@ -113,7 +113,15 @@
     .kpis { display: grid; grid-template-columns: repeat(3, minmax(92px, 1fr)); gap: 10px; }
     .kpi { padding: 12px 10px; border-radius: 16px; border: 1px solid var(--bd); background: var(--pill); text-align: center; }
     .kpi strong { display: block; font-size: 19px; font-weight: 800; color: var(--a2); }
-    .kpi span { font-size: 11px; color: var(--mut); }
+        .kpi span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--txt);
+      opacity: .92;
+    }
+
     .trust { margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
     .trust-card { padding: 13px 14px; border-radius: 18px; }
     .trust-card strong { display: block; font-size: 13px; margin-bottom: 3px; color: var(--a2); }
@@ -190,33 +198,34 @@
       "Pasta", "Transdermal plastir", "Ingalyator", "Chayish eritmasi", "Boshqa"
     ];
 
-    const FORM_RULES = [
-      ["Transdermal plastir", /(трансдерм|пластыр|plastir)/],
-      ["Ingalyator", /(ингалятор|ingalyator)/],
-      ["Chayish eritmasi", /(полоскан|ополаскив|промыван|раствор для наруж|для полост|chayish)/],
-      ["Suppazitoriy (shamcha)", /(суппозитор|свеч|shamcha)/],
+        const FORM_RULES = [
+      ["Transdermal plastir", /(трансдерм|пластыр|пласт\.|тейп|plastir)/],
+      ["Ingalyator", /(ингалятор|небул|респимат|турбухалер|дискус|ingalyator)/],
+      ["Chayish eritmasi", /(полоскан|ополаскив|промыван|спринц|раствор для наруж|р-р д\/наруж|для полост|перекис|хлоргексид|мирамистин|фурацилин|chayish)/],
+      ["Suppazitoriy (shamcha)", /(суппозитор|супп\.|свеч|ректал|вагинал\w*\s+таб|пессар|shamcha)/],
       ["Pasta", /(паста|pasta)/],
-      ["Maz (malham)", /(мазь|маз\b|malham|\bmaz\b)/],
+      ["Maz (malham)", /(мазь|маз\b|линимент|бальзам|вазелин|malham|\bmaz\b)/],
       ["Gel", /(гель|\bgel\b)/],
-      ["Krem", /(крем|\bkrem\b)/],
-      ["Sirop", /(сироп|sirop)/],
+      ["Krem", /(крем|эмолент|молочко|\bkrem\b)/],
+      ["Sirop", /(сироп|эликсир|sirop)/],
       ["Sprey", /(спрей|sprey)/],
       ["Aerozol", /(аэрозол|aerozol)/],
-      ["Tomchi", /(капл|tomchi)/],
-      ["Suspenziya", /(суспенз|suspenz)/],
-      ["Emulsiya", /(эмульс|emuls)/],
-      ["Nastoyka", /(настойк|nastoyk)/],
-      ["Ekstrakt", /(экстракт|ekstrakt)/],
-      ["Infuziya (kapelnitsa)", /(инфуз|капельниц|infuz|kapelnits)/],
-      ["In'eksiya (ukol)", /(инъекц|амп\.|ампул|р-р д\/ин|р-р для ин|в\/в|в\/м|укол|ukol)/],
-      ["Pastilka", /(пастил|pastil)/],
+      ["Tomchi", /(капл|глазн|ушн|назальн|офтальм|tomchi)/],
+      ["Suspenziya", /(суспенз|сусп\.|suspenz)/],
+      ["Emulsiya", /(эмульс|масло|emuls)/],
+      ["Nastoyka", /(настойк|наст\.|nastoyk)/],
+      ["Ekstrakt", /(экстракт|фиточай|трава|цветк|листья|кора|плоды|семена|сбор|ekstrakt)/],
+      ["Infuziya (kapelnitsa)", /(инфуз|д\/инф|для инф|капельниц|натрия хлорид|глюкоз\w*\s+\d+%|рингер|infuz|kapelnits)/],
+      ["In'eksiya (ukol)", /(инъекц|амп\.|ампул|лиофилизат|р-р д\/ин|р-р для ин|р-р в\/|в\/в|в\/м|п\/к|шприц|укол|ukol)/],
+      ["Pastilka", /(пастил|таб\.\s*д\/рассас|для рассас|pastil)/],
       ["Ledenets", /(леденц|leden)/],
       ["Draje", /(драже|draje)/],
       ["Granula", /(гранул|granul)/],
-      ["Kukun (poroshok)", /(порош|саше|porosh|sashe|kukun)/],
-      ["Kapsula", /(капс|kaps)/],
-      ["Tabletka", /(таб\.|таблет|\btab\b)/]
+      ["Kukun (poroshok)", /(порош|пор\.|саше|пакет|porosh|sashe|kukun)/],
+      ["Kapsula", /(капс|кап\.|\bkaps\b)/],
+      ["Tabletka", /(таб\.|таблет|табл\b|каплет|пилюл|\btab\b)/]
     ];
+
 
     const cleanTitle = (raw) =>
       String(raw || "")
