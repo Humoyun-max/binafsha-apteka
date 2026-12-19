@@ -1338,7 +1338,7 @@
     tick();
     setInterval(tick, 30000);
 
-    document.addEventListener("keydown", (e) => {
+        document.addEventListener("keydown", (e) => {
       if (e.key === "/" && app.style.display !== "none" && document.activeElement !== q && document.activeElement !== rAddr) {
         e.preventDefault();
         q.focus();
