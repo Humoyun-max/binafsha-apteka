@@ -132,7 +132,7 @@ async function main() {
           "Parol toʻgʻri! Endi dorilar roʻyxati bor .csv yoki .xlsx faylni yuborishingiz mumkin."
         );
       } else {
-        await sendMsg(chatId, "Tizimga kirish uchun maxfiy parolni kiriting:");
+        await sendMsg(chatId, "Parolni kiriting. Maxfiy parolni kiriting:");
       }
       continue;
     }
