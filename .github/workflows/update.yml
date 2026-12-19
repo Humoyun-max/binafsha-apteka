@@ -26,6 +26,7 @@ jobs:
       - name: Check Telegram and update baza.json
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          BOT_PASSWORD: ${{ secrets.BOT_PASSWORD }}
           ADMIN_ID: ${{ secrets.ADMIN_ID }}
         run: node update_baza.js
 
@@ -33,8 +34,8 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@https://github.com"
-            git add baza.json .last_update_id
+            git config user.email "41898282+github-actions[bot]@https://github.com"
+            git add baza.json .last_update_id .auth_users.json
             git commit -m "Baza Telegram bot orqali yangilandi"
             git push
           fi
