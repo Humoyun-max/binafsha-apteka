@@ -710,7 +710,7 @@
     openCart.onclick = () => { drawCart(); cModal.classList.add("open"); };
     closeCart.onclick = () => cModal.classList.remove("open");
     cModal.onclick = (e) => { if (e.target === cModal) cModal.classList.remove("open"); };
-    clearCart.onclick = () => { cart = []; saveCart(); drawCart(); };
+    all = (Array.isArray(d) ? d : []).map((p) => ({
 
     applyTheme(localStorage.getItem("binafsha_theme") || "neon");
     saveCart();
