@@ -1,0 +1,41 @@
+name: Update Baza from Telegram
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Check Telegram and update baza.json
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          BOT_PASSWORD: ${{ secrets.BOT_PASSWORD }}
+          ADMIN_ID: ${{ secrets.ADMIN_ID }}
+        run: node update_baza.js
+
+      - name: Commit updated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add -A baza.json .last_update_id .auth_users.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Baza Telegram bot orqali yangilandi"
+            git push
+          fi
