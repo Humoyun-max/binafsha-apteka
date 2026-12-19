@@ -329,11 +329,17 @@
     document.addEventListener("click", () => themeMenu.classList.remove("open"));
     themeWrap.append(themeBtn, themeMenu);
 
+    const authBtn = mk("button", "pill", "Kirish");
+    authBtn.type = "button";
+    const logoutBtn = mk("button", "pill", "Chiqish");
+    logoutBtn.type = "button";
+    logoutBtn.style.display = "none";
+
     const openCart = mk("button", "pill pri");
     openCart.type = "button";
     const cCount = mk("span", "", "0");
     openCart.append("Savatcha (", cCount, ")");
-    hAct.append(themeWrap, openCart);
+    hAct.append(authBtn, themeWrap, openCart, logoutBtn);
     header.append(brand, hAct);
 
     const hero = mk("section", "hero glass");
@@ -346,7 +352,7 @@
     const hCopy = mk("div");
     hCopy.append(
       mk("h1", "", "Fargʻonada 24/7 onlayn dorixona katalogi"),
-      mk("p", "", "Roʻyxatdan oʻtmasdan darhol narxlarni solishtiring, lotin yoki kirillda qidiring va savat orqali Telegram, SMS yoki qoʻngʻiroqda buyurtma qoldiring.")
+      mk("p", "", "Darhol narxlarni solishtiring, lotin yoki kirillda qidiring va savat orqali Telegram, SMS yoki qoʻngʻiroqda buyurtma qoldiring.")
     );
     hLeft.append(heroRing, hCopy);
     const kpis = mk("div", "kpis");
@@ -362,9 +368,9 @@
 
     const trust = mk("section", "trust");
     [
-      ["Ish tartibi va aloqa", "Buyurtma arizalari 24/7 qabul qilinadi. Tezkor aloqa: (73) 226-48-58."],
+      ["Ish tartibi va manzil", "24/7 qabul. Fargʻona shahri, Sohibqiron Temur koʻchasi, 42-uy (42/2)."],
       ["Yetkazib berish shartlari", "Fargʻona shahri va yaqin hududlarga mavjudlik hamda muddat operator bilan tasdiqlanadi."],
-      ["Retsept va maslahat", "Retseptli dorilar shifokor retsepti asosida beriladi; farmatsevt qoʻngʻiroqda maslahat beradi."],
+      ["Retsept va maslahat", "Retseptli dorilar shifokor retsepti asosida beriladi; aloqa: (73) 226-48-58."],
       ["Toʻlov va narxlar", "Narxlar ombor bazasidan yangilanadi, yakuniy summa buyurtma tasdiqlanganda aytiladi."]
     ].forEach(([title, desc]) => {
       const tc = mk("div", "trust-card glass");
@@ -388,11 +394,42 @@
     moreWrap.append(more);
 
     const footer = mk("footer", "glass");
-    const fTitle = mk("strong", "", "Apteka Binafsha — Fargʻona shahri, Sohibqiron Temur koʻchasi, 42-uy (42/2) · Aloqa: (73) 226-48-58 · Telegram: +998 90 040 00 11");
-    const fDisc = mk("p", "", "Muhim eslatma: saytdagi maʼlumotlar tanishtiruv va buyurtma qoldirish uchun berilgan. Dori vositalarini qoʻllashdan oldin yoʻriqnomani oʻqing va shifokor yoki farmatsevt bilan maslahatlashing.");
+    const fTitle = mk(
+      "strong",
+      "",
+      "Apteka Binafsha — Fargʻona shahri, Sohibqiron Temur koʻchasi, 42-uy (42/2) · Aloqa: (73) 226-48-58 · Telegram: +998 90 040 00 11"
+    );
+    const fDisc = mk(
+      "p",
+      "",
+      "Muhim eslatma: saytdagi maʼlumotlar tanishtiruv va buyurtma qoldirish uchun berilgan. Dori vositalarini qoʻllashdan oldin yoʻriqnomani oʻqing va shifokor yoki farmatsevt bilan maslahatlashing."
+    );
     footer.append(fTitle, fDisc);
 
     app.append(header, hero, trust, controls, tabs, grid, moreWrap, footer);
+
+    const regModal = mk("div", "back");
+    const regBox = mk("div", "modal glass");
+    const regHead = mk("div", "row");
+    regHead.style.cssText = "justify-content:space-between;margin-bottom:10px";
+    const closeReg = mk("button", "pill", "Yopish");
+    closeReg.type = "button";
+    regHead.append(mk("h3", "", "Roʻyxatdan oʻtish"), closeReg);
+
+    const rName = mk("input", "field");
+    rName.placeholder = "Ismingiz (masalan: Humoyun)";
+    const rPhone = mk("input", "field");
+    rPhone.type = "tel";
+    rPhone.placeholder = "Telefon raqamingiz (+998 90 123 45 67)";
+    const rAddr = mk("input", "field");
+    rAddr.placeholder = "Manzilingiz (koʻcha, uy, moʻljal)";
+    const rErr = mk("p", "mut", "");
+    rErr.style.cssText = "color:#fb7185;min-height:18px;margin-top:6px";
+    const rSave = mk("button", "pill pri", "Saqlash va kirish");
+    rSave.type = "button";
+    rSave.style.cssText = "width:100%;margin-top:8px;padding:12px 15px";
+    regBox.append(regHead, rName, rPhone, rAddr, rErr, rSave);
+    regModal.append(regBox);
 
     const cModal = mk("div", "back");
     const cBox = mk("div", "modal glass");
@@ -434,12 +471,58 @@
 
     cBox.append(cHead, cItems, nameInput, phoneInput, addrInput, sumBox, cStack);
     cModal.append(cBox);
-    root.append(app, cModal);
+    root.append(app, regModal, cModal);
 
     let all = [], filt = [], cat = "Barchasi", lim = STEP;
     let cart = JSON.parse(localStorage.getItem("binafsha_cart") || "[]");
 
     const fmt = (n) => Number(n || 0).toLocaleString("en-US") + " soʻm";
+
+    const syncAuthUI = () => {
+      const u = loadProfile();
+      if (u.name) {
+        authBtn.textContent = u.name;
+        logoutBtn.style.display = "inline-flex";
+      } else {
+        authBtn.textContent = "Kirish";
+        logoutBtn.style.display = "none";
+      }
+    };
+
+    authBtn.onclick = () => {
+      const u = loadProfile();
+      rName.value = u.name;
+      rPhone.value = u.phone;
+      rAddr.value = u.addr;
+      rErr.textContent = "";
+      regModal.classList.add("open");
+    };
+    closeReg.onclick = () => regModal.classList.remove("open");
+    regModal.onclick = (e) => {
+      if (e.target === regModal) regModal.classList.remove("open");
+    };
+    rSave.onclick = () => {
+      const name = rName.value.trim();
+      const phone = rPhone.value.trim();
+      const addr = rAddr.value.trim();
+      if (name.length < 2 || phone.replace(/\D/g, "").length < 7) {
+        rErr.textContent = "Ism va telefon raqamingizni toʻliq kiriting";
+        return;
+      }
+      saveProfile({ name, phone, addr });
+      nameInput.value = name;
+      phoneInput.value = phone;
+      addrInput.value = addr;
+      syncAuthUI();
+      regModal.classList.remove("open");
+    };
+    logoutBtn.onclick = () => {
+      localStorage.removeItem("binafsha_user");
+      nameInput.value = "";
+      phoneInput.value = "";
+      addrInput.value = "";
+      syncAuthUI();
+    };
 
     const updateOrderLinks = () => {
       const u = saveProfile({
@@ -447,6 +530,7 @@
         phone: phoneInput.value.trim(),
         addr: addrInput.value.trim()
       });
+      syncAuthUI();
       const sum = cart.reduce((s, x) => s + x.price * x.qty, 0);
       const list = cart.length
         ? cart.map((x) => x.name + "-" + x.qty + "ta pachka").join(", ")
@@ -482,11 +566,21 @@
 
     document.addEventListener("keydown", (e) => {
       const el = document.activeElement;
-      if (e.key === "/" && el !== q && el !== nameInput && el !== phoneInput && el !== addrInput) {
+      if (
+        e.key === "/" &&
+        el !== q &&
+        el !== nameInput &&
+        el !== phoneInput &&
+        el !== addrInput &&
+        el !== rName &&
+        el !== rPhone &&
+        el !== rAddr
+      ) {
         e.preventDefault();
         q.focus();
       } else if (e.key === "Escape") {
         cModal.classList.remove("open");
+        regModal.classList.remove("open");
         themeMenu.classList.remove("open");
       }
     });
@@ -592,6 +686,7 @@
     clearCart.onclick = () => { cart = []; saveCart(); drawCart(); };
 
     applyTheme(localStorage.getItem("binafsha_theme") || "neon");
+    syncAuthUI();
     saveCart();
     fetch("./baza.json?t=" + Date.now(), { cache: "no-store" })
       .then((r) => r.json())
