@@ -122,7 +122,7 @@
     .back.open { display: flex; }
     .modal { width: 100%; max-width: 500px; padding: 24px; border-radius: 28px; max-height: 90vh; overflow-y: auto; border: 1px solid rgba(232, 121, 249, .38); }
     .citem { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 15px; margin: 9px 0; border-radius: 18px; background: linear-gradient(135deg, rgba(168, 85, 247, .16), rgba(34, 158, 217, .08)); border: 1px solid var(--bd); font-size: 13px; }
-        .qty-bar { display: inline-flex; align-items: center; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(0, 0, 0, .28); border: 1px solid var(--bd); flex-shrink: 0; }
+    .qty-bar { display: inline-flex; align-items: center; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(0, 0, 0, .28); border: 1px solid var(--bd); flex-shrink: 0; }
     .qty-bar .pill { width: 28px; height: 28px; padding: 0; font-size: 15px; }
     .sum-box { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; margin: 14px 0; border-radius: 18px; background: linear-gradient(135deg, rgba(147, 51, 234, .26), rgba(217, 70, 239, .16)); border: 1px solid rgba(240, 171, 252, .35); font-size: 16px; font-weight: 800; }
     .field { width: 100%; padding: 13px 16px; border-radius: 15px; border: 1px solid var(--bd); background: rgba(0, 0, 0, .26); color: var(--txt); font-size: 14px; outline: none; margin-bottom: 11px; }
@@ -137,6 +137,7 @@
     const CATS = ["Barchasi", "Vitaminlar", "Tibbiy asboblar", "Gigiyena", "Dori vositalari"];
     const STEP = 48;
     const SVG_NS = "http://w3.org";
+    const TG_LINK = "https://t.me";
     const mk = (t, c, x) => {
       const e = document.createElement(t);
       if (c) e.className = c;
@@ -195,10 +196,6 @@
     brand.append(hRing, bInfo);
 
     const hAct = mk("div", "row");
-    const p1 = mk("a", "pill", "(73) 226-48-58");
-    p1.href = "tel:+998732264858";
-    const p2 = mk("a", "pill", "+998 90 040 00 11");
-    p2.href = "tel:+998900400011";
     const userBadge = mk("span", "pill", "Mijoz");
 
     const THEMES = [
@@ -242,7 +239,7 @@
     openCart.append("Savatcha (", cCount, ")");
     const logoutBtn = mk("button", "pill", "Chiqish");
     logoutBtn.type = "button";
-    hAct.append(p1, p2, userBadge, themeWrap, openCart, logoutBtn);
+    hAct.append(userBadge, themeWrap, openCart, logoutBtn);
     header.append(brand, hAct);
 
     const hero = mk("section", "hero glass");
@@ -336,7 +333,7 @@
     const smsBtn = mk("a", "pill sms-btn");
     smsBtn.append(mkIcon(SMS_PATH), "SMS orqali buyurtma");
 
-    const callBtn = mk("a", "pill call-btn", "📞 (73) 226-48-58");
+    const callBtn = mk("a", "pill call-btn", "📞:(73)226-48-58");
     callBtn.href = "tel:+998732264858";
 
     const clearCart = mk("button", "pill", "Tozalash");
@@ -358,7 +355,7 @@
       const addr = addrInput.value.trim() || u.addr || "";
       const sum = cart.reduce((s, x) => s + x.price * x.qty, 0);
       const list = cart.length
-        ? cart.map((x) => x.name + " - " + x.qty + " ta pachka").join(", ")
+        ? cart.map((x) => x.name + "-" + x.qty + "ta pachka").join(", ")
         : "tanlanmagan";
       const msg =
         "Assalomu alaykum. Meni buyurtmam bor edi Sardor aka:\n" +
@@ -366,7 +363,7 @@
         "Narxi bo'ldi: " + fmt(sum) + "\n" +
         "Manzil: " + (addr || "kiritilmagan") + "\n" +
         "Telefon raqamim: " + (u.phone || "kiritilmagan");
-      tgBtn.href = "https://t.me" + encodeURIComponent("https://binafsha-apteka.uz") + "&text=" + encodeURIComponent(msg);
+      tgBtn.href = TG_LINK + "?text=" + encodeURIComponent(msg);
       smsBtn.href = "sms:+998732264858?body=" + encodeURIComponent(msg);
     };
 
@@ -551,4 +548,3 @@
   </script>
 </body>
 </html>
-
