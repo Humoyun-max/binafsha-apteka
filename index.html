@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="neon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binafsha Apteka — 24/7 Onlayn Dorixona</title>
+  <style>
+    :root, html[data-theme="neon"] {
+      --bg: #05020d; --o1: #5b21b6; --o2: #c026d3; --o3: #2563eb;
+      --card: rgba(18, 10, 38, .72); --card-h: rgba(30, 16, 60, .88);
+      --bd: rgba(216, 180, 254, .22); --a1: #9333ea; --a2: #f0abfc;
+      --txt: #faf5ff; --mut: #c4b5fd; --pill: rgba(168, 85, 247, .14);
+      --spot: rgba(232, 121, 249, .18);
+    }
+    html[data-theme="dark"] {
+      --bg: #050810; --o1: #334155; --o2: #6d28d9; --o3: #0f766e;
+      --card: rgba(15, 23, 42, .8); --card-h: rgba(26, 36, 58, .94);
+      --bd: rgba(148, 163, 184, .2); --a1: #7c3aed; --a2: #a78bfa;
+      --txt: #f8fafc; --mut: #94a3b8; --pill: rgba(148, 163, 184, .12);
+      --spot: rgba(167, 139, 250, .14);
+    }
+    html[data-theme="light"] {
+      --bg: #f6f3ff; --o1: #d8b4fe; --o2: #fbcfe8; --o3: #bfdbfe;
+      --card: rgba(255, 255, 255, .86); --card-h: #fff;
+      --bd: rgba(124, 58, 237, .18); --a1: #7c3aed; --a2: #c026d3;
+      --txt: #1e1b4b; --mut: #64748b; --pill: rgba(124, 58, 237, .08);
+      --spot: rgba(147, 51, 234, .1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--txt); min-height: 100vh; overflow-x: hidden; line-height: 1.45; }
+    .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(95px); opacity: .45; animation: float 14s ease-in-out infinite alternate; }
+    .orb.one { width: 520px; height: 520px; background: var(--o1); top: -120px; left: -90px; }
+    .orb.two { width: 460px; height: 460px; background: var(--o2); top: 18%; right: -110px; animation-delay: -5s; }
+    .orb.three { width: 420px; height: 420px; background: var(--o3); bottom: -140px; left: 32%; animation-delay: -9s; }
+    @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(45px, 32px) scale(1.12); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 18px 16px 80px; }
+    .glass { background: var(--card); border: 1px solid var(--bd); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-radius: 22px; position: sticky; top: 10px; z-index: 30; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .ring { position: relative; padding: 2.5px; border-radius: 16px; overflow: hidden; flex-shrink: 0; }
+    .ring::before { content: ""; position: absolute; inset: -60%; background: conic-gradient(var(--a1), var(--a2), #38bdf8, var(--a1)); animation: spin 5s linear infinite; }
+    .ring img { position: relative; display: block; width: 46px; height: 46px; border-radius: 14px; object-fit: cover; }
+    .hero-ring { border-radius: 26px; padding: 3px; }
+    .hero-ring img { width: 108px; height: 108px; border-radius: 23px; }
+    .brand h2 { font-size: 18px; font-weight: 800; letter-spacing: -.3px; }
+    .live { display: inline-flex; align-items: center; gap: 6px; color: #4ade80; font-size: 12px; font-weight: 600; }
+    .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 12px #4ade80; animation: pulse 2s infinite; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--bd); background: var(--pill); color: var(--txt); text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s ease; }
+    .pill:hover { border-color: var(--a2); transform: translateY(-1px); }
+    select.pill option { background: #120926; color: #fff; }
+    .pri { background: linear-gradient(135deg, var(--a1), #c026d3, var(--a2)); color: #fff; border: none; box-shadow: 0 10px 26px rgba(168, 85, 247, .42); }
+    .hero { margin-top: 20px; padding: 30px; border-radius: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+    .hero-left { display: flex; align-items: center; gap: 22px; max-width: 710px; }
+    .hero h1 { font-size: 32px; font-weight: 900; line-height: 1.15; letter-spacing: -.6px; background: linear-gradient(120deg, var(--txt) 30%, var(--a2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--mut); font-size: 14px; margin-top: 10px; }
+    .kpis { display: grid; grid-template-columns: repeat(3, minmax(96px, 1fr)); gap: 10px; }
+    .kpi { padding: 14px 12px; border-radius: 18px; border: 1px solid var(--bd); background: var(--pill); text-align: center; }
+    .kpi strong { display: block; font-size: 20px; font-weight: 800; color: var(--a2); }
+    .kpi span { font-size: 11px; color: var(--mut); }
+    .controls { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .search { flex: 1 1 280px; padding: 14px 18px; border-radius: 18px; border: 1px solid var(--bd); background: var(--card); color: var(--txt); font-size: 14px; outline: none; transition: .2s; }
+    .search:focus { border-color: var(--a2); box-shadow: 0 0 0 4px var(--spot); }
+    .badge { padding: 9px 15px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #4ade80; background: rgba(34, 197, 94, .12); border: 1px solid rgba(34, 197, 94, .32); }
+    .tabs { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab.active { background: linear-gradient(135deg, var(--a1), #c026d3); color: #fff; border-color: transparent; box-shadow: 0 8px 22px rgba(168, 85, 247, .36); }
+    .grid { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 15px; }
+    .card { position: relative; overflow: hidden; padding: 17px; border-radius: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform .22s ease, border-color .22s ease; }
+    .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 65%); opacity: 0; transition: opacity .25s; pointer-events: none; }
+    .card:hover { transform: translateY(-5px); background: var(--card-h); border-color: var(--a2); }
+    .card:hover::before { opacity: 1; }
+    .card h3 { font-size: 15px; font-weight: 700; margin: 10px 0 4px; line-height: 1.38; }
+    .mut { font-size: 12px; color: var(--mut); }
+    .price { font-size: 17px; font-weight: 800; color: var(--a2); }
+    .back { position: fixed; inset: 0; background: rgba(4, 1, 12, .78); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60; }
+    .back.open { display: flex; }
+    .modal { width: 100%; max-width: 470px; padding: 22px; border-radius: 26px; max-height: 85vh; overflow-y: auto; }
+    .citem { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 13px; margin: 8px 0; border-radius: 15px; background: var(--pill); border: 1px solid var(--bd); font-size: 13px; }
+    @media (max-width: 680px) { .hero { padding: 20px; } .hero-left { flex-direction: column; align-items: flex-start; } .hero h1 { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <div class="aurora"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
+  <div class="wrap">
+    <header class="glass">
+      <div class="brand">
+        <div class="ring"><img src="./Binafsha-apteka.webp" alt="Binafsha Apteka" /></div>
+        <div><h2>Binafsha Apteka</h2><small class="live">24/7 Onlayn Dorixona · <span id="clk">--:--</span></small></div>
+      </div>
+      <div class="row">
+        <a class="pill" href="tel:+998732264858">(73) 226-48-58</a>
+        <a class="pill" href="tel:+998900400011">+998 90 040 00 11</a>
+        <button class="pill" id="userBtn" type="button">Kirish</button>
+        <select class="pill" id="themeSel"><option value="neon">Neon</option><option value="dark">Tungi</option><option value="light">Yorugʻ</option></select>
+        <button class="pill pri" id="openCart" type="button">Savatcha (<span id="cCount">0</span>)</button>
+        <button class="pill" id="logoutBtn" type="button" style="display:none">Chiqish</button>
+      </div>
+    </header>
+    <section class="hero glass">
+      <div class="hero-left">
+        <div class="ring hero-ring"><img src="./Binafsha-apteka.webp" alt="Binafsha Apteka" /></div>
+        <div>
+          <h1>Sogʻligʻingiz uchun ishonchli va tezkor dorixona</h1>
+          <p>Qidirish uchun «/» bosing, dorilarni savatchaga qoʻshing va SMS yoki qoʻngʻiroq orqali darhol buyurtma bering.</p>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><strong id="tStat">0</strong><span>Dori bazasi</span></div>
+        <div class="kpi"><strong>24/7</strong><span>Qabul</span></div>
+        <div class="kpi"><strong>Fargʻona</strong><span>Tezkor</span></div>
+      </div>
+    </section>
+    <div class="controls">
+      <input class="search" id="q" placeholder="Dori nomi yoki ishlab chiqaruvchini qidiring... ( / )" />
+      <span class="badge" id="st">Baza yuklanmoqda...</span>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+    <div style="text-align:center;margin-top:24px"><button class="pill" id="more" type="button" style="display:none">Yana koʻrsatish</button></div>
+  </div>
+  <div id="modals"></div>
+    <script>
+    const CATS = ["Barchasi", "Vitaminlar", "Tibbiy asboblar", "Gigiyena", "Dori vositalari"];
+    const STEP = 48;
+    const $ = (id) => document.getElementById(id);
+    const mk = (t, c, x) => {
+      const e = document.createElement(t);
+      if (c) e.className = c;
+      if (x !== undefined) e.textContent = x;
+      return e;
+    };
+
+    const cModal = mk("div", "back");
+    const cBox = mk("div", "modal glass");
+    const cHead = mk("div", "row");
+    cHead.style.cssText = "justify-content:space-between;margin-bottom:12px";
+    const closeCart = mk("button", "pill", "Yopish");
+    closeCart.type = "button";
+    cHead.append(mk("h3", "", "Savatcha"), closeCart);
+    const cItems = mk("div");
+    const cSumP = mk("p");
+    cSumP.style.cssText = "margin:14px 0;font-weight:800;font-size:16px";
+    const cTotal = mk("span", "", "0");
+    cSumP.append("Jami: ", cTotal, " soʻm");
+    const cFoot = mk("div", "row");
+    const smsBtn = mk("a", "pill pri", "SMS buyurtma");
+    smsBtn.href = "sms:+998900400011";
+    const callBtn = mk("a", "pill", "Qoʻngʻiroq");
+    callBtn.href = "tel:+998900400011";
+    const clearCart = mk("button", "pill", "Tozalash");
+    clearCart.type = "button";
+    cFoot.append(smsBtn, callBtn, clearCart);
+    cBox.append(cHead, cItems, cSumP, cFoot);
+    cModal.append(cBox);
+
+    const uModal = mk("div", "back");
+    const uBox = mk("div", "modal glass");
+    const uHead = mk("div", "row");
+    uHead.style.cssText = "justify-content:space-between;margin-bottom:12px";
+    const closeU = mk("button", "pill", "Yopish");
+    closeU.type = "button";
+    uHead.append(mk("h3", "", "Hisobga kirish"), closeU);
+    const uName = mk("input", "search");
+    uName.style.cssText = "width:100%;margin-bottom:12px";
+    uName.placeholder = "Ismingizni kiriting";
+    const saveU = mk("button", "pill pri", "Saqlash va kirish");
+    saveU.type = "button";
+    saveU.style.width = "100%";
+    uBox.append(uHead, uName, saveU);
+    uModal.append(uBox);
+
+    $("modals").append(cModal, uModal);
+
+    let all = [], filt = [], cat = "Barchasi", lim = STEP;
+    let cart = JSON.parse(localStorage.getItem("binafsha_cart") || "[]");
+
+    const tick = () => {
+      try {
+        $("clk").textContent = new Date().toLocaleTimeString("uz-UZ", {
+          timeZone: "Asia/Tashkent",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch {
+        $("clk").textContent = new Date().toTimeString().slice(0, 5);
+      }
+    };
+    tick();
+    setInterval(tick, 30000);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== $("q") && document.activeElement !== uName) {
+        e.preventDefault();
+        $("q").focus();
+      } else if (e.key === "Escape") {
+        cModal.classList.remove("open");
+        uModal.classList.remove("open");
+      }
+    });
+
+    const th = localStorage.getItem("binafsha_theme") || "neon";
+    document.documentElement.dataset.theme = th;
+    $("themeSel").value = th;
+    $("themeSel").onchange = (e) => {
+      document.documentElement.dataset.theme = e.target.value;
+      localStorage.setItem("binafsha_theme", e.target.value);
+    };
+
+    const getUser = () => {
+      const r = (localStorage.getItem("binafsha_user") || "").trim();
+      if (!r) return "";
+      if (r[0] === "{") {
+        try { return JSON.parse(r).name || ""; } catch { return ""; }
+      }
+      return r;
+    };
+    const showUser = () => {
+      const u = getUser();
+      $("userBtn").textContent = u || "Kirish";
+      $("logoutBtn").style.display = u ? "inline-flex" : "none";
+    };
+    $("userBtn").onclick = () => {
+      uName.value = getUser();
+      uModal.classList.add("open");
+    };
+    closeU.onclick = () => uModal.classList.remove("open");
+    uModal.onclick = (e) => { if (e.target === uModal) uModal.classList.remove("open"); };
+    saveU.onclick = () => {
+      const v = uName.value.trim();
+      if (v) localStorage.setItem("binafsha_user", v);
+      showUser();
+      uModal.classList.remove("open");
+    };
+    $("logoutBtn").onclick = () => {
+      localStorage.removeItem("binafsha_user");
+      showUser();
+    };
+
+    const fmt = (n) => Number(n || 0).toLocaleString("en-US") + " soʻm";
+
+    function drawTabs() {
+      $("tabs").textContent = "";
+      CATS.forEach((c) => {
+        const cnt = c === "Barchasi" ? all.length : all.filter((p) => p.category === c).length;
+        const b = mk("button", "pill tab" + (c === cat ? " active" : ""), c + " (" + cnt + ")");
+        b.type = "button";
+        b.onclick = () => { cat = c; lim = STEP; filter(); drawTabs(); };
+        $("tabs").append(b);
+      });
+    }
+
+    function filter() {
+      const s = $("q").value.trim().toLowerCase();
+      filt = all.filter((p) =>
+        (cat === "Barchasi" || p.category === cat) &&
+        (!s || String(p.name || "").toLowerCase().includes(s) || String(p.manufacturer || "").toLowerCase().includes(s))
+      );
+      drawGrid();
+    }
+
+    function drawGrid() {
+      $("grid").textContent = "";
+      filt.slice(0, lim).forEach((p) => {
+        const card = mk("div", "card glass");
+        card.onmousemove = (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top) + "px");
+        };
+        const top = mk("div");
+        const bot = mk("div", "row");
+        bot.style.justifyContent = "space-between";
+        top.append(
+          mk("span", "pill", p.category || "Dori vositalari"),
+          mk("h3", "", p.name),
+          mk("div", "mut", p.manufacturer || "")
+        );
+        const add = mk("button", "pill pri", "+ Qoʻshish");
+        add.type = "button";
+        add.onclick = () => {
+          const ex = cart.find((x) => x.name === p.name);
+          if (ex) ex.qty++;
+          else cart.push({ name: p.name, price: p.price, qty: 1 });
+          saveCart();
+        };
+        bot.append(mk("span", "price", fmt(p.price)), add);
+        card.append(top, bot);
+        $("grid").append(card);
+      });
+      $("more").style.display = filt.length > lim ? "inline-flex" : "none";
+      $("more").textContent = "Yana koʻrsatish (" + (filt.length - lim) + ")";
+    }
+
+    const saveCart = () => {
+      localStorage.setItem("binafsha_cart", JSON.stringify(cart));
+      $("cCount").textContent = cart.reduce((s, x) => s + x.qty, 0);
+    };
+
+    function drawCart() {
+      cItems.textContent = "";
+      let sum = 0;
+      cart.forEach((it, i) => {
+        sum += it.price * it.qty;
+        const r = mk("div", "citem");
+        const l = mk("div");
+        const ctrl = mk("div", "row");
+        l.append(mk("div", "", it.name), mk("div", "mut", fmt(it.price * it.qty)));
+        const m = mk("button", "pill", "-");
+        m.type = "button";
+        const pl = mk("button", "pill", "+");
+        pl.type = "button";
+        m.onclick = () => {
+          if (--cart[i].qty <= 0) cart.splice(i, 1);
+          saveCart();
+          drawCart();
+        };
+        pl.onclick = () => {
+          cart[i].qty++;
+          saveCart();
+          drawCart();
+        };
+        ctrl.append(m, mk("strong", "", String(it.qty)), pl);
+        r.append(l, ctrl);
+        cItems.append(r);
+      });
+      cTotal.textContent = sum.toLocaleString("en-US");
+      const msg = (getUser() ? "Mijoz: " + getUser() + "\n" : "") +
+        cart.map((x) => "- " + x.name + " x" + x.qty).join("\n") +
+        "\nJami: " + sum.toLocaleString("en-US") + " so'm";
+      smsBtn.href = "sms:+998900400011?body=" + encodeURIComponent(msg);
+    }
+
+    $("q").oninput = () => { lim = STEP; filter(); };
+    $("more").onclick = () => { lim += STEP; drawGrid(); };
+    $("openCart").onclick = () => { drawCart(); cModal.classList.add("open"); };
+    closeCart.onclick = () => cModal.classList.remove("open");
+    cModal.onclick = (e) => { if (e.target === cModal) cModal.classList.remove("open"); };
+    clearCart.onclick = () => { cart = []; saveCart(); drawCart(); };
+
+    showUser();
+    saveCart();
+    fetch("./baza.json?t=" + Date.now(), { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        all = Array.isArray(d) ? d : [];
+        $("tStat").textContent = all.length;
+        $("st").textContent = "Jonli baza: " + all.length + " ta dori";
+        drawTabs();
+        filter();
+      })
+      .catch(() => { $("st").textContent = "baza.json hali qoʻshilmagan"; });
+  </script>
+</body>
+</html>
+
