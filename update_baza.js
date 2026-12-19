@@ -10,34 +10,40 @@ const AUTH_FILE = ".auth_users.json";
 const TG_API = "https://" + "api.telegram.org/bot" + BOT_TOKEN;
 const TG_FILE = "https://" + "api.telegram.org/file/bot" + BOT_TOKEN;
 
+const FORM_RULES = [
+  ["Transdermal plastir", /(трансдерм|пластыр|plastir)/],
+  ["Ingalyator", /(ингалятор|ingalyator)/],
+  ["Chayish eritmasi", /(полоскан|ополаскив|промыван|раствор для наруж|для полост|chayish)/],
+  ["Suppazitoriy (shamcha)", /(суппозитор|свеч|shamcha)/],
+  ["Pasta", /(паста|pasta)/],
+  ["Maz (malham)", /(мазь|маз\b|malham|\bmaz\b)/],
+  ["Gel", /(гель|\bgel\b)/],
+  ["Krem", /(крем|\bkrem\b)/],
+  ["Sirop", /(сироп|sirop)/],
+  ["Sprey", /(спрей|sprey)/],
+  ["Aerozol", /(аэрозол|aerozol)/],
+  ["Tomchi", /(капл|tomchi)/],
+  ["Suspenziya", /(суспенз|suspenz)/],
+  ["Emulsiya", /(эмульс|emuls)/],
+  ["Nastoyka", /(настойк|nastoyk)/],
+  ["Ekstrakt", /(экстракт|ekstrakt)/],
+  ["Infuziya (kapelnitsa)", /(инфуз|капельниц|infuz|kapelnits)/],
+  ["In'eksiya (ukol)", /(инъекц|амп\.|ампул|р-р д\/ин|р-р для ин|в\/в|в\/м|укол|ukol)/],
+  ["Pastilka", /(пастил|pastil)/],
+  ["Ledenets", /(леденц|leden)/],
+  ["Draje", /(драже|draje)/],
+  ["Granula", /(гранул|granul)/],
+  ["Kukun (poroshok)", /(порош|саше|porosh|sashe|kukun)/],
+  ["Kapsula", /(капс|kaps)/],
+  ["Tabletka", /(таб\.|таблет|\btab\b)/]
+];
+
 function detectCategory(name) {
-  const s = name.toLowerCase();
-
-  if (
-    /(глюкометр|тест-полоск|перчатк|шприц|катетер|бинт|вата|марл|лейкопластыр|пластыр|термометр|градусник|тонометр|небулайзер|бандаж|воротник|шина|корректор осанки|тутор|костыл|трость|молокоотсос|бутыл|соск|пустыш|зубогрыз|прорезывател|тест для определения|тест на беременност|тест бб|бахил|шапочк|маска лицевая|медицинская маска|шпатель|пипетк|жгут|напальчник|набор гинекологическ|спринц|клизм)/.test(
-      s
-    )
-  ) {
-    return "Tibbiy asboblar";
+  const s = String(name || "").toLowerCase();
+  for (const [label, re] of FORM_RULES) {
+    if (re.test(s)) return label;
   }
-
-  if (
-    /(прокладк|ежедневк|тампон|подгузник|памперс|салфетк|ватные палочки|ватные подушечки|ватные диски|шампунь|гель для душа|мицеллярн|мыло|совун|зубная паста|зубная щетка|зубная нить|дезодорант|антиперспирант|бальзам для губ|крем для рук|крем детский|присыпк|презерватив|гель-смазка|гель смазка|спрей-пролонгатор|интимн|бумажные полотенца|освежитель|порошок детс|ср-во моющее|вкладыши лактацион)/.test(
-      s
-    )
-  ) {
-    return "Gigiyena";
-  }
-
-  if (
-    /(витамин|vitamin|аскорбин|аевит|ревит|ундевит|омега|omega|кальци|calcium|магний|магне|magnesium|цинк|zinc|селен|selenium|йодомарин|йодофол|фолиев|мелатонин|melatonin|коллаген|collagen|коэнзим|спирулина|ashwagandha|berberine|chromium|gaba|ginkgo|inositol|l-arginine|l-carnitine|l-glutamine|lecithin|maca|taurine|psyllium|аквадетрим|д-вит|вигантол|коледан|элевит|компливит|алфавит|пиковит|супрадин|витрум|витарич|мультивит)/.test(
-      s
-    )
-  ) {
-    return "Vitaminlar";
-  }
-
-  return "Dori vositalari";
+  return "Boshqa";
 }
 
 function cleanPrice(raw) {
@@ -174,13 +180,14 @@ async function main() {
     return acc;
   }, {});
 
+    const summary = Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k, v]) => `${k}: ${v}`)
+    .join("\n");
+
   await sendMsg(
     latestChatId,
-    `Baza yangilandi! Jami: ${products.length} ta.\n` +
-      `Dori vositalari: ${counts["Dori vositalari"] || 0}\n` +
-      `Vitaminlar: ${counts["Vitaminlar"] || 0}\n` +
-      `Tibbiy asboblar: ${counts["Tibbiy asboblar"] || 0}\n` +
-      `Gigiyena: ${counts["Gigiyena"] || 0}`
+    `Baza yangilandi! Jami: ${products.length} ta.\n` + summary
   );
 }
 
