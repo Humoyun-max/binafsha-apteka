@@ -50,10 +50,7 @@
       backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
       box-shadow: 0 20px 50px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .1);
     }
-    .reg-screen {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      padding: 20px 14px;
-    }
+    .reg-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px 14px; }
     .reg-card { width: 100%; max-width: 460px; padding: 28px 24px; border-radius: 28px; text-align: center; }
     .wrap { max-width: 1260px; margin: 0 auto; padding: 16px 16px 64px; }
     header {
@@ -148,9 +145,7 @@
     html[data-device="phone"] .trust, html[data-device="phone"] .grid { grid-template-columns: minmax(0, 1fr); }
     html[data-device="ipad"] .wrap { max-width: 860px; }
     html[data-device="ipad"] .trust, html[data-device="ipad"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    @media (max-width: 960px) {
-      .trust, .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+    @media (max-width: 960px) { .trust, .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 600px) {
       .wrap { padding: 12px 10px 56px; }
       .hero { padding: 16px; }
@@ -285,7 +280,6 @@
 
     const root = document.getElementById("root");
 
-    /* 1. ALOHIDA MAJBURIY REGISTRATSIYA BOʻLIMI */
     const regScreen = mk("section", "reg-screen");
     regScreen.id = "regScreen";
     const regCard = mk("div", "reg-card glass");
@@ -341,7 +335,6 @@
     regCard.append(rRing, rTitle, rSub, rName, rPhone, rAddr, devLabel, devGrid, rErr, rSave);
     regScreen.append(regCard);
 
-    /* 2. ASOSIY DORILAR BOʻLIMI */
     const app = mk("div", "wrap");
     app.id = "appScreen";
     app.style.display = "none";
@@ -471,7 +464,6 @@
     footer.append(fTitle, fDisc);
     app.append(header, hero, trust, controls, tabs, grid, moreWrap, footer);
 
-    /* 3. SAVATCHA VA BUYURTMA OYNASI */
     const cModal = mk("div", "back");
     const cBox = mk("div", "modal glass");
     const cHead = mk("div", "row");
@@ -561,13 +553,13 @@
     const updateOrderLinks = () => {
       const u = loadProfile();
       const sum = cart.reduce((s, x) => s + x.price * x.qty, 0);
-      const list = cart.length
+      const orderLines = cart.length
         ? cart.map((x) => "• " + x.name + " — " + x.qty + " ta pachka").join("\n")
         : "• Tanlanmagan";
       const msg =
         "Assalomu alaykum, Sardor aka! Mening buyurtmam bor edi 💊\n\n" +
         (u.name ? "👤 Ismim: " + u.name + "\n" : "") +
-        "📦 Buyurtma:\n" + list + "\n" +
+        "📦 Buyurtma:\n" + orderLines + "\n" +
         "💰 Jami narx: " + fmt(sum) + "\n" +
         "📍 Manzil: " + (u.addr || "kiritilmagan") + "\n" +
         "📞 Telefon raqamim: " + (u.phone || "kiritilmagan") + "\n\n" +
@@ -601,7 +593,6 @@
     tick();
     setInterval(tick, 30000);
 
-    document.addEventListener("keydown", (e) => {
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && app.style.display !== "none" && document.activeElement !== q) {
         e.preventDefault();
@@ -710,7 +701,7 @@
     openCart.onclick = () => { drawCart(); cModal.classList.add("open"); };
     closeCart.onclick = () => cModal.classList.remove("open");
     cModal.onclick = (e) => { if (e.target === cModal) cModal.classList.remove("open"); };
-    all = (Array.isArray(d) ? d : []).map((p) => ({
+    clearCart.onclick = () => { cart = []; saveCart(); drawCart(); };
 
     applyTheme(localStorage.getItem("binafsha_theme") || "neon");
     saveCart();
