@@ -5,8 +5,8 @@ const BOT_TOKEN = process.env.BOT_TOKEN;
 const ADMIN_ID = process.env.ADMIN_ID;
 const FILE_PATH = "baza.json";
 const OFFSET_FILE = ".last_update_id";
-const TG_API = `https://telegram.org{BOT_TOKEN}`;
-const TG_FILE = `https://telegram.org{BOT_TOKEN}`;
+const TG_API = "https://" + "api.telegram.org/bot" + BOT_TOKEN;
+const TG_FILE = "https://" + "api.telegram.org/file/bot" + BOT_TOKEN;
 
 function detectCategory(name) {
   const s = name.toLowerCase();
