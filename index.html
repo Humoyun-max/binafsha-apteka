@@ -16,7 +16,7 @@
   <style>
     :root, html[data-theme="neon"] {
       --bg: #04010c; --o1: #6d28d9; --o2: #d946ef; --o3: #2563eb;
-      --card: rgba(19, 10, 42, .82); --card-h: rgba(34, 17, 68, .96);
+      --card: rgba(19, 10, 42, .84); --card-h: rgba(34, 17, 68, .96);
       --bd: rgba(216, 180, 254, .28); --a1: #9333ea; --a2: #f0abfc;
       --txt: #faf5ff; --mut: #c4b5fd;
       --pill: rgba(168, 85, 247, .16); --spot: rgba(232, 121, 249, .22);
@@ -45,12 +45,17 @@
     @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(48px, 34px) scale(1.12); } }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
-    .wrap { max-width: 1260px; margin: 0 auto; padding: 16px 16px 64px; }
     .glass {
       background: var(--card); border: 1px solid var(--bd);
       backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
       box-shadow: 0 20px 50px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .1);
     }
+    .reg-screen {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px 14px;
+    }
+    .reg-card { width: 100%; max-width: 460px; padding: 28px 24px; border-radius: 28px; text-align: center; }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 16px 16px 64px; }
     header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; padding: 12px 16px; border-radius: 22px; position: sticky; top: 10px; z-index: 30;
@@ -61,8 +66,8 @@
     .ring img { position: relative; display: block; width: 44px; height: 44px; border-radius: 14px; object-fit: cover; }
     .hero-ring { border-radius: 24px; padding: 3px; }
     .hero-ring img { width: 96px; height: 96px; border-radius: 21px; }
-    .reg-ring { border-radius: 22px; padding: 3px; width: 72px; height: 72px; margin: 0 auto 10px; }
-    .reg-ring img { width: 66px; height: 66px; border-radius: 19px; }
+    .reg-ring { border-radius: 24px; padding: 3px; width: 82px; height: 82px; margin: 0 auto 12px; }
+    .reg-ring img { width: 76px; height: 76px; border-radius: 21px; }
     .brand h2 { font-size: 17px; font-weight: 800; letter-spacing: -.3px; }
     .live { display: inline-flex; align-items: center; gap: 6px; color: #4ade80; font-size: 12px; font-weight: 600; }
     .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 12px #4ade80; animation: pulse 2s infinite; }
@@ -123,16 +128,16 @@
     .price { font-size: 16px; font-weight: 800; color: var(--a2); }
     footer { margin-top: 32px; padding: 18px; border-radius: 22px; font-size: 12px; color: var(--mut); display: grid; gap: 6px; }
     footer strong { color: var(--txt); }
-.back { position: fixed; inset: 0; background: rgba(4, 1, 14, .84); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60; }
+    .back { position: fixed; inset: 0; background: rgba(4, 1, 14, .84); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60; }
     .back.open { display: flex; }
     .modal { width: 100%; max-width: 490px; padding: 22px; border-radius: 26px; max-height: 90vh; overflow-y: auto; border: 1px solid rgba(232, 121, 249, .38); }
     .citem { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 13px; margin: 8px 0; border-radius: 15px; background: rgba(168, 85, 247, .14); border: 1px solid var(--bd); font-size: 13px; }
     .qty-bar { display: inline-flex; align-items: center; gap: 6px; padding: 3px; border-radius: 999px; background: rgba(0, 0, 0, .28); border: 1px solid var(--bd); flex-shrink: 0; }
     .qty-bar .pill { width: 26px; height: 26px; padding: 0; font-size: 15px; }
     .sum-box { display: flex; align-items: center; justify-content: space-between; padding: 13px 15px; margin: 12px 0; border-radius: 16px; background: rgba(147, 51, 234, .22); border: 1px solid rgba(240, 171, 252, .35); font-size: 15px; font-weight: 800; }
-    .field { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--bd); background: rgba(0, 0, 0, .26); color: var(--txt); font-size: 13px; outline: none; margin-top: 8px; }
-    .field option { background: #140b29; color: #fff; }
-    .dev-label { display: block; text-align: left; font-size: 12px; color: var(--mut); margin-top: 10px; font-weight: 600; }
+    .field { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--bd); background: rgba(0, 0, 0, .26); color: var(--txt); font-size: 13px; outline: none; margin-top: 9px; }
+    .field:focus { border-color: var(--a2); box-shadow: 0 0 0 3px var(--spot); }
+    .dev-label { display: block; text-align: left; font-size: 12px; color: var(--mut); margin-top: 12px; font-weight: 600; }
     .dev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
     .dev-btn { padding: 10px 6px; border-radius: 14px; border: 1px solid var(--bd); background: var(--pill); color: var(--txt); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; transition: .18s; }
     .dev-btn.active { background: linear-gradient(135deg, var(--a1), #c026d3); color: #fff; border-color: transparent; }
@@ -159,35 +164,14 @@
 <body>
   <div class="aurora"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
   <div id="root"></div>
-    <script>
+  <script>
     const CATS = [
-      "Barchasi",
-      "Sirop",
-      "Sprey",
-      "Aerozol",
-      "Tomchi",
-      "Suspenziya",
-      "Emulsiya",
-      "Nastoyka",
-      "Ekstrakt",
-      "In'eksiya (ukol)",
-      "Infuziya (kapelnitsa)",
-      "Tabletka",
-      "Kapsula",
-      "Draje",
-      "Kukun (poroshok)",
-      "Granula",
-      "Pastilka",
-      "Ledenets",
-      "Maz (malham)",
-      "Gel",
-      "Krem",
-      "Suppazitoriy (shamcha)",
-      "Pasta",
-      "Transdermal plastir",
-      "Ingalyator",
-      "Chayish eritmasi",
-      "Boshqa"
+      "Barchasi", "Sirop", "Sprey", "Aerozol", "Tomchi", "Suspenziya",
+      "Emulsiya", "Nastoyka", "Ekstrakt", "In'eksiya (ukol)",
+      "Infuziya (kapelnitsa)", "Tabletka", "Kapsula", "Draje",
+      "Kukun (poroshok)", "Granula", "Pastilka", "Ledenets",
+      "Maz (malham)", "Gel", "Krem", "Suppazitoriy (shamcha)",
+      "Pasta", "Transdermal plastir", "Ingalyator", "Chayish eritmasi", "Boshqa"
     ];
 
     const FORM_RULES = [
@@ -287,11 +271,11 @@
       }
     };
 
-    const saveProfile = (patch) => {
-      const cur = { ...loadProfile(), ...patch };
-      localStorage.setItem("binafsha_user", JSON.stringify(cur));
-      return cur;
-    };
+    const isProfileComplete = (u) =>
+      u.name.length >= 2 &&
+      u.phone.replace(/\D/g, "").length >= 9 &&
+      u.addr.length >= 5 &&
+      (u.device === "phone" || u.device === "ipad" || u.device === "desktop");
 
     const applyDevice = (dev) => {
       const val = dev === "phone" || dev === "ipad" || dev === "desktop" ? dev : autoDevice();
@@ -300,7 +284,67 @@
     };
 
     const root = document.getElementById("root");
+
+    /* 1. ALOHIDA MAJBURIY REGISTRATSIYA BOʻLIMI */
+    const regScreen = mk("section", "reg-screen");
+    regScreen.id = "regScreen";
+    const regCard = mk("div", "reg-card glass");
+    const rRing = mk("div", "ring reg-ring");
+    const rImg = mk("img");
+    rImg.src = "./Binafsha-apteka.webp";
+    rImg.alt = "Binafsha Apteka";
+    rRing.append(rImg);
+    const rTitle = mk("h1", "", "Binafsha Apteka");
+    rTitle.style.cssText = "font-size:24px;font-weight:900;margin-bottom:6px";
+    const rSub = mk("p", "mut", "Dorilar boʻlimiga oʻtish uchun barcha maʼlumotlaringizni toʻliq kiriting");
+    rSub.style.marginBottom = "14px";
+
+    const rName = mk("input", "field");
+    rName.placeholder = "Ismingiz (masalan: Humoyun)";
+    const rPhone = mk("input", "field");
+    rPhone.type = "tel";
+    rPhone.placeholder = "Telefon raqamingiz (+998 90 123 45 67)";
+    const rAddr = mk("input", "field");
+    rAddr.placeholder = "Toʻliq manzilingiz (koʻcha, uy, xonadon)";
+
+    const devLabel = mk("label", "dev-label", "Buyurtma qiledigon gadjetiz:");
+    const devGrid = mk("div", "dev-grid");
+    const DEVICES = [
+      ["phone", "Telefon"],
+      ["ipad", "iPad"],
+      ["desktop", "Noutbuk"]
+    ];
+    let selectedDevice = loadProfile().device || autoDevice();
+    const syncDevButtons = (val) => {
+      selectedDevice = val;
+      devGrid.querySelectorAll(".dev-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.d === val);
+      });
+    };
+    DEVICES.forEach(([val, label]) => {
+      const b = mk("button", "dev-btn", label);
+      b.type = "button";
+      b.dataset.d = val;
+      b.onclick = () => {
+        syncDevButtons(val);
+        applyDevice(val);
+      };
+      devGrid.append(b);
+    });
+    syncDevButtons(selectedDevice);
+
+    const rErr = mk("p", "mut", "");
+    rErr.style.cssText = "color:#fb7185;min-height:20px;margin-top:10px;font-weight:600";
+    const rSave = mk("button", "pill pri", "Roʻyxatdan oʻtish va dorilarga oʻtish");
+    rSave.type = "button";
+    rSave.style.cssText = "width:100%;margin-top:8px;padding:13px 16px;font-size:14px";
+    regCard.append(rRing, rTitle, rSub, rName, rPhone, rAddr, devLabel, devGrid, rErr, rSave);
+    regScreen.append(regCard);
+
+    /* 2. ASOSIY DORILAR BOʻLIMI */
     const app = mk("div", "wrap");
+    app.id = "appScreen";
+    app.style.display = "none";
 
     const header = mk("header", "glass");
     const brand = mk("div", "brand");
@@ -317,6 +361,7 @@
     brand.append(hRing, bInfo);
 
     const hAct = mk("div", "row");
+    const userBadge = mk("span", "pill", "Mijoz");
     const THEMES = [
       ["neon", "✦ Neon"],
       ["dark", "☾ Tungi"],
@@ -352,17 +397,13 @@
     document.addEventListener("click", () => themeMenu.classList.remove("open"));
     themeWrap.append(themeBtn, themeMenu);
 
-    const authBtn = mk("button", "pill", "Roʻyxatdan oʻtish");
-    authBtn.type = "button";
-    const logoutBtn = mk("button", "pill", "Chiqish");
-    logoutBtn.type = "button";
-    logoutBtn.style.display = "none";
-
     const openCart = mk("button", "pill pri");
     openCart.type = "button";
     const cCount = mk("span", "", "0");
     openCart.append("Savatcha (", cCount, ")");
-    hAct.append(authBtn, themeWrap, openCart, logoutBtn);
+    const logoutBtn = mk("button", "pill", "Chiqish");
+    logoutBtn.type = "button";
+    hAct.append(userBadge, themeWrap, openCart, logoutBtn);
     header.append(brand, hAct);
 
     const hero = mk("section", "hero glass");
@@ -375,7 +416,7 @@
     const hCopy = mk("div");
     hCopy.append(
       mk("h1", "", "Fargʻonada 24/7 onlayn dorixona katalogi"),
-      mk("p", "", "Darhol narxlarni solishtiring, lotin yoki kirillda qidiring va savat orqali Telegram, SMS yoki qoʻngʻiroqda buyurtma qoldiring.")
+      mk("p", "", "Narxlarni solishtiring, lotin yoki kirillda qidiring va savat orqali Telegram, SMS yoki qoʻngʻiroqda buyurtma qoldiring.")
     );
     hLeft.append(heroRing, hCopy);
     const kpis = mk("div", "kpis");
@@ -428,65 +469,9 @@
       "Muhim eslatma: saytdagi maʼlumotlar tanishtiruv va buyurtma qoldirish uchun berilgan. Dori vositalarini qoʻllashdan oldin yoʻriqnomani oʻqing va shifokor yoki farmatsevt bilan maslahatlashing."
     );
     footer.append(fTitle, fDisc);
-
     app.append(header, hero, trust, controls, tabs, grid, moreWrap, footer);
 
-    const regModal = mk("div", "back");
-    const regBox = mk("div", "modal glass");
-    const regHead = mk("div", "row");
-    regHead.style.cssText = "justify-content:space-between;margin-bottom:10px";
-    const closeReg = mk("button", "pill", "Yopish");
-    closeReg.type = "button";
-    regHead.append(mk("h3", "", "Roʻyxatdan oʻtish"), closeReg);
-
-    const rRing = mk("div", "ring reg-ring");
-    const rImg = mk("img");
-    rImg.src = "./Binafsha-apteka.webp";
-    rImg.alt = "Binafsha Apteka";
-    rRing.append(rImg);
-
-    const rName = mk("input", "field");
-    rName.placeholder = "Ismingiz (masalan: Humoyun)";
-    const rPhone = mk("input", "field");
-    rPhone.type = "tel";
-    rPhone.placeholder = "Telefon raqamingiz (+998 90 123 45 67)";
-    const rAddr = mk("input", "field");
-    rAddr.placeholder = "Manzilingiz (koʻcha, uy, moʻljal)";
-
-    const devLabel = mk("label", "dev-label", "Buyurtma qiledigon gadjetiz:");
-    const devGrid = mk("div", "dev-grid");
-    const DEVICES = [
-      ["phone", "Telefon"],
-      ["ipad", "iPad"],
-      ["desktop", "Noutbuk"]
-    ];
-    let selectedDevice = loadProfile().device || autoDevice();
-    const syncDevButtons = (val) => {
-      selectedDevice = val;
-      devGrid.querySelectorAll(".dev-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.d === val);
-      });
-    };
-    DEVICES.forEach(([val, label]) => {
-      const b = mk("button", "dev-btn", label);
-      b.type = "button";
-      b.dataset.d = val;
-      b.onclick = () => {
-        syncDevButtons(val);
-        applyDevice(val);
-      };
-      devGrid.append(b);
-    });
-    syncDevButtons(selectedDevice);
-
-    const rErr = mk("p", "mut", "");
-    rErr.style.cssText = "color:#fb7185;min-height:18px;margin-top:6px";
-    const rSave = mk("button", "pill pri", "Saqlash va kirish");
-    rSave.type = "button";
-    rSave.style.cssText = "width:100%;margin-top:8px;padding:12px 15px";
-    regBox.append(regHead, rRing, rName, rPhone, rAddr, devLabel, devGrid, rErr, rSave);
-    regModal.append(regBox);
-
+    /* 3. SAVATCHA VA BUYURTMA OYNASI */
     const cModal = mk("div", "back");
     const cBox = mk("div", "modal glass");
     const cHead = mk("div", "row");
@@ -496,18 +481,6 @@
     cHead.append(mk("h3", "", "Savatcha va buyurtma"), closeCart);
 
     const cItems = mk("div");
-    const prof = loadProfile();
-    const nameInput = mk("input", "field");
-    nameInput.placeholder = "Ismingiz (masalan: Humoyun)";
-    nameInput.value = prof.name;
-    const phoneInput = mk("input", "field");
-    phoneInput.type = "tel";
-    phoneInput.placeholder = "Telefon raqamingiz (+998 90 123 45 67)";
-    phoneInput.value = prof.phone;
-    const addrInput = mk("input", "field");
-    addrInput.placeholder = "Yetkazib berish manzili (koʻcha, uy, moʻljal)";
-    addrInput.value = prof.addr;
-
     const sumBox = mk("div", "sum-box");
     const cTotal = mk("span", "", "0 soʻm");
     sumBox.append(mk("span", "", "Jami summa"), cTotal);
@@ -524,85 +497,71 @@
     const clearCart = mk("button", "pill", "Savatni tozalash");
     clearCart.type = "button";
     cStack.append(tgBtn, smsBtn, callBtn, clearCart);
-
-    cBox.append(cHead, cItems, nameInput, phoneInput, addrInput, sumBox, cStack);
+    cBox.append(cHead, cItems, sumBox, cStack);
     cModal.append(cBox);
-    root.append(app, regModal, cModal);
+
+    root.append(regScreen, app, cModal);
 
     let all = [], filt = [], cat = "Barchasi", lim = STEP;
     let cart = JSON.parse(localStorage.getItem("binafsha_cart") || "[]");
 
     const fmt = (n) => Number(n || 0).toLocaleString("en-US") + " soʻm";
 
-    const syncAuthUI = () => {
+    const showScreen = () => {
       const u = loadProfile();
-      applyDevice(u.device || autoDevice());
-      if (u.name) {
-        authBtn.textContent = u.name;
-        logoutBtn.style.display = "inline-flex";
+      if (isProfileComplete(u)) {
+        regScreen.style.display = "none";
+        app.style.display = "block";
+        userBadge.textContent = u.name;
+        applyDevice(u.device);
       } else {
-        authBtn.textContent = "Roʻyxatdan oʻtish";
-        logoutBtn.style.display = "none";
+        app.style.display = "none";
+        cModal.classList.remove("open");
+        regScreen.style.display = "flex";
+        rName.value = u.name;
+        rPhone.value = u.phone;
+        rAddr.value = u.addr;
+        syncDevButtons(u.device || autoDevice());
+        applyDevice(selectedDevice);
       }
     };
 
-    const openRegModal = () => {
-      const u = loadProfile();
-      rName.value = u.name;
-      rPhone.value = u.phone;
-      rAddr.value = u.addr;
-      syncDevButtons(u.device || autoDevice());
-      rErr.textContent = "";
-      regModal.classList.add("open");
-    };
-
-    authBtn.onclick = openRegModal;
-    closeReg.onclick = () => {
-      sessionStorage.setItem("binafsha_reg_seen", "1");
-      regModal.classList.remove("open");
-    };
-    regModal.onclick = (e) => {
-      if (e.target === regModal) {
-        sessionStorage.setItem("binafsha_reg_seen", "1");
-        regModal.classList.remove("open");
-      }
-    };
-    rSave.onclick = () => {
+    const submitRegistration = () => {
       const name = rName.value.trim();
       const phone = rPhone.value.trim();
       const addr = rAddr.value.trim();
-      if (name.length < 2 || phone.replace(/\D/g, "").length < 7) {
-        rErr.textContent = "Ism va telefon raqamingizni toʻliq kiriting";
+      if (name.length < 2) {
+        rErr.textContent = "Ismingizni toʻliq kiriting (kamida 2 ta harf)";
         return;
       }
-      saveProfile({ name, phone, addr, device: selectedDevice });
-      nameInput.value = name;
-      phoneInput.value = phone;
-      addrInput.value = addr;
-      sessionStorage.setItem("binafsha_reg_seen", "1");
-      syncAuthUI();
-      regModal.classList.remove("open");
+      if (phone.replace(/\D/g, "").length < 9) {
+        rErr.textContent = "Telefon raqamingizni toʻliq kiriting";
+        return;
+      }
+      if (addr.length < 5) {
+        rErr.textContent = "Yetkazib berish manzilini toʻliq kiriting";
+        return;
+      }
+      rErr.textContent = "";
+      localStorage.setItem(
+        "binafsha_user",
+        JSON.stringify({ name, phone, addr, device: selectedDevice })
+      );
+      showScreen();
     };
+    rSave.onclick = submitRegistration;
+    rAddr.onkeydown = (e) => { if (e.key === "Enter") submitRegistration(); };
+
     logoutBtn.onclick = () => {
       localStorage.removeItem("binafsha_user");
-      nameInput.value = "";
-      phoneInput.value = "";
-      addrInput.value = "";
-      syncAuthUI();
+      rErr.textContent = "";
+      showScreen();
     };
 
     const updateOrderLinks = () => {
-      const u = saveProfile({
-        name: nameInput.value.trim(),
-        phone: phoneInput.value.trim(),
-        addr: addrInput.value.trim()
-      });
-      syncAuthUI();
+      const u = loadProfile();
       const sum = cart.reduce((s, x) => s + x.price * x.qty, 0);
       const list = cart.length
-        ? cart.map((x) => x.name + "-" + x.qty + "ta pachka").join(", ")
-        : "tanlanmagan";
-            const list = cart.length
         ? cart.map((x) => "• " + x.name + " — " + x.qty + " ta pachka").join("\n")
         : "• Tanlanmagan";
       const msg =
@@ -613,23 +572,20 @@
         "📍 Manzil: " + (u.addr || "kiritilmagan") + "\n" +
         "📞 Telefon raqamim: " + (u.phone || "kiritilmagan") + "\n\n" +
         "Oldindan rahmat! 🙏";
+      tgBtn.href = TG_LINK + "?text=" + encodeURIComponent(msg);
+      smsBtn.href = "sms:+998732264858?body=" + encodeURIComponent(msg);
+    };
 
-    nameInput.oninput = updateOrderLinks;
-    phoneInput.oninput = updateOrderLinks;
-    addrInput.oninput = updateOrderLinks;
-        const guardOrder = (e) => {
-      const u = loadProfile();
-      if (u.name.length < 2 || u.phone.replace(/\D/g, "").length < 7) {
+    const guardOrder = (e) => {
+      if (!isProfileComplete(loadProfile())) {
         e.preventDefault();
-        cModal.classList.remove("open");
-        openRegModal();
+        showScreen();
         rErr.textContent = "Siz hali roʻyxatdan oʻtmagansiz";
       }
     };
     tgBtn.onclick = guardOrder;
     smsBtn.onclick = guardOrder;
     callBtn.onclick = guardOrder;
-
 
     const tick = () => {
       try {
@@ -646,22 +602,12 @@
     setInterval(tick, 30000);
 
     document.addEventListener("keydown", (e) => {
-      const el = document.activeElement;
-      if (
-        e.key === "/" &&
-        el !== q &&
-        el !== nameInput &&
-        el !== phoneInput &&
-        el !== addrInput &&
-        el !== rName &&
-        el !== rPhone &&
-        el !== rAddr
-      ) {
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && app.style.display !== "none" && document.activeElement !== q) {
         e.preventDefault();
         q.focus();
       } else if (e.key === "Escape") {
         cModal.classList.remove("open");
-        regModal.classList.remove("open");
         themeMenu.classList.remove("open");
       }
     });
@@ -767,11 +713,8 @@
     clearCart.onclick = () => { cart = []; saveCart(); drawCart(); };
 
     applyTheme(localStorage.getItem("binafsha_theme") || "neon");
-    syncAuthUI();
     saveCart();
-    if (!loadProfile().name && !sessionStorage.getItem("binafsha_reg_seen")) {
-      openRegModal();
-    }
+    showScreen();
     fetch("./baza.json?t=" + Date.now(), { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => {
