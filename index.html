@@ -7,7 +7,7 @@
   <meta name="description" content="Fargʻonada 24/7 onlayn dorixona: sirop, sprey, tabletka, kapsula, maz, gel va 25 xil dori shakli boʻyicha jonli narxlar, lotin/kirill qidiruv hamda Telegram, SMS va telefon orqali buyurtma." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Binafsha Apteka — 24/7 Onlayn Dorixona (Fargʻona)" />
-  <meta property="og:description" content="2 480+ dori vositasi, dori shakli boʻyicha tezkor filtr, aniq narxlar va Telegram/SMS orqali buyurtma. Aloqa: (73) 226-48-58." />
+  <meta property="og:description" content="2 480+ dori vositasi, dori shakli boʻyicha tezkor filtr, aniq narxlar va Telegram/SMS orqali buyurtma. Aloqa: (55) 810-48-58." />
   <meta property="og:image" content="https://github.io" />
   <meta property="og:url" content="https://github.io" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -369,7 +369,7 @@
 
     const STEP = 24;
     const SVG_NS = "http://www." + "w3.org/2000/svg";
-    const TG_LINK = "https://t." + "me/+998900400011";
+    const TG_LINK = "https://t." + "me/docnefrology";
     const MAP_LINK = "https://www.google." + "com/maps?q=";
     const NOMINATIM_URL = "https://nominatim.openstreetmap." + "org/reverse?format=json&accept-language=uz&lat=";
     const TG_PATH = "M21.9 4.6 18.7 19.8c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.5 1.4 12c-1-.3-1.1-1 .2-1.5L20.5 3.2c.9-.3 1.6.2 1.4 1.4z";
@@ -511,6 +511,7 @@
     syncDevButtons(selectedDevice);
 
     const rErr = mk("p", "mut", "");
+    const rErr = mk("p", "mut", "");
     rErr.style.cssText = "color:#fb7185;min-height:20px;margin-top:10px;font-weight:600";
     const rSave = mk("button", "pill pri", "Roʻyxatdan oʻtish va dorilarga oʻtish");
     rSave.type = "button";
@@ -602,7 +603,7 @@
     [
       ["Ish tartibi va manzil", "24/7 qabul. Fargʻona shahri, Sohibqiron Temur koʻchasi, 42-uy (42/2)."],
       ["Yetkazib berish shartlari", "Fargʻona shahri va yaqin hududlarga mavjudlik hamda muddat operator bilan tasdiqlanadi."],
-      ["Retsept va maslahat", "Retseptli dorilar shifokor retsepti asosida beriladi; aloqa: (73) 226-48-58."],
+      ["Retsept va maslahat", "Retseptli dorilar shifokor retsepti asosida beriladi; aloqa: (55) 810-48-58."],
       ["Toʻlov va narxlar", "Narxlar ombor bazasidan yangilanadi, yakuniy summa buyurtma tasdiqlanganda aytiladi."]
     ].forEach(([title, desc]) => {
       const tc = mk("div", "trust-card glass");
@@ -641,7 +642,7 @@
     const fTitle = mk(
       "strong",
       "",
-      "Apteka Binafsha — Fargʻona shahri, Sohibqiron Temur koʻchasi, 42-uy (42/2) · Aloqa: (73) 226-48-58 · Telegram: +998 90 040 00 11"
+      "Apteka Binafsha — Fargʻona shahri, Sohibqiron Temur koʻchasi, 42-uy (42/2) · Aloqa: (55) 810-48-58 · SMS: +998 88 555 04 95 · Telegram: @docnefrology"
     );
     const fDisc = mk(
       "p",
@@ -695,13 +696,13 @@
 
     const copyMsgBtn = mk("button", "pill copy-btn", "Buyurtma matnini nusxalash");
     copyMsgBtn.type = "button";
-    const copyNumBtn = mk("button", "pill copy-btn", "Raqamni nusxalash: (73) 226-48-58");
+    const copyNumBtn = mk("button", "pill copy-btn", "Raqamni nusxalash: (55) 810-48-58");
     copyNumBtn.type = "button";
 
     const smsBtn = mk("a", "pill sms-btn");
     smsBtn.append(mkIcon(SMS_PATH), "SMS orqali buyurtma");
-    const callBtn = mk("a", "pill call-btn", "📞 (73) 226-48-58");
-    callBtn.href = "tel:+998732264858";
+    const callBtn = mk("a", "pill call-btn", "📞 (55) 810-48-58");
+    callBtn.href = "tel:+998558104858";
     const clearCart = mk("button", "pill", "Savatni tozalash");
     clearCart.type = "button";
     cStack.append(tgBtn, copyMsgBtn, copyNumBtn, smsBtn, callBtn, clearCart);
@@ -764,7 +765,6 @@
       updateOrderLinks();
     };
 
-    
     const setMapPoint = (lat, lng) => {
       pickedLat = Number(lat.toFixed(6));
       pickedLng = Number(lng.toFixed(6));
@@ -938,8 +938,8 @@
 
         callBtn.style.display = "inline-flex";
         callBtn.classList.remove("is-disabled");
-        callBtn.textContent = "📞 (73) 226-48-58";
-        callBtn.href = "tel:+998732264858";
+        callBtn.textContent = "📞 (55) 810-48-58";
+        callBtn.href = "tel:+998558104858";
       }
     };
 
@@ -1018,7 +1018,7 @@
       tgBtn.href = TG_LINK + "?text=" + encodeURIComponent(currentOrderMsg);
       const isLaptop = (loadProfile().device || autoDevice()) === "desktop";
       if (!isLaptop) {
-        smsBtn.href = "sms:+998732264858?body=" + encodeURIComponent(currentOrderMsg);
+        smsBtn.href = "sms:+998885550495?body=" + encodeURIComponent(currentOrderMsg);
       }
     };
 
@@ -1033,7 +1033,7 @@
       currentOrderMsg = buildOrderMessage();
       copyText(currentOrderMsg, copyMsgBtn, "Buyurtma matnini nusxalash");
     };
-    copyNumBtn.onclick = () => copyText("+998732264858", copyNumBtn, "Raqamni nusxalash: (73) 226-48-58");
+    copyNumBtn.onclick = () => copyText("+998558104858", copyNumBtn, "Raqamni nusxalash: (55) 810-48-58");
 
     const guardOrder = (e) => {
       if (!isProfileComplete(loadProfile())) {
@@ -1073,7 +1073,8 @@
     tick();
     setInterval(tick, 30000);
 
-        document.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", (e) => {
       if (e.key === "/" && app.style.display !== "none" && document.activeElement !== q && document.activeElement !== rAddr) {
         e.preventDefault();
         q.focus();
