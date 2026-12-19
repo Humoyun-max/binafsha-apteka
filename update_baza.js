@@ -1,9 +1,9 @@
 const fs = require("fs");
 const XLSX = require("xlsx");
 
-const BOT_TOKEN = process.env.BOT_TOKEN;
-const BOT_PASSWORD = process.env.BOT_PASSWORD || "";
-const ADMIN_ID = process.env.ADMIN_ID;
+const BOT_TOKEN = (process.env.BOT_TOKEN || "").trim();
+const BOT_PASSWORD = (process.env.BOT_PASSWORD || "").trim();
+const ADMIN_ID = (process.env.ADMIN_ID || "").trim();
 const FILE_PATH = "baza.json";
 const OFFSET_FILE = ".last_update_id";
 const AUTH_FILE = ".auth_users.json";
@@ -78,11 +78,12 @@ function parseBufferToProducts(buffer) {
 }
 
 async function sendMsg(chatId, text) {
-  await fetch(TG_API + "/sendMessage", {
+  const r = await fetch(TG_API + "/sendMessage", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: chatId, text }),
   });
+  console.log("sendMsg javobi:", JSON.stringify(await r.json()));
 }
 
 function loadAuthUsers() {
@@ -95,6 +96,7 @@ function loadAuthUsers() {
 }
 
 async function main() {
+  console.log("BOT_TOKEN uzunligi:", BOT_TOKEN.length);
   await fetch(TG_API + "/deleteWebhook");
 
   const lastOffset = fs.existsSync(OFFSET_FILE)
@@ -103,6 +105,7 @@ async function main() {
 
   const res = await fetch(TG_API + "/getUpdates?offset=" + lastOffset);
   const data = await res.json();
+  console.log("TG javobi:", JSON.stringify(data));
   if (!data.ok || !data.result.length) return;
 
   const authUsers = loadAuthUsers();
