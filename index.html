@@ -16,33 +16,90 @@
   <style>
     :root, html[data-theme="neon"] {
       --bg: #04010c; --o1: #6d28d9; --o2: #d946ef; --o3: #2563eb;
-      --card: rgba(19, 10, 42, .86); --card-h: rgba(34, 17, 68, .96);
+      --card: rgba(19, 10, 42, .84); --card-h: rgba(34, 17, 68, .96);
       --bd: rgba(216, 180, 254, .28); --a1: #9333ea; --a2: #f0abfc;
       --txt: #faf5ff; --mut: #c4b5fd;
       --pill: rgba(168, 85, 247, .16); --spot: rgba(232, 121, 249, .22);
+      --rx-line: rgba(232, 121, 249, .22); --rx-glow: rgba(56, 189, 248, .28);
     }
     html[data-theme="dark"] {
       --bg: #050810; --o1: #334155; --o2: #6d28d9; --o3: #0f766e;
-      --card: rgba(15, 23, 42, .9); --card-h: rgba(26, 36, 58, .98);
+      --card: rgba(15, 23, 42, .88); --card-h: rgba(26, 36, 58, .98);
       --bd: rgba(148, 163, 184, .24); --a1: #7c3aed; --a2: #a78bfa;
       --txt: #f8fafc; --mut: #94a3b8;
       --pill: rgba(148, 163, 184, .14); --spot: rgba(167, 139, 250, .16);
+      --rx-line: rgba(167, 139, 250, .18); --rx-glow: rgba(45, 212, 191, .22);
     }
     html[data-theme="light"] {
       --bg: #f5f1ff; --o1: #d8b4fe; --o2: #fbcfe8; --o3: #bfdbfe;
-      --card: rgba(255, 255, 255, .95); --card-h: #fff;
+      --card: rgba(255, 255, 255, .92); --card-h: #fff;
       --bd: rgba(124, 58, 237, .22); --a1: #7c3aed; --a2: #c026d3;
       --txt: #1e1b4b; --mut: #475569;
       --pill: rgba(124, 58, 237, .09); --spot: rgba(147, 51, 234, .12);
+      --rx-line: rgba(124, 58, 237, .14); --rx-glow: rgba(192, 38, 211, .16);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--txt); min-height: 100vh; overflow-x: hidden; line-height: 1.45; }
     .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-    .orb { position: absolute; border-radius: 50%; filter: blur(95px); opacity: .44; animation: float 13s ease-in-out infinite alternate; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(95px); opacity: .42; animation: float 13s ease-in-out infinite alternate; }
     .orb.one { width: 520px; height: 520px; background: var(--o1); top: -120px; left: -90px; }
     .orb.two { width: 460px; height: 460px; background: var(--o2); top: 18%; right: -110px; animation-delay: -5s; }
     .orb.three { width: 420px; height: 420px; background: var(--o3); bottom: -140px; left: 32%; animation-delay: -9s; }
+    .mol-grid {
+      position: absolute; inset: -40px; opacity: .55;
+      background-image:
+        radial-gradient(circle at 20px 20px, var(--rx-line) 2px, transparent 2.5px),
+        linear-gradient(60deg, transparent 48.5%, var(--rx-line) 49.5%, var(--rx-line) 50.5%, transparent 51.5%),
+        linear-gradient(-60deg, transparent 48.5%, var(--rx-line) 49.5%, var(--rx-line) 50.5%, transparent 51.5%);
+      background-size: 92px 92px;
+      mask-image: radial-gradient(ellipse at center, #000 32%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 32%, transparent 82%);
+      animation: molDrift 28s linear infinite;
+    }
+    .ekg-line {
+      position: absolute; left: 0; right: 0; top: 34%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rx-glow), var(--a2), var(--rx-glow), transparent);
+      box-shadow: 0 0 18px var(--rx-glow);
+      opacity: .55;
+      animation: ekgSweep 7s ease-in-out infinite;
+    }
+    .rx-float {
+      position: absolute; border: 1px solid var(--bd);
+      background: linear-gradient(135deg, rgba(168, 85, 247, .2), rgba(56, 189, 248, .08));
+      box-shadow: 0 0 28px var(--spot), inset 0 0 14px rgba(255, 255, 255, .08);
+      backdrop-filter: blur(4px);
+    }
+    .rx-cap {
+      width: 68px; height: 26px; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(192, 38, 211, .34) 0 50%, rgba(56, 189, 248, .24) 50% 100%);
+    }
+    .rx-cap.c1 { top: 15%; left: 7%; animation: pillDrift 14s ease-in-out infinite alternate; }
+    .rx-cap.c2 { bottom: 18%; right: 8%; width: 82px; height: 30px; animation: pillDrift 17s ease-in-out infinite alternate-reverse; }
+    .rx-cap.c3 { top: 62%; left: 4%; width: 54px; height: 20px; animation: pillDrift 12s ease-in-out infinite alternate; }
+    .rx-cross {
+      width: 44px; height: 44px; border-radius: 12px; opacity: .45;
+      background:
+        linear-gradient(var(--a2), var(--a2)) center / 10px 26px no-repeat,
+        linear-gradient(var(--a2), var(--a2)) center / 26px 10px no-repeat,
+        rgba(147, 51, 234, .14);
+    }
+    .rx-cross.x1 { top: 20%; right: 11%; animation: crossSpin 22s linear infinite; }
+    .rx-cross.x2 { bottom: 12%; left: 16%; width: 34px; height: 34px; animation: crossSpin 26s linear infinite reverse; }
     @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(48px, 34px) scale(1.12); } }
+    @keyframes molDrift { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(92px, 46px, 0); } }
+    @keyframes ekgSweep {
+      0%, 100% { transform: scaleX(.35) translateX(-45%); opacity: .18; }
+      50% { transform: scaleX(1) translateX(0); opacity: .68; }
+    }
+    @keyframes pillDrift {
+      0% { transform: translateY(0) rotate(-24deg); }
+      100% { transform: translateY(-28px) rotate(18deg); }
+    }
+    @keyframes crossSpin {
+      0% { transform: rotate(0deg) translateY(0); }
+      50% { transform: rotate(180deg) translateY(-10px); }
+      100% { transform: rotate(360deg) translateY(0); }
+    }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
     .glass {
@@ -186,7 +243,18 @@
   </style>
 </head>
 <body>
-  <div class="aurora"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
+  <div class="aurora">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+    <div class="mol-grid"></div>
+    <div class="ekg-line"></div>
+    <div class="rx-float rx-cap c1"></div>
+    <div class="rx-float rx-cap c2"></div>
+    <div class="rx-float rx-cap c3"></div>
+    <div class="rx-float rx-cross x1"></div>
+    <div class="rx-float rx-cross x2"></div>
+  </div>
   <div id="root"></div>
   <script>
     const CATS = [
@@ -442,18 +510,17 @@
     });
     syncDevButtons(selectedDevice);
 
-        const rErr = mk("p", "mut", "");
+    const rErr = mk("p", "mut", "");
+    const rErr = mk("p", "mut", "");
     rErr.style.cssText = "color:#fb7185;min-height:20px;margin-top:10px;font-weight:600";
     const rSave = mk("button", "pill pri", "Roʻyxatdan oʻtish va dorilarga oʻtish");
     rSave.type = "button";
     rSave.style.cssText = "width:100%;margin-top:8px;padding:13px 16px;font-size:14px";
     regCard.append(rRing, rTitle, rSub, rName, rPhone, devLabel, devGrid, rErr, rSave);
     regScreen.append(regCard);
-
     const app = mk("div", "wrap");
     app.id = "appScreen";
     app.style.display = "none";
-
 
     const header = mk("header", "glass");
     const brand = mk("div", "brand");
@@ -717,295 +784,6 @@
       updateOrderLinks();
       fetch(NOMINATIM_URL + pickedLat + "&lon=" + pickedLng)
         .then((r) => r.json())
-        .then((d) => {
-          if (d && d.display_name) {
-            addrFromMap = true;
-            rAddr.value = translitUz(d.display_name.split(",").slice(0, 3).join(","));
-            addrFromMap = false;
-            persistAddress();
-            updateOrderLinks();
-          }
-        })
-        .catch(() => {});
-    };
-
-    const loadLeafletAssets = (done) => {
-      if (window.L) { done(); return; }
-      const baseUrls = [
-        "https://cdnjs.cloudflare." + "com/ajax/libs/leaflet/1.9.4/",
-        "https://cdn.jsdelivr." + "net/npm/leaflet@1.9.4/dist/",
-        "https://unpkg." + "com/leaflet@1.9.4/dist/"
-      ];
-      let idx = 0;
-      const tryNext = () => {
-        if (window.L) { done(); return; }
-        if (idx >= baseUrls.length) {
-          pickMapEl.textContent = "Xarita kutubxonasi yuklanmadi. Manzilni qoʻlda yozishingiz mumkin.";
-          pickMapEl.style.padding = "18px";
-          pickMapEl.style.fontSize = "13px";
-          return;
-        }
-        const base = baseUrls[idx++];
-        let css = document.getElementById("lf-css");
-        if (!css) {
-          css = document.createElement("link");
-          css.id = "lf-css";
-          css.rel = "stylesheet";
-          document.head.append(css);
-        }
-        css.href = base + "leaflet.css";
-        const s = document.createElement("script");
-        s.src = base + "leaflet.js";
-        s.onload = done;
-        s.onerror = tryNext;
-        document.head.append(s);
-      };
-      tryNext();
-    };
-
-    const initPickMap = () => {
-      pickMapEl.style.display = "block";
-      loadLeafletAssets(() => {
-        const startLat = pickedLat || 40.3842;
-        const startLng = pickedLng || 71.7843;
-        if (!leafMap) {
-          pickMapEl.textContent = "";
-          pickMapEl.style.padding = "0";
-          leafMap = L.map("pickMap").setView([startLat, startLng], 13);
-          const osmUrl = "https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png";
-          const cartoUrl = "https://{s}.basemaps.cartocdn." + "com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-          const osm = L.tileLayer(osmUrl, {
-            maxZoom: 19,
-            attribution: "© OpenStreetMap"
-          }).addTo(leafMap);
-          let switched = false;
-          osm.on("tileerror", () => {
-            if (switched) return;
-            switched = true;
-            L.tileLayer(cartoUrl, {
-              maxZoom: 19,
-              attribution: "© CARTO"
-            }).addTo(leafMap);
-          });
-          leafMap.on("click", (ev) => setMapPoint(ev.latlng.lat, ev.latlng.lng));
-          if (pickedLat && pickedLng) {
-            leafPin = makeCirclePin(pickedLat, pickedLng).addTo(leafMap);
-            updatePinStatus();
-          }
-        }
-        setTimeout(() => leafMap.invalidateSize(), 80);
-        setTimeout(() => leafMap.invalidateSize(), 350);
-      });
-    };
-
-    toggleMapBtn.onclick = () => {
-      if (pickMapEl.style.display === "none") initPickMap();
-      else pickMapEl.style.display = "none";
-    };
-
-    gpsBtn.onclick = () => {
-      initPickMap();
-      if (!navigator.geolocation) {
-        addrErr.textContent = "Brauzer GPS ni qoʻllab-quvvatlamaydi, xaritadan bosing";
-        return;
-      }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => setMapPoint(pos.coords.latitude, pos.coords.longitude),
-        () => { addrErr.textContent = "GPS ruxsati berilmadi, xaritadan qoʻlda bosing"; }
-      );
-    };
-
-    const buildOrderMessage = () => {
-      const u = loadProfile();
-      const addrText = rAddr.value.trim() || u.addr;
-      const sum = cart.reduce((s, x) => s + x.price * x.qty, 0);
-      const orderLines = cart.length
-        ? cart.map((x) => "- " + x.name + " - " + x.qty + " dona").join("\n")
-        : "- Tanlanmagan";
-      return (
-        "Assalomu alaykum, Sardor aka! Mening buyurtmam bor edi:\n\n" +
-        (u.name ? "Ismim: " + u.name + "\n" : "") +
-        "Buyurtma:\n" + orderLines + "\n" +
-        "Jami narx: " + fmt(sum) + "\n" +
-        "Manzil: " + (addrText || "kiritilmagan") + "\n" +
-        (pickedLat !== null && pickedLng !== null
-          ? "Lokatsiya: " + MAP_LINK + pickedLat + "," + pickedLng + "\n"
-          : "") +
-        "Telefon raqamim: " + (u.phone || "kiritilmagan") + "\n\n" +
-        "Oldindan rahmat!"
-      );
-    };
-
-    const syncCartDeviceUI = () => {
-      const u = loadProfile();
-      const isLaptop = (u.device || autoDevice()) === "desktop";
-      const empty = cart.length === 0;
-
-      tgBtn.classList.toggle("is-disabled", empty);
-      tgBtn.setAttribute("aria-disabled", String(empty));
-      if (empty) tgBtn.removeAttribute("href");
-
-      copyMsgBtn.disabled = empty;
-      copyMsgBtn.classList.toggle("is-disabled", empty);
-      copyMsgBtn.style.display = "inline-flex";
-
-      if (isLaptop) {
-        devHint.textContent = empty
-          ? "Buyurtma yuborish uchun avval katalogdan dori qoʻshing."
-          : "Noutbuk rejimi: Telegram orqali yuboring yoki matn va raqamni nusxalang.";
-        copyNumBtn.style.display = "inline-flex";
-        smsBtn.style.display = "none";
-        smsBtn.removeAttribute("href");
-        callBtn.style.display = "none";
-        callBtn.removeAttribute("href");
-      } else {
-        devHint.textContent = empty
-          ? "Buyurtma yuborish uchun avval katalogdan dori qoʻshing."
-          : "";
-        copyNumBtn.style.display = "none";
-        smsBtn.style.display = "inline-flex";
-        smsBtn.classList.toggle("is-disabled", empty);
-        smsBtn.textContent = "";
-        smsBtn.append(mkIcon(SMS_PATH), "SMS orqali buyurtma");
-        if (empty) smsBtn.removeAttribute("href");
-
-        callBtn.style.display = "inline-flex";
-        callBtn.classList.remove("is-disabled");
-        callBtn.textContent = "📞 (73) 226-48-58";
-        callBtn.href = "tel:+998732264858";
-      }
-    };
-
-    const showScreen = () => {
-      const u = loadProfile();
-      if (isProfileComplete(u)) {
-        regScreen.style.display = "none";
-        app.style.display = "block";
-        userBadge.textContent = u.name;
-        addrFromMap = true;
-        rAddr.value = u.addr;
-        addrFromMap = false;
-        pickedLat = u.lat;
-        pickedLng = u.lng;
-        updatePinStatus();
-        applyDevice(u.device);
-        syncCartDeviceUI();
-      } else {
-        app.style.display = "none";
-        cModal.classList.remove("open");
-        regScreen.style.display = "flex";
-        rName.value = u.name;
-        rPhone.value = formatUzPhone(u.phone);
-        syncDevButtons(u.device || autoDevice());
-        applyDevice(selectedDevice);
-      }
-    };
-
-    const submitRegistration = () => {
-      const name = rName.value.trim();
-      const phone = formatUzPhone(rPhone.value);
-      const prev = loadProfile();
-      if (name.length < 2) {
-        rErr.textContent = "Ismingizni toʻliq kiriting (kamida 2 ta harf)";
-        return;
-      }
-      if (!isValidPhone(phone)) {
-        rErr.textContent = "Telefon raqamini toʻgʻri kiriting (+998 XX XXX XX XX)";
-        return;
-      }
-      rErr.textContent = "";
-      localStorage.setItem(
-        "binafsha_user",
-        JSON.stringify({
-          name,
-          phone,
-          addr: prev.addr || "",
-          device: selectedDevice,
-          lat: prev.lat,
-          lng: prev.lng
-        })
-      );
-      showScreen();
-    };
-    rSave.onclick = submitRegistration;
-    rPhone.onkeydown = (e) => { if (e.key === "Enter") submitRegistration(); };
-
-    logoutBtn.onclick = () => {
-      localStorage.removeItem("binafsha_user");
-      pickedLat = null;
-      pickedLng = null;
-      if (leafPin && leafMap) {
-        leafMap.removeLayer(leafPin);
-        leafPin = null;
-      }
-      updatePinStatus();
-      rErr.textContent = "";
-      addrErr.textContent = "";
-      showScreen();
-    };
-
-    const updateOrderLinks = () => {
-      syncCartDeviceUI();
-      currentOrderMsg = buildOrderMessage();
-      if (!cart.length) return;
-      tgBtn.href = TG_LINK + "?text=" + encodeURIComponent(currentOrderMsg);
-      const isLaptop = (loadProfile().device || autoDevice()) === "desktop";
-      if (!isLaptop) {
-        smsBtn.href = "sms:+998732264858?body=" + encodeURIComponent(currentOrderMsg);
-      }
-    };
-
-    copyMsgBtn.onclick = () => {
-      if (!cart.length) return;
-      if (rAddr.value.trim().length < 6) {
-        addrErr.textContent = "Avval manzilni kiriting yoki xaritadan belgilang";
-        return;
-      }
-      addrErr.textContent = "";
-      persistAddress();
-      currentOrderMsg = buildOrderMessage();
-      copyText(currentOrderMsg, copyMsgBtn, "Buyurtma matnini nusxalash");
-    };
-    copyNumBtn.onclick = () => copyText("+998732264858", copyNumBtn, "Raqamni nusxalash: (73) 226-48-58");
-
-    const guardOrder = (e) => {
-      if (!isProfileComplete(loadProfile())) {
-        e.preventDefault();
-        showScreen();
-        rErr.textContent = "Siz hali roʻyxatdan oʻtmagansiz";
-        return;
-      }
-      if (!cart.length && e.currentTarget !== callBtn) {
-        e.preventDefault();
-        return;
-      }
-      if (e.currentTarget !== callBtn && rAddr.value.trim().length < 6) {
-        e.preventDefault();
-        addrErr.textContent = "Avval manzilni kiriting yoki xaritadan belgilang";
-        return;
-      }
-      addrErr.textContent = "";
-      persistAddress();
-      updateOrderLinks();
-    };
-    tgBtn.onclick = guardOrder;
-    smsBtn.onclick = guardOrder;
-    callBtn.onclick = guardOrder;
-
-    const tick = () => {
-      try {
-        clk.textContent = new Date().toLocaleTimeString("uz-UZ", {
-          timeZone: "Asia/Tashkent",
-          hour: "2-digit",
-          minute: "2-digit"
-        });
-      } catch {
-        clk.textContent = new Date().toTimeString().slice(0, 5);
-      }
-    };
-    tick();
-    setInterval(tick, 30000);
-
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && app.style.display !== "none" && document.activeElement !== q && document.activeElement !== rAddr) {
         e.preventDefault();
