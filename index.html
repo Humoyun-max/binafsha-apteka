@@ -183,7 +183,31 @@
   <div class="aurora"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
   <div id="root"></div>
   <script>
-    const CATS = ["Barchasi", "Vitaminlar", "Tibbiy asboblar", "Gigiyena", "Dori vositalari"];
+        const CATS = [
+      "Barchasi",
+      "Suyuq dori shakllari",
+      "Qattiq dori shakllari",
+      "Yumshoq dori shakllari",
+      "Maxsus va boshqa shakllar"
+    ];
+
+    function detectFormGroup(name) {
+      const s = String(name || "").toLowerCase();
+      if (/(трансдерм|пластыр|plastir|ингалятор|ingalyator|полоскан|ополаскив|промыван|раствор для наруж|для полост)/.test(s)) {
+        return "Maxsus va boshqa shakllar";
+      }
+      if (/(мазь|маз\b|maz\b|гель|gel\b|крем|krem|суппозитор|свеч|shamcha|паста|pasta)/.test(s)) {
+        return "Yumshoq dori shakllari";
+      }
+      if (/(сироп|sirop|спрей|sprey|аэрозол|aerozol|капл|tomchi|суспенз|эмульс|suspenz|emuls|настойк|экстракт|nastoyk|ekstrakt|инъекц|амп\.|ампул|р-р д\/ин|р-р для ин|лидокаин|инфуз|капельниц|флак|фл\.)/.test(s)) {
+        return "Suyuq dori shakllari";
+      }
+      if (/(таб\.|таблет|tab\b|капс|kaps|драже|draje|порош|porosh|саше|гранул|granul|пастил|леденц|pastil|leden)/.test(s)) {
+        return "Qattiq dori shakllari";
+      }
+      return "Maxsus va boshqa shakllar";
+    }
+
     const STEP = 48;
     const SVG_NS = "http://www." + "w3.org/2000/svg";
     const TG_LINK = "https://t." + "me/+998900400011";
@@ -626,7 +650,10 @@
     fetch("./baza.json?t=" + Date.now(), { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => {
-        all = Array.isArray(d) ? d : [];
+                all = (Array.isArray(d) ? d : []).map((p) => ({
+          ...p,
+          category: detectFormGroup(p.name)
+        }));
         tStat.textContent = all.length;
         st.textContent = "Jonli baza: " + all.length + " ta dori";
         drawTabs();
