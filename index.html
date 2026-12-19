@@ -1,366 +1,20 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Binafsha Apteka — 24/7 Onlayn Dorixona</title>
-  <style>
-    :root {
-      --bg: #0c0716;
-      --bg-card: #160e28;
-      --bg-card-hover: #1e1336;
-      --border: rgba(168, 85, 247, 0.25);
-      --accent: #a855f7;
-      --accent-2: #c084fc;
-      --text: #f5f3ff;
-      --subtle: #94a3b8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: radial-gradient(circle at top left, #241046 0%, var(--bg) 48%);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 18px 16px 60px;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: rgba(22, 14, 40, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 16px;
-      position: sticky;
-      top: 10px;
-      z-index: 30;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand img {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-    }
-
-    .brand h1 {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .brand span {
-      font-size: 12px;
-      color: #4ade80;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(168, 85, 247, 0.14);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .cart-btn {
-      background: linear-gradient(135deg, #9333ea, #c084fc);
-      color: #fff;
-      border: none;
-    }
-
-    .hero {
-      margin-top: 18px;
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 14px;
-      background: linear-gradient(135deg, rgba(88, 28, 135, 0.5), rgba(22, 14, 40, 0.95));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-    }
-
-    .hero h2 {
-      font-size: 28px;
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      color: #ddd6fe;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      align-self: center;
-    }
-
-    .stat {
-      background: rgba(12, 7, 22, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 20px;
-      color: var(--accent-2);
-    }
-
-    .stat small {
-      color: #cbd5e1;
-      font-size: 12px;
-    }
-
-    .controls {
-      margin-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .search-box {
-      flex: 1 1 320px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-    }
-
-    .status-badge {
-      font-size: 13px;
-      color: #4ade80;
-      background: rgba(74, 222, 128, 0.12);
-      border: 1px solid rgba(74, 222, 128, 0.3);
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .tabs {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tab {
-      padding: 9px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: #e9d5ff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab.active {
-      background: linear-gradient(135deg, #9333ea, #d946ef);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .grid {
-      margin-top: 18px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--accent-2);
-    }
-
-    .cat-badge {
-      display: inline-block;
-      font-size: 11px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(168, 85, 247, 0.18);
-      color: #e9d5ff;
-      margin-bottom: 8px;
-    }
-
-    .card h3 {
-      font-size: 15px;
-      line-height: 1.35;
-      margin-bottom: 4px;
-    }
-
-    .maker {
-      font-size: 12px;
-      color: var(--subtle);
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .price {
-      font-size: 16px;
-      font-weight: 700;
-      color: #d8b4fe;
-    }
-
-    .add-btn {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(135deg, #9333ea, #c084fc);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .more-wrap {
-      text-align: center;
-      margin-top: 22px;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 480px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      max-height: 85vh;
-      overflow-y: auto;
-    }
-
-    .cart-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 13px;
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #23143f;
-      color: #fff;
-      cursor: pointer;
-    }
-
-    @media (max-width: 780px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <img src="./Binafsha-apteka.webp" alt="Binafsha Apteka" onerror="this.style.display='none'" />
-        <div>
-          <h1>Binafsha Apteka</h1>
-          <span>24/7 Onlayn Dorixona</span>
-        </div>
-      </div>
-
       <div class="header-actions">
         <a class="pill" href="tel:+998732264858">(73) 226-48-58</a>
         <a class="pill" href="tel:+998900400011">+998 90 040 00 11</a>
-        <button class="pill cart-btn" id="openCartBtn">
-          Savatcha (<span id="cartCount">0</span>)
+        <button class="pill" id="userBtn" type="button">Kirish</button>
+        <select class="pill" id="themeSelect" aria-label="Mavzu">
+          <option value="neon">Neon</option>
+          <option value="dark">Tungi</option>
+          <option value="light">Yorugʻ</option>
+        </select>
+        <button class="pill cart-btn" id="openCartBtn" type="button">
+          Savatcha <span class="cart-count-badge" id="cartCount">0</span>
         </button>
+        <button class="pill" id="logoutBtn" type="button" style="display:none;">Chiqish</button>
       </div>
     </header>
 
-    <section class="hero">
+    <div class="hero">
       <div>
         <h2>Sogʻligʻingiz uchun ishonchli va tezkor dorixona</h2>
         <p>
@@ -382,7 +36,7 @@
           <small>Yetkazib berish</small>
         </div>
       </div>
-    </section>
+    </div>
 
     <div class="controls">
       <div class="search-box">
@@ -399,7 +53,7 @@
     <div class="grid" id="productGrid"></div>
 
     <div class="more-wrap">
-      <button class="pill" id="loadMoreBtn" style="display:none;">
+      <button class="pill" id="loadMoreBtn" type="button" style="display:none;">
         Yana koʻrsatish
       </button>
     </div>
@@ -407,20 +61,41 @@
 
   <div class="modal-backdrop" id="cartModal">
     <div class="modal">
-      <h3 style="margin-bottom:12px;">Savatcha</h3>
+      <div class="modal-head">
+        <h3>Savatcha</h3>
+        <button class="pill" id="closeCartBtn" type="button">Yopish</button>
+      </div>
       <div id="cartItems"></div>
-      <p style="margin:12px 0; font-weight:700;">
-        Jami: <span id="cartTotal">0</span> soʻm
-      </p>
+      <div class="total-box">
+        <span>Jami summa</span>
+        <span><span id="cartTotal">0</span> soʻm</span>
+      </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
         <a class="pill cart-btn" id="smsOrderBtn" href="sms:+998900400011">SMS buyurtma</a>
         <a class="pill" href="tel:+998900400011">Qoʻngʻiroq qilish</a>
-        <button class="pill" id="clearCartBtn">Tozalash</button>
-        <button class="pill" id="closeCartBtn">Yopish</button>
+        <button class="pill" id="clearCartBtn" type="button">Tozalash</button>
       </div>
     </div>
   </div>
-      <script>
+
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Hisobga kirish</h3>
+        <button class="pill" id="closeAuthBtn" type="button">Yopish</button>
+      </div>
+      <input
+        type="text"
+        class="field"
+        id="userNameInput"
+        placeholder="Ismingizni kiriting"
+      />
+      <button class="pill cart-btn" id="saveUserBtn" type="button" style="width:100%;">
+        Saqlash va kirish
+      </button>
+    </div>
+  </div>
+  <script>
     const CATEGORIES = [
       "Barchasi",
       "Vitaminlar",
@@ -447,6 +122,50 @@
     const cartItems = document.getElementById("cartItems");
     const cartTotal = document.getElementById("cartTotal");
     const smsOrderBtn = document.getElementById("smsOrderBtn");
+    const themeSelect = document.getElementById("themeSelect");
+    const userBtn = document.getElementById("userBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const authModal = document.getElementById("authModal");
+    const userNameInput = document.getElementById("userNameInput");
+
+    const savedTheme = localStorage.getItem("binafsha_theme") || "neon";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    themeSelect.value = savedTheme;
+    themeSelect.addEventListener("change", () => {
+      document.documentElement.setAttribute("data-theme", themeSelect.value);
+      localStorage.setItem("binafsha_theme", themeSelect.value);
+    });
+
+    function renderUser() {
+      const savedUser = (localStorage.getItem("binafsha_user") || "").trim();
+      if (savedUser) {
+        userBtn.textContent = savedUser;
+        logoutBtn.style.display = "inline-flex";
+      } else {
+        userBtn.textContent = "Kirish";
+        logoutBtn.style.display = "none";
+      }
+    }
+
+    userBtn.onclick = () => {
+      userNameInput.value = localStorage.getItem("binafsha_user") || "";
+      authModal.classList.add("open");
+    };
+    document.getElementById("closeAuthBtn").onclick = () => {
+      authModal.classList.remove("open");
+    };
+    document.getElementById("saveUserBtn").onclick = () => {
+      const name = userNameInput.value.trim();
+      if (name) {
+        localStorage.setItem("binafsha_user", name);
+      }
+      renderUser();
+      authModal.classList.remove("open");
+    };
+    logoutBtn.onclick = () => {
+      localStorage.removeItem("binafsha_user");
+      renderUser();
+    };
 
     function formatPrice(n) {
       return Number(n || 0).toLocaleString("en-US") + " soʻm";
@@ -471,6 +190,7 @@
           "tab" + (cat === activeCategory ? " active" : ""),
           cat + " (" + count + ")"
         );
+        btn.type = "button";
         btn.onclick = () => {
           activeCategory = cat;
           visibleCount = PAGE_SIZE;
@@ -515,6 +235,7 @@
         const footer = el("div", "card-footer");
         footer.appendChild(el("div", "price", formatPrice(p.price)));
         const addBtn = el("button", "add-btn", "+ Qoʻshish");
+        addBtn.type = "button";
         addBtn.onclick = () => addToCart(p);
         footer.appendChild(addBtn);
 
@@ -555,12 +276,18 @@
 
       let sum = 0;
       cart.forEach((item, idx) => {
-        sum += item.price * item.qty;
+        const lineSum = item.price * item.qty;
+        sum += lineSum;
+
         const row = el("div", "cart-item");
-        row.appendChild(el("span", "", item.name));
+        const info = el("div", "cart-item-info");
+        info.appendChild(el("span", "", item.name));
+        info.appendChild(el("span", "cart-item-price", formatPrice(lineSum)));
+        row.appendChild(info);
 
         const qtyBox = el("div", "qty-controls");
         const dec = el("button", "qty-btn", "-");
+        dec.type = "button";
         dec.onclick = () => {
           cart[idx].qty -= 1;
           if (cart[idx].qty <= 0) cart.splice(idx, 1);
@@ -568,6 +295,7 @@
           renderCart();
         };
         const inc = el("button", "qty-btn", "+");
+        inc.type = "button";
         inc.onclick = () => {
           cart[idx].qty += 1;
           saveCart();
@@ -582,7 +310,9 @@
       });
 
       cartTotal.textContent = sum.toLocaleString("en-US");
+      const user = (localStorage.getItem("binafsha_user") || "").trim();
       const text =
+        (user ? "Mijoz: " + user + "\n" : "") +
         "Buyurtma:\n" +
         cart.map((x) => "- " + x.name + " x" + x.qty).join("\n") +
         "\nJami: " +
@@ -630,6 +360,7 @@
       renderCart();
     };
 
+    renderUser();
     saveCart();
     loadDatabase();
   </script>
