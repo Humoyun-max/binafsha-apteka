@@ -618,6 +618,19 @@
     nameInput.oninput = updateOrderLinks;
     phoneInput.oninput = updateOrderLinks;
     addrInput.oninput = updateOrderLinks;
+        const guardOrder = (e) => {
+      const u = loadProfile();
+      if (u.name.length < 2 || u.phone.replace(/\D/g, "").length < 7) {
+        e.preventDefault();
+        cModal.classList.remove("open");
+        openRegModal();
+        rErr.textContent = "Siz hali roʻyxatdan oʻtmagansiz";
+      }
+    };
+    tgBtn.onclick = guardOrder;
+    smsBtn.onclick = guardOrder;
+    callBtn.onclick = guardOrder;
+
 
     const tick = () => {
       try {
