@@ -602,18 +602,17 @@
       const list = cart.length
         ? cart.map((x) => x.name + "-" + x.qty + "ta pachka").join(", ")
         : "tanlanmagan";
-      const devMap = { phone: "Telefon", ipad: "iPad", desktop: "Noutbuk" };
+            const list = cart.length
+        ? cart.map((x) => "• " + x.name + " — " + x.qty + " ta pachka").join("\n")
+        : "• Tanlanmagan";
       const msg =
-        "Assalomu alaykum. Meni buyurtmam bor edi Sardor aka:\n" +
-        (u.name ? "Ismim: " + u.name + "\n" : "") +
-        "Dori nomi: " + list + "\n" +
-        "Narxi bo'ldi: " + fmt(sum) + "\n" +
-        "Manzil: " + (u.addr || "kiritilmagan") + "\n" +
-        "Telefon raqamim: " + (u.phone || "kiritilmagan") + "\n" +
-        "Gadjet: " + (devMap[u.device] || "Noutbuk");
-      tgBtn.href = TG_LINK + "?text=" + encodeURIComponent(msg);
-      smsBtn.href = "sms:+998732264858?body=" + encodeURIComponent(msg);
-    };
+        "Assalomu alaykum, Sardor aka! Mening buyurtmam bor edi 💊\n\n" +
+        (u.name ? "👤 Ismim: " + u.name + "\n" : "") +
+        "📦 Buyurtma:\n" + list + "\n" +
+        "💰 Jami narx: " + fmt(sum) + "\n" +
+        "📍 Manzil: " + (u.addr || "kiritilmagan") + "\n" +
+        "📞 Telefon raqamim: " + (u.phone || "kiritilmagan") + "\n\n" +
+        "Oldindan rahmat! 🙏";
 
     nameInput.oninput = updateOrderLinks;
     phoneInput.oninput = updateOrderLinks;
