@@ -76,7 +76,7 @@ function parseBufferToProducts(buffer) {
 }
 
 async function sendMsg(chatId, text) {
-  await fetch(`${TG_API}/sendMessage`, {
+  await fetch(TG_API + "/sendMessage", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: chatId, text }),
@@ -84,11 +84,13 @@ async function sendMsg(chatId, text) {
 }
 
 async function main() {
+  await fetch(TG_API + "/deleteWebhook");
+
   const lastOffset = fs.existsSync(OFFSET_FILE)
     ? Number(fs.readFileSync(OFFSET_FILE, "utf8").trim()) || 0
     : 0;
 
-  const res = await fetch(`${TG_API}/getUpdates?offset=${lastOffset}`);
+  const res = await fetch(TG_API + "/getUpdates?offset=" + lastOffset);
   const data = await res.json();
   if (!data.ok || !data.result.length) return;
 
@@ -108,9 +110,9 @@ async function main() {
   fs.writeFileSync(OFFSET_FILE, String(nextOffset));
   if (!latestDoc) return;
 
-  const infoRes = await fetch(`${TG_API}/getFile?file_id=${latestDoc.file_id}`);
+  const infoRes = await fetch(TG_API + "/getFile?file_id=" + latestDoc.file_id);
   const info = await infoRes.json();
-  const fileUrl = `${TG_FILE}/${info.result.file_path}`;
+  const fileUrl = TG_FILE + "/" + info.result.file_path;
   const fileRes = await fetch(fileUrl);
   const buffer = Buffer.from(await fileRes.arrayBuffer());
 
