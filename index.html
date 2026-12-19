@@ -305,7 +305,14 @@
       return e;
     };
 
-    const mkBrandLogo = () => {
+        const mkBrandLogo = () => {
+      const img = document.createElement("img");
+      img.src = "./logo.svg?v=2";
+      img.alt = "Binafsha Apteka";
+      img.className = "svg-logo";
+      return img;
+    };
+
       const s = document.createElementNS(SVG_NS, "svg");
       s.setAttribute("viewBox", "0 0 64 64");
       s.setAttribute("class", "svg-logo");
