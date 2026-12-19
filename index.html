@@ -13,8 +13,6 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/webp" href="./Binafsha-apteka.webp?v=3" />
   <link rel="apple-touch-icon" href="./Binafsha-apteka.webp?v=3" />
-  <link rel="stylesheet" href="https://unpkg.com" />
-  <script src="https://unpkg.com"></script>
   <style>
     :root, html[data-theme="neon"] {
       --bg: #04010c; --o1: #6d28d9; --o2: #d946ef; --o3: #2563eb;
@@ -113,15 +111,7 @@
     .kpis { display: grid; grid-template-columns: repeat(3, minmax(92px, 1fr)); gap: 10px; }
     .kpi { padding: 12px 10px; border-radius: 16px; border: 1px solid var(--bd); background: var(--pill); text-align: center; }
     .kpi strong { display: block; font-size: 19px; font-weight: 800; color: var(--a2); }
-        .kpi span {
-      display: block;
-      margin-top: 2px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--txt);
-      opacity: .92;
-    }
-
+    .kpi span { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--txt); opacity: .92; }
     .trust { margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
     .trust-card { padding: 13px 14px; border-radius: 18px; }
     .trust-card strong { display: block; font-size: 13px; margin-bottom: 3px; color: var(--a2); }
@@ -163,6 +153,14 @@
     .map-row { display: flex; gap: 8px; margin-top: 8px; }
     .map-row .pill { flex: 1; font-size: 12px; padding: 8px 10px; }
     #pickMap { width: 100%; height: 210px; border-radius: 16px; border: 1px solid var(--bd); margin-top: 9px; overflow: hidden; z-index: 2; }
+    html[data-theme="neon"] #pickMap .leaflet-tile-pane,
+    html[data-theme="dark"] #pickMap .leaflet-tile-pane {
+      filter: invert(90%) hue-rotate(180deg) brightness(0.95) contrast(0.95);
+    }
+    .pin-status {
+      font-size: 12px; color: var(--a2); text-align: left;
+      margin-top: 6px; min-height: 16px; font-weight: 600;
+    }
     .dev-label { display: block; text-align: left; font-size: 12px; color: var(--mut); margin-top: 12px; font-weight: 600; }
     .dev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
     .dev-btn { padding: 10px 6px; border-radius: 14px; border: 1px solid var(--bd); background: var(--pill); color: var(--txt); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; transition: .18s; }
@@ -198,7 +196,7 @@
       "Pasta", "Transdermal plastir", "Ingalyator", "Chayish eritmasi", "Boshqa"
     ];
 
-        const FORM_RULES = [
+    const FORM_RULES = [
       ["Transdermal plastir", /(трансдерм|пластыр|пласт\.|тейп|plastir)/],
       ["Ingalyator", /(ингалятор|небул|респимат|турбухалер|дискус|ingalyator)/],
       ["Chayish eritmasi", /(полоскан|ополаскив|промыван|спринц|раствор для наруж|р-р д\/наруж|для полост|перекис|хлоргексид|мирамистин|фурацилин|chayish)/],
@@ -225,7 +223,6 @@
       ["Kapsula", /(капс|кап\.|\bkaps\b)/],
       ["Tabletka", /(таб\.|таблет|табл\b|каплет|пилюл|\btab\b)/]
     ];
-
 
     const cleanTitle = (raw) =>
       String(raw || "")
@@ -431,11 +428,28 @@
     pickMapEl.id = "pickMap";
     pickMapEl.style.display = "none";
 
+    const pinStatus = mk("p", "pin-status", "");
     let leafMap = null;
     let leafPin = null;
     let pickedLat = loadProfile().lat;
     let pickedLng = loadProfile().lng;
     let addrFromMap = false;
+
+    const updatePinStatus = () => {
+      pinStatus.textContent =
+        pickedLat !== null && pickedLng !== null
+          ? "Belgilangan nuqta: " + pickedLat + ", " + pickedLng
+          : "";
+    };
+
+    const makeCirclePin = (lat, lng) =>
+      L.circleMarker([lat, lng], {
+        radius: 9,
+        color: "#ffffff",
+        weight: 2.5,
+        fillColor: "#c026d3",
+        fillOpacity: 1
+      });
 
     rAddr.oninput = () => {
       if (!addrFromMap) {
@@ -445,6 +459,7 @@
           leafMap.removeLayer(leafPin);
           leafPin = null;
         }
+        updatePinStatus();
       }
     };
 
@@ -453,9 +468,10 @@
       pickedLng = Number(lng.toFixed(6));
       if (leafMap) {
         if (leafPin) leafPin.setLatLng([pickedLat, pickedLng]);
-        else leafPin = L.marker([pickedLat, pickedLng]).addTo(leafMap);
+        else leafPin = makeCirclePin(pickedLat, pickedLng).addTo(leafMap);
         leafMap.setView([pickedLat, pickedLng], Math.max(leafMap.getZoom(), 15));
       }
+      updatePinStatus();
       if (!rAddr.value.trim()) {
         addrFromMap = true;
         rAddr.value = "Fargʻona (" + pickedLat + ", " + pickedLng + ")";
@@ -473,7 +489,7 @@
         .catch(() => {});
     };
 
-          const loadLeafletAssets = (done) => {
+    const loadLeafletAssets = (done) => {
       if (window.L) { done(); return; }
       const baseUrls = [
         "https://cdnjs.cloudflare." + "com/ajax/libs/leaflet/1.9.4/",
@@ -533,15 +549,14 @@
           });
           leafMap.on("click", (ev) => setMapPoint(ev.latlng.lat, ev.latlng.lng));
           if (pickedLat && pickedLng) {
-            leafPin = L.marker([pickedLat, pickedLng]).addTo(leafMap);
+            leafPin = makeCirclePin(pickedLat, pickedLng).addTo(leafMap);
+            updatePinStatus();
           }
         }
         setTimeout(() => leafMap.invalidateSize(), 80);
         setTimeout(() => leafMap.invalidateSize(), 350);
       });
     };
-
-
 
     toggleMapBtn.onclick = () => {
       if (pickMapEl.style.display === "none") initPickMap();
@@ -590,7 +605,7 @@
     const rSave = mk("button", "pill pri", "Roʻyxatdan oʻtish va dorilarga oʻtish");
     rSave.type = "button";
     rSave.style.cssText = "width:100%;margin-top:8px;padding:13px 16px;font-size:14px";
-    regCard.append(rRing, rTitle, rSub, rName, rPhone, rAddr, mapRow, pickMapEl, devLabel, devGrid, rErr, rSave);
+    regCard.append(rRing, rTitle, rSub, rName, rPhone, rAddr, mapRow, pickMapEl, pinStatus, devLabel, devGrid, rErr, rSave);
     regScreen.append(regCard);
 
     const app = mk("div", "wrap");
@@ -846,6 +861,7 @@
         addrFromMap = false;
         pickedLat = u.lat;
         pickedLng = u.lng;
+        updatePinStatus();
         syncDevButtons(u.device || autoDevice());
         applyDevice(selectedDevice);
       }
@@ -885,6 +901,7 @@
         leafMap.removeLayer(leafPin);
         leafPin = null;
       }
+      updatePinStatus();
       rErr.textContent = "";
       showScreen();
     };
