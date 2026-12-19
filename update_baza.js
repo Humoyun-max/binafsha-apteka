@@ -2,9 +2,11 @@ const fs = require("fs");
 const XLSX = require("xlsx");
 
 const BOT_TOKEN = process.env.BOT_TOKEN;
+const BOT_PASSWORD = process.env.BOT_PASSWORD || "";
 const ADMIN_ID = process.env.ADMIN_ID;
 const FILE_PATH = "baza.json";
 const OFFSET_FILE = ".last_update_id";
+const AUTH_FILE = ".auth_users.json";
 const TG_API = "https://" + "api.telegram.org/bot" + BOT_TOKEN;
 const TG_FILE = "https://" + "api.telegram.org/file/bot" + BOT_TOKEN;
 
@@ -83,6 +85,15 @@ async function sendMsg(chatId, text) {
   });
 }
 
+function loadAuthUsers() {
+  if (!fs.existsSync(AUTH_FILE)) return new Set();
+  try {
+    return new Set(JSON.parse(fs.readFileSync(AUTH_FILE, "utf8")));
+  } catch {
+    return new Set();
+  }
+}
+
 async function main() {
   await fetch(TG_API + "/deleteWebhook");
 
@@ -94,6 +105,7 @@ async function main() {
   const data = await res.json();
   if (!data.ok || !data.result.length) return;
 
+  const authUsers = loadAuthUsers();
   let nextOffset = lastOffset;
   let latestDoc = null;
   let latestChatId = null;
@@ -101,13 +113,43 @@ async function main() {
   for (const upd of data.result) {
     nextOffset = upd.update_id + 1;
     const msg = upd.message;
-    if (!msg || !msg.document) continue;
-    if (ADMIN_ID && String(msg.from?.id) !== String(ADMIN_ID)) continue;
-    latestDoc = msg.document;
-    latestChatId = msg.chat.id;
+    if (!msg || !msg.chat) continue;
+
+    const userId = String(msg.from?.id || "");
+    const chatId = msg.chat.id;
+    const text = String(msg.text || "").trim();
+
+    if (ADMIN_ID && userId !== String(ADMIN_ID)) {
+      await sendMsg(chatId, "Sizda bu botdan foydalanish huquqi yoʻq.");
+      continue;
+    }
+
+    if (BOT_PASSWORD && !authUsers.has(userId)) {
+      if (text === BOT_PASSWORD) {
+        authUsers.add(userId);
+        await sendMsg(
+          chatId,
+          "Parol toʻgʻri! Endi dorilar roʻyxati bor .csv yoki .xlsx faylni yuborishingiz mumkin."
+        );
+      } else {
+        await sendMsg(chatId, "Tizimga kirish uchun maxfiy parolni kiriting:");
+      }
+      continue;
+    }
+
+    if (msg.document) {
+      latestDoc = msg.document;
+      latestChatId = chatId;
+    } else if (text === "/start") {
+      await sendMsg(
+        chatId,
+        "Siz tizimdasiz. Yangilash uchun .csv yoki .xlsx fayl yuboring."
+      );
+    }
   }
 
   fs.writeFileSync(OFFSET_FILE, String(nextOffset));
+  fs.writeFileSync(AUTH_FILE, JSON.stringify(Array.from(authUsers)), "utf8");
   if (!latestDoc) return;
 
   const infoRes = await fetch(TG_API + "/getFile?file_id=" + latestDoc.file_id);
