@@ -473,23 +473,58 @@
         .catch(() => {});
     };
 
+        const loadLeafletAssets = (done) => {
+      if (window.L) { done(); return; }
+      if (!document.getElementById("lf-css")) {
+        const css = document.createElement("link");
+        css.id = "lf-css";
+        css.rel = "stylesheet";
+        css.href = "https://cloudflare.com";
+        document.head.append(css);
+      }
+      const s = document.createElement("script");
+      s.src = "https://cloudflare.com";
+      s.onload = done;
+      s.onerror = () => {
+        pickMapEl.textContent = "Xarita yuklanmadi. Internetni tekshiring yoki manzilni qoʻlda yozing.";
+        pickMapEl.style.padding = "18px";
+        pickMapEl.style.fontSize = "13px";
+      };
+      document.head.append(s);
+    };
+
     const initPickMap = () => {
       pickMapEl.style.display = "block";
-      if (!window.L) return;
-      const startLat = pickedLat || 40.3842;
-      const startLng = pickedLng || 71.7843;
-      if (!leafMap) {
-        leafMap = L.map("pickMap").setView([startLat, startLng], 13);
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution: "© OpenStreetMap"
-        }).addTo(leafMap);
-        leafMap.on("click", (ev) => setMapPoint(ev.latlng.lat, ev.latlng.lng));
-        if (pickedLat && pickedLng) {
-          leafPin = L.marker([pickedLat, pickedLng]).addTo(leafMap);
+      loadLeafletAssets(() => {
+        const startLat = pickedLat || 40.3842;
+        const startLng = pickedLng || 71.7843;
+        if (!leafMap) {
+          pickMapEl.textContent = "";
+          pickMapEl.style.padding = "0";
+          leafMap = L.map("pickMap").setView([startLat, startLng], 13);
+          const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: "© OpenStreetMap"
+          }).addTo(leafMap);
+          let switched = false;
+          osm.on("tileerror", () => {
+            if (switched) return;
+            switched = true;
+            L.tileLayer("https://{s}about:sanitized{z}/{x}/{y}{r}.png", {
+              maxZoom: 19,
+              attribution: "© CARTO"
+            }).addTo(leafMap);
+          });
+          leafMap.on("click", (ev) => setMapPoint(ev.latlng.lat, ev.latlng.lng));
+          if (pickedLat && pickedLng) {
+            leafPin = L.marker([pickedLat, pickedLng]).addTo(leafMap);
+          }
         }
-      }
-      setTimeout(() => leafMap.invalidateSize(), 120);
+        setTimeout(() => leafMap.invalidateSize(), 80);
+        setTimeout(() => leafMap.invalidateSize(), 350);
+      });
     };
+
 
     toggleMapBtn.onclick = () => {
       if (pickMapEl.style.display === "none") initPickMap();
