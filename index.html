@@ -1060,13 +1060,12 @@
     rSave.onclick = submitRegistration;
     rPhone.onkeydown = (e) => { if (e.key === "Enter") submitRegistration(); };
 
-    logoutBtn.onclick = () => {
+        logoutBtn.onclick = () => {
       localStorage.removeItem("binafsha_user");
       pickedLat = null;
       pickedLng = null;
       estTaxiKm = null;
       estTaxiSum = null;
-      if (leafPin && leafMap) {
       if (leafPin && leafMap) {
         leafMap.removeLayer(leafPin);
         leafPin = null;
@@ -1076,6 +1075,7 @@
       addrErr.textContent = "";
       showScreen();
     };
+
 
     const updateOrderLinks = () => {
       syncCartDeviceUI();
