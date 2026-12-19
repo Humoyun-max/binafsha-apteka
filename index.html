@@ -62,11 +62,14 @@
     .brand { display: flex; align-items: center; gap: 12px; }
     .ring { position: relative; padding: 2.5px; border-radius: 16px; overflow: hidden; flex-shrink: 0; }
     .ring::before { content: ""; position: absolute; inset: -60%; background: conic-gradient(var(--a1), var(--a2), #38bdf8, var(--a1)); animation: spin 4.5s linear infinite; }
-    .ring img { position: relative; display: block; width: 44px; height: 44px; border-radius: 14px; object-fit: cover; }
+    .svg-logo {
+      position: relative; display: block; width: 44px; height: 44px;
+      border-radius: 14px; background: linear-gradient(135deg, #2e1065, #7e22ce);
+    }
     .hero-ring { border-radius: 24px; padding: 3px; }
-    .hero-ring img { width: 96px; height: 96px; border-radius: 21px; }
+    .hero-ring .svg-logo { width: 96px; height: 96px; border-radius: 21px; }
     .reg-ring { border-radius: 24px; padding: 3px; width: 82px; height: 82px; margin: 0 auto 12px; }
-    .reg-ring img { width: 76px; height: 76px; border-radius: 21px; }
+    .reg-ring .svg-logo { width: 76px; height: 76px; border-radius: 21px; }
     .brand h2 { font-size: 17px; font-weight: 800; letter-spacing: -.3px; }
     .live { display: inline-flex; align-items: center; gap: 6px; color: #4ade80; font-size: 12px; font-weight: 600; }
     .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 12px #4ade80; animation: pulse 2s infinite; }
@@ -119,10 +122,18 @@
     .search { flex: 1 1 280px; padding: 13px 16px; border-radius: 16px; border: 1px solid var(--bd); background: var(--card); color: var(--txt); font-size: 14px; outline: none; }
     .search:focus { border-color: var(--a2); box-shadow: 0 0 0 3px var(--spot); }
     .badge { padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #4ade80; background: rgba(34, 197, 94, .12); border: 1px solid rgba(34, 197, 94, .32); }
-    .tabs { margin-top: 12px; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; -ms-overflow-style: none; }
+    .tabs-bar { margin-top: 12px; display: flex; align-items: center; gap: 6px; }
+    .tabs { display: flex; flex: 1; min-width: 0; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding-bottom: 4px; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tabs .pill { flex: 0 0 auto; white-space: nowrap; font-size: 12px; padding: 7px 12px; }
     .tab.active { background: linear-gradient(135deg, var(--a1), #c026d3); color: #fff; border-color: transparent; }
+    .tab-arrow {
+      width: 32px; height: 32px; padding: 0; flex-shrink: 0;
+      border-radius: 999px; border: 1px solid var(--bd);
+      background: var(--card); color: var(--txt); font-size: 16px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .tab-arrow:hover { border-color: var(--a2); color: var(--a2); }
     .grid { margin-top: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .card { min-width: 0; overflow-wrap: anywhere; padding: 15px; border-radius: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: transform .2s ease, border-color .2s ease; }
     .card:hover { transform: translateY(-3px); background: var(--card-h); border-color: var(--a2); }
@@ -207,6 +218,52 @@
       ["Tabletka", /(таб\.|таблет|\btab\b)/]
     ];
 
+    const cleanTitle = (raw) =>
+      String(raw || "")
+        .replace(/^\s*(\([^)]*\)|\[[^\]]*\]|\d+[\/.\-)]*)\s*/g, "")
+        .replace(/\s{2,}/g, " ")
+        .trim() || String(raw || "").trim();
+
+    const isNonDrug = (raw) =>
+      /(ушастый\s*нянь|гель\s+для\s+душа|шампун|бальзам\s+для\s+волос|мыло|стиральн|порошок\s+стир|зубн\w*\s+паст|дезодорант|освежител|подгузник|салфетк\w*\s+влажн)/i.test(
+        String(raw || "")
+      );
+
+    const formatUzPhone = (val) => {
+      let d = String(val || "").replace(/\D/g, "");
+      if (!d) return "";
+      if (d.startsWith("998")) d = d.slice(3);
+      d = d.slice(0, 9);
+      let out = "+998";
+      if (d.length > 0) out += " " + d.slice(0, 2);
+      if (d.length > 2) out += " " + d.slice(2, 5);
+      if (d.length > 5) out += " " + d.slice(5, 7);
+      if (d.length > 7) out += " " + d.slice(7, 9);
+      return out;
+    };
+
+    const translitUz = (text) => {
+      const m = {
+        а: "a", б: "b", в: "v", г: "g", ғ: "gʻ", д: "d", е: "e", ё: "yo",
+        ж: "j", з: "z", и: "i", й: "y", к: "k", қ: "q", л: "l", м: "m",
+        н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ў: "oʻ",
+        ф: "f", х: "x", ҳ: "h", ц: "ts", ч: "ch", ш: "sh", щ: "sh",
+        ъ: "ʼ", ы: "i", ь: "", э: "e", ю: "yu", я: "ya"
+      };
+      return String(text || "")
+        .replace(/улица\s+([^,]+)/gi, "$1 koʻchasi")
+        .replace(/проспект\s+([^,]+)/gi, "$1 shoh koʻchasi")
+        .replace(/переулок\s+([^,]+)/gi, "$1 tor koʻchasi")
+        .replace(/./g, (ch) => {
+          const low = ch.toLowerCase();
+          if (!(low in m)) return ch;
+          const tr = m[low];
+          return ch !== low && tr ? tr[0].toUpperCase() + tr.slice(1) : tr;
+        })
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    };
+
     const detectFormGroup = (name) => {
       const s = String(name || "").toLowerCase();
       for (const [label, re] of FORM_RULES) {
@@ -238,7 +295,7 @@
     const SVG_NS = "http://www." + "w3.org/2000/svg";
     const TG_LINK = "https://t." + "me/+998900400011";
     const MAP_LINK = "https://www.google." + "com/maps?q=";
-    const NOMINATIM_URL = "https://nominatim.openstreetmap." + "org/reverse?format=json&lat=";
+    const NOMINATIM_URL = "https://nominatim.openstreetmap." + "org/reverse?format=json&accept-language=uz&lat=";
     const TG_PATH = "M21.9 4.6 18.7 19.8c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.5 1.4 12c-1-.3-1.1-1 .2-1.5L20.5 3.2c.9-.3 1.6.2 1.4 1.4z";
     const SMS_PATH = "M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm3 5v2h10V9H7zm0 4v2h7v-2H7z";
 
@@ -247,6 +304,17 @@
       if (c) e.className = c;
       if (x !== undefined) e.textContent = x;
       return e;
+    };
+
+    const mkBrandLogo = () => {
+      const s = document.createElementNS(SVG_NS, "svg");
+      s.setAttribute("viewBox", "0 0 64 64");
+      s.setAttribute("class", "svg-logo");
+      const cross = document.createElementNS(SVG_NS, "path");
+      cross.setAttribute("d", "M26 14h12v12h12v12H38v12H26V38H14V26h12z");
+      cross.setAttribute("fill", "#f5d0fe");
+      s.append(cross);
+      return s;
     };
 
     const mkIcon = (pathD) => {
@@ -331,10 +399,7 @@
     regScreen.id = "regScreen";
     const regCard = mk("div", "reg-card glass");
     const rRing = mk("div", "ring reg-ring");
-    const rImg = mk("img");
-    rImg.src = "./Binafsha-apteka.webp";
-    rImg.alt = "Binafsha Apteka";
-    rRing.append(rImg);
+    rRing.append(mkBrandLogo());
     const rTitle = mk("h1", "", "Binafsha Apteka");
     rTitle.style.cssText = "font-size:24px;font-weight:900;margin-bottom:6px";
     const rSub = mk("p", "mut", "Dorilar boʻlimiga oʻtish uchun barcha maʼlumotlaringizni toʻliq kiriting");
@@ -345,6 +410,7 @@
     const rPhone = mk("input", "field");
     rPhone.type = "tel";
     rPhone.placeholder = "Telefon raqamingiz (+998 XX XXX XX XX)";
+    rPhone.oninput = () => { rPhone.value = formatUzPhone(rPhone.value); };
     const rAddr = mk("input", "field");
     rAddr.placeholder = "Fargʻonadagi manzilingiz (koʻcha, uy, xonadon)";
 
@@ -379,7 +445,7 @@
         .then((r) => r.json())
         .then((d) => {
           if (d && d.display_name) {
-            rAddr.value = d.display_name.split(",").slice(0, 3).join(",").trim();
+            rAddr.value = translitUz(d.display_name.split(",").slice(0, 3).join(","));
           }
         })
         .catch(() => {});
@@ -460,10 +526,7 @@
     const header = mk("header", "glass");
     const brand = mk("div", "brand");
     const hRing = mk("div", "ring");
-    const hImg = mk("img");
-    hImg.src = "./Binafsha-apteka.webp";
-    hImg.alt = "Binafsha Apteka";
-    hRing.append(hImg);
+    hRing.append(mkBrandLogo());
     const bInfo = mk("div");
     const liveSmall = mk("small", "live");
     const clk = mk("span", "", "--:--");
@@ -508,10 +571,8 @@
     document.addEventListener("click", () => themeMenu.classList.remove("open"));
     themeWrap.append(themeBtn, themeMenu);
 
-    const openCart = mk("button", "pill pri");
+    const openCart = mk("button", "pill pri", "Savatcha (0)");
     openCart.type = "button";
-    const cCount = mk("span", "", "0");
-    openCart.append("Savatcha (", cCount, ")");
     const logoutBtn = mk("button", "pill", "Chiqish");
     logoutBtn.type = "button";
     hAct.append(userBadge, themeWrap, openCart, logoutBtn);
@@ -520,10 +581,7 @@
     const hero = mk("section", "hero glass");
     const hLeft = mk("div", "hero-left");
     const heroRing = mk("div", "ring hero-ring");
-    const heroImg = mk("img");
-    heroImg.src = "./Binafsha-apteka.webp";
-    heroImg.alt = "Binafsha Apteka dorixonasi";
-    heroRing.append(heroImg);
+    heroRing.append(mkBrandLogo());
     const hCopy = mk("div");
     hCopy.append(
       mk("h1", "", "Fargʻonada 24/7 onlayn dorixona katalogi"),
@@ -556,11 +614,23 @@
 
     const controls = mk("div", "controls");
     const q = mk("input", "search");
-    q.placeholder = "Dori nomi yoki ishlab chiqaruvchi (lotin / kirill, masalan: Akva Maris)... ( / )";
+    q.placeholder = "Dori nomi yoki ishlab chiqaruvchi (masalan: Akva Maris)...";
+    q.title = 'Qidirish uchun "/" bosing';
     const st = mk("span", "badge", "Baza yuklanmoqda...");
     controls.append(q, st);
 
     const tabs = mk("div", "tabs");
+    const tabsBar = mk("div", "tabs-bar");
+    const tabPrev = mk("button", "tab-arrow", "<");
+    tabPrev.type = "button";
+    tabPrev.setAttribute("aria-label", "Chapga surish");
+    tabPrev.onclick = () => tabs.scrollBy({ left: -240, behavior: "smooth" });
+    const tabNext = mk("button", "tab-arrow", ">");
+    tabNext.type = "button";
+    tabNext.setAttribute("aria-label", "Oʻngga surish");
+    tabNext.onclick = () => tabs.scrollBy({ left: 240, behavior: "smooth" });
+    tabsBar.append(tabPrev, tabs, tabNext);
+
     const grid = mk("div", "grid");
     const moreWrap = mk("div");
     moreWrap.style.cssText = "text-align:center;margin-top:22px";
@@ -581,7 +651,7 @@
       "Muhim eslatma: saytdagi maʼlumotlar tanishtiruv va buyurtma qoldirish uchun berilgan. Dori vositalarini qoʻllashdan oldin yoʻriqnomani oʻqing va shifokor yoki farmatsevt bilan maslahatlashing."
     );
     footer.append(fTitle, fDisc);
-    app.append(header, hero, trust, controls, tabs, grid, moreWrap, footer);
+    app.append(header, hero, trust, controls, tabsBar, grid, moreWrap, footer);
 
     const cModal = mk("div", "back");
     const cBox = mk("div", "modal glass");
@@ -610,7 +680,7 @@
 
     const smsBtn = mk("a", "pill sms-btn");
     smsBtn.append(mkIcon(SMS_PATH), "SMS orqali buyurtma");
-    const callBtn = mk("a", "pill call-btn", "📞: (73) 226-48-58");
+    const callBtn = mk("a", "pill call-btn", "📞 (73) 226-48-58");
     callBtn.href = "tel:+998732264858";
     const clearCart = mk("button", "pill", "Savatni tozalash");
     clearCart.type = "button";
@@ -654,7 +724,7 @@
         smsBtn.textContent = "SMS orqali buyurtma (Faqat telefonda ishlaydi)";
         smsBtn.removeAttribute("href");
         callBtn.classList.add("is-disabled");
-        callBtn.textContent = "📞: (73) 226-48-58 (Faqat telefonda ishlaydi)";
+        callBtn.textContent = "📞 (73) 226-48-58 (Faqat telefonda ishlaydi)";
         callBtn.removeAttribute("href");
       } else {
         devHint.textContent = "";
@@ -664,7 +734,7 @@
         smsBtn.textContent = "";
         smsBtn.append(mkIcon(SMS_PATH), "SMS orqali buyurtma");
         callBtn.classList.remove("is-disabled");
-        callBtn.textContent = "📞: (73) 226-48-58";
+        callBtn.textContent = "📞 (73) 226-48-58";
         callBtn.href = "tel:+998732264858";
       }
     };
@@ -682,7 +752,7 @@
         cModal.classList.remove("open");
         regScreen.style.display = "flex";
         rName.value = u.name;
-        rPhone.value = u.phone;
+        rPhone.value = formatUzPhone(u.phone);
         rAddr.value = u.addr;
         pickedLat = u.lat;
         pickedLng = u.lng;
@@ -693,7 +763,7 @@
 
     const submitRegistration = () => {
       const name = rName.value.trim();
-      const phone = rPhone.value.trim();
+      const phone = formatUzPhone(rPhone.value);
       const addr = rAddr.value.trim();
       if (name.length < 2) {
         rErr.textContent = "Ismingizni toʻliq kiriting (kamida 2 ta harf)";
@@ -842,7 +912,7 @@
 
     const saveCart = () => {
       localStorage.setItem("binafsha_cart", JSON.stringify(cart));
-      cCount.textContent = cart.reduce((s, x) => s + x.qty, 0);
+      openCart.textContent = "Savatcha (" + cart.reduce((s, x) => s + x.qty, 0) + ")";
     };
 
     function drawCart() {
@@ -892,13 +962,20 @@
     fetch("./baza.json?t=" + Date.now(), { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => {
-        const list = (Array.isArray(d) ? d : []).map((p) => ({
-          ...p,
-          category: detectFormGroup(p.name)
-        }));
+        const list = (Array.isArray(d) ? d : []).map((p) => {
+          const title = cleanTitle(p.name);
+          const nonDrug = isNonDrug(p.name);
+          return {
+            ...p,
+            name: title,
+            nonDrug,
+            category: nonDrug ? "Boshqa" : detectFormGroup(title)
+          };
+        });
         all = [
-          ...list.filter((p) => p.category !== "Boshqa"),
-          ...list.filter((p) => p.category === "Boshqa")
+          ...list.filter((p) => !p.nonDrug && p.category !== "Boshqa"),
+          ...list.filter((p) => !p.nonDrug && p.category === "Boshqa"),
+          ...list.filter((p) => p.nonDrug)
         ];
         tStat.textContent = all.length;
         st.textContent = "Jonli baza: " + all.length + " ta dori";
