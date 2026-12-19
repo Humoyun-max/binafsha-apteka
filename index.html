@@ -775,7 +775,6 @@
         .then((r) => r.json())
         .then((d) => {
           if (d && d.routes && d.routes[0]) {
-          if (d && d.routes && d.routes[0]) {
             estTaxiKm = Number((d.routes[0].distance / 1000).toFixed(1));
             estTaxiSum = calcTaxiFromKm(estTaxiKm);
             pinStatus.textContent =
