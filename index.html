@@ -783,6 +783,7 @@
       updateOrderLinks();
       fetch(NOMINATIM_URL + pickedLat + "&lon=" + pickedLng)
         .then((r) => r.json())
+
     const app = mk("div", "wrap");
     app.id = "appScreen";
     app.style.display = "none";
