@@ -144,6 +144,31 @@
     html[data-device="ipad"] .tabs { flex-wrap: wrap; gap: 8px; }
     html[data-device="desktop"] .wrap { max-width: 1260px; }
     html[data-device="desktop"] .grid { grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        @media (max-width: 900px) {
+      html[data-device="desktop"] .grid,
+      html[data-device="ipad"] .grid,
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 12px 10px 70px; }
+      header { padding: 10px 12px; gap: 8px; }
+      .hero { padding: 16px; gap: 14px; }
+      .hero-left { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .hero h1 { font-size: 20px; }
+      .kpis { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+      .tabs .pill { flex: 0 0 auto; white-space: nowrap; font-size: 12px; padding: 7px 12px; }
+      html[data-device="desktop"] .grid,
+      html[data-device="ipad"] .grid,
+      html[data-device="phone"] .grid,
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+      .card { min-width: 0; overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body>
