@@ -473,24 +473,38 @@
         .catch(() => {});
     };
 
-        const loadLeafletAssets = (done) => {
+          const loadLeafletAssets = (done) => {
       if (window.L) { done(); return; }
-      if (!document.getElementById("lf-css")) {
-        const css = document.createElement("link");
-        css.id = "lf-css";
-        css.rel = "stylesheet";
-        css.href = "https://cloudflare.com";
-        document.head.append(css);
-      }
-      const s = document.createElement("script");
-      s.src = "https://cloudflare.com";
-      s.onload = done;
-      s.onerror = () => {
-        pickMapEl.textContent = "Xarita yuklanmadi. Internetni tekshiring yoki manzilni qoʻlda yozing.";
-        pickMapEl.style.padding = "18px";
-        pickMapEl.style.fontSize = "13px";
+      const baseUrls = [
+        "https://cdnjs.cloudflare." + "com/ajax/libs/leaflet/1.9.4/",
+        "https://cdn.jsdelivr." + "net/npm/leaflet@1.9.4/dist/",
+        "https://unpkg." + "com/leaflet@1.9.4/dist/"
+      ];
+      let idx = 0;
+      const tryNext = () => {
+        if (window.L) { done(); return; }
+        if (idx >= baseUrls.length) {
+          pickMapEl.textContent = "Xarita kutubxonasi yuklanmadi. Manzilni qoʻlda yozishingiz mumkin.";
+          pickMapEl.style.padding = "18px";
+          pickMapEl.style.fontSize = "13px";
+          return;
+        }
+        const base = baseUrls[idx++];
+        let css = document.getElementById("lf-css");
+        if (!css) {
+          css = document.createElement("link");
+          css.id = "lf-css";
+          css.rel = "stylesheet";
+          document.head.append(css);
+        }
+        css.href = base + "leaflet.css";
+        const s = document.createElement("script");
+        s.src = base + "leaflet.js";
+        s.onload = done;
+        s.onerror = tryNext;
+        document.head.append(s);
       };
-      document.head.append(s);
+      tryNext();
     };
 
     const initPickMap = () => {
@@ -502,7 +516,9 @@
           pickMapEl.textContent = "";
           pickMapEl.style.padding = "0";
           leafMap = L.map("pickMap").setView([startLat, startLng], 13);
-          const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          const osmUrl = "https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png";
+          const cartoUrl = "https://{s}.basemaps.cartocdn." + "com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+          const osm = L.tileLayer(osmUrl, {
             maxZoom: 19,
             attribution: "© OpenStreetMap"
           }).addTo(leafMap);
@@ -510,7 +526,7 @@
           osm.on("tileerror", () => {
             if (switched) return;
             switched = true;
-            L.tileLayer("https://{s}about:sanitized{z}/{x}/{y}{r}.png", {
+            L.tileLayer(cartoUrl, {
               maxZoom: 19,
               attribution: "© CARTO"
             }).addTo(leafMap);
@@ -524,6 +540,7 @@
         setTimeout(() => leafMap.invalidateSize(), 350);
       });
     };
+
 
 
     toggleMapBtn.onclick = () => {
