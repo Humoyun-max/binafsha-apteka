@@ -1037,7 +1037,6 @@
 
     const saveCart = () => { localStorage.setItem("binafsha_cart", JSON.stringify(cart)); openCart.textContent = "Savatcha (" + cart.reduce((s, x) => s + x.qty, 0) + ")"; };
     function drawCart() {
-    function drawCart() {
       cItems.textContent = "";
       let sum = 0;
       if (!cart.length) cItems.append(mk("p", "mut", "Savatcha hozircha boʻsh. Katalogdan dori qoʻshing."));
