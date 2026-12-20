@@ -1,83 +1,131 @@
 name: Kamchilik xatlari
 
 on:
+  issues:
+    types: [opened]
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
 
 jobs:
-  check-bot:
+  bot:
     runs-on: ubuntu-latest
     steps:
-      - name: Check Telegram and send matching messages
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Process bot and send new issues
         env:
           BOT_TOKEN: ${{ secrets.KAMCHILIK_BOT_TOKEN }}
           READ_CODE: ${{ secrets.KAMCHILIK_READ_CODE }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
         run: |
           node -e '
+            const fs = require("fs");
+            const { execSync } = require("child_process");
             const token = String(process.env.BOT_TOKEN || "").trim();
             const code = String(process.env.READ_CODE || "").trim();
             const tg = "https://api.telegram." + "org/bot" + token;
             const gh = "https://api.github." + "com/repos/" + process.env.REPO;
-            const headers = {
+            const ghHeaders = {
               "Authorization": "Bearer " + process.env.GH_TOKEN,
               "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json",
               "User-Agent": "binafsha-bot"
             };
+            const stateFile = ".kamchilik_state.json";
+
+            const loadState = () => {
+              try { return JSON.parse(fs.readFileSync(stateFile, "utf8")); }
+              catch { return { adminChatId: null, waiting: [] }; }
+            };
+            const sendTg = (chat_id, text) =>
+              fetch(tg + "/sendMessage", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ chat_id, text: String(text).slice(0, 4000) })
+              });
 
             async function main() {
-              console.log("token bormi:", Boolean(token), "| code bormi:", Boolean(code));
-              const updRes = await fetch(tg + "/getUpdates?timeout=1");
-              const upd = await updRes.json();
-              console.log("tg ok:", upd.ok, "| desc:", upd.description || "", "| soni:", (upd.result || []).length);
-              const msgs = (upd.result || []).map(u => u.message || u.edited_message).filter(Boolean);
-              if (!msgs.length) return;
+              const state = loadState();
+              const before = JSON.stringify(state);
 
-              const lastId = upd.result[upd.result.length - 1].update_id + 1;
-              await fetch(tg + "/getUpdates?offset=" + lastId);
-
-              for (const m of msgs) {
-                const text = String(m.text || "").trim();
-                const parts = text.split(/\s+/);
-                console.log("xabar:", text);
-                if (!parts[0].startsWith("/xatlar")) continue;
-
-                if (parts[1] !== code) {
-                  await fetch(tg + "/sendMessage", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ chat_id: m.chat.id, text: "Kod notoʻgʻri." })
-                  });
-                  continue;
-                }
-
-                const issRes = await fetch(gh + "/issues?state=open&labels=kamchilik", { headers });
-                const issues = await issRes.json();
-                if (!Array.isArray(issues) || !issues.length) {
-                  await fetch(tg + "/sendMessage", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ chat_id: m.chat.id, text: "Yangi xatlar yoʻq." })
-                  });
-                  continue;
-                }
-
-                const out = issues.map((x, i) => (i + 1) + ". " + (x.body || x.title)).join("\n\n");
-                await fetch(tg + "/sendMessage", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ chat_id: m.chat.id, text: out.slice(0, 4000) })
-                });
-
-                for (const x of issues) {
-                  await fetch(gh + "/issues/" + x.number, {
+              if (process.env.EVENT_NAME === "issues") {
+                const labels = JSON.parse(process.env.ISSUE_LABELS || "[]");
+                if (labels.includes("kamchilik") && state.adminChatId) {
+                  await sendTg(state.adminChatId, process.env.ISSUE_BODY || process.env.ISSUE_TITLE);
+                  await fetch(gh + "/issues/" + process.env.ISSUE_NUMBER, {
                     method: "PATCH",
-                    headers: { ...headers, "Content-Type": "application/json" },
+                    headers: ghHeaders,
                     body: JSON.stringify({ state: "closed" })
                   });
                 }
+                return;
+              }
+
+              const updRes = await fetch(tg + "/getUpdates?timeout=1");
+              const upd = await updRes.json();
+              const results = upd.result || [];
+              if (results.length) {
+                const lastId = results[results.length - 1].update_id + 1;
+                await fetch(tg + "/getUpdates?offset=" + lastId);
+              }
+
+              for (const u of results) {
+                const m = u.message || u.edited_message;
+                if (!m || !m.chat || typeof m.text !== "string") continue;
+                const cid = m.chat.id;
+                const txt = m.text.trim();
+
+                if (txt.startsWith("/start")) {
+                  if (state.adminChatId === cid) {
+                    await sendTg(cid, "Siz allaqachon tasdiqlangansiz. Yangi xatlar darhol keladi.");
+                  } else {
+                    if (!state.waiting.includes(cid)) state.waiting.push(cid);
+                    await sendTg(cid, "Parolni kiriting:");
+                  }
+                  continue;
+                }
+
+                if (state.waiting.includes(cid)) {
+                  if (txt === code) {
+                    state.adminChatId = cid;
+                    state.waiting = state.waiting.filter(x => x !== cid);
+                    await sendTg(cid, "Parol toʻgʻri! Endi yangi xat yozilishi bilan darhol shu yerga keladi.");
+                  } else {
+                    await sendTg(cid, "Parol notoʻgʻri. Qaytadan kiriting:");
+                  }
+                }
+              }
+
+              if (state.adminChatId) {
+                const issRes = await fetch(gh + "/issues?state=open&labels=kamchilik", { headers: ghHeaders });
+                const issues = await issRes.json();
+                if (Array.isArray(issues) && issues.length) {
+                  for (const x of issues) {
+                    await sendTg(state.adminChatId, x.body || x.title);
+                    await fetch(gh + "/issues/" + x.number, {
+                      method: "PATCH",
+                      headers: ghHeaders,
+                      body: JSON.stringify({ state: "closed" })
+                    });
+                  }
+                }
+              }
+
+              if (JSON.stringify(state) !== before) {
+                fs.writeFileSync(stateFile, JSON.stringify(state, null, 2));
+                execSync("git config user.name \"github-actions[bot]\"");
+                execSync("git config user.email \"41898282+github-actions[bot]@https://github.com\"");
+                execSync("git add " + stateFile);
+                execSync("git commit -m \"Save bot admin chat\"");
+                execSync("git push");
               }
             }
             main();
