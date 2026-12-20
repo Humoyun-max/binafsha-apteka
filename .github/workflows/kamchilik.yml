@@ -17,8 +17,9 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           node -e '
-            const fs = require("fs");
-            const tg = "https://api.telegram." + "org/bot" + process.env.BOT_TOKEN;
+            const token = String(process.env.BOT_TOKEN || "").trim();
+            const code = String(process.env.READ_CODE || "").trim();
+            const tg = "https://api.telegram." + "org/bot" + token;
             const gh = "https://api.github." + "com/repos/" + process.env.REPO;
             const headers = {
               "Authorization": "Bearer " + process.env.GH_TOKEN,
@@ -27,9 +28,11 @@ jobs:
             };
 
             async function main() {
+              console.log("token bormi:", Boolean(token), "| code bormi:", Boolean(code));
               const updRes = await fetch(tg + "/getUpdates?timeout=1");
               const upd = await updRes.json();
-              const msgs = (upd.result || []).map(u => u.message).filter(Boolean);
+              console.log("tg ok:", upd.ok, "| desc:", upd.description || "", "| soni:", (upd.result || []).length);
+              const msgs = (upd.result || []).map(u => u.message || u.edited_message).filter(Boolean);
               if (!msgs.length) return;
 
               const lastId = upd.result[upd.result.length - 1].update_id + 1;
@@ -38,9 +41,10 @@ jobs:
               for (const m of msgs) {
                 const text = String(m.text || "").trim();
                 const parts = text.split(/\s+/);
-                if (parts[0] !== "/xatlar") continue;
+                console.log("xabar:", text);
+                if (!parts[0].startsWith("/xatlar")) continue;
 
-                if (parts[1] !== process.env.READ_CODE) {
+                if (parts[1] !== code) {
                   await fetch(tg + "/sendMessage", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
