@@ -332,6 +332,24 @@
     const CYR_MAP = { а:"a",б:"b",в:"v",г:"g",ғ:"g",д:"d",е:"e",ё:"yo",ж:"j",з:"z",и:"i",й:"y",к:"k",қ:"q",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ў:"o",ф:"f",х:"x",ҳ:"h",ц:"s",ч:"ch",ш:"sh",щ:"sh",ъ:"",ы:"i",ь:"",э:"e",ю:"yu",я:"ya" };
     const normSearch = (val) => String(val || "").toLowerCase().replace(/o['‘’`]/g, "o").replace(/g['‘’`]/g, "g").replace(/./g, (ch) => (ch in CYR_MAP ? CYR_MAP[ch] : ch)).replace(/ts/g, "s").replace(/h/g, "x").replace(/['‘’`]/g, "").trim();
 
+        const UZ_SYN = [
+      ["qolqop", "perchatki"], ["bint", "bint"], ["shprits", "shprits"],
+      ["lab", "gub"], ["tomoq", "gorl"], ["yotal", "kashl"],
+      ["isitma", "jar"], ["ogriq", "bol"], ["bosh", "golov"],
+      ["oshqozon", "jelud"], ["koz", "glaz"], ["quloq", "ush"],
+      ["burun", "nos"], ["teri", "koj"], ["sovun", "milo"],
+      ["shampun", "shampun"], ["paxta", "vat"], ["niqob", "mask"]
+    ];
+    const expandQuery = (raw) => {
+      const base = normSearch(raw);
+      if (!base) return [];
+      const out = [base];
+      UZ_SYN.forEach(([uz, ru]) => {
+        if (base.includes(uz)) out.push(base.replace(uz, ru));
+      });
+      return out;
+    };
+
     const STEP = 24, APT_LAT = 40.3842, APT_LNG = 71.7843, TAXI_MIN_SUM = 8000, TAXI_FREE_KM = 2, TAXI_PER_KM = 2500;
     const OSRM_URL = "https://router.project-osrm." + "org/route/v1/driving/";
     const YANDEX_ROUTE_URL = "https://www.google." + "com/maps/dir/?api=1&travelmode=driving&origin=" + APT_LAT + "," + APT_LNG + "&destination=";
@@ -478,7 +496,17 @@
     heroRing.append(mkBrandLogo());
     const hCopy = mk("div");
     hCopy.append(
-      mk("div", "winter-badge", "🎄 Qish muborak! · Qishki 24/7 xizmat ❄️"),
+      mk(
+        "div",
+        "winter-badge",
+        (() => {
+          const m = new Date().getMonth();
+          if (m === 11 || m <= 1) return "❄️ Qishki 24/7 xizmat · Binafsha Apteka";
+          if (m <= 4) return "🌸 Bahorgi 24/7 xizmat · Binafsha Apteka";
+          if (m <= 7) return "☀️ Yozgi 24/7 xizmat · Binafsha Apteka";
+          return "🍂 Kuzgi 24/7 xizmat · Binafsha Apteka";
+        })()
+      ),
       mk("h1", "", "Fargʻonada 24/7 onlayn dorixona katalogi"),
       mk("p", "", "Narxlarni solishtiring, lotin yoki kirillda qidiring va savat orqali Telegram, SMS yoki qoʻngʻiroqda buyurtma qoldiring.")
     );
@@ -703,7 +731,61 @@
     fBox.append(fHead, fSub, fName, fPhone, fMsg, fClear, fStatus, fSend);
     fModal.append(fBox);
 
-    root.append(regScreen, app, cModal, dModal, fModal);
+    const pModal = mk("div", "back");
+    const pBox = mk("div", "modal glass");
+    const pHead = mk("div", "row");
+    pHead.style.cssText = "justify-content:space-between;margin-bottom:10px";
+    const closeProd = mk("button", "pill", "Yopish");
+    closeProd.type = "button";
+    pHead.append(mk("h3", "", "Mahsulot haqida"), closeProd);
+    const pBody = mk("div");
+    pBox.append(pHead, pBody);
+    pModal.append(pBox);
+    closeProd.onclick = () => pModal.classList.remove("open");
+    pModal.onclick = (e) => { if (e.target === pModal) pModal.classList.remove("open"); };
+
+    const openProdModal = (p) => {
+      pBody.textContent = "";
+      pBody.append(
+        mk("h3", "", p.name),
+        mk("div", "price", fmt(p.price)),
+        mk("p", "mut", "Shakl: " + (p.category || "Boshqa")),
+        mk("p", "mut", "Ishlab chiqaruvchi: " + (p.maker || "Koʻrsatilmagan"))
+      );
+      if (p.composition) pBody.append(mk("p", "mut", "Tarkibi: " + p.composition));
+      if (p.expiry) pBody.append(mk("p", "mut", "Yaroqlilik muddati: " + p.expiry));
+      if (p.instruction) pBody.append(mk("p", "mut", "Qoʻllash: " + p.instruction));
+      pBody.append(
+        mk("p", "mut", "Eslatma: aniq tarkib, retsept talabi va qoʻllash tartibini farmatsevtdan tasdiqlang.")
+      );
+
+      if (p.symptom && p.symptom !== "Barchasi") {
+        const alts = all
+          .filter((x) => x.name !== p.name && x.symptom === p.symptom && x.price > 0 && x.price < p.price)
+          .sort((a, b) => a.price - b.price)
+          .slice(0, 3);
+        if (alts.length) {
+          const ttl = mk("div", "mut", "Shu yoʻnalishdagi arzonroq variantlar (tarkibini farmatsevtdan soʻrang):");
+          ttl.style.cssText = "margin-top:12px;font-weight:700;color:var(--a2)";
+          pBody.append(ttl);
+          alts.forEach((a) => {
+            const row = mk("div", "citem");
+            row.append(mk("span", "", a.name), mk("strong", "", fmt(a.price)));
+            pBody.append(row);
+          });
+        }
+      }
+
+      const rxBtn = mk("a", "pill tg-btn", "📎 Retsept rasmini Telegram’da yuborish");
+      rxBtn.target = "_blank";
+      rxBtn.rel = "noopener";
+      rxBtn.href = TG_LINK + "?text=" + encodeURIComponent("Assalomu alaykum! Retsept rasmini yuboryapman. Soʻralgan mahsulot: " + p.name);
+      rxBtn.style.cssText = "width:100%;margin-top:12px";
+      pBody.append(rxBtn);
+      pModal.classList.add("open");
+    };
+
+    root.append(regScreen, app, cModal, dModal, fModal, pModal);
     let all = [], filt = [], cat = "Barchasi", lim = STEP, currentOrderMsg = "";
     let cart = JSON.parse(localStorage.getItem("binafsha_cart") || "[]");
     let leafMap = null, leafPin = null, dLeafMap = null, dLeafPin = null;
@@ -1093,18 +1175,23 @@
     }
 
     function filter() {
-      const s = normSearch(q.value);
+      const qs = expandQuery(q.value);
       filt = all.filter((p) =>
         (cat === "Barchasi" || p.category === cat) &&
         (sym === "Barchasi" || p.symptom === sym) &&
         (!onlyUz || p.isUz) &&
-        (!s || normSearch(p.rawName).includes(s) || normSearch(p.name).includes(s) || normSearch(p.maker).includes(s))
+        (!qs.length || qs.some((s) =>
+          normSearch(p.rawName).includes(s) ||
+          normSearch(p.name).includes(s) ||
+          normSearch(p.maker).includes(s)
+        ))
       );
       if (sortBy === "asc") filt.sort((a, b) => (a.price || 0) - (b.price || 0));
       else if (sortBy === "desc") filt.sort((a, b) => (b.price || 0) - (a.price || 0));
       else if (sortBy === "az") filt.sort((a, b) => a.name.localeCompare(b.name, "uz"));
       drawGrid();
     }
+
 
     function drawGrid() {
       grid.textContent = "";
@@ -1121,8 +1208,17 @@
         }
         const bot = mk("div", "row");
         bot.style.justifyContent = "space-between";
-        top.append(vis, mk("h3", "", p.name), p.symptom && p.symptom !== "Barchasi" ? mk("span", "vis-tag", SYM_LABELS[p.symptom] || p.symptom) : "", mk("div", "mut", p.maker || "Ishlab chiqaruvchi koʻrsatilmagan"));
-        const add = mk("button", "pill pri", "+ Savatga");
+        const h3 = mk("h3", "", p.name);
+        h3.style.cursor = "pointer";
+        h3.onclick = () => openProdModal(p);
+        const outOfStock = p.stock === 0 || p.qty === 0 || p.available === false;
+        top.append(
+          vis,
+          h3,
+          p.symptom && p.symptom !== "Barchasi" ? mk("span", "vis-tag", SYM_LABELS[p.symptom] || p.symptom) : "",
+          mk("div", "mut", p.maker || "Ishlab chiqaruvchi koʻrsatilmagan")
+        );
+        const add = mk("button", "pill pri", outOfStock ? "Buyurtma asosida" : "+ Savatga");
         add.type = "button";
         add.onclick = () => {
           const ex = cart.find((x) => x.name === p.name);
@@ -1169,6 +1265,8 @@
     clearCart.onclick = () => { cart = []; saveCart(); drawCart(); };
 
     (() => {
+      const curM = new Date().getMonth();
+      if (curM !== 11 && curM > 1) return;
       const garland = mk("div", "garland");
       for (let i = 0; i < (window.innerWidth <= 600 ? 14 : 26); i++) garland.append(mk("span", "bulb"));
       document.body.append(garland);
