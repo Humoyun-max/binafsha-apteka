@@ -1407,16 +1407,23 @@
     fetch("./baza.json?t=" + Date.now(), { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => {
-        const list = (Array.isArray(d) ? d : []).map((p) => {
-          const title = cleanTitle(p.name);
+                const list = (Array.isArray(d) ? d : []).map((p) => {
+          const rawTitle = cleanTitle(p.name);
+          const title = translitUz(rawTitle);
+          const maker = translitUz(p.manufacturer || "");
           const nonDrug = isNonDrug(p.name);
           return {
             ...p,
+            rawName: rawTitle,
             name: title,
+            maker,
+            isUz: isUzMaker(p.manufacturer),
+            symptom: detectSymptom(p.name),
             nonDrug,
-            category: nonDrug ? "Boshqa" : detectFormGroup(title)
+            category: nonDrug ? "Boshqa" : detectFormGroup(rawTitle)
           };
         });
+
         all = [
           ...list.filter((p) => !p.nonDrug && p.category !== "Boshqa"),
           ...list.filter((p) => !p.nonDrug && p.category === "Boshqa"),
