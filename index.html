@@ -683,7 +683,9 @@
     openCart.type = "button";
     const logoutBtn = mk("button", "pill", "Chiqish");
     logoutBtn.type = "button";
-    hAct.append(userBadge, themeWrap, openCart, logoutBtn);
+    const openDist = mk("button", "pill", "Masofa va dostavka");
+    openDist.type = "button";
+    hAct.append(userBadge, openDist, themeWrap, openCart, logoutBtn);
     header.append(brand, hAct);
 
     const hero = mk("section", "hero glass");
@@ -856,7 +858,159 @@
     cBox.append(cHead, cItems, sumBox, addrBox, devHint, cStack);
     cModal.append(cBox);
 
-    root.append(regScreen, app, cModal);
+        const dModal = mk("div", "back");
+    const dBox = mk("div", "modal glass");
+    const dHead = mk("div", "row");
+    dHead.style.cssText = "justify-content:space-between;margin-bottom:10px";
+    const closeDist = mk("button", "pill", "Yopish");
+    closeDist.type = "button";
+    dHead.append(mk("h3", "", "Masofa va dostavka narxi"), closeDist);
+
+    const dSub = mk(
+      "p",
+      "mut",
+      "Apteka manzili: Fargʻona sh., Sohibqiron Temur koʻchasi, 42-uy (42/2). Lokatsiyangizni kiriting — yoʻl masofasi va taxminiy taksi narxi chiqadi."
+    );
+    dSub.style.marginBottom = "10px";
+
+    const dAddrBox = mk("div", "addr-box");
+    const dAddrLabel = mk("div", "mut", "Yetkazib berish manzili:");
+    dAddrLabel.style.fontWeight = "700";
+    const dAddr = mk("input", "field");
+    dAddr.placeholder = "Fargʻonadagi manzilingiz (koʻcha, uy, xonadon)";
+
+    const dMapRow = mk("div", "map-row");
+    const dToggleMap = mk("button", "pill", "Xaritadan belgilash");
+    dToggleMap.type = "button";
+    const dGpsBtn = mk("button", "pill", "Mening joylashuvim");
+    dGpsBtn.type = "button";
+    dMapRow.append(dToggleMap, dGpsBtn);
+
+    const dMapEl = mk("div");
+    dMapEl.id = "distMap";
+    dMapEl.style.cssText = "width:100%;height:210px;border-radius:16px;border:1px solid var(--bd);margin-top:9px;overflow:hidden;display:none";
+
+    const dResBox = mk("div", "sum-box");
+    dResBox.style.cssText = "flex-direction:column;align-items:flex-start;gap:4px;font-size:14px";
+    const dKmLine = mk("div", "", "Masofa: lokatsiya belgilanmagan");
+    const dPriceLine = mk("div", "mut", "Taxminiy dostavka (taksi): —");
+    dResBox.append(dKmLine, dPriceLine);
+
+    const dErr = mk("p", "mut", "");
+    dErr.style.cssText = "color:#fb7185;min-height:16px;margin-top:4px;font-weight:600";
+
+    const dYandex = mk("a", "pill tg-btn", "Yandex Go da marshrutni ochish");
+    dYandex.target = "_blank";
+    dYandex.rel = "noopener";
+    dYandex.style.cssText = "width:100%;display:none;margin-top:8px";
+
+    dAddrBox.append(dAddrLabel, dAddr, dMapRow, dMapEl, dErr);
+    dBox.append(dHead, dSub, dAddrBox, dResBox, dYandex);
+    dModal.append(dBox);
+
+    root.append(regScreen, app, cModal, dModal);
+
+    let dLeafMap = null;
+    let dLeafPin = null;
+
+    const refreshDistBox = () => {
+      if (pickedLat === null || pickedLng === null) {
+        dKmLine.textContent = "Masofa: lokatsiya belgilanmagan";
+        dPriceLine.textContent = "Taxminiy dostavka (taksi): —";
+        dYandex.style.display = "none";
+        return;
+      }
+      if (estTaxiKm !== null && estTaxiSum !== null) {
+        dKmLine.textContent = "Aptekagacha masofa: ~" + estTaxiKm + " km";
+        dPriceLine.textContent = "Taxminiy dostavka (taksi): ~" + fmt(estTaxiSum);
+      } else {
+        dKmLine.textContent = "Nuqta belgilandi: " + pickedLat + ", " + pickedLng;
+        dPriceLine.textContent = "Hisoblanmoqda...";
+      }
+      dYandex.href =
+        YANDEX_ROUTE_URL + "&end-lat=" + pickedLat + "&end-lon=" + pickedLng + "&ref=binafsha";
+      dYandex.style.display = "inline-flex";
+    };
+
+    const setDistPoint = (lat, lng) => {
+      setMapPoint(lat, lng);
+      if (dLeafMap) {
+        if (dLeafPin) dLeafPin.setLatLng([pickedLat, pickedLng]);
+        else dLeafPin = makeCirclePin(pickedLat, pickedLng).addTo(dLeafMap);
+        dLeafMap.setView([pickedLat, pickedLng], Math.max(dLeafMap.getZoom(), 15));
+      }
+      setTimeout(() => {
+        dAddr.value = rAddr.value;
+        refreshDistBox();
+      }, 60);
+      setTimeout(() => {
+        dAddr.value = rAddr.value;
+        refreshDistBox();
+      }, 900);
+    };
+
+    const initDistMap = () => {
+      dMapEl.style.display = "block";
+      loadLeafletAssets(() => {
+        const startLat = pickedLat || APT_LAT;
+        const startLng = pickedLng || APT_LNG;
+        if (!dLeafMap) {
+          dLeafMap = L.map("distMap").setView([startLat, startLng], 13);
+          const osmUrl = "https://{s}.tile.openstreetmap." + "org/{z}/{x}/{y}.png";
+          const cartoUrl = "https://{s}.basemaps.cartocdn." + "com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+          const osm = L.tileLayer(osmUrl, { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(dLeafMap);
+          let switched = false;
+          osm.on("tileerror", () => {
+            if (switched) return;
+            switched = true;
+            L.tileLayer(cartoUrl, { maxZoom: 19, attribution: "© CARTO" }).addTo(dLeafMap);
+          });
+          L.circleMarker([APT_LAT, APT_LNG], {
+            radius: 8,
+            color: "#fff",
+            weight: 2,
+            fillColor: "#22c55e",
+            fillOpacity: 1
+          }).addTo(dLeafMap).bindPopup("Binafsha Apteka");
+          dLeafMap.on("click", (ev) => setDistPoint(ev.latlng.lat, ev.latlng.lng));
+          if (pickedLat && pickedLng) {
+            dLeafPin = makeCirclePin(pickedLat, pickedLng).addTo(dLeafMap);
+          }
+        }
+        setTimeout(() => dLeafMap.invalidateSize(), 80);
+        setTimeout(() => dLeafMap.invalidateSize(), 350);
+      });
+    };
+
+    dAddr.oninput = () => {
+      dErr.textContent = "";
+      rAddr.value = dAddr.value;
+      rAddr.oninput();
+      refreshDistBox();
+    };
+    dToggleMap.onclick = () => {
+      if (dMapEl.style.display === "none") initDistMap();
+      else dMapEl.style.display = "none";
+    };
+    dGpsBtn.onclick = () => {
+      initDistMap();
+      if (!navigator.geolocation) {
+        dErr.textContent = "Brauzer GPS ni qoʻllab-quvvatlamaydi, xaritadan bosing";
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => setDistPoint(pos.coords.latitude, pos.coords.longitude),
+        () => { dErr.textContent = "GPS ruxsati berilmadi, xaritadan qoʻlda bosing"; }
+      );
+    };
+    openDist.onclick = () => {
+      dAddr.value = rAddr.value;
+      dErr.textContent = "";
+      refreshDistBox();
+      dModal.classList.add("open");
+    };
+    closeDist.onclick = () => dModal.classList.remove("open");
+    dModal.onclick = (e) => { if (e.target === dModal) dModal.classList.remove("open"); };
 
     let all = [], filt = [], cat = "Barchasi", lim = STEP, currentOrderMsg = "";
     let cart = JSON.parse(localStorage.getItem("binafsha_cart") || "[]");
