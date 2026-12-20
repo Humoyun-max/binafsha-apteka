@@ -999,7 +999,8 @@
         const cnt = c === "Barchasi" ? all.length : all.filter((p) => p.category === c).length;
         if (c !== "Barchasi" && cnt === 0) return;
         if (c !== "Barchasi") activeGroups++;
-        const b = mk("button", "pill tab" + (c === cat ? " active" : ""), c + " (" + cnt + ")");
+        const ico = c === "Barchasi" ? "✨" : (FORM_ICONS[c] || "💊");
+        const b = mk("button", "pill tab" + (c === cat ? " active" : ""), ico + " " + c + " (" + cnt + ")");
         b.type = "button";
         b.onclick = () => { cat = c; lim = STEP; filter(); drawTabs(); };
         tabs.append(b);
