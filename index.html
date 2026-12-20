@@ -474,7 +474,7 @@
     const TAXI_FREE_KM = 2;
     const TAXI_PER_KM = 2500;
     const OSRM_URL = "https://router.project-osrm." + "org/route/v1/driving/";
-    const YANDEX_ROUTE_URL = "https://appmetrica.yandex." + "com/route?start-lat=" + APT_LAT + "&start-lon=" + APT_LNG;
+    const YANDEX_ROUTE_URL = "https://www.google." + "com/maps/dir/?api=1&travelmode=driving&origin=" + APT_LAT + "," + APT_LNG + "&destination=";
     const SVG_NS = "http://www." + "w3.org/2000/svg";
     const TG_LINK = "https://t." + "me/docnefrology";
     const MAP_LINK = "https://www.google." + "com/maps?q=";
@@ -899,7 +899,7 @@
     const dErr = mk("p", "mut", "");
     dErr.style.cssText = "color:#fb7185;min-height:16px;margin-top:4px;font-weight:600";
 
-    const dYandex = mk("a", "pill tg-btn", "Yandex Go da marshrutni ochish");
+    const dYandex = mk("a", "pill tg-btn", "Google Maps da marshrutni ochish");
     dYandex.target = "_blank";
     dYandex.rel = "noopener";
     dYandex.style.cssText = "width:100%;display:none;margin-top:8px";
