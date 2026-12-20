@@ -16,7 +16,8 @@ export default async function handler(req, res) {
     return res.status(500).json({ ok: false });
   }
 
-  const body = `Ism: ${cleanName}\nTelefon raqam: ${cleanPhone}\nXati: ${cleanMsg}`;
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const body = `👤 <b>Ism:</b> ${esc(cleanName)}\n📞 <b>Telefon raqam:</b> ${esc(cleanPhone)}\n💬 <b>Xati:</b> ${esc(cleanMsg)}`;
   const url = "https://api.github." + "com/repos/Humoyun-max/binafsha-apteka/issues";
   const ghRes = await fetch(url, {
     method: "POST",
