@@ -776,34 +776,11 @@
         }
       }
 
-      const askTitle = mk("div", "mut", "Farmatsevtdan soʻrash (Telegram’da tayyor xabar ochiladi):");
-      askTitle.style.cssText = "margin-top:12px;margin-bottom:6px;font-weight:700;color:var(--a2)";
-      const askStack = mk("div", "action-stack");
-      [
-        [
-          "💊 Shunga oʻxshash analogini soʻrash",
-          "Assalomu alaykum! «" + p.name + "» (" + fmt(p.price) + ") oʻrniga tarkibi bir xil yoki shunga oʻxshash analogi bormi?"
-        ],
-        [
-          "📦 Omborda bor-yoʻqligini soʻrash",
-          "Assalomu alaykum! «" + p.name + "» (" + fmt(p.price) + ") hozir dorixonada bormi?"
-        ],
-        [
-          "📋 Qoʻllash tartibi va retseptni soʻrash",
-          "Assalomu alaykum! «" + p.name + "» retsept bilan beriladimi va qanday qoʻllanadi?"
-        ],
-        [
-          "📎 Retsept rasmini yuborish",
-          "Assalomu alaykum! Retsept rasmini yuboryapman, «" + p.name + "» boʻyicha yordam bera olasizmi?"
-        ]
-      ].forEach(([label, msgText]) => {
-        const a = mk("a", "pill tg-btn", label);
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.href = TG_LINK + "?text=" + encodeURIComponent(msgText);
-        askStack.append(a);
-      });
-      pBody.append(askTitle, askStack);
+      const rxBtn = mk("a", "pill tg-btn", "📎 Retsept rasmini Telegram’da yuborish");
+      rxBtn.target = "_blank";
+      rxBtn.rel = "noopener";
+      rxBtn.href = TG_LINK + "?text=" + encodeURIComponent("Assalomu alaykum! Retsept rasmini yuboryapman. Soʻralgan mahsulot: " + p.name);
+      rxBtn.style.cssText = "width:100%;margin-top:12px";
       pBody.append(rxBtn);
       pModal.classList.add("open");
     };
@@ -1250,11 +1227,6 @@
           saveCart();
         };
         bot.append(mk("span", "price", fmt(p.price)), add);
-                card.style.cursor = "pointer";
-        card.onclick = (e) => {
-          if (e.target.closest("button, a")) return;
-          openProdModal(p);
-        };
         card.append(top, bot);
         grid.append(card);
       });
