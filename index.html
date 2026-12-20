@@ -260,6 +260,43 @@
       padding: 4px 9px; border-radius: 999px; background: rgba(0, 0, 0, .28);
       border: 1px solid var(--bd);
     }
+        .snow-layer {
+      position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden;
+    }
+    .flake {
+      position: absolute; top: -28px; color: #ffffff; user-select: none;
+      text-shadow: 0 0 8px rgba(240, 171, 252, .75);
+      animation: snowFall linear infinite;
+    }
+    @keyframes snowFall {
+      0% { transform: translate3d(0, -30px, 0) rotate(0deg); }
+      50% { transform: translate3d(24px, 52vh, 0) rotate(180deg); }
+      100% { transform: translate3d(-18px, 108vh, 0) rotate(360deg); }
+    }
+    .garland {
+      position: fixed; top: 0; left: 0; right: 0; height: 14px; z-index: 70;
+      display: flex; justify-content: space-around; align-items: flex-start;
+      pointer-events: none;
+    }
+    .bulb {
+      width: 8px; height: 11px; border-radius: 50% 50% 60% 60%;
+      animation: bulbGlow 1.8s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #f472b6; box-shadow: 0 0 12px #f472b6; }
+    .bulb:nth-child(4n+2) { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: -.5s; }
+    .bulb:nth-child(4n+3) { background: #facc15; box-shadow: 0 0 12px #facc15; animation-delay: -1s; }
+    .bulb:nth-child(4n) { background: #4ade80; box-shadow: 0 0 12px #4ade80; animation-delay: -1.4s; }
+    @keyframes bulbGlow {
+      0% { opacity: .45; transform: scale(.88); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+    .winter-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px; margin-bottom: 8px;
+      font-size: 12px; font-weight: 700; color: var(--a2);
+      background: rgba(56, 189, 248, .14); border: 1px solid rgba(240, 171, 252, .38);
+    }
+
   </style>
 </head>
 <body>
@@ -1609,6 +1646,32 @@
         filter();
       })
       .catch(() => { st.textContent = "Bazani yuklashda xatolik"; });
+        (() => {
+      const garland = mk("div", "garland");
+      const bulbCount = window.innerWidth <= 600 ? 14 : 26;
+      for (let i = 0; i < bulbCount; i++) garland.append(mk("span", "bulb"));
+      document.body.append(garland);
+
+      const snow = mk("div", "snow-layer");
+      const glyphs = ["❄", "❅", "❆", "•"];
+      const flakeCount = window.innerWidth <= 600 ? 22 : 42;
+      for (let i = 0; i < flakeCount; i++) {
+        const f = mk("span", "flake", glyphs[i % glyphs.length]);
+        const size = 10 + Math.random() * 14;
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.fontSize = size.toFixed(0) + "px";
+        f.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
+        f.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + "s";
+        f.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
+        snow.append(f);
+      }
+      document.body.append(snow);
+
+      const h1 = hero.querySelector("h1");
+      if (h1 && h1.parentNode) {
+        h1.parentNode.insertBefore(mk("div", "winter-badge", "🎄 Yangi yil muborak! · Qishki 24/7 xizmat ❄️"), h1);
+      }
+    })();
   </script>
 </body>
 </html>
