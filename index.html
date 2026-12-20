@@ -85,10 +85,10 @@
     html[data-theme="dark"] .acc-menu { background: #090f1e; border-color: rgba(167, 139, 250, .45); }
     html[data-theme="light"] .acc-menu { background: #fff; border-color: rgba(124, 58, 237, .35); }
     .acc-menu.open { display: flex; }
-    .acc-sep { height: 1px; background: var(--bd); margin: 4px 6px; }
-    .acc-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 2px 4px; }
+    .acc-sep { height: 1px; background: var(--bd); margin: 4px 6px; }    
+    .acc-themes { display: flex; flex-direction: column; gap: 4px; }
     .theme-opt { width: 100%; border: none; background: transparent; color: var(--txt); padding: 10px 12px; border-radius: 11px; font-size: 13px; font-weight: 700; text-align: left; cursor: pointer; }
-    .acc-themes .theme-opt { text-align: center; padding: 7px 4px; font-size: 11px; }
+    .acc-themes .theme-opt { text-align: left; padding: 9px 12px; font-size: 13px; }
     .theme-opt:hover, .theme-opt.active { background: rgba(168, 85, 247, .3); color: var(--a2); }
     .pri { background: linear-gradient(135deg, var(--a1), #c026d3, var(--a2)); color: #fff; border: none; box-shadow: 0 8px 22px rgba(168, 85, 247, .4); }
     .tg-btn { background: linear-gradient(135deg, #0088cc, #29b6f6); color: #fff; border: none; }
@@ -396,13 +396,22 @@
 
     const hAct = mk("div", "row");
     const userBadge = mk("span", "", "Mijoz");
-    const applyTheme = (val) => {
-      document.documentElement.dataset.theme = val;
-      localStorage.setItem("binafsha_theme", val);
-      accMenu.querySelectorAll(".acc-themes .theme-opt").forEach((b) => {
-        b.classList.toggle("active", b.dataset.t === val);
-      });
+    const THEME_NAMES = {
+      neon: "✦ Neon",
+      dark: "☾ Tungi",
+      light: "☀ Yorugʻ"
     };
+    const applyTheme = (val) => {
+      const key = THEME_NAMES[val] ? val : "neon";
+      document.documentElement.dataset.theme = key;
+      localStorage.setItem("binafsha_theme", key);
+      accBtn.textContent = THEME_NAMES[key] + " ▾";
+      accMenu.querySelectorAll(".acc-themes .theme-opt").forEach((b) => {
+        b.classList.toggle("active", b.dataset.t === key);
+      });
+      accMenu.classList.remove("open");
+    };
+
 
     const openCart = mk("button", "pill pri", "Savatcha (0)");
     openCart.type = "button";
@@ -904,7 +913,6 @@
         regScreen.style.display = "none";
         app.style.display = "block";
         userBadge.textContent = u.name;
-        accBtn.textContent = u.name + " ▾";
         addrFromMap = true; rAddr.value = u.addr; addrFromMap = false;
         pickedLat = u.lat; pickedLng = u.lng;
         updateTaxiEstimate();
