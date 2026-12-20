@@ -908,15 +908,49 @@
     };
     closeFb.onclick = () => fModal.classList.remove("open");
     fModal.onclick = (e) => { if (e.target === fModal) fModal.classList.remove("open"); };
-    fSend.onclick = () => {
-      const name = fName.value.trim(), phone = formatUzPhone(fPhone.value), msg = fMsg.value.trim();
-      if (name.length < 2) { fStatus.style.color = "#fb7185"; fStatus.textContent = "Ismingizni kiriting (kamida 2 ta harf)"; return; }
-      if (!isValidPhone(phone)) { fStatus.style.color = "#fb7185"; fStatus.textContent = "Telefon raqamini toʻgʻri kiriting (+998 XX XXX XX XX)"; return; }
-      if (msg.length < 3) { fStatus.style.color = "#fb7185"; fStatus.textContent = "Xabaringizni yozing"; return; }
-      const text = "Ism: " + name + "\nTelefon raqam: " + phone + "\nXati: " + msg;
-      window.open("https://github." + "com/Humoyun-max/binafsha-apteka/issues/new?labels=kamchilik&title=" + encodeURIComponent("Kamchilik: " + name) + "&body=" + encodeURIComponent(text), "_blank", "noopener");
-      fStatus.style.color = "#4ade80";
-      fStatus.textContent = "Xabar oynasi ochildi — yuborishni tasdiqlang.";
+    fSend.onclick = async () => {
+      const name = fName.value.trim();
+      const phone = formatUzPhone(fPhone.value);
+      const msg = fMsg.value.trim();
+      if (name.length < 2) {
+        fStatus.style.color = "#fb7185";
+        fStatus.textContent = "Ismingizni kiriting (kamida 2 ta harf)";
+        return;
+      }
+      if (!isValidPhone(phone)) {
+        fStatus.style.color = "#fb7185";
+        fStatus.textContent = "Telefon raqamini toʻgʻri kiriting (+998 XX XXX XX XX)";
+        return;
+      }
+      if (msg.length < 3) {
+        fStatus.style.color = "#fb7185";
+        fStatus.textContent = "Xabaringizni yozing";
+        return;
+      }
+      fSend.disabled = true;
+      fStatus.style.color = "var(--a2)";
+      fStatus.textContent = "Yuborilmoqda...";
+      try {
+        const res = await fetch("/api/kamchilik", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, phone, msg })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          fMsg.value = "";
+          fStatus.style.color = "#4ade80";
+          fStatus.textContent = "✅ Xabaringiz yuborildi!";
+        } else {
+          fStatus.style.color = "#fb7185";
+          fStatus.textContent = "Yuborishda xatolik. Qayta urinib koʻring.";
+        }
+      } catch {
+        fStatus.style.color = "#fb7185";
+        fStatus.textContent = "Internet bilan aloqani tekshirib qayta urinib koʻring.";
+      } finally {
+        fSend.disabled = false;
+      }
     };
 
     const buildOrderMessage = () => {
