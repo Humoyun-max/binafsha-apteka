@@ -11,8 +11,9 @@
   <meta property="og:image" content="https://github.io" />
   <meta property="og:url" content="https://github.io" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/webp" href="./Binafsha-apteka.webp?v=3" />
-  <link rel="apple-touch-icon" href="./Binafsha-apteka.webp?v=3" />
+  <link rel="icon" type="image/jpeg" href="./images.jpg?v=1" />
+  <link rel="shortcut icon" type="image/jpeg" href="./images.jpg?v=1" />
+  <link rel="apple-touch-icon" href="./images.jpg?v=1" />
   <style>
     :root, html[data-theme="neon"] {
       --bg: #04010c; --o1: #6d28d9; --o2: #d946ef; --o3: #2563eb;
@@ -391,7 +392,7 @@
 
     const mkBrandLogo = () => {
       const img = document.createElement("img");
-      img.src = "./Binafsha-apteka.webp?v=3";
+      img.src = "./images.jpg?v=1";
       img.alt = "Binafsha Apteka";
       img.className = "svg-logo";
       return img;
@@ -489,6 +490,8 @@
     const rPhone = mk("input", "field");
     rPhone.type = "tel";
     rPhone.placeholder = "Telefon raqamingiz (+998 XX XXX XX XX)";
+    rPhone.onfocus = () => { if (!rPhone.value.trim()) rPhone.value = "+998 "; };
+    rPhone.onblur = () => { if (rPhone.value.replace(/\D/g, "") === "998") rPhone.value = ""; };
     rPhone.oninput = () => { rPhone.value = formatUzPhone(rPhone.value); };
 
     const devLabel = mk("label", "dev-label", "Buyurtma qiladigan gadjetiz:");
@@ -499,6 +502,7 @@
       ["desktop", "Noutbuk"]
     ];
     let selectedDevice = loadProfile().device || autoDevice();
+    const syncDevButtons = (val) => {
     const syncDevButtons = (val) => {
       selectedDevice = val;
       devGrid.querySelectorAll(".dev-btn").forEach((b) => {
@@ -524,7 +528,7 @@
     rSave.style.cssText = "width:100%;margin-top:8px;padding:13px 16px;font-size:14px";
     regCard.append(rRing, rTitle, rSub, rName, rPhone, devLabel, devGrid, rErr, rSave);
     regScreen.append(regCard);
-    const app = mk("div", "wrap");
+      const app = mk("div", "wrap");
     app.id = "appScreen";
     app.style.display = "none";
 
@@ -624,6 +628,9 @@
     const st = mk("span", "badge", "Baza yuklanmoqda...");
     controls.append(q, st);
 
+    const tabsTitle = mk("div", "mut", "Dorilarning shakli");
+    tabsTitle.style.cssText = "margin-top:14px;font-size:13px;font-weight:700;color:var(--a2)";
+
     const tabs = mk("div", "tabs");
     const tabsBar = mk("div", "tabs-bar");
     const tabPrev = mk("button", "tab-arrow", "<");
@@ -656,7 +663,7 @@
       "Muhim eslatma: saytdagi maʼlumotlar tanishtiruv va buyurtma qoldirish uchun berilgan. Dori vositalarini qoʻllashdan oldin yoʻriqnomani oʻqing va shifokor yoki farmatsevt bilan maslahatlashing."
     );
     footer.append(fTitle, fDisc);
-    app.append(header, hero, trust, controls, tabsBar, grid, moreWrap, footer);
+    app.append(header, hero, trust, controls, tabsTitle, tabsBar, grid, moreWrap, footer);
 
     const cModal = mk("div", "back");
     const cBox = mk("div", "modal glass");
@@ -1060,7 +1067,7 @@
     rSave.onclick = submitRegistration;
     rPhone.onkeydown = (e) => { if (e.key === "Enter") submitRegistration(); };
 
-        logoutBtn.onclick = () => {
+    logoutBtn.onclick = () => {
       localStorage.removeItem("binafsha_user");
       pickedLat = null;
       pickedLng = null;
@@ -1075,7 +1082,6 @@
       addrErr.textContent = "";
       showScreen();
     };
-
 
     const updateOrderLinks = () => {
       syncCartDeviceUI();
