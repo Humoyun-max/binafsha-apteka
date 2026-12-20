@@ -853,6 +853,19 @@
 
     const dModal = mk("div", "back");
     const dBox = mk("div", "modal glass");
+        const dModal = mk("div", "back");
+    const dBox = mk("div", "modal glass");
+    const dHead = mk("div", "row");
+    dHead.style.cssText = "justify-content:space-between;margin-bottom:10px";
+    const closeDist = mk("button", "pill", "Yopish");
+    closeDist.type = "button";
+    dHead.append(mk("h3", "", "Masofa va dostavka narxi"), closeDist);
+    const dSub = mk(
+      "p",
+      "mut",
+      "Apteka manzili: Fargʻona sh., Sohibqiron Temur koʻchasi, 42-uy (42/2). Lokatsiyangizni kiriting — yoʻl masofasi va taxminiy taksi narxi chiqadi."
+    );
+    dSub.style.marginBottom = "10px";
     const dAddrBox = mk("div", "addr-box");
     const dAddrLabel = mk("div", "mut", "Yetkazib berish manzili:");
     dAddrLabel.style.fontWeight = "700";
