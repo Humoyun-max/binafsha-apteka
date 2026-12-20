@@ -927,10 +927,7 @@
         dKmLine.textContent = "Nuqta belgilandi: " + pickedLat + ", " + pickedLng;
         dPriceLine.textContent = "Hisoblanmoqda...";
       }
-      dYandex.href =
-        YANDEX_ROUTE_URL + "&end-lat=" + pickedLat + "&end-lon=" + pickedLng + "&ref=binafsha";
-      dYandex.style.display = "inline-flex";
-    };
+        dYandex.href = YANDEX_ROUTE_URL + pickedLat + "," + pickedLng;
 
     const setDistPoint = (lat, lng) => {
       setMapPoint(lat, lng);
