@@ -1326,34 +1326,6 @@
       more.textContent = "Yana " + Math.min(STEP, left) + " ta koʻrsatish (qoldi: " + left + ")";
     }
 
-      filt.slice(0, lim).forEach((p) => {
-        const card = mk("div", "card glass");
-        const top = mk("div");
-        const bot = mk("div", "row");
-        bot.style.justifyContent = "space-between";
-        top.append(
-          mk("span", "pill", p.category || "Boshqa"),
-          mk("h3", "", p.name),
-          mk("div", "mut", p.manufacturer || "Ishlab chiqaruvchi koʻrsatilmagan"),
-          mk("div", "note", "Qoʻllashdan oldin yoʻriqnomani oʻqing")
-        );
-        const add = mk("button", "pill pri", "+ Savatga");
-        add.type = "button";
-        add.onclick = () => {
-          const ex = cart.find((x) => x.name === p.name);
-          if (ex) ex.qty++;
-          else cart.push({ name: p.name, price: p.price, qty: 1 });
-          saveCart();
-        };
-        bot.append(mk("span", "price", fmt(p.price)), add);
-        card.append(top, bot);
-        grid.append(card);
-      });
-      const left = filt.length - lim;
-      more.style.display = left > 0 ? "inline-flex" : "none";
-      more.textContent = "Yana " + Math.min(STEP, left) + " ta koʻrsatish (qoldi: " + left + ")";
-    }
-
     const saveCart = () => {
       localStorage.setItem("binafsha_cart", JSON.stringify(cart));
       openCart.textContent = "Savatcha (" + cart.reduce((s, x) => s + x.qty, 0) + ")";
