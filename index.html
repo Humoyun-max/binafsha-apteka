@@ -283,7 +283,8 @@
       "Infuziya (kapelnitsa)", "Tabletka", "Kapsula", "Draje",
       "Kukun (poroshok)", "Granula", "Pastilka", "Ledenets",
       "Maz (malham)", "Gel", "Krem", "Suppazitoriy (shamcha)",
-      "Pasta", "Transdermal plastir", "Ingalyator", "Chayish eritmasi", "Boshqa"
+      "Pasta", "Transdermal plastir", "Ingalyator", "Chayish eritmasi",
+      "Kosmetika va gigiyena", "Tibbiy buyumlar", "Boshqa"
     ];
 
     const FORM_RULES = [
@@ -352,6 +353,45 @@
     };
 
     const isUzMaker = (m) => /(узбекистан|oʻzbekiston|ozbekiston|uzbekistan|jurabek|remedy|nobel|radiks|nika\s*pharm|merrymed|dentafill|uzpharm|zdrav|temur\s*med)/i.test(String(m || ""));
+        const cleanMaker = (raw) => {
+      const parts = translitUz(raw || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const out = [];
+      const seen = [];
+      const keyOf = (s) =>
+        s
+          .toLowerCase()
+          .replace(/\([^)]*\)/g, "")
+          .replace(/\b(ooo|mchj|ao|oao|zao|sp|ip|ltd|llc|inc|gmbh|s\.?a\.?|pvt|co\.?)\b/g, "")
+          .replace(/[^a-z0-9]/g, "");
+      for (const p of parts) {
+        const k = keyOf(p);
+        if (!k) continue;
+        const dup = seen.some((x) => x === k || (k.length >= 6 && x.includes(k)) || (x.length >= 6 && k.includes(x)));
+        if (!dup) {
+          seen.push(k);
+          out.push(p);
+        }
+      }
+      return out.join(", ");
+    };
+
+    const SYM_LABELS = Object.fromEntries(SYMPTOMS.map(([k, label]) => [k, label]));
+
+    FORM_RULES.unshift(
+      ["Kosmetika va gigiyena", /(шампун|мыло|гель\s+д\/душ|гель\s+для\s+душ|зубн\w*\s+паст|ополаскив\w*\s+д\/полост|дезодорант|тоник|сыворотк|скраб|лосьон|пенк|мицелляр|помад|гигиен|подгузник|прокладк|тампон|shampun|sovun)/],
+      ["Tibbiy buyumlar", /(бинт|марл|ват|лейкопласт|пластыр|салфетк|перчатк|маск|бахил|презерватив|тест|термометр|градусник|тонометр|глюкометр|пипетк|грелк|мочеприем|калоприем|игл|катетер|жгут|бандаж|корсет|наколенник|ортез|стельк|спринцовк|клизм|контейнер|bint|shprits|maska)/]
+    );
+    FORM_RULES.push(
+      ["Ekstrakt", /(чай|фито|напиток|кисель|бальзам|эликсир|сироп|мед\b|прополис|мумие|маточн|корень|лист|плод|трава|цвет|сбор|choy)/],
+      ["Kukun (poroshok)", /(порош|пор\b|саше|пакет|пак\b|доз\b|porosh|sashe)/],
+      ["Chayish eritmasi", /(р-р|раствор|фл\.|флакон|бутыл|спрей|кап\b|мл\b)/]
+    );
+    FORM_ICONS["Kosmetika va gigiyena"] = "🧼";
+    FORM_ICONS["Tibbiy buyumlar"] = "🩹";
+
 
 
     const cleanTitle = (raw) =>
@@ -671,7 +711,7 @@
     const trust = mk("section", "trust");
     [
       ["Ish tartibi va manzil", "24/7 qabul. Fargʻona shahri, Sohibqiron Temur koʻchasi, 42-uy (42/2)."],
-      ["Yetkazib berish narxi", "Oʻz kuryerimiz boʻlmagani sababli buyurtmangiz taksi orqali yuboriladi — yetkazib berish narxi taksi tarifiga teng boʻladi."],
+      ["Yetkazib berish narxi", "Buyurtmangiz Yandex / taksi xizmati orqali tezkor yetkazib beriladi — yetkazib berish narxi taksi tarifiga teng boʻladi."],
       ["Retsept va maslahat", "Retseptli dorilar shifokor retsepti asosida beriladi; aloqa: (55) 810-48-58."],
       ["Toʻlov va narxlar", "Narxlar ombor bazasidan yangilanadi, yakuniy summa buyurtma tasdiqlanganda aytiladi."]
     ].forEach(([title, desc]) => {
@@ -1307,6 +1347,11 @@
         top.append(
           vis,
           mk("h3", "", p.name),
+          p.symptom && p.symptom !== "Barchasi"
+            ? mk("span", "vis-tag", SYM_LABELS[p.symptom] || p.symptom)
+            : "",
+          mk("div", "mut", p.maker || "Ishlab chiqaruvchi koʻrsatilmagan")
+
           mk("div", "mut", p.maker || "Ishlab chiqaruvchi koʻrsatilmagan")
         );
         const add = mk("button", "pill pri", "+ Savatga");
@@ -1382,7 +1427,7 @@
                 const list = (Array.isArray(d) ? d : []).map((p) => {
           const rawTitle = cleanTitle(p.name);
           const title = translitUz(rawTitle);
-          const maker = translitUz(p.manufacturer || "");
+          const maker = cleanMaker(p.manufacturer);
           const nonDrug = isNonDrug(p.name);
           return {
             ...p,
@@ -1400,6 +1445,12 @@
           ...list.filter((p) => !p.nonDrug && p.category !== "Boshqa"),
           ...list.filter((p) => !p.nonDrug && p.category === "Boshqa"),
           ...list.filter((p) => p.nonDrug)
+        ];
+                const sortUz = (arr) => arr.sort((a, b) => a.name.localeCompare(b.name, "uz"));
+        all = [
+          ...sortUz(list.filter((p) => !p.nonDrug && p.category !== "Boshqa")),
+          ...sortUz(list.filter((p) => !p.nonDrug && p.category === "Boshqa")),
+          ...sortUz(list.filter((p) => p.nonDrug))
         ];
         tStat.textContent = all.length;
         st.textContent = "Jonli baza: " + all.length + " ta dori";
