@@ -246,6 +246,14 @@
       ["Koʻz va quloq", "Koʻz va quloq", /(тобрекс|ципромед|флоксал|визин|систейн|офтан|тауфон|эмоксипин|отипакс|отинум|софрадекс|полидекса|глазн|ушн)/]
     ];
 
+      const SYM_ICONS = {
+      "Barchasi": "🧭", "Shamollash": "🤧", "Ogʻriq va isitma": "🌡️",
+      "Oshqozon-ichak": "🫄", "Allergiya": "🌼", "Yurak va bosim": "❤️",
+      "Vitaminlar": "🍊", "Teri va jarohat": "🩹", "Asab va uyqu": "🌙",
+      "Koʻz va quloq": "👁️"
+    };
+
+
     const SYM_LABELS = Object.fromEntries(SYMPTOMS.map(([k, label]) => [k, label]));
     const FORM_ICONS = {
       "Sirop": "🧴", "Sprey": "💨", "Aerozol": "🌫️", "Tomchi": "💧",
@@ -478,10 +486,10 @@
 
     const trust = mk("section", "trust");
     [
-      ["Ish tartibi va manzil", "24/7 qabul. Fargʻona shahri, Sohibqiron Temur koʻchasi, 42-uy (42/2)."],
-      ["Yetkazib berish narxi", "Buyurtmangiz Yandex / taksi xizmati orqali tezkor yetkazib beriladi — yetkazib berish narxi taksi tarifiga teng boʻladi."],
-      ["Retsept va maslahat", "Retseptli dorilar shifokor retsepti asosida beriladi; aloqa: (55) 810-48-58."],
-      ["Toʻlov va narxlar", "Narxlar ombor bazasidan yangilanadi, yakuniy summa buyurtma tasdiqlanganda aytiladi."]
+      ["📍 Ish tartibi va manzil", "24/7 qabul. Fargʻona shahri, Sohibqiron Temur koʻchasi, 42-uy (42/2)."],
+      ["🚕 Yetkazib berish narxi", "Buyurtmangiz Yandex / taksi xizmati orqali tezkor yetkazib beriladi — yetkazib berish narxi taksi tarifiga teng boʻladi."],
+      ["🩺 Retsept va maslahat", "Retseptli dorilar shifokor retsepti asosida beriladi; aloqa: (55) 810-48-58."],
+      ["💳 Toʻlov va narxlar", "Narxlar ombor bazasidan yangilanadi, yakuniy summa buyurtma tasdiqlanganda aytiladi."]
     ].forEach(([title, desc]) => {
       const tc = mk("div", "trust-card glass");
       tc.append(mk("strong", "", title), mk("p", "", desc));
@@ -496,16 +504,22 @@
     let sym = "Barchasi", sortBy = "default", onlyUz = false;
 
     const symSel = mk("select", "sort-sel");
-    SYMPTOMS.forEach(([key, label]) => { const o = mk("option", "", label); o.value = key; symSel.append(o); });
+    SYMPTOMS.forEach(([key, label]) => { const o = mk("option", "", (SYM_ICONS[key] || "💊") + " " + label); o.value = key; symSel.append(o); });
     symSel.onchange = () => { sym = symSel.value; lim = STEP; filter(); };
 
     const sortSel = mk("select", "sort-sel");
-    [["default", "Saralash: Standart"], ["asc", "Avval arzonlari"], ["desc", "Avval qimmatlari"], ["az", "Nomi: A → Z"]].forEach(([val, label]) => {
+    [
+      ["default", "↕️ Saralash: Standart"],
+      ["asc", "💸 Avval arzonlari"],
+      ["desc", "💎 Avval qimmatlari"],
+      ["az", "🔤 Nomi: A → Z"]
+    ].forEach(([val, label]) => {
       const o = mk("option", "", label); o.value = val; sortSel.append(o);
     });
     sortSel.onchange = () => { sortBy = sortSel.value; lim = STEP; filter(); };
 
-    const uzBtn = mk("button", "pill", "🇺🇿 Oʻzbekistonniki");
+    const uzBtn = mk("button", "pill", "🏭 Oʻzbekistonniki");
+
     uzBtn.type = "button";
     uzBtn.onclick = () => { onlyUz = !onlyUz; uzBtn.classList.toggle("active", onlyUz); uzBtn.classList.toggle("tab", onlyUz); lim = STEP; filter(); };
     controls.append(q, symSel, sortSel, uzBtn, st);
@@ -1118,7 +1132,7 @@
           ...sortUz(list.filter((p) => p.nonDrug))
         ];
         tStat.textContent = all.length;
-        st.textContent = "Jonli baza: " + all.length + " ta dori";
+        st.textContent = "🟢 Jonli baza: " + all.length + " ta dori";
         drawTabs();
         filter();
       })
