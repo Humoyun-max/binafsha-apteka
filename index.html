@@ -1355,8 +1355,7 @@
     };
     copyNumBtn.onclick = () => copyText("+998558104858", copyNumBtn, "Raqamni nusxalash: (55) 810-48-58");
 
-    const guardOrder = (e) => {
-    const guardOrder = (e) => {
+        const guardOrder = (e) => {
       if (!isProfileComplete(loadProfile())) { e.preventDefault(); showScreen(); return; }
       if (!cart.length && e.currentTarget !== callBtn) { e.preventDefault(); return; }
       if (e.currentTarget !== callBtn && rAddr.value.trim().length < 6) {
