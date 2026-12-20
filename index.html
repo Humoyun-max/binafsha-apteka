@@ -722,7 +722,9 @@
     logoutBtn.type = "button";
     const openDist = mk("button", "pill", "Masofa va dostavka");
     openDist.type = "button";
-    hAct.append(userBadge, openDist, themeWrap, openCart, logoutBtn);
+    const openFeedback = mk("button", "pill", "Kamchiliklar");
+    openFeedback.type = "button";
+    hAct.append(userBadge, openDist, openFeedback, themeWrap, openCart, logoutBtn);
     header.append(brand, hAct);
 
     const hero = mk("section", "hero glass");
@@ -1671,6 +1673,93 @@
       if (h1 && h1.parentNode) {
         h1.parentNode.insertBefore(mk("div", "winter-badge", "🎄 Qish muborak! · Qishki 24/7 xizmat ❄️"), h1);
       }
+    })();
+        (() => {
+      const fModal = mk("div", "back");
+      const fBox = mk("div", "modal glass");
+      const fHead = mk("div", "row");
+      fHead.style.cssText = "justify-content:space-between;margin-bottom:10px";
+      const closeFb = mk("button", "pill", "Yopish");
+      closeFb.type = "button";
+      fHead.append(mk("h3", "", "Kamchilik va takliflar"), closeFb);
+
+      const fSub = mk(
+        "p",
+        "mut",
+        "Sayt yoki xizmatda toʻgʻrilanishi kerak boʻlgan kamchilikni yozing — xabar @binafsha_kamchilik_bot ga yuboriladi."
+      );
+      fSub.style.marginBottom = "8px";
+
+      const fName = mk("input", "field");
+      fName.placeholder = "Ismingiz";
+      const fPhone = mk("input", "field");
+      fPhone.type = "tel";
+      fPhone.placeholder = "Telefon raqamingiz (+998 XX XXX XX XX)";
+      fPhone.onfocus = () => { if (!fPhone.value.trim()) fPhone.value = "+998 "; };
+      fPhone.onblur = () => { if (fPhone.value.replace(/\D/g, "") === "998") fPhone.value = ""; };
+      fPhone.oninput = () => { fPhone.value = formatUzPhone(fPhone.value); };
+
+      const fMsg = mk("textarea", "field");
+      fMsg.rows = 4;
+      fMsg.placeholder = "Kamchilik yoki taklifingizni yozing...";
+      fMsg.style.resize = "vertical";
+
+      const fStatus = mk("p", "mut", "");
+      fStatus.style.cssText = "min-height:18px;margin-top:8px;font-weight:600";
+
+      const fSend = mk("button", "pill pri", "Yuborish");
+      fSend.type = "button";
+      fSend.style.cssText = "width:100%;margin-top:8px;padding:12px 16px;font-size:14px";
+
+      fBox.append(fHead, fSub, fName, fPhone, fMsg, fStatus, fSend);
+      fModal.append(fBox);
+      document.body.append(fModal);
+
+      openFeedback.onclick = () => {
+        const u = loadProfile();
+        fName.value = u.name || "";
+        fPhone.value = formatUzPhone(u.phone || "");
+        fStatus.textContent = "";
+        fStatus.style.color = "var(--a2)";
+        fModal.classList.add("open");
+      };
+      closeFb.onclick = () => fModal.classList.remove("open");
+      fModal.onclick = (e) => { if (e.target === fModal) fModal.classList.remove("open"); };
+
+      fSend.onclick = () => {
+        const name = fName.value.trim();
+        const phone = formatUzPhone(fPhone.value);
+        const msg = fMsg.value.trim();
+        if (name.length < 2) {
+          fStatus.style.color = "#fb7185";
+          fStatus.textContent = "Ismingizni kiriting (kamida 2 ta harf)";
+          return;
+        }
+        if (!isValidPhone(phone)) {
+          fStatus.style.color = "#fb7185";
+          fStatus.textContent = "Telefon raqamini toʻgʻri kiriting (+998 XX XXX XX XX)";
+          return;
+        }
+        if (msg.length < 3) {
+          fStatus.style.color = "#fb7185";
+          fStatus.textContent = "Xabaringizni yozing";
+          return;
+        }
+
+        const text =
+          "Ism: " + name + "\n" +
+          "Telefon raqam: " + phone + "\n" +
+          "Xati: " + msg;
+        const issueTitle = encodeURIComponent("Kamchilik: " + name);
+        const issueBody = encodeURIComponent(text);
+        window.open(
+          "https://github." + "com/Humoyun-max/binafsha-apteka/issues/new?labels=kamchilik&title=" + issueTitle + "&body=" + issueBody,
+          "_blank",
+          "noopener"
+        );
+        fStatus.style.color = "#4ade80";
+        fStatus.textContent = "Xabar oynasi ochildi — yuborishni tasdiqlang.";
+      };
     })();
   </script>
 </body>
