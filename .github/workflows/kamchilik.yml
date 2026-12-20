@@ -1,0 +1,80 @@
+name: Kamchilik xatlari
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Telegram and send matching messages
+        env:
+          BOT_TOKEN: ${{ secrets.KAMCHILIK_BOT_TOKEN }}
+          READ_CODE: ${{ secrets.KAMCHILIK_READ_CODE }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const tg = "https://api.telegram." + "org/bot" + process.env.BOT_TOKEN;
+            const gh = "https://api.github." + "com/repos/" + process.env.REPO;
+            const headers = {
+              "Authorization": "Bearer " + process.env.GH_TOKEN,
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "binafsha-bot"
+            };
+
+            async function main() {
+              const updRes = await fetch(tg + "/getUpdates?timeout=1");
+              const upd = await updRes.json();
+              const msgs = (upd.result || []).map(u => u.message).filter(Boolean);
+              if (!msgs.length) return;
+
+              const lastId = upd.result[upd.result.length - 1].update_id + 1;
+              await fetch(tg + "/getUpdates?offset=" + lastId);
+
+              for (const m of msgs) {
+                const text = String(m.text || "").trim();
+                const parts = text.split(/\s+/);
+                if (parts[0] !== "/xatlar") continue;
+
+                if (parts[1] !== process.env.READ_CODE) {
+                  await fetch(tg + "/sendMessage", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ chat_id: m.chat.id, text: "Kod notoʻgʻri." })
+                  });
+                  continue;
+                }
+
+                const issRes = await fetch(gh + "/issues?state=open&labels=kamchilik", { headers });
+                const issues = await issRes.json();
+                if (!Array.isArray(issues) || !issues.length) {
+                  await fetch(tg + "/sendMessage", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ chat_id: m.chat.id, text: "Yangi xatlar yoʻq." })
+                  });
+                  continue;
+                }
+
+                const out = issues.map((x, i) => (i + 1) + ". " + (x.body || x.title)).join("\n\n");
+                await fetch(tg + "/sendMessage", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ chat_id: m.chat.id, text: out.slice(0, 4000) })
+                });
+
+                for (const x of issues) {
+                  await fetch(gh + "/issues/" + x.number, {
+                    method: "PATCH",
+                    headers: { ...headers, "Content-Type": "application/json" },
+                    body: JSON.stringify({ state: "closed" })
+                  });
+                }
+              }
+            }
+            main();
+          '
