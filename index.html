@@ -241,6 +241,25 @@
       .trust, .grid { grid-template-columns: minmax(0, 1fr); }
       .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
     }
+        .sort-sel {
+      padding: 10px 14px; border-radius: 14px; border: 1px solid var(--bd);
+      background: var(--card); color: var(--txt); font-size: 13px; font-weight: 600;
+      outline: none; cursor: pointer;
+    }
+    .sort-sel:focus { border-color: var(--a2); }
+    .card-vis {
+      width: 100%; height: 96px; border-radius: 14px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(135deg, rgba(147, 51, 234, .22), rgba(56, 189, 248, .12));
+      border: 1px solid var(--bd); margin-bottom: 8px; position: relative;
+    }
+    .card-vis img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-vis .vis-ico { font-size: 28px; line-height: 1; }
+    .card-vis .vis-tag {
+      font-size: 11px; font-weight: 700; color: var(--a2);
+      padding: 4px 9px; border-radius: 999px; background: rgba(0, 0, 0, .28);
+      border: 1px solid var(--bd);
+    }
   </style>
 </head>
 <body>
@@ -294,6 +313,46 @@
       ["Kapsula", /(капс|кап\.|\bkaps\b)/],
       ["Tabletka", /(таб\.|таблет|табл\b|каплет|пилюл|\btab\b)/]
     ];
+        FORM_RULES.push(
+      ["Chayish eritmasi", /(раствор|р-р\b|спирт|йод|зеленк|бриллиант|борн\w*\s+кисл|eritm)/],
+      ["Ekstrakt", /(витамин|омега|магний|кальций|железо|цинк|селен|коллаген|пробиотик|пребиотик|бифид|лакто|бад\b|vitamin)/],
+      ["Transdermal plastir", /(бинт|марл|ват|лейкопласт|салфетк|перчатк|маск|бахил|презерватив|тест|термометр|градусник|тонометр|глюкометр|пипетк|грелк|мочеприем|калоприем|bint|plaster)/]
+    );
+
+    const SYMPTOMS = [
+      ["Barchasi", "Barcha yoʻnalishlar", null],
+      ["Shamollash", "Shamollash va yoʻtal", /(грипп|орви|простуд|кашл|горл|насморк|ринит|синус|ангин|терафлю|колдрекс|фервекс|тайлол|ацц|амброксол|лазолван|бромгекс|синекод|гербион|проспан|доктор\s*мом|стрепсилс|тантум|гексорал|ингалипт|отривин|називин|снуп|тизин|квикс|аква\s*марис|аквалор|авамис|назонекс|синупрет)/],
+      ["Ogʻriq va isitma", "Ogʻriq va isitma", /(парацетамол|ибупрофен|нурофен|ибуклин|анальгин|цитрамон|аспирин|кеторол|кетонал|найз|нимесил|диклофенак|мелоксикам|мовалис|целекоксиб|но-шпа|дротаверин|спазмалгон|баралгин|тримол|кюпен|бол\b|жар)/],
+      ["Oshqozon-ichak", "Oshqozon va ichak", /(омепразол|омез|пантопразол|нольпаза|эзомепразол|рабепразол|гастал|ренни|маалокс|алмагель|гевискон|де-нол|мезим|креон|панкреатин|фестал|энзистал|эспумизан|смекта|энтеросгель|полисорб|уголь|лоперамид|имодиум|энтерофурил|линекс|энтерол|хилак|дюфалак|бисакодил|гутталакс|церукал|домперидон|мотилиум)/],
+      ["Allergiya", "Allergiya", /(цетиризин|зиртек|зодак|лоратадин|кларитин|дезлоратадин|эриус|фексофенадин|супрастин|тавегил|диазолин|фенистил|кетотифен|монтелукаст|аллерг)/],
+      ["Yurak va bosim", "Yurak va qon bosimi", /(амлодипин|эналаприл|лизиноприл|периндоприл|престариум|лозартан|валсартан|телмисартан|бисопролол|конкор|метопролол|эгилок|небиволол|карведилол|индапамид|гидрохлортиазид|фуросемид|торасемид|верошпирон|кардиомагнил|тромбо\s*асс|аторвастатин|розувастатин|клопидогрел|корвалол|валокордин|валидол|нитроглицерин)/],
+      ["Vitaminlar", "Vitamin va immunitet", /(витамин|аскорбин|холекальциферол|аквадетрим|детримакс|фолиев|пиридоксин|цианокобаламин|тиамин|нейробион|мильгамма|магне\s*b6|магний|кальций|феррум|сорбифер|мальтофер|тотема|цинк|селен|омега|компливит|центрум|супрадин|элевит|йодомарин)/],
+      ["Teri va jarohat", "Teri, kuyish va jarohat", /(бепантен|пантенол|левомеколь|банеоцин|бетадин|хлоргексид|мирамистин|перекис|фурацилин|йод|зеленк|акридерм|адвантан|синафлан|гидрокортизон|клотримазол|тербинафин|ламизил|пимафуцин|ацикловир|зовиракс|траумель|вольтарен|фастум|долобене)/],
+      ["Asab va uyqu", "Asab va uyqu", /(валериан|пустырник|ново-пассит|персен|афобазол|глицин|мелатонин|мелаксен|фенибут|тенотен|адаптол|атаракс|корвалол)/],
+      ["Koʻz va quloq", "Koʻz va quloq", /(тобрекс|ципромед|флоксал|визин|систейн|офтан|тауфон|эмоксипин|отипакс|отинум|софрадекс|полидекса|глазн|ушн)/]
+    ];
+
+    const FORM_ICONS = {
+      "Sirop": "🧴", "Sprey": "💨", "Aerozol": "🌫️", "Tomchi": "💧",
+      "Suspenziya": "🧪", "Emulsiya": "🫧", "Nastoyka": "🌿", "Ekstrakt": "🍃",
+      "In'eksiya (ukol)": "💉", "Infuziya (kapelnitsa)": "🩺", "Tabletka": "⚪",
+      "Kapsula": "💊", "Draje": "🟣", "Kukun (poroshok)": "🧂", "Granula": "✨",
+      "Pastilka": "🍬", "Ledenets": "🍭", "Maz (malham)": "🧴", "Gel": "🧊",
+      "Krem": "🧴", "Suppazitoriy (shamcha)": "💊", "Pasta": "🪥",
+      "Transdermal plastir": "🩹", "Ingalyator": "🌬️", "Chayish eritmasi": "🧪",
+      "Boshqa": "📦"
+    };
+
+    const detectSymptom = (raw) => {
+      const s = String(raw || "").toLowerCase();
+      for (const [key, , re] of SYMPTOMS) {
+        if (re && re.test(s)) return key;
+      }
+      return "Barchasi";
+    };
+
+    const isUzMaker = (m) => /(узбекистан|oʻzbekiston|ozbekiston|uzbekistan|jurabek|remedy|nobel|radiks|nika\s*pharm|merrymed|dentafill|uzpharm|zdrav|temur\s*med)/i.test(String(m || ""));
+
 
     const cleanTitle = (raw) =>
       String(raw || "")
@@ -626,7 +685,42 @@
     q.placeholder = "Dori nomi yoki ishlab chiqaruvchi (masalan: Akva Maris)...";
     q.title = 'Qidirish uchun "/" bosing';
     const st = mk("span", "badge", "Baza yuklanmoqda...");
-    controls.append(q, st);
+        let sym = "Barchasi";
+    let sortBy = "default";
+    let onlyUz = false;
+
+    const symSel = mk("select", "sort-sel");
+    SYMPTOMS.forEach(([key, label]) => {
+      const o = mk("option", "", label);
+      o.value = key;
+      symSel.append(o);
+    });
+    symSel.onchange = () => { sym = symSel.value; lim = STEP; filter(); };
+
+    const sortSel = mk("select", "sort-sel");
+    [
+      ["default", "Saralash: Standart"],
+      ["asc", "Avval arzonlari"],
+      ["desc", "Avval qimmatlari"],
+      ["az", "Nomi: A → Z"]
+    ].forEach(([val, label]) => {
+      const o = mk("option", "", label);
+      o.value = val;
+      sortSel.append(o);
+    });
+    sortSel.onchange = () => { sortBy = sortSel.value; lim = STEP; filter(); };
+
+    const uzBtn = mk("button", "pill", "🇺🇿 Oʻzbekistonniki");
+    uzBtn.type = "button";
+    uzBtn.onclick = () => {
+      onlyUz = !onlyUz;
+      uzBtn.classList.toggle("active", onlyUz);
+      uzBtn.classList.toggle("tab", onlyUz);
+      lim = STEP;
+      filter();
+    };
+
+    controls.append(q, symSel, sortSel, uzBtn, st);
 
     const tabsTitle = mk("div", "mut", "Dorilarning shakli");
     tabsTitle.style.cssText = "margin-top:14px;font-size:13px;font-weight:700;color:var(--a2)";
@@ -1170,22 +1264,68 @@
       catStat.textContent = String(activeGroups);
     }
 
-    function filter() {
+        function filter() {
       const s = normSearch(q.value);
       filt = all.filter((p) =>
         (cat === "Barchasi" || p.category === cat) &&
-        (!s || normSearch(p.name).includes(s) || normSearch(p.manufacturer).includes(s))
+        (sym === "Barchasi" || p.symptom === sym) &&
+        (!onlyUz || p.isUz) &&
+        (!s || normSearch(p.rawName).includes(s) || normSearch(p.name).includes(s) || normSearch(p.maker).includes(s))
       );
+      if (sortBy === "asc") filt.sort((a, b) => (a.price || 0) - (b.price || 0));
+      else if (sortBy === "desc") filt.sort((a, b) => (b.price || 0) - (a.price || 0));
+      else if (sortBy === "az") filt.sort((a, b) => a.name.localeCompare(b.name, "uz"));
       drawGrid();
     }
 
     function drawGrid() {
       grid.textContent = "";
       if (!filt.length) {
-        grid.append(mk("p", "mut", "Mos mahsulot topilmadi. Boshqa soʻz bilan qidirib koʻring."));
+        grid.append(mk("p", "mut", "Mos mahsulot topilmadi. Boshqa soʻz yoki filtr bilan qidirib koʻring."));
         more.style.display = "none";
         return;
       }
+      filt.slice(0, lim).forEach((p) => {
+        const card = mk("div", "card glass");
+        const top = mk("div");
+        const vis = mk("div", "card-vis");
+        if (p.image) {
+          const im = document.createElement("img");
+          im.src = p.image;
+          im.alt = p.name;
+          im.loading = "lazy";
+          im.onerror = () => {
+            vis.textContent = "";
+            vis.append(mk("span", "vis-ico", FORM_ICONS[p.category] || "💊"), mk("span", "vis-tag", p.category || "Boshqa"));
+          };
+          vis.append(im);
+        } else {
+          vis.append(mk("span", "vis-ico", FORM_ICONS[p.category] || "💊"), mk("span", "vis-tag", p.category || "Boshqa"));
+        }
+        const bot = mk("div", "row");
+        bot.style.justifyContent = "space-between";
+        top.append(
+          vis,
+          mk("h3", "", p.name),
+          mk("div", "mut", p.maker || "Ishlab chiqaruvchi koʻrsatilmagan")
+        );
+        const add = mk("button", "pill pri", "+ Savatga");
+        add.type = "button";
+        add.onclick = () => {
+          const ex = cart.find((x) => x.name === p.name);
+          if (ex) ex.qty++;
+          else cart.push({ name: p.name, price: p.price, qty: 1 });
+          saveCart();
+        };
+        bot.append(mk("span", "price", fmt(p.price)), add);
+        card.append(top, bot);
+        grid.append(card);
+      });
+      const left = filt.length - lim;
+      more.style.display = left > 0 ? "inline-flex" : "none";
+      more.textContent = "Yana " + Math.min(STEP, left) + " ta koʻrsatish (qoldi: " + left + ")";
+    }
+
       filt.slice(0, lim).forEach((p) => {
         const card = mk("div", "card glass");
         const top = mk("div");
