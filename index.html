@@ -590,7 +590,16 @@
     const pinStatus = mk("p", "pin-status", "");
     const addrErr = mk("p", "mut", "");
     addrErr.style.cssText = "color:#fb7185;min-height:16px;margin-top:4px;font-weight:600";
-    addrBox.append(addrLabel, rAddr, mapRow, pickMapEl, pinStatus, addrErr);
+    const clearAddrBtn = mk("button", "pill", "🗑️ Tozalash");
+    clearAddrBtn.type = "button";
+    clearAddrBtn.style.cssText = "width:100%;margin-top:6px;color:#fb7185";
+    clearAddrBtn.onclick = () => {
+      rAddr.value = "";
+      dAddr.value = "";
+      rAddr.oninput();
+      rAddr.focus();
+    };
+    addrBox.append(addrLabel, rAddr, mapRow, clearAddrBtn, pickMapEl, pinStatus, addrErr);
     const devHint = mk("p", "dev-hint", "");
     const cStack = mk("div", "action-stack");
     const tgBtn = mk("a", "pill tg-btn");
@@ -645,7 +654,15 @@
     dYandex.target = "_blank";
     dYandex.rel = "noopener";
     dYandex.style.cssText = "width:100%;display:none;margin-top:8px";
-    dAddrBox.append(dAddrLabel, dAddr, dMapRow, dMapEl, dErr);
+    const dClearAddrBtn = mk("button", "pill", "🗑️ Tozalash");
+    dClearAddrBtn.type = "button";
+    dClearAddrBtn.style.cssText = "width:100%;margin-top:6px;color:#fb7185";
+    dClearAddrBtn.onclick = () => {
+      dAddr.value = "";
+      dAddr.oninput();
+      dAddr.focus();
+    };
+    dAddrBox.append(dAddrLabel, dAddr, dMapRow, dClearAddrBtn, dMapEl, dErr);
     dBox.append(dHead, dSub, dAddrBox, dResBox, dYandex);
     dModal.append(dBox);
 
