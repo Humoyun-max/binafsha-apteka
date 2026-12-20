@@ -675,7 +675,15 @@
     const fSend = mk("button", "pill pri", "Yuborish");
     fSend.type = "button";
     fSend.style.cssText = "width:100%;margin-top:8px;padding:12px 16px;font-size:14px";
-    fBox.append(fHead, fSub, fName, fPhone, fMsg, fStatus, fSend);
+    const fClear = mk("button", "pill", "🗑️ Tozalash");
+    fClear.type = "button";
+    fClear.style.cssText = "width:100%;margin-top:6px;color:#fb7185";
+    fClear.onclick = () => {
+      fMsg.value = "";
+      fStatus.textContent = "";
+      fMsg.focus();
+    };
+    fBox.append(fHead, fSub, fName, fPhone, fMsg, fClear, fStatus, fSend);
     fModal.append(fBox);
 
     root.append(regScreen, app, cModal, dModal, fModal);
