@@ -173,6 +173,17 @@
     html[data-device="ipad"] .trust, html[data-device="ipad"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @media (max-width: 960px) { .trust, .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 600px) { .wrap { padding: 18px 10px 56px; } .hero { padding: 16px; } .hero-left { flex-direction: column; align-items: flex-start; } .hero h1 { font-size: 21px; } .trust, .grid { grid-template-columns: minmax(0, 1fr); } .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } }
+        html[data-theme="neon"], html[data-theme="dark"] { color-scheme: dark; }
+    html[data-theme="light"] { color-scheme: light; }
+    * { scrollbar-width: thin; scrollbar-color: var(--a1) transparent; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--a1), var(--a2));
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--a2); }
+    ::-webkit-scrollbar-corner, ::-webkit-resizer { background: transparent; }
   </style>
 </head>
 <body>
