@@ -1593,39 +1593,75 @@
       });
     }
   </script>
-  <script>
+<script>
 (() => {
-  if (sessionStorage.getItem("ba_visit_sent")) return;
-  sessionStorage.setItem("ba_visit_sent", "1");
-
-  const getField = (selectors) => {
-    for (const s of selectors) {
-      const el = document.querySelector(s);
-      if (el && el.value && el.value.trim()) return el.value.trim();
-    }
-    return "";
-  };
+  const savedName = (localStorage.getItem("ba_user_name") || "").trim();
+  const savedPhone = (localStorage.getItem("ba_user_phone") || "").trim();
 
   const sendVisit = (name, phone) => {
     fetch("/api/stats", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: name || localStorage.getItem("ba_user_name") || "Mehmon",
-        phone: phone || localStorage.getItem("ba_user_phone") || "Kiritilmagan"
-      })
+      body: JSON.stringify({ name, phone })
     }).catch(() => {});
   };
 
-  sendVisit("", "");
+  if (savedName && savedPhone) {
+    if (!sessionStorage.getItem("ba_visit_sent")) {
+      sessionStorage.setItem("ba_visit_sent", "1");
+      sendVisit(savedName, savedPhone);
+    }
+    return;
+  }
 
-  document.addEventListener("submit", () => {
-    const name = getField(['input[name*="name" i]', 'input[placeholder*="ism" i]']);
-    const phone = getField(['input[type="tel"]', 'input[name*="phone" i]', 'input[name*="tel" i]', 'input[placeholder*="tel" i]', 'input[placeholder*="raqam" i]']);
-    if (name) localStorage.setItem("ba_user_name", name);
-    if (phone) localStorage.setItem("ba_user_phone", phone);
-    if (name || phone) sendVisit(name, phone);
-  }, true);
+  const ov = document.createElement("div");
+  ov.style.cssText = "position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,1,12,.82);backdrop-filter:blur(8px)";
+
+  const card = document.createElement("form");
+  card.style.cssText = "width:100%;max-width:380px;background:var(--bg,#0d081c);color:inherit;border:1px solid var(--bd,rgba(255,255,255,.18));border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.75);font-family:inherit";
+
+  const title = document.createElement("div");
+  title.textContent = "Saytga kirish";
+  title.style.cssText = "font-size:19px;font-weight:700";
+
+  const sub = document.createElement("div");
+  sub.textContent = "Ismingiz va telefon raqamingizni kiriting (bir marta soʻraladi)";
+  sub.style.cssText = "font-size:13px;opacity:.75;line-height:1.4";
+
+  const nameIn = document.createElement("input");
+  nameIn.type = "text";
+  nameIn.required = true;
+  nameIn.placeholder = "Ismingiz";
+  nameIn.value = savedName;
+  nameIn.style.cssText = "padding:11px 14px;border-radius:12px;border:1px solid var(--bd,rgba(255,255,255,.22));background:rgba(255,255,255,.06);color:inherit;font-size:14px;outline:none";
+
+  const phoneIn = document.createElement("input");
+  phoneIn.type = "tel";
+  phoneIn.required = true;
+  phoneIn.placeholder = "+998 90 123 45 67";
+  phoneIn.value = savedPhone;
+  phoneIn.style.cssText = "padding:11px 14px;border-radius:12px;border:1px solid var(--bd,rgba(255,255,255,.22));background:rgba(255,255,255,.06);color:inherit;font-size:14px;outline:none";
+
+  const btn = document.createElement("button");
+  btn.type = "submit";
+  btn.textContent = "Kirish";
+  btn.style.cssText = "padding:11px 16px;border-radius:12px;border:1px solid var(--a2,#c084fc);background:rgba(168,85,247,.25);color:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px";
+
+  card.append(title, sub, nameIn, phoneIn, btn);
+  ov.append(card);
+  document.body.append(ov);
+
+  card.onsubmit = (e) => {
+    e.preventDefault();
+    const n = nameIn.value.trim();
+    const p = phoneIn.value.trim();
+    if (!n || !p) return;
+    localStorage.setItem("ba_user_name", n);
+    localStorage.setItem("ba_user_phone", p);
+    sessionStorage.setItem("ba_visit_sent", "1");
+    sendVisit(n, p);
+    ov.remove();
+  };
 })();
 </script>
 </body>
