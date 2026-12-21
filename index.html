@@ -232,6 +232,8 @@
       }
     }
   </style>
+    <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#04010c" />
 </head>
 <body>
   <div class="aurora">
@@ -1482,6 +1484,11 @@
         filter();
       })
       .catch(() => { st.textContent = "Bazani yuklashda xatolik"; });
+        if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
