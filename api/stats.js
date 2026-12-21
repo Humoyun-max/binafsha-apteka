@@ -1,0 +1,161 @@
+const REPO = process.env.GH_REPO || "Humoyun-max/binafsha-apteka";
+const GH_TOKEN = process.env.GH_ISSUE_TOKEN;
+const BOT_TOKEN = process.env.STATS_BOT_TOKEN;
+const BOT_PASS = process.env.STATS_BOT_PASSWORD;
+
+async function ghGet(path) {
+  const r = await fetch(`https://github.com{REPO}/contents/${path}`, {
+    headers: {
+      Authorization: `Bearer ${GH_TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "User-Agent": "binafsha-stats"
+    }
+  });
+  if (!r.ok) return { data: [], sha: null };
+  const j = await r.json();
+  const txt = Buffer.from(j.content || "", "base64").toString("utf8").trim();
+  let data = [];
+  try {
+    data = txt ? JSON.parse(txt) : [];
+  } catch {
+    data = [];
+  }
+  return { data: Array.isArray(data) ? data : [], sha: j.sha };
+}
+
+async function ghPut(path, data, sha, message) {
+  const body = {
+    message,
+    content: Buffer.from(JSON.stringify(data, null, 2), "utf8").toString("base64")
+  };
+  if (sha) body.sha = sha;
+  await fetch(`https://github.com{REPO}/contents/${path}`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${GH_TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+      "User-Agent": "binafsha-stats"
+    },
+    body: JSON.stringify(body)
+  });
+}
+
+async function tgSend(chatId, text, withMenu = false) {
+  const payload = { chat_id: chatId, text };
+  if (withMenu) {
+    payload.reply_markup = {
+      keyboard: [
+        [{ text: "📅 Oyda kirganlar" }, { text: "📆 Yilda kirganlar" }]
+      ],
+      resize_keyboard: true
+    };
+  }
+  await fetch(`https://telegram.org{BOT_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+}
+
+async function sendChunked(chatId, header, items) {
+  if (!items.length) {
+    await tgSend(chatId, `${header}\n\nHozircha hech kim kirmagan.`, true);
+    return;
+  }
+  let buf = `${header}\n\n`;
+  for (let i = 0; i < items.length; i++) {
+    const v = items[i];
+    const line = `${i + 1}. Ism: ${v.name}\n   Tel: ${v.phone}\n   Vaqt: ${v.date} ${v.time}\n\n`;
+    if (buf.length + line.length > 3500) {
+      await tgSend(chatId, buf.trim(), true);
+      buf = "";
+    }
+    buf += line;
+  }
+  if (buf.trim()) await tgSend(chatId, buf.trim(), true);
+}
+
+function tashkentNow() {
+  const now = new Date();
+  const date = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Tashkent",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(now);
+  const time = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Tashkent",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  }).format(now);
+  return { date, time };
+}
+
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(200).json({ ok: true });
+  }
+
+  let body = req.body;
+  if (typeof body === "string") {
+    try {
+      body = JSON.parse(body);
+    } catch {
+      body = {};
+    }
+  }
+  body = body || {};
+
+  if (body.message && body.message.chat) {
+    const chatId = body.message.chat.id;
+    const text = String(body.message.text || "").trim();
+
+    const authFile = await ghGet("stats-auth.json");
+    const isAuth = authFile.data.includes(chatId);
+
+    if (!isAuth) {
+      if (text && BOT_PASS && text === BOT_PASS) {
+        authFile.data.push(chatId);
+        await ghPut("stats-auth.json", authFile.data, authFile.sha, "Authorize stats chat");
+        await tgSend(chatId, "Parol toʻgʻri. Quyidagi menyudan tanlang:", true);
+      } else {
+        await tgSend(chatId, "Botdan foydalanish uchun parolni kiriting:");
+      }
+      return res.status(200).json({ ok: true });
+    }
+
+    const { date } = tashkentNow();
+    const curMonth = date.slice(0, 7);
+    const curYear = date.slice(0, 4);
+
+    if (text === "📅 Oyda kirganlar") {
+      const visitsFile = await ghGet("visits.json");
+      const list = visitsFile.data.filter((v) => String(v.date || "").startsWith(curMonth));
+      await sendChunked(chatId, `📅 Shu oyda (${curMonth}) kirganlar soni: ${list.length}`, list);
+      return res.status(200).json({ ok: true });
+    }
+
+    if (text === "📆 Yilda kirganlar") {
+      const visitsFile = await ghGet("visits.json");
+      const list = visitsFile.data.filter((v) => String(v.date || "").startsWith(curYear));
+      await sendChunked(chatId, `📆 Shu yilda (${curYear}) kirganlar soni: ${list.length}`, list);
+      return res.status(200).json({ ok: true });
+    }
+
+    await tgSend(chatId, "Menyudan tanlang:", true);
+    return res.status(200).json({ ok: true });
+  }
+
+  const name = String(body.name || "Mehmon").trim().slice(0, 80) || "Mehmon";
+  const phone = String(body.phone || "Kiritilmagan").trim().slice(0, 40) || "Kiritilmagan";
+  const { date, time } = tashkentNow();
+
+  const visitsFile = await ghGet("visits.json");
+  visitsFile.data.push({ name, phone, date, time });
+  await ghPut("visits.json", visitsFile.data, visitsFile.sha, "Log site visit");
+
+  return res.status(200).json({ ok: true });
+}
