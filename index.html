@@ -784,24 +784,14 @@
     const fSend = mk("button", "pill pri", "Yuborish");
     fSend.type = "button";
     fSend.style.cssText = "width:100%;margin-top:8px;padding:12px 16px;font-size:14px";
-    let fImgData = "";
+        let fImgData = "";
     const fFile = mk("input");
     fFile.type = "file";
     fFile.accept = "image/*";
     fFile.style.display = "none";
 
-    const fPick = mk("button", "pill", "🖼️ Rasm yuklash (ixtiyoriy)");
-    fPick.type = "button";
-    fPick.style.cssText = "width:100%;margin-top:8px";
-    fPick.onclick = () => fFile.click();
-
-    const fPreview = document.createElement("img");
-    fPreview.alt = "Yuklangan rasm";
-    fPreview.style.cssText = "display:none;width:100%;max-height:170px;object-fit:contain;border-radius:14px;border:1px solid var(--bd);margin-top:8px;background:rgba(0,0,0,.25)";
-
-    fFile.onchange = () => {
-      const file = fFile.files && fFile.files[0];
-      if (!file) return;
+    const loadFbBlob = (blob) => {
+      if (!blob || !String(blob.type || "").startsWith("image/")) return false;
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
@@ -816,17 +806,87 @@
           fPreview.src = fImgData;
           fPreview.style.display = "block";
           fPick.textContent = "🖼️ Boshqa rasm tanlash";
+          fPickRow.style.display = "none";
+          fStatus.textContent = "";
         };
         img.src = String(reader.result || "");
       };
-      reader.readAsDataURL(file);
+      reader.readAsDataURL(blob);
+      return true;
     };
+
+    const fPick = mk("button", "pill", "🖼️ Rasm yuklash (ixtiyoriy)");
+    fPick.type = "button";
+    fPick.style.cssText = "width:100%;margin-top:8px";
+
+    const fPickRow = mk("div", "map-row");
+    fPickRow.style.display = "none";
+
+    const fPasteBtn = mk("button", "pill", "📋 Nusxadan qoʻyish");
+    fPasteBtn.type = "button";
+    const fBrowseBtn = mk("button", "pill", "📁 Fayldan tanlash");
+    fBrowseBtn.type = "button";
+    fPickRow.append(fPasteBtn, fBrowseBtn);
+
+    fPick.onclick = () => {
+      fPickRow.style.display = fPickRow.style.display === "none" ? "flex" : "none";
+    };
+    fBrowseBtn.onclick = () => {
+      fPickRow.style.display = "none";
+      fFile.click();
+    };
+    fPasteBtn.onclick = async () => {
+      if (!navigator.clipboard || !navigator.clipboard.read) {
+        fStatus.style.color = "var(--a2)";
+        fStatus.textContent = "Shu oynada Ctrl + V bosing.";
+        return;
+      }
+      try {
+        const items = await navigator.clipboard.read();
+        for (const item of items) {
+          const imgType = item.types.find((t) => t.startsWith("image/"));
+          if (imgType) {
+            const blob = await item.getType(imgType);
+            if (loadFbBlob(blob)) return;
+          }
+        }
+        fStatus.style.color = "#fb7185";
+        fStatus.textContent = "Nusxada rasm topilmadi (avval skrinshotni nusxalang).";
+      } catch {
+        fStatus.style.color = "var(--a2)";
+        fStatus.textContent = "Ruxsat berilmadi — shu oynada Ctrl + V bosing.";
+      }
+    };
+
+    const fPreview = document.createElement("img");
+    fPreview.alt = "Yuklangan rasm";
+    fPreview.style.cssText = "display:none;width:100%;max-height:170px;object-fit:contain;border-radius:14px;border:1px solid var(--bd);margin-top:8px;background:rgba(0,0,0,.25)";
+
+    fFile.onchange = () => {
+      const file = fFile.files && fFile.files[0];
+      if (file) loadFbBlob(file);
+    };
+
+    fModal.addEventListener("paste", (e) => {
+      const list = e.clipboardData && e.clipboardData.items;
+      if (!list) return;
+      for (const item of list) {
+        if (item.type && item.type.startsWith("image/")) {
+          const blob = item.getAsFile();
+          if (blob && loadFbBlob(blob)) {
+            e.preventDefault();
+            return;
+          }
+        }
+      }
+    });
 
     const resetFbMedia = () => {
       fImgData = "";
       fFile.value = "";
       fPreview.src = "";
       fPreview.style.display = "none";
+      fPickRow.style.display = "none";
       fPick.textContent = "🖼️ Rasm yuklash (ixtiyoriy)";
     };
 
@@ -839,7 +899,7 @@
       fStatus.textContent = "";
       fMsg.focus();
     };
-    fBox.append(fHead, fSub, fName, fPhone, fMsg, fFile, fPick, fPreview, fClear, fStatus, fSend);
+    fBox.append(fHead, fSub, fName, fPhone, fMsg, fFile, fPick, fPickRow, fPreview, fClear, fStatus, fSend);
 
     fModal.append(fBox);
 
