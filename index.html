@@ -1598,99 +1598,92 @@
   const TARGET_RE = /telegram orqali buyurtma|buyurtma matnini nusxalash|sms orqali buyurtma|810-48-58/i;
   let lastSentAt = 0;
 
-  const extractOrderDetails = (btn) => {
-    const box = btn.closest("section, aside, form, .modal, [role='dialog']") || btn.parentElement.parentElement || document;
-    const rawLines = (box.innerText || "")
-      .split("\n")
-      .map((s) => s.trim())
-      .filter(Boolean);
-
-    const itemLines = [];
+  const parseFromOrderText = (text) => {
+    const lines = String(text || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    let name = "";
+    let phone = "";
     let total = "";
+    const items = [];
+    let inItems = false;
 
-    for (const line of rawLines) {
-      if (TARGET_RE.test(line)) continue;
-      if (/jami|umumiy|итого/i.test(line) && /\d/.test(line)) {
-        total = line;
-      } else if (
-        (/\d+\s*(x|×|dona|ta|шт)/i.test(line) || /(x|×)\s*\d+/i.test(line) || /so['ʻ’]?m|сум/i.test(line)) &&
-        !/buyurtma yuborish uchun/i.test(line)
-      ) {
-        itemLines.push(line);
+    for (const line of lines) {
+      if (/^ism(im)?\s*:/i.test(line)) {
+        name = line.replace(/^ism(im)?\s*:/i, "").trim();
+        inItems = false;
+      } else if (/^buyurtma\s*:/i.test(line)) {
+        inItems = true;
+      } else if (/^jami(\s+narx)?\s*:/i.test(line)) {
+        total = line.replace(/^jami(\s+narx)?\s*:/i, "").trim();
+        inItems = false;
+      } else if (/^(tel|telefon|raqam)\s*:/i.test(line)) {
+        phone = line.replace(/^(tel|telefon|raqam)\s*:/i, "").trim();
+        inItems = false;
+      } else if (inItems && /^[-•*]/.test(line)) {
+        items.push(line.replace(/^[-•*]\s*/, "").trim());
       }
     }
-
-    const href = btn.getAttribute("href") || "";
-    if (!itemLines.length && href.includes("text=")) {
-      try {
-        const decoded = decodeURIComponent(href.split("text=")[1].split("&")[0]).trim();
-        if (decoded) itemLines.push(decoded);
-      } catch {}
-    }
-
-    return {
-      items: itemLines.join("\n") || "Koʻrsatilmagan",
-      total: total || "Koʻrsatilmagan"
-    };
+    return { name, phone, items: items.join("\n"), total };
   };
 
-  const sendOrder = (name, phone, details) => {
-    const n = String(name || "").trim();
-    const p = String(phone || "").trim();
-    if (!n || !p) return;
+  const getOrderText = (el) => {
+    const href = el.getAttribute("href") || "";
+    for (const key of ["text=", "body="]) {
+      if (href.includes(key)) {
+        try {
+          return decodeURIComponent(href.split(key)[1].split("&")[0].replace(/\+/g, " "));
+        } catch {}
+      }
+    }
+    const box = el.closest("section, aside, form, .modal, [role='dialog']") || document;
+    return box.innerText || "";
+  };
+
+  const handleOrder = (el) => {
     const now = Date.now();
     if (now - lastSentAt < 2000) return;
-    lastSentAt = now;
 
-    const payload = JSON.stringify({
-      name: n,
-      phone: p,
-      items: details.items,
-      total: details.total
-    });
+    const parsed = parseFromOrderText(getOrderText(el));
+    const inputs = [...document.querySelectorAll("input")].filter(
+      (i) => i.type !== "hidden" && i.type !== "password" && i.type !== "checkbox" && i.type !== "radio" && i.offsetParent !== null
+    );
+    let name = parsed.name;
+    let phone = parsed.phone;
 
-    if (navigator.sendBeacon) {
-      const blob = new Blob([payload], { type: "application/json" });
-      if (navigator.sendBeacon("/api/stats", blob)) return;
+    for (const i of inputs) {
+      const val = (i.value || "").trim();
+      if (!val) continue;
+      const meta = `${i.type} ${i.name} ${i.id} ${i.placeholder}`.toLowerCase();
+      if (!phone && (i.type === "tel" || /tel|phone|raqam|num/.test(meta))) phone = val;
+      else if (!name && /ism|name|fio|user|mijoz/.test(meta)) name = val;
     }
+
+    name = (name || localStorage.getItem("b_name") || "").trim();
+    phone = (phone || localStorage.getItem("b_number") || "").trim();
+    if (!name || !phone) return;
+
+    lastSentAt = now;
+    localStorage.setItem("b_name", name);
+    localStorage.setItem("b_number", phone);
+
     fetch("/api/stats", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: payload,
-      keepalive: true
+      keepalive: true,
+      body: JSON.stringify({
+        fromOrderBtn: true,
+        name,
+        phone,
+        items: parsed.items || "Koʻrsatilmagan",
+        total: parsed.total || "Koʻrsatilmagan"
+      })
     }).catch(() => {});
-  };
-
-  const handleOrder = (btn) => {
-    const inputs = [...document.querySelectorAll("input")].filter(
-      (el) => el.type !== "hidden" && el.type !== "password" && el.type !== "checkbox" && el.type !== "radio" && el.offsetParent !== null
-    );
-    let name = "";
-    let phone = "";
-    for (const el of inputs) {
-      const val = (el.value || "").trim();
-      if (!val) continue;
-      const meta = `${el.type} ${el.name} ${el.id} ${el.placeholder}`.toLowerCase();
-      if (!phone && (el.type === "tel" || /tel|phone|raqam|num/.test(meta) || /\+?\d[\d\s\-()]{6,}/.test(val))) {
-        phone = val;
-      } else if (!name && (/ism|name|fio|user|mijoz/.test(meta) || el.type === "text")) {
-        name = val;
-      }
-    }
-    name = name || (localStorage.getItem("b_name") || "").trim();
-    phone = phone || (localStorage.getItem("b_number") || "").trim();
-    if (name && phone) {
-      localStorage.setItem("b_name", name);
-      localStorage.setItem("b_number", phone);
-      sendOrder(name, phone, extractOrderDetails(btn));
-    }
   };
 
   document.addEventListener("click", (e) => {
     const el = e.target && e.target.closest && e.target.closest("button, a");
     if (!el || el.disabled) return;
-    const text = `${el.innerText || ""} ${el.getAttribute("href") || ""} ${el.getAttribute("aria-label") || ""}`.trim();
-    if (!TARGET_RE.test(text)) return;
+    const label = `${el.innerText || ""} ${el.getAttribute("href") || ""} ${el.getAttribute("aria-label") || ""}`.trim();
+    if (!TARGET_RE.test(label)) return;
     handleOrder(el);
   }, true);
 })();
