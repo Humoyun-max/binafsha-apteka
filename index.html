@@ -1593,5 +1593,40 @@
       });
     }
   </script>
+  <script>
+(() => {
+  if (sessionStorage.getItem("ba_visit_sent")) return;
+  sessionStorage.setItem("ba_visit_sent", "1");
+
+  const getField = (selectors) => {
+    for (const s of selectors) {
+      const el = document.querySelector(s);
+      if (el && el.value && el.value.trim()) return el.value.trim();
+    }
+    return "";
+  };
+
+  const sendVisit = (name, phone) => {
+    fetch("/api/stats", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: name || localStorage.getItem("ba_user_name") || "Mehmon",
+        phone: phone || localStorage.getItem("ba_user_phone") || "Kiritilmagan"
+      })
+    }).catch(() => {});
+  };
+
+  sendVisit("", "");
+
+  document.addEventListener("submit", () => {
+    const name = getField(['input[name*="name" i]', 'input[placeholder*="ism" i]']);
+    const phone = getField(['input[type="tel"]', 'input[name*="phone" i]', 'input[name*="tel" i]', 'input[placeholder*="tel" i]', 'input[placeholder*="raqam" i]']);
+    if (name) localStorage.setItem("ba_user_name", name);
+    if (phone) localStorage.setItem("ba_user_phone", phone);
+    if (name || phone) sendVisit(name, phone);
+  }, true);
+})();
+</script>
 </body>
 </html>
