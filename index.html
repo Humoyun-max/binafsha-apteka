@@ -1595,31 +1595,34 @@
   </script>
 <script>
 (() => {
-  const sendVisit = (name, phone) => {
+  const TARGET_RE = /telegram orqali buyurtma|buyurtma matnini nusxalash|sms orqali buyurtma|810-48-58/i;
+  let lastSentAt = 0;
+
+  const sendOrder = (name, phone) => {
     const n = String(name || "").trim();
     const p = String(phone || "").trim();
     if (!n || !p) return;
+    const now = Date.now();
+    if (now - lastSentAt < 2000) return;
+    lastSentAt = now;
+
+    const payload = JSON.stringify({ name: n, phone: p });
+    if (navigator.sendBeacon) {
+      const blob = new Blob([payload], { type: "application/json" });
+      if (navigator.sendBeacon("/api/stats", blob)) return;
+    }
     fetch("/api/stats", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: n, phone: p })
+      body: payload,
+      keepalive: true
     }).catch(() => {});
   };
 
-  const savedName = (localStorage.getItem("b_name") || localStorage.getItem("ba_user_name") || "").trim();
-  const savedPhone = (localStorage.getItem("b_number") || localStorage.getItem("ba_user_phone") || "").trim();
-  if (savedName && savedPhone) {
-    localStorage.setItem("b_name", savedName);
-    localStorage.setItem("b_number", savedPhone);
-    if (!sessionStorage.getItem("ba_visit_sent")) {
-      sessionStorage.setItem("ba_visit_sent", "1");
-      sendVisit(savedName, savedPhone);
-    }
-  }
-
-  const pickFromForm = (root) => {
-    const scope = root && root.querySelectorAll ? root : document;
-    const inputs = [...scope.querySelectorAll("input")].filter((el) => el.type !== "hidden" && el.type !== "password" && el.type !== "checkbox" && el.type !== "radio" && el.offsetParent !== null);
+  const handleOrder = () => {
+    const inputs = [...document.querySelectorAll("input")].filter(
+      (el) => el.type !== "hidden" && el.type !== "password" && el.type !== "checkbox" && el.type !== "radio" && el.offsetParent !== null
+    );
     let name = "";
     let phone = "";
     for (const el of inputs) {
@@ -1628,24 +1631,25 @@
       const meta = `${el.type} ${el.name} ${el.id} ${el.placeholder}`.toLowerCase();
       if (!phone && (el.type === "tel" || /tel|phone|raqam|num/.test(meta) || /\+?\d[\d\s\-()]{6,}/.test(val))) {
         phone = val;
-      } else if (!name && (/ism|name|fio|user|login/.test(meta) || el.type === "text")) {
+      } else if (!name && (/ism|name|fio|user|mijoz/.test(meta) || el.type === "text")) {
         name = val;
       }
     }
+    name = name || (localStorage.getItem("b_name") || "").trim();
+    phone = phone || (localStorage.getItem("b_number") || "").trim();
     if (name && phone) {
       localStorage.setItem("b_name", name);
       localStorage.setItem("b_number", phone);
-      sessionStorage.setItem("ba_visit_sent", "1");
-      sendVisit(name, phone);
+      sendOrder(name, phone);
     }
   };
 
-  document.addEventListener("submit", (e) => pickFromForm(e.target), true);
   document.addEventListener("click", (e) => {
-    const btn = e.target && e.target.closest && e.target.closest("button");
-    if (!btn) return;
-    const box = btn.closest("form, .modal, [role='dialog']") || btn.parentElement;
-    if (box) pickFromForm(box);
+    const el = e.target && e.target.closest && e.target.closest("button, a");
+    if (!el || el.disabled) return;
+    const text = `${el.innerText || ""} ${el.getAttribute("href") || ""} ${el.getAttribute("aria-label") || ""}`.trim();
+    if (!TARGET_RE.test(text)) return;
+    handleOrder();
   }, true);
 })();
 </script>
