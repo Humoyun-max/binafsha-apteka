@@ -1247,7 +1247,7 @@
       const sum = cart.reduce((s, x) => s + x.price * x.qty, 0);
       const lines = cart.length ? cart.map((x) => "- " + x.name + " - " + x.qty + " dona").join("\n") : "- Tanlanmagan";
       return (
-        "Assalomu alaykum, Rustam aka! Mening buyurtmam bor edi:\n\n" +
+        "Assalomu alaykum! Mening buyurtmam bor edi:\n\n" +
         (u.name ? "Ismim: " + u.name + "\n" : "") +
         "Buyurtma:\n" + lines + "\nJami narx: " + fmt(sum) + "\nManzil: " + (addrText || "kiritilmagan") + "\n" +
         (pickedLat !== null && pickedLng !== null ? "Lokatsiya: " + MAP_LINK + pickedLat + "," + pickedLng + "\n" : "") +
