@@ -221,6 +221,16 @@
     }
     .theme-opt:hover, .theme-opt.active { background: rgba(168, 85, 247, .3) !important; color: var(--a2) !important; }
         header .pill { white-space: nowrap !important; width: auto !important; flex-shrink: 0 !important; }
+        header .row > .acc-wrap:first-child .acc-menu {
+      left: 0 !important;
+      right: auto !important;
+    }
+    @media (max-width: 600px) {
+      .acc-menu {
+        min-width: 155px !important;
+        max-width: calc(100vw - 24px) !important;
+      }
+    }
   </style>
 </head>
 <body>
