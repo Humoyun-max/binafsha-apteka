@@ -176,8 +176,12 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true, skipped: "owner" });
     }
 
-    const items = String(body.items || "Koʻrsatilmagan").trim().slice(0, 1200);
-    const total = String(body.total || "Koʻrsatilmagan").trim().slice(0, 80);
+    const items = String(body.items || "").trim().slice(0, 1200);
+    const total = String(body.total || "").trim().slice(0, 80);
+    if (!body.fromOrderBtn || (!items && !total)) {
+      return res.status(200).json({ ok: true, skipped: "not_order" });
+    }
+
     const { date, time } = tashkentNow();
     const entry = { name, phone, date, time, items, total };
 
