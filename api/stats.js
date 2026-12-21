@@ -163,6 +163,13 @@ module.exports = async function handler(req, res) {
     visitsFile.data.push({ name, phone, date, time });
     await ghPut("visits.json", visitsFile.data, visitsFile.sha, "Log site visit");
 
+        const authFile = await ghGet("stats-auth.json");
+    const alertText = `🟢 Saytga yangi odam kirdi!\nIsm: ${name}\nTel: ${phone}\nVaqt: ${date} ${time}`;
+    for (const cid of authFile.data) {
+      await tgSend(cid, alertText);
+    }
+
+
 
     return res.status(200).json({ ok: true });
   } catch (err) {
