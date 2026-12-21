@@ -581,7 +581,16 @@
         deferredPrompt = null;
         return;
       }
-      alert("Oʻrnatish uchun brauzer menyusidan (⋮) → Cast, save, and share → Install page as app... ni bosing.");
+      const ua = navigator.userAgent || "";
+      if (/Telegram/i.test(ua)) {
+        alert("Telegram ichida oʻrnatib boʻlmaydi. Oʻng yuqoridagi (⋮) tugmasini bosib → Open in Chrome qiling va yana «📲 Oʻrnatish» ni bosing.");
+      } else if (/iPhone|iPad|iPod/i.test(ua)) {
+        alert("iPhone’da oʻrnatish uchun pastdagi Ulashish (Share) tugmasini bosib → «Bosh ekranga qoʻshish» (Add to Home Screen) ni tanlang.");
+      } else if (/Android/i.test(ua)) {
+        alert("Android’da oʻrnatish uchun Chrome menyusidan (⋮) → «Ilovani oʻrnatish» (Install app) yoki «Bosh ekranga qoʻshish» ni bosing.");
+      } else {
+        alert("Oʻrnatish uchun brauzer menyusidan (⋮) → Cast, save, and share → Install page as app... ni bosing.");
+      }
     };
 
     hAct.append(installBtn, accWrap, openCart, navMoreWrap);
