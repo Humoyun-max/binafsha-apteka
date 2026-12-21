@@ -40,23 +40,30 @@ jobs:
                 }
               };
 
-              if (imgUrl && cleanText.length <= 1024) {
-                await postJson("sendPhoto", {
-                  chat_id: chatId,
-                  photo: imgUrl,
-                  caption: cleanText,
-                  parse_mode: "HTML"
-                });
-              } else if (imgUrl) {
-                await postJson("sendPhoto", {
-                  chat_id: chatId,
-                  photo: imgUrl
-                });
-                await postJson("sendMessage", {
-                  chat_id: chatId,
-                  text: cleanText,
-                  parse_mode: "HTML"
-                });
+              if (imgUrl) {
+                const imgRes = await fetch(imgUrl);
+                if (!imgRes.ok) {
+                  throw new Error(`Rasm yuklanmadi: ${imgRes.status}`);
+                }
+                const bytes = await imgRes.arrayBuffer();
+                const fd = new FormData();
+                fd.append("chat_id", chatId);
+                fd.append("photo", new Blob([bytes], { type: "image/jpeg" }), "kamchilik.jpg");
+                if (cleanText.length <= 1024) {
+                  fd.append("caption", cleanText);
+                  fd.append("parse_mode", "HTML");
+                }
+                const photoRes = await fetch(`${apiBase}/sendPhoto`, { method: "POST", body: fd });
+                if (!photoRes.ok) {
+                  throw new Error(`sendPhoto xato: ${photoRes.status} ${await photoRes.text()}`);
+                }
+                if (cleanText.length > 1024) {
+                  await postJson("sendMessage", {
+                    chat_id: chatId,
+                    text: cleanText,
+                    parse_mode: "HTML"
+                  });
+                }
               } else {
                 await postJson("sendMessage", {
                   chat_id: chatId,
