@@ -784,15 +784,63 @@
     const fSend = mk("button", "pill pri", "Yuborish");
     fSend.type = "button";
     fSend.style.cssText = "width:100%;margin-top:8px;padding:12px 16px;font-size:14px";
+    let fImgData = "";
+    const fFile = mk("input");
+    fFile.type = "file";
+    fFile.accept = "image/*";
+    fFile.style.display = "none";
+
+    const fPick = mk("button", "pill", "🖼️ Rasm yuklash (ixtiyoriy)");
+    fPick.type = "button";
+    fPick.style.cssText = "width:100%;margin-top:8px";
+    fPick.onclick = () => fFile.click();
+
+    const fPreview = document.createElement("img");
+    fPreview.alt = "Yuklangan rasm";
+    fPreview.style.cssText = "display:none;width:100%;max-height:170px;object-fit:contain;border-radius:14px;border:1px solid var(--bd);margin-top:8px;background:rgba(0,0,0,.25)";
+
+    fFile.onchange = () => {
+      const file = fFile.files && fFile.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1280;
+          const scale = Math.min(1, maxW / img.width);
+          const cv = document.createElement("canvas");
+          cv.width = Math.round(img.width * scale);
+          cv.height = Math.round(img.height * scale);
+          cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+          fImgData = cv.toDataURL("image/jpeg", 0.82);
+          fPreview.src = fImgData;
+          fPreview.style.display = "block";
+          fPick.textContent = "🖼️ Boshqa rasm tanlash";
+        };
+        img.src = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    };
+
+    const resetFbMedia = () => {
+      fImgData = "";
+      fFile.value = "";
+      fPreview.src = "";
+      fPreview.style.display = "none";
+      fPick.textContent = "🖼️ Rasm yuklash (ixtiyoriy)";
+    };
+
     const fClear = mk("button", "pill", "🗑️ Tozalash");
     fClear.type = "button";
     fClear.style.cssText = "width:100%;margin-top:6px;color:#fb7185";
     fClear.onclick = () => {
       fMsg.value = "";
+      resetFbMedia();
       fStatus.textContent = "";
       fMsg.focus();
     };
-    fBox.append(fHead, fSub, fName, fPhone, fMsg, fClear, fStatus, fSend);
+    fBox.append(fHead, fSub, fName, fPhone, fMsg, fFile, fPick, fPreview, fClear, fStatus, fSend);
+
     fModal.append(fBox);
 
     const pModal = mk("div", "back");
@@ -1068,7 +1116,7 @@
         fStatus.textContent = "Telefon raqamini toʻgʻri kiriting (+998 XX XXX XX XX)";
         return;
       }
-      if (msg.length < 3) {
+        if (msg.length < 3 && !fImgData)
         fStatus.style.color = "#fb7185";
         fStatus.textContent = "Xabaringizni yozing";
         return;
@@ -1080,11 +1128,12 @@
         const res = await fetch("/api/kamchilik", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, phone, msg })
+          body: JSON.stringify({ name, phone, msg, image: fImgData })
         });
         const data = await res.json();
         if (res.ok && data.ok) {
           fMsg.value = "";
+          resetFbMedia();
           fStatus.style.color = "#4ade80";
           fStatus.textContent = "✅ Xabaringiz yuborildi!";
         } else {
