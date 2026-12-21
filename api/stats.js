@@ -152,13 +152,17 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    const name = String(body.name || "Mehmon").trim().slice(0, 80) || "Mehmon";
-    const phone = String(body.phone || "Kiritilmagan").trim().slice(0, 40) || "Kiritilmagan";
+    const name = String(body.name || "").trim().slice(0, 80);
+    const phone = String(body.phone || "").trim().slice(0, 40);
+    if (!name || !phone || name === "Mehmon" || phone === "Kiritilmagan") {
+      return res.status(200).json({ ok: true, skipped: true });
+    }
     const { date, time } = tashkentNow();
 
     const visitsFile = await ghGet("visits.json");
     visitsFile.data.push({ name, phone, date, time });
     await ghPut("visits.json", visitsFile.data, visitsFile.sha, "Log site visit");
+
 
     return res.status(200).json({ ok: true });
   } catch (err) {
