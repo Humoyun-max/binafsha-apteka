@@ -1332,6 +1332,35 @@
       );
     };
 
+        const logOrderToBot = () => {
+      if (!cart.length) return;
+      const u = loadProfile();
+      const name = String((u && u.name) || "").trim();
+      const phone = String((u && u.phone) || "").trim();
+      if (!name || !phone) return;
+      const totalSum = cart.reduce((acc, item) => acc + (Number(item.price) || 0) * (Number(item.qty) || 1), 0);
+      const itemsText = cart
+        .map((item) => `${item.name || item.title || "Dori"} - ${item.qty || 1} dona`)
+        .join("\n");
+      fetch("/api/stats", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({
+          fromOrderBtn: true,
+          name,
+          phone,
+          items: itemsText,
+          total: typeof fmt === "function" ? fmt(totalSum) : `${totalSum} so'm`
+        })
+      }).catch(() => {});
+    };
+
+    [tgBtn, copyMsgBtn, smsBtn, callBtn].forEach((b) => {
+      if (b) b.addEventListener("click", logOrderToBot);
+    });
+
+
     const syncCartDeviceUI = () => {
       const u = loadProfile(), isLaptop = (u.device || autoDevice()) === "desktop", empty = cart.length === 0;
       tgBtn.classList.toggle("is-disabled", empty);
@@ -1593,104 +1622,5 @@
       });
     }
   </script>
-<script>
-(() => {
-  const TARGET_RE = /telegram orqali buyurtma|buyurtma matnini nusxalash|sms orqali buyurtma|810-48-58/i;
-  let lastSentAt = 0;
-
-  const parseOrder = (rawText) => {
-    const raw = String(rawText || "");
-    const lines = raw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-    let name = "";
-    let phone = "";
-    let total = "";
-    const items = [];
-    let inItems = false;
-
-    for (const line of lines) {
-      if (/^ism(im)?\s*:/i.test(line)) {
-        name = line.replace(/^ism(im)?\s*:/i, "").trim();
-        inItems = false;
-      } else if (/^buyurtma\s*:/i.test(line)) {
-        inItems = true;
-      } else if (/^jami(\s+narx)?\s*:/i.test(line)) {
-        total = line.replace(/^jami(\s+narx)?\s*:/i, "").trim();
-        inItems = false;
-      } else if (/^telefon(\s+raqamim)?\s*:/i.test(line)) {
-        phone = line.replace(/^telefon(\s+raqamim)?\s*:/i, "").trim();
-        inItems = false;
-      } else if (inItems && /^[-•*]/.test(line)) {
-        items.push(line.replace(/^[-•*]\s*/, "").trim());
-      }
-    }
-
-    if (!phone) {
-      const m = raw.match(/\+?998[\s\-()]*\d{2}[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}/);
-      if (m) phone = m[0].trim();
-    }
-    return { name, phone, items: items.join("\n"), total };
-  };
-
-  const extractFromUrl = (url) => {
-    const s = String(url || "");
-    for (const k of ["text=", "body="]) {
-      if (s.includes(k)) {
-        try {
-          return decodeURIComponent(s.split(k)[1].split("&")[0].replace(/\+/g, " "));
-        } catch {}
-      }
-    }
-    return "";
-  };
-
-  const sendOrderText = (rawText) => {
-    const parsed = parseOrder(rawText);
-    if (!parsed.items && !parsed.total) return;
-
-    const now = Date.now();
-    if (now - lastSentAt < 2000) return;
-    lastSentAt = now;
-
-    const name = (parsed.name || localStorage.getItem("b_name") || "Mijoz").trim();
-    const phone = (parsed.phone || localStorage.getItem("b_number") || "Kiritilmagan").trim();
-
-    fetch("/api/stats", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      keepalive: true,
-      body: JSON.stringify({
-        fromOrderBtn: true,
-        name,
-        phone,
-        items: parsed.items || "Koʻrsatilmagan",
-        total: parsed.total || "Koʻrsatilmagan"
-      })
-    }).catch(() => {});
-  };
-
-  const origOpen = window.open;
-  window.open = function (url, ...rest) {
-    const txt = extractFromUrl(url);
-    if (txt) sendOrderText(txt);
-    return origOpen.call(this, url, ...rest);
-  };
-
-  document.addEventListener("click", (e) => {
-    const el = e.target && e.target.closest && e.target.closest("button, a");
-    if (!el || el.disabled) return;
-    const href = el.getAttribute("href") || "";
-    const label = `${el.innerText || ""} ${href}`.trim();
-    if (!TARGET_RE.test(label) && !href.includes("t.me/")) return;
-
-    const fromUrl = extractFromUrl(href);
-    if (fromUrl) {
-      sendOrderText(fromUrl);
-      return;
-    }
-    const box = el.closest("section, aside, form, .modal, [role='dialog']") || document;
-    sendOrderText(box.innerText || "");
-  }, true);
-})();
-</script>
 </body>
 </html>
