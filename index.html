@@ -521,7 +521,11 @@
     });
     accMenu.append(openDist, openFeedback, mk("div", "acc-sep"), mThemes, mk("div", "acc-sep"), logoutBtn);
     accWrap.append(accBtn, accMenu);
-    accBtn.onclick = (e) => { e.stopPropagation(); accMenu.classList.toggle("open"); };
+    accBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (typeof moreMenu !== "undefined") moreMenu.classList.remove("open");
+      accMenu.classList.toggle("open");
+    };
     document.addEventListener("click", () => accMenu.classList.remove("open"));
     openDist.className = "theme-opt";
     openDist.textContent = "🚚 Masofa va dostavka";
