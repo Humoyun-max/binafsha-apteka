@@ -1790,5 +1790,164 @@
   obs.observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+  <script>
+(() => {
+  const ABBR_RULES = [
+    [/\bpor\.\s*liof\.\s*d\/in\.?/gi, "ukol uchun quruq kukun"],
+    [/\br-r\s*d\/in\.?/gi, "ukol uchun eritma"],
+    [/\br-r\s*d\/inf\.?/gi, "kapelnitsa eritmasi"],
+    [/\br-r\s*d\/naruj\.?/gi, "tashqi qoʻllash eritmasi"],
+    [/\btab\.\s*d\/rassas\.?/gi, "soʻriladigan tabletka"],
+    [/\bdlya\s+gub\b/gi, "lab uchun"],
+    [/\bdlya\s+dusha\b/gi, "dush uchun"],
+    [/\bglazn\.?/gi, "koʻz uchun"],
+    [/\bushn\.?/gi, "quloq uchun"],
+    [/\bnazaln\.?/gi, "burun uchun"],
+    [/\btab(l)?\.?/gi, "tabletka"],
+    [/\bkaps\.?/gi, "kapsula"],
+    [/\bsusp\.?/gi, "suspenziya"],
+    [/\bamp\.?/gi, "ampula"],
+    [/\bsupp\.?/gi, "shamcha"],
+    [/\bfl\.?/gi, "flakon"],
+    [/\bpak\.?/gi, "paket"]
+  ];
+
+  const expandAbbr = (txt) => {
+    let out = String(txt || "");
+    for (const [re, rep] of ABBR_RULES) out = out.replace(re, rep);
+    return out.replace(/\s{2,}/g, " ").trim();
+  };
+
+  const RX_RE = /(амокси|азитро|цефтри|цефик|ципро|левофлокс|метронид|аугментин|сумамед|бисопролол|конкор|амлодипин|адипин|эналаприл|лозартан|валсартан|престариум|индапамид|аторвастатин|розувастатин|клопидогрел|аэртал|нимесил|кеторол|дексамет|преднизол|фенибут|атаракс|грандаксин|инсулин|метформин)/i;
+
+  const GUIDE_BY_SYM = {
+    "Shamollash va yoʻtal": "Shamollash, tomoq ogʻrigʻi va yoʻtal belgilarida qoʻllanadi. Doza va davomiyligini shifokor yoki farmatsevtdan aniqlang.",
+    "Ogʻriq va isitma": "Ogʻriqni kamaytirish va tana haroratini tushirish uchun ishlatiladi. Ovqatdan keyin va yoʻriqnomadagi dozada qabul qilinadi.",
+    "Oshqozon va ichak": "Ovqat hazm qilish va oshqozon-ichak faoliyatini qoʻllab-quvvatlash uchun qoʻllanadi. Qabul vaqtini (ovqatdan oldin/keyin) tekshiring.",
+    "Allergiya": "Allergik toshma, qichishish va burun bitishini yengillashtirish uchun ishlatiladi. Ayrim turlari uyquchanlik chaqirishi mumkin.",
+    "Yurak va qon bosimi": "Yurak-qon tomir va bosim nazorati uchun moʻljallangan. Dozani shifokor koʻrsatmasisiz oʻzgartirmang.",
+    "Vitamin va immunitet": "Organizmni vitamin va minerallar bilan toʻldirish uchun qoʻllanadi. Kunlik meʼyorni oshirmang.",
+    "Teri, kuyish va jarohat": "Teri shikastlanishi, yalligʻlanish va jarohatlarga tashqi qoʻllash uchun moʻljallangan. Koʻzga tushishidan saqlaning.",
+    "Asab va uyqu": "Tinchlantirish va uyqu sifatini yaxshilash uchun qoʻllanadi. Avtomobil boshqarishda ehtiyot boʻling.",
+    "Koʻz va quloq": "Mahalliy koʻz yoki quloq tomchisi sifatida ishlatiladi. Ochilgandan keyin saqlash muddatiga eʼtibor bering."
+  };
+
+  const uxStyle = document.createElement("style");
+  uxStyle.textContent = `
+    .tabs-bar { display: none !important; }
+    .ba-meta-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .ba-chip { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--bd); background: rgba(255,255,255,.05); color: var(--txt); }
+    .ba-chip.ok { color: #4ade80; border-color: rgba(74,222,128,.35); background: rgba(34,197,94,.12); }
+    .ba-chip.ord { color: #fbbf24; border-color: rgba(251,191,36,.35); background: rgba(245,158,11,.12); }
+    .ba-chip.rx { color: #f472b6; border-color: rgba(244,114,182,.35); background: rgba(244,114,182,.12); }
+    .ba-subname { font-size: 11px; color: var(--mut); margin-top: 2px; line-height: 1.3; }
+    .ba-guide-box { margin-top: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--bd); background: rgba(168,85,247,.1); font-size: 12.5px; line-height: 1.45; }
+  `;
+  document.head.append(uxStyle);
+
+  const syncFormDropdown = () => {
+    const controls = document.querySelector(".controls");
+    const tabBtns = [...document.querySelectorAll(".tabs .tab")];
+    if (!controls || !tabBtns.length) return;
+    let sel = document.getElementById("baFormSelect");
+    if (!sel) {
+      sel = document.createElement("select");
+      sel.id = "baFormSelect";
+      sel.className = "sort-sel";
+      const badge = controls.querySelector(".badge");
+      if (badge) controls.insertBefore(sel, badge);
+      else controls.append(sel);
+      sel.onchange = () => {
+        const target = [...document.querySelectorAll(".tabs .tab")].find((b) => b.dataset.baFormKey === sel.value);
+        if (target) target.click();
+      };
+    }
+    const sig = tabBtns.map((b) => b.textContent).join("|");
+    if (sel.dataset.sig === sig) return;
+    sel.dataset.sig = sig;
+    sel.textContent = "";
+    tabBtns.forEach((b, idx) => {
+      const key = "f_" + idx;
+      b.dataset.baFormKey = key;
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = b.textContent;
+      if (b.classList.contains("active")) opt.selected = true;
+      sel.append(opt);
+    });
+  };
+
+  const enhanceCards = () => {
+    document.querySelectorAll(".grid .card").forEach((card) => {
+      if (card.dataset.baUx === "1") return;
+      card.dataset.baUx = "1";
+      const h3 = card.querySelector("h3");
+      const addBtn = card.querySelector("button.pri");
+      if (!h3) return;
+      const orig = h3.textContent || "";
+      const readable = expandAbbr(orig);
+      if (readable && readable.toLowerCase() !== orig.toLowerCase()) {
+        const sub = document.createElement("div");
+        sub.className = "ba-subname";
+        sub.textContent = readable;
+        h3.after(sub);
+      }
+      const isOrderOnly = addBtn && /Buyurtma asosida/i.test(addBtn.textContent || "");
+      const isRx = RX_RE.test(orig) || RX_RE.test(readable);
+      const row = document.createElement("div");
+      row.className = "ba-meta-row";
+
+      const stockChip = document.createElement("span");
+      stockChip.className = "ba-chip " + (isOrderOnly ? "ord" : "ok");
+      stockChip.textContent = isOrderOnly ? "⏳ Buyurtma asosida" : "● Mavjud";
+      row.append(stockChip);
+
+      const rxChip = document.createElement("span");
+      rxChip.className = "ba-chip" + (isRx ? " rx" : "");
+      rxChip.textContent = isRx ? "Retsept bilan" : "Retseptsiz";
+      row.append(rxChip);
+
+      const mut = card.querySelector(".mut");
+      if (mut) mut.after(row);
+      else h3.after(row);
+    });
+  };
+
+  const enhanceProductModal = () => {
+    document.querySelectorAll(".modal").forEach((modal) => {
+      const head = modal.querySelector("h3");
+      if (!head || !/Mahsulot haqida/i.test(head.textContent || "")) return;
+      if (modal.querySelector(".ba-guide-box")) return;
+      const prodTitle = modal.querySelectorAll("h3")[1];
+      if (!prodTitle) return;
+      const nameTxt = prodTitle.textContent || "";
+      const readable = expandAbbr(nameTxt);
+      const isRx = RX_RE.test(nameTxt) || RX_RE.test(readable);
+      let symText = "";
+      for (const k of Object.keys(GUIDE_BY_SYM)) {
+        if (modal.textContent.includes(k)) { symText = GUIDE_BY_SYM[k]; break; }
+      }
+      const box = document.createElement("div");
+      box.className = "ba-guide-box";
+      box.textContent =
+        "Tushunarli nomi: " + readable +
+        " · Berilish tartibi: " + (isRx ? "shifokor retsepti bilan" : "retseptsiz") +
+        ". " + (symText || "Qoʻllash sohasi va aniq dozasini farmatsevt bilan aniqlang.");
+      const rxBtn = modal.querySelector("a.tg-btn");
+      if (rxBtn) modal.insertBefore(box, rxBtn);
+      else modal.append(box);
+    });
+  };
+
+  const run = () => {
+    syncFormDropdown();
+    enhanceCards();
+    enhanceProductModal();
+  };
+
+  run();
+  new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
