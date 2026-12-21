@@ -157,9 +157,10 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    const name = String(body.name || "").trim().slice(0, 80);
-    const phone = String(body.phone || "").trim().slice(0, 40);
-    if (!name || !phone || name === "Mehmon" || phone === "Kiritilmagan") {
+    const isGuest = body.guest === true;
+    const name = isGuest ? "Mehmon (Guest mode)" : String(body.name || "").trim().slice(0, 80);
+    const phone = isGuest ? "Kiritilmagan" : String(body.phone || "").trim().slice(0, 40);
+    if (!isGuest && (!name || !phone || name === "Mehmon" || phone === "Kiritilmagan")) {
       return res.status(200).json({ ok: true, skipped: "empty" });
     }
 
