@@ -1700,5 +1700,82 @@
   }
 })();
 </script>
+  <script>
+(() => {
+  const GUEST_KEY = "binafsha_guest";
+  const isGuest = () => localStorage.getItem(GUEST_KEY) === "1";
+
+  const style = document.createElement("style");
+  style.textContent = `
+    html[data-guest="1"] .ba-guest-hide { display: none !important; }
+  `;
+  document.head.append(style);
+
+  const markGuestTargets = () => {
+    const guest = isGuest();
+    document.documentElement.dataset.guest = guest ? "1" : "0";
+
+    document.querySelectorAll("button, a").forEach((el) => {
+      const txt = (el.textContent || "").trim();
+      const shouldHide =
+        /^Savatcha\s*\(/i.test(txt) ||
+        /^\+\s*Savatga$/i.test(txt) ||
+        /^Buyurtma asosida$/i.test(txt) ||
+        /xat va kamchiliklar/i.test(txt);
+      if (shouldHide) el.classList.add("ba-guest-hide");
+    });
+
+    const reg = document.getElementById("regScreen");
+    const app = document.getElementById("appScreen");
+    if (guest && reg && app) {
+      reg.style.display = "none";
+      app.style.display = "block";
+    }
+  };
+
+  const attachGuestButton = () => {
+    const regCard = document.querySelector("#regScreen .reg-card");
+    if (!regCard || document.getElementById("baGuestBtn")) return;
+    const btn = document.createElement("button");
+    btn.id = "baGuestBtn";
+    btn.type = "button";
+    btn.className = "pill";
+    btn.textContent = "👀 Mehmon (gostevoy) rejimida kirish";
+    btn.style.cssText = "width:100%;margin-top:8px;padding:12px 16px;font-size:14px";
+    btn.onclick = () => {
+      localStorage.setItem(GUEST_KEY, "1");
+      markGuestTargets();
+    };
+    regCard.append(btn);
+  };
+
+  document.addEventListener("click", (e) => {
+    const el = e.target && e.target.closest && e.target.closest("button");
+    if (!el) return;
+    const txt = (el.textContent || "").trim();
+    if (/Chiqish/i.test(txt) || /Roʻyxatdan oʻtish/i.test(txt)) {
+      localStorage.removeItem(GUEST_KEY);
+      document.documentElement.dataset.guest = "0";
+      if (/Chiqish/i.test(txt)) {
+        const reg = document.getElementById("regScreen");
+        const app = document.getElementById("appScreen");
+        if (reg && app) {
+          app.style.display = "none";
+          reg.style.display = "flex";
+        }
+      }
+    }
+  }, true);
+
+  attachGuestButton();
+  markGuestTargets();
+
+  const obs = new MutationObserver(() => {
+    attachGuestButton();
+    if (isGuest()) markGuestTargets();
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
