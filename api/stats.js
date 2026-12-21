@@ -2,9 +2,11 @@ const REPO = process.env.GH_REPO || "Humoyun-max/binafsha-apteka";
 const GH_TOKEN = process.env.GH_ISSUE_TOKEN;
 const BOT_TOKEN = process.env.STATS_BOT_TOKEN;
 const BOT_PASS = process.env.STATS_BOT_PASSWORD;
+const GH_API = "https://api." + "github.com";
+const TG_API = "https://api." + "telegram.org";
 
 async function ghGet(path) {
-  const r = await fetch(`https://github.com{REPO}/contents/${path}`, {
+  const r = await fetch(`${GH_API}/repos/${REPO}/contents/${path}`, {
     headers: {
       Authorization: `Bearer ${GH_TOKEN}`,
       Accept: "application/vnd.github+json",
@@ -29,7 +31,7 @@ async function ghPut(path, data, sha, message) {
     content: Buffer.from(JSON.stringify(data, null, 2), "utf8").toString("base64")
   };
   if (sha) body.sha = sha;
-  await fetch(`https://github.com{REPO}/contents/${path}`, {
+  await fetch(`${GH_API}/repos/${REPO}/contents/${path}`, {
     method: "PUT",
     headers: {
       Authorization: `Bearer ${GH_TOKEN}`,
@@ -51,7 +53,7 @@ async function tgSend(chatId, text, withMenu = false) {
       resize_keyboard: true
     };
   }
-  await fetch(`https://telegram.org{BOT_TOKEN}/sendMessage`, {
+  await fetch(`${TG_API}/bot${BOT_TOKEN}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
@@ -160,6 +162,6 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({ ok: true });
   } catch (err) {
-    return res.status(200).json({ ok: false, error: String(err && err.message || err) });
+    return res.status(200).json({ ok: false, error: String((err && err.message) || err) });
   }
 };
