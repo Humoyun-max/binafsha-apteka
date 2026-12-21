@@ -574,24 +574,91 @@
       installBtn.style.display = "none";
     });
 
-    installBtn.onclick = async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        return;
-      }
-      const ua = navigator.userAgent || "";
-      if (/Telegram/i.test(ua)) {
-        alert("Telegram ichida oʻrnatib boʻlmaydi. Oʻng yuqoridagi (⋮) tugmasini bosib → Open in Chrome qiling va yana «📲 Oʻrnatish» ni bosing.");
-      } else if (/iPhone|iPad|iPod/i.test(ua)) {
-        alert("iPhone’da oʻrnatish uchun pastdagi Ulashish (Share) tugmasini bosib → «Bosh ekranga qoʻshish» (Add to Home Screen) ni tanlang.");
-      } else if (/Android/i.test(ua)) {
-        alert("Android’da oʻrnatish uchun Chrome menyusidan (⋮) → «Ilovani oʻrnatish» (Install app) yoki «Bosh ekranga qoʻshish» ni bosing.");
-      } else {
-        alert("Oʻrnatish uchun brauzer menyusidan (⋮) → Cast, save, and share → Install page as app... ni bosing.");
-      }
+    const showInstallModal = () => {
+      const old = document.getElementById("pwa-install-modal");
+      if (old) old.remove();
+
+      const ov = document.createElement("div");
+      ov.id = "pwa-install-modal";
+      ov.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,1,12,.72);backdrop-filter:blur(8px)";
+
+      const card = document.createElement("div");
+      card.style.cssText = "width:100%;max-width:420px;background:var(--bg,#0d081c);color:inherit;border:1px solid var(--bd,rgba(255,255,255,.16));border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 28px rgba(168,85,247,.16);font-family:inherit";
+
+      const title = document.createElement("div");
+      title.textContent = "Install app";
+      title.style.cssText = "font-size:20px;font-weight:700;margin-bottom:6px";
+
+      const desc = document.createElement("div");
+      desc.textContent = "Saytni telefoningiz yoki kompyuteringizda alohida ilova oynasida oching";
+      desc.style.cssText = "font-size:13px;opacity:.75;line-height:1.45;margin-bottom:16px";
+
+      const appRow = document.createElement("div");
+      appRow.style.cssText = "display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--bd,rgba(255,255,255,.12));margin-bottom:14px";
+
+      const ico = document.createElement("img");
+      ico.src = "./icon-192.png";
+      ico.alt = "Binafsha Apteka";
+      ico.style.cssText = "width:42px;height:42px;border-radius:10px;object-fit:cover;flex-shrink:0;border:1px solid var(--bd,rgba(255,255,255,.14))";
+
+      const meta = document.createElement("div");
+      const nameEl = document.createElement("div");
+      nameEl.textContent = "Binafsha Apteka — 24/7 Onlayn Dorixona";
+      nameEl.style.cssText = "font-size:14px;font-weight:700";
+      const hostEl = document.createElement("div");
+      hostEl.textContent = location.host || "binafshaapteka.uz";
+      hostEl.style.cssText = "font-size:12px;opacity:.7;margin-top:2px";
+      meta.append(nameEl, hostEl);
+      appRow.append(ico, meta);
+
+      const hint = document.createElement("div");
+      hint.style.cssText = "display:none;font-size:12.5px;color:var(--a2,#d8b4fe);background:rgba(168,85,247,.12);border:1px solid var(--bd,rgba(168,85,247,.35));border-radius:12px;padding:10px 12px;line-height:1.45;margin-bottom:14px";
+
+      const actions = document.createElement("div");
+      actions.style.cssText = "display:flex;justify-content:flex-end;gap:10px;margin-top:6px";
+
+      const cancelBtn = mk("button", "pill", "Cancel");
+      cancelBtn.type = "button";
+      cancelBtn.onclick = () => ov.remove();
+
+      const okBtn = mk("button", "pill", "Oʻrnatish");
+      okBtn.type = "button";
+      okBtn.style.cssText = "border-color:var(--a2,#c084fc);color:var(--a2,#f3e8ff);background:rgba(168,85,247,.22);font-weight:700";
+      okBtn.onclick = async () => {
+        if (deferredPrompt) {
+          const p = deferredPrompt;
+          deferredPrompt = null;
+          ov.remove();
+          p.prompt();
+          await p.userChoice;
+          return;
+        }
+        const ua = navigator.userAgent || "";
+        hint.style.display = "block";
+        if (/Telegram/i.test(ua)) {
+          hint.textContent = "Oʻng yuqoridagi (⋮) tugmasini bosib → Open in Chrome qiling va yana «Oʻrnatish» ni bosing.";
+        } else if (/iPhone|iPad|iPod/i.test(ua)) {
+          hint.textContent = "Pastdagi Ulashish (Share) tugmasini bosing → «Bosh ekranga qoʻshish» (Add to Home Screen) ni tanlang.";
+        } else if (/Android/i.test(ua)) {
+          hint.textContent = "Chrome menyusidan (⋮) → «Ilovani oʻrnatish» (Install app) yoki «Bosh ekranga qoʻshish» ni bosing.";
+        } else {
+          hint.textContent = "Brauzer menyusidan (⋮) → Cast, save, and share → Install page as app... ni bosing.";
+        }
+      };
+
+      actions.append(cancelBtn, okBtn);
+      card.append(title, desc, appRow, hint, actions);
+      ov.append(card);
+      ov.onclick = (e) => {
+        if (e.target === ov) ov.remove();
+      };
+      document.body.append(ov);
     };
+
+    installBtn.onclick = () => {
+      showInstallModal();
+    };
+
 
     hAct.append(installBtn, accWrap, openCart, navMoreWrap);
     header.append(brand, hAct);
