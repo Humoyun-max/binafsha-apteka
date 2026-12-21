@@ -4,6 +4,7 @@ const BOT_TOKEN = process.env.STATS_BOT_TOKEN;
 const BOT_PASS = process.env.STATS_BOT_PASSWORD;
 const GH_API = "https://api." + "github.com";
 const TG_API = "https://api." + "telegram.org";
+const IGNORED_PHONES = ["939368020"];
 
 async function ghGet(path) {
   const r = await fetch(`${GH_API}/repos/${REPO}/contents/${path}`, {
@@ -155,25 +156,24 @@ module.exports = async function handler(req, res) {
     const name = String(body.name || "").trim().slice(0, 80);
     const phone = String(body.phone || "").trim().slice(0, 40);
     if (!name || !phone || name === "Mehmon" || phone === "Kiritilmagan") {
-          const digits = phone.replace(/\D/g, "");
-    if (digits.endsWith("939368020")) {
+      return res.status(200).json({ ok: true, skipped: "empty" });
+    }
+
+    const digits = phone.replace(/\D/g, "");
+    if (IGNORED_PHONES.some((p) => digits.endsWith(p))) {
       return res.status(200).json({ ok: true, skipped: "owner" });
     }
-      return res.status(200).json({ ok: true, skipped: true });
-    }
-    const { date, time } = tashkentNow();
 
+    const { date, time } = tashkentNow();
     const visitsFile = await ghGet("visits.json");
     visitsFile.data.push({ name, phone, date, time });
     await ghPut("visits.json", visitsFile.data, visitsFile.sha, "Log site visit");
 
-        const authFile = await ghGet("stats-auth.json");
+    const authFile = await ghGet("stats-auth.json");
     const alertText = `🟢 Saytga yangi odam kirdi!\nIsm: ${name}\nTel: ${phone}\nVaqt: ${date} ${time}`;
     for (const cid of authFile.data) {
       await tgSend(cid, alertText);
     }
-
-
 
     return res.status(200).json({ ok: true });
   } catch (err) {
