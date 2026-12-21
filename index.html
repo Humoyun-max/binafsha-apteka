@@ -1598,7 +1598,43 @@
   const TARGET_RE = /telegram orqali buyurtma|buyurtma matnini nusxalash|sms orqali buyurtma|810-48-58/i;
   let lastSentAt = 0;
 
-  const sendOrder = (name, phone) => {
+  const extractOrderDetails = (btn) => {
+    const box = btn.closest("section, aside, form, .modal, [role='dialog']") || btn.parentElement.parentElement || document;
+    const rawLines = (box.innerText || "")
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const itemLines = [];
+    let total = "";
+
+    for (const line of rawLines) {
+      if (TARGET_RE.test(line)) continue;
+      if (/jami|umumiy|итого/i.test(line) && /\d/.test(line)) {
+        total = line;
+      } else if (
+        (/\d+\s*(x|×|dona|ta|шт)/i.test(line) || /(x|×)\s*\d+/i.test(line) || /so['ʻ’]?m|сум/i.test(line)) &&
+        !/buyurtma yuborish uchun/i.test(line)
+      ) {
+        itemLines.push(line);
+      }
+    }
+
+    const href = btn.getAttribute("href") || "";
+    if (!itemLines.length && href.includes("text=")) {
+      try {
+        const decoded = decodeURIComponent(href.split("text=")[1].split("&")[0]).trim();
+        if (decoded) itemLines.push(decoded);
+      } catch {}
+    }
+
+    return {
+      items: itemLines.join("\n") || "Koʻrsatilmagan",
+      total: total || "Koʻrsatilmagan"
+    };
+  };
+
+  const sendOrder = (name, phone, details) => {
     const n = String(name || "").trim();
     const p = String(phone || "").trim();
     if (!n || !p) return;
@@ -1606,7 +1642,13 @@
     if (now - lastSentAt < 2000) return;
     lastSentAt = now;
 
-    const payload = JSON.stringify({ name: n, phone: p });
+    const payload = JSON.stringify({
+      name: n,
+      phone: p,
+      items: details.items,
+      total: details.total
+    });
+
     if (navigator.sendBeacon) {
       const blob = new Blob([payload], { type: "application/json" });
       if (navigator.sendBeacon("/api/stats", blob)) return;
@@ -1619,7 +1661,7 @@
     }).catch(() => {});
   };
 
-  const handleOrder = () => {
+  const handleOrder = (btn) => {
     const inputs = [...document.querySelectorAll("input")].filter(
       (el) => el.type !== "hidden" && el.type !== "password" && el.type !== "checkbox" && el.type !== "radio" && el.offsetParent !== null
     );
@@ -1640,7 +1682,7 @@
     if (name && phone) {
       localStorage.setItem("b_name", name);
       localStorage.setItem("b_number", phone);
-      sendOrder(name, phone);
+      sendOrder(name, phone, extractOrderDetails(btn));
     }
   };
 
@@ -1649,7 +1691,7 @@
     if (!el || el.disabled) return;
     const text = `${el.innerText || ""} ${el.getAttribute("href") || ""} ${el.getAttribute("aria-label") || ""}`.trim();
     if (!TARGET_RE.test(text)) return;
-    handleOrder();
+    handleOrder(el);
   }, true);
 })();
 </script>
