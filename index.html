@@ -1595,73 +1595,58 @@
   </script>
 <script>
 (() => {
-  const savedName = (localStorage.getItem("ba_user_name") || "").trim();
-  const savedPhone = (localStorage.getItem("ba_user_phone") || "").trim();
-
   const sendVisit = (name, phone) => {
+    const n = String(name || "").trim();
+    const p = String(phone || "").trim();
+    if (!n || !p) return;
     fetch("/api/stats", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, phone })
+      body: JSON.stringify({ name: n, phone: p })
     }).catch(() => {});
   };
 
+  const savedName = (localStorage.getItem("b_name") || localStorage.getItem("ba_user_name") || "").trim();
+  const savedPhone = (localStorage.getItem("b_number") || localStorage.getItem("ba_user_phone") || "").trim();
   if (savedName && savedPhone) {
+    localStorage.setItem("b_name", savedName);
+    localStorage.setItem("b_number", savedPhone);
     if (!sessionStorage.getItem("ba_visit_sent")) {
       sessionStorage.setItem("ba_visit_sent", "1");
       sendVisit(savedName, savedPhone);
     }
-    return;
   }
 
-  const ov = document.createElement("div");
-  ov.style.cssText = "position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,1,12,.82);backdrop-filter:blur(8px)";
-
-  const card = document.createElement("form");
-  card.style.cssText = "width:100%;max-width:380px;background:var(--bg,#0d081c);color:inherit;border:1px solid var(--bd,rgba(255,255,255,.18));border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.75);font-family:inherit";
-
-  const title = document.createElement("div");
-  title.textContent = "Saytga kirish";
-  title.style.cssText = "font-size:19px;font-weight:700";
-
-  const sub = document.createElement("div");
-  sub.textContent = "Ismingiz va telefon raqamingizni kiriting (bir marta soʻraladi)";
-  sub.style.cssText = "font-size:13px;opacity:.75;line-height:1.4";
-
-  const nameIn = document.createElement("input");
-  nameIn.type = "text";
-  nameIn.required = true;
-  nameIn.placeholder = "Ismingiz";
-  nameIn.value = savedName;
-  nameIn.style.cssText = "padding:11px 14px;border-radius:12px;border:1px solid var(--bd,rgba(255,255,255,.22));background:rgba(255,255,255,.06);color:inherit;font-size:14px;outline:none";
-
-  const phoneIn = document.createElement("input");
-  phoneIn.type = "tel";
-  phoneIn.required = true;
-  phoneIn.placeholder = "+998 90 123 45 67";
-  phoneIn.value = savedPhone;
-  phoneIn.style.cssText = "padding:11px 14px;border-radius:12px;border:1px solid var(--bd,rgba(255,255,255,.22));background:rgba(255,255,255,.06);color:inherit;font-size:14px;outline:none";
-
-  const btn = document.createElement("button");
-  btn.type = "submit";
-  btn.textContent = "Kirish";
-  btn.style.cssText = "padding:11px 16px;border-radius:12px;border:1px solid var(--a2,#c084fc);background:rgba(168,85,247,.25);color:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px";
-
-  card.append(title, sub, nameIn, phoneIn, btn);
-  ov.append(card);
-  document.body.append(ov);
-
-  card.onsubmit = (e) => {
-    e.preventDefault();
-    const n = nameIn.value.trim();
-    const p = phoneIn.value.trim();
-    if (!n || !p) return;
-    localStorage.setItem("ba_user_name", n);
-    localStorage.setItem("ba_user_phone", p);
-    sessionStorage.setItem("ba_visit_sent", "1");
-    sendVisit(n, p);
-    ov.remove();
+  const pickFromForm = (root) => {
+    const scope = root && root.querySelectorAll ? root : document;
+    const inputs = [...scope.querySelectorAll("input")].filter((el) => el.type !== "hidden" && el.type !== "password" && el.type !== "checkbox" && el.type !== "radio" && el.offsetParent !== null);
+    let name = "";
+    let phone = "";
+    for (const el of inputs) {
+      const val = (el.value || "").trim();
+      if (!val) continue;
+      const meta = `${el.type} ${el.name} ${el.id} ${el.placeholder}`.toLowerCase();
+      if (!phone && (el.type === "tel" || /tel|phone|raqam|num/.test(meta) || /\+?\d[\d\s\-()]{6,}/.test(val))) {
+        phone = val;
+      } else if (!name && (/ism|name|fio|user|login/.test(meta) || el.type === "text")) {
+        name = val;
+      }
+    }
+    if (name && phone) {
+      localStorage.setItem("b_name", name);
+      localStorage.setItem("b_number", phone);
+      sessionStorage.setItem("ba_visit_sent", "1");
+      sendVisit(name, phone);
+    }
   };
+
+  document.addEventListener("submit", (e) => pickFromForm(e.target), true);
+  document.addEventListener("click", (e) => {
+    const btn = e.target && e.target.closest && e.target.closest("button");
+    if (!btn) return;
+    const box = btn.closest("form, .modal, [role='dialog']") || btn.parentElement;
+    if (box) pickFromForm(box);
+  }, true);
 })();
 </script>
 </body>
