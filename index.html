@@ -1721,9 +1721,11 @@
         /^Savatcha\s*\(/i.test(txt) ||
         /^\+\s*Savatga$/i.test(txt) ||
         /^Buyurtma asosida$/i.test(txt) ||
-        /xat va kamchiliklar/i.test(txt);
+        /xat va kamchiliklar/i.test(txt) ||
+        /Retsept rasmini Telegram/i.test(txt);
       if (shouldHide) el.classList.add("ba-guest-hide");
     });
+
 
     const reg = document.getElementById("regScreen");
     const app = document.getElementById("appScreen");
