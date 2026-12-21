@@ -1385,6 +1385,252 @@
           fStatus.textContent = "✅ Xabaringiz yuborildi!";
         } else {
           fStatus.style.color = "#fb7185";
+          fStatus.textContent = "Yuborishda xatolik. Qayta urinib koʻring.";
+        }
+      } catch {
+        fStatus.style.color = "#fb7185";
+        fStatus.textContent = "Internet bilan aloqani tekshirib qayta urinib koʻring.";
+      } finally {
+        fSend.disabled = false;
+      }
+    };
+
+    const buildOrderMessage = () => {
+      const u = loadProfile();
+      const addrText = rAddr.value.trim() || u.addr;
+      const sum = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const lines = cart.length
+        ? cart.map((x) => "- " + x.name + " - " + x.qty + " " + (x.unit || "pachka") + " (" + fmt(x.price * x.qty) + ")").join("\n")
+        : "- Tanlanmagan";
+      return (
+        "Assalomu alaykum! Mening buyurtmam bor edi:\n\n" +
+        (u.name ? "Ismim: " + u.name + "\n" : "") +
+        "Buyurtma:\n" + lines + "\nJami narx: " + fmt(sum) + "\nManzil: " + (addrText || "kiritilmagan") + "\n" +
+        (pickedLat !== null && pickedLng !== null ? "Lokatsiya: " + MAP_LINK + pickedLat + "," + pickedLng + "\n" : "") +
+        (estTaxiKm !== null && estTaxiSum !== null ? "Taxminiy taksi (" + estTaxiKm + " km): ~" + fmt(estTaxiSum) + "\nGoogle Maps marshrut: " + YANDEX_ROUTE_URL + pickedLat + "," + pickedLng + "\n" : "") +
+        "Telefon raqamim: " + (u.phone || "kiritilmagan") + "\n\nOldindan rahmat!"
+      );
+    };
+
+    const syncCartDeviceUI = () => {
+      const u = loadProfile(), isLaptop = (u.device || autoDevice()) === "desktop", empty = cart.length === 0;
+      tgBtn.classList.toggle("is-disabled", empty);
+      tgBtn.setAttribute("aria-disabled", String(empty));
+      if (empty) tgBtn.removeAttribute("href");
+      copyMsgBtn.disabled = empty;
+      copyMsgBtn.classList.toggle("is-disabled", empty);
+      if (isLaptop) {
+        devHint.textContent = empty ? "Buyurtma yuborish uchun avval katalogdan dori qoʻshing." : "Noutbuk rejimi: Telegram orqali yuboring yoki matn va raqamni nusxalang.";
+        copyNumBtn.style.display = "inline-flex";
+        smsBtn.style.display = "none";
+        callBtn.style.display = "none";
+      } else {
+        devHint.textContent = empty ? "Buyurtma yuborish uchun avval katalogdan dori qoʻshing." : "";
+        copyNumBtn.style.display = "none";
+        smsBtn.style.display = "inline-flex";
+        smsBtn.classList.toggle("is-disabled", empty);
+        if (empty) smsBtn.removeAttribute("href");
+        callBtn.style.display = "inline-flex";
+        callBtn.href = "tel:+998558104858";
+      }
+    };
+
+    const showScreen = () => {
+      const u = loadProfile();
+      if (isProfileComplete(u)) {
+        regScreen.style.display = "none";
+        app.style.display = "block";
+        userBadge.textContent = u.name;
+        addrFromMap = true; rAddr.value = u.addr; addrFromMap = false;
+        pickedLat = u.lat; pickedLng = u.lng;
+        updateTaxiEstimate();
+        applyDevice(u.device);
+        syncCartDeviceUI();
+      } else {
+        app.style.display = "none";
+        cModal.classList.remove("open"); dModal.classList.remove("open"); fModal.classList.remove("open"); uModal.classList.remove("open");
+        regScreen.style.display = "flex";
+        rName.value = u.name;
+        rPhone.value = formatUzPhone(u.phone);
+        syncDevButtons(u.device || autoDevice());
+        applyDevice(selectedDevice);
+      }
+    };
+
+    const submitRegistration = () => {
+      const name = rName.value.trim(), phone = formatUzPhone(rPhone.value), prev = loadProfile();
+      if (name.length < 2) { rErr.textContent = "Ismingizni toʻliq kiriting (kamida 2 ta harf)"; return; }
+      if (!isValidPhone(phone)) { rErr.textContent = "Telefon raqamini toʻgʻri kiriting (+998 XX XXX XX XX)"; return; }
+      rErr.textContent = "";
+      localStorage.setItem("binafsha_user", JSON.stringify({ name, phone, addr: prev.addr || "", device: selectedDevice, lat: prev.lat, lng: prev.lng }));
+      showScreen();
+    };
+    rSave.onclick = submitRegistration;
+    rPhone.onkeydown = (e) => { if (e.key === "Enter") submitRegistration(); };
+
+    logoutBtn.onclick = () => {
+      accMenu.classList.remove("open");
+      localStorage.removeItem("binafsha_user");
+      pickedLat = null; pickedLng = null; estTaxiKm = null; estTaxiSum = null;
+      if (leafPin && leafMap) { leafMap.removeLayer(leafPin); leafPin = null; }
+      if (dLeafPin && dLeafMap) { dLeafMap.removeLayer(dLeafPin); dLeafPin = null; }
+      updatePinStatus();
+      rErr.textContent = ""; addrErr.textContent = "";
+      showScreen();
+    };
+
+    const updateOrderLinks = () => {
+      syncCartDeviceUI();
+      currentOrderMsg = buildOrderMessage();
+      if (!cart.length) return;
+      tgBtn.href = TG_LINK + "?text=" + encodeURIComponent(currentOrderMsg);
+      if ((loadProfile().device || autoDevice()) !== "desktop") smsBtn.href = "sms:+998885550495?body=" + encodeURIComponent(currentOrderMsg);
+    };
+
+    copyMsgBtn.onclick = () => {
+      if (!cart.length) return;
+      if (rAddr.value.trim().length < 6) { addrErr.textContent = "Avval manzilni kiriting yoki xaritadan belgilang"; return; }
+      addrErr.textContent = "";
+      persistAddress();
+      copyText(buildOrderMessage(), copyMsgBtn, "Buyurtma matnini nusxalash");
+    };
+    copyNumBtn.onclick = () => copyText("+998558104858", copyNumBtn, "Raqamni nusxalash: (55) 810-48-58");
+
+    const guardOrder = (e) => {
+      if (!isProfileComplete(loadProfile())) { e.preventDefault(); showScreen(); return; }
+      if (!cart.length && e.currentTarget !== callBtn) { e.preventDefault(); return; }
+      if (e.currentTarget !== callBtn && rAddr.value.trim().length < 6) { e.preventDefault(); addrErr.textContent = "Avval manzilni kiriting yoki xaritadan belgilang"; return; }
+      addrErr.textContent = "";
+      persistAddress();
+      updateOrderLinks();
+    };
+    tgBtn.onclick = guardOrder;
+    smsBtn.onclick = guardOrder;
+    callBtn.onclick = guardOrder;
+
+    const tick = () => {
+      try { clk.textContent = new Date().toLocaleTimeString("uz-UZ", { timeZone: "Asia/Tashkent", hour: "2-digit", minute: "2-digit" }); }
+      catch { clk.textContent = new Date().toTimeString().slice(0, 5); }
+    };
+    tick();
+    setInterval(tick, 30000);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && app.style.display !== "none" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
+      else if (e.key === "Escape") { cModal.classList.remove("open"); dModal.classList.remove("open"); fModal.classList.remove("open"); uModal.classList.remove("open"); accMenu.classList.remove("open"); }
+    });
+
+    function drawTabs() {
+      tabs.textContent = "";
+      let activeGroups = 0;
+      CATS.forEach((c) => {
+        const cnt = c === "Barchasi" ? all.length : all.filter((p) => p.category === c).length;
+        if (c !== "Barchasi" && cnt === 0) return;
+        if (c !== "Barchasi") activeGroups++;
+        const ico = c === "Barchasi" ? "✨" : (FORM_ICONS[c] || "💊");
+        const b = mk("button", "pill tab" + (c === cat ? " active" : ""), ico + " " + c + " (" + cnt + ")");
+        b.type = "button";
+        b.onclick = () => { cat = c; lim = STEP; filter(); drawTabs(); };
+        tabs.append(b);
+      });
+      catStat.textContent = String(activeGroups);
+    }
+
+    function filter() {
+      const qs = expandQuery(q.value);
+      filt = all.filter((p) =>
+        (cat === "Barchasi" || p.category === cat) &&
+        (sym === "Barchasi" || p.symptom === sym) &&
+        (!onlyUz || p.isUz) &&
+        (!qs.length || qs.some((s) =>
+          normSearch(p.rawName).includes(s) ||
+          normSearch(p.name).includes(s) ||
+          normSearch(p.maker).includes(s)
+        ))
+      );
+      if (sortBy === "asc") filt.sort((a, b) => (a.price || 0) - (b.price || 0));
+      else if (sortBy === "desc") filt.sort((a, b) => (b.price || 0) - (a.price || 0));
+      else if (sortBy === "az") filt.sort((a, b) => a.name.localeCompare(b.name, "uz"));
+      drawGrid();
+    }
+
+    function drawGrid() {
+      grid.textContent = "";
+      if (!filt.length) { grid.append(mk("p", "mut", "Mos mahsulot topilmadi. Boshqa soʻz yoki filtr bilan qidirib koʻring.")); more.style.display = "none"; return; }
+      filt.slice(0, lim).forEach((p) => {
+        const card = mk("div", "card glass"), top = mk("div"), vis = mk("div", "card-vis");
+        if (p.image) {
+          const im = document.createElement("img");
+          im.src = p.image; im.alt = p.name; im.loading = "lazy";
+          im.onerror = () => { vis.textContent = ""; vis.append(mk("span", "vis-ico", FORM_ICONS[p.category] || "💊"), mk("span", "vis-tag", p.category || "Boshqa")); };
+          vis.append(im);
+        } else {
+        } else {
+          vis.append(mk("span", "vis-ico", FORM_ICONS[p.category] || "💊"), mk("span", "vis-tag", p.category || "Boshqa"));
+        }
+        const bot = mk("div", "row");
+        bot.style.justifyContent = "space-between";
+        const h3 = mk("h3", "", p.name);
+        h3.style.cursor = "pointer";
+        h3.onclick = () => openProdModal(p);
+        const outOfStock = p.stock === 0 || p.qty === 0 || p.available === false;
+        top.append(
+          vis,
+          h3,
+          p.symptom && p.symptom !== "Barchasi" ? mk("span", "vis-tag", SYM_LABELS[p.symptom] || p.symptom) : "",
+          mk("div", "mut", p.maker || "Ishlab chiqaruvchi koʻrsatilmagan")
+        );
+        const add = mk("button", "pill pri", outOfStock ? "Buyurtma asosida" : "+ Savatga");
+        add.type = "button";
+        add.onclick = () => {
+          const packCount = detectPackCount(p);
+          if (packCount > 1 && p.price > 0) {
+            openUnitPicker(p, packCount);
+            return;
+          }
+          const ex = cart.find((x) => x.name === p.name && (x.unit || "pachka") === "pachka");
+          if (ex) ex.qty++;
+          else cart.push({ name: p.name, price: p.price, qty: 1, unit: "pachka" });
+          saveCart();
+        };
+        bot.append(mk("span", "price", fmt(p.price)), add);
+        card.append(top, bot);
+        grid.append(card);
+      });
+      const left = filt.length - lim;
+      more.style.display = left > 0 ? "inline-flex" : "none";
+      more.textContent = "Yana " + Math.min(STEP, left) + " ta koʻrsatish (qoldi: " + left + ")";
+    }
+
+    const saveCart = () => { localStorage.setItem("binafsha_cart", JSON.stringify(cart)); openCart.textContent = "Savatcha (" + cart.reduce((s, x) => s + x.qty, 0) + ")"; };
+    function drawCart() {
+      cItems.textContent = "";
+      let sum = 0;
+      if (!cart.length) cItems.append(mk("p", "mut", "Savatcha hozircha boʻsh. Katalogdan dori qoʻshing."));
+      cart.forEach((it, i) => {
+        const unitLabel = it.unit || "pachka";
+        sum += it.price * it.qty;
+        const r = mk("div", "citem"), l = mk("div");
+        l.append(mk("div", "", it.name + " (" + it.qty + " " + unitLabel + ")"), mk("div", "mut", fmt(it.price * it.qty)));
+        const ctrl = mk("div", "qty-bar"), m = mk("button", "pill", "-"), pl = mk("button", "pill", "+");
+        m.type = "button"; pl.type = "button";
+        m.onclick = () => { if (--cart[i].qty <= 0) cart.splice(i, 1); saveCart(); drawCart(); };
+        pl.onclick = () => { cart[i].qty++; saveCart(); drawCart(); };
+        ctrl.append(m, mk("strong", "", String(it.qty)), pl);
+        r.append(l, ctrl);
+        cItems.append(r);
+      });
+      cTotal.textContent = fmt(sum);
+      updatePinStatus();
+      updateOrderLinks();
+    }
+
+    q.oninput = () => { lim = STEP; filter(); };
+    more.onclick = () => { lim += STEP; drawGrid(); };
+    openCart.onclick = () => { drawCart(); cModal.classList.add("open"); };
+    closeCart.onclick = () => cModal.classList.remove("open");
+    cModal.onclick = (e) => { if (e.target === cModal) cModal.classList.remove("open"); };
+
     clearCart.onclick = () => { cart = []; saveCart(); drawCart(); };
 
     (() => {
