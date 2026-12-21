@@ -153,6 +153,67 @@ module.exports = async function handler(req, res) {
         await sendChunked(chatId, `📆 Shu yilda (${curYear}) kirganlar soni: ${list.length}`, list);
         return res.status(200).json({ ok: true });
       }
+            if (text === "📊 Statistika") {
+        const visitsFile = await ghGet("visits.json");
+        const rows = visitsFile.data;
+        if (!rows.length) {
+          await tgSend(chatId, "📊 Statistika\n\nHozircha tashriflar yoʻq.", true);
+          return res.status(200).json({ ok: true });
+        }
+
+        const people = new Map();
+        const hours = new Map();
+        let guestCount = 0;
+
+        for (const v of rows) {
+          const vName = String(v.name || "").trim();
+          const vPhone = String(v.phone || "").trim();
+          if (vName === "Mehmon (Guest mode)" || vPhone === "Kiritilmagan") {
+            guestCount++;
+          } else if (vName || vPhone) {
+            const pKey = `${vName}|||${vPhone}`;
+            people.set(pKey, (people.get(pKey) || 0) + 1);
+          }
+
+          const hMatch = String(v.time || "").match(/^(\d{1,2}):/);
+          if (hMatch) {
+            const h = parseInt(hMatch[1], 10);
+            if (h >= 0 && h <= 23) hours.set(h, (hours.get(h) || 0) + 1);
+          }
+        }
+
+        let topPersonLine = "Hozircha yoʻq";
+        let topPersonCount = 0;
+        for (const [k, cnt] of people.entries()) {
+          if (cnt > topPersonCount) {
+            topPersonCount = cnt;
+            const [n, p] = k.split("|||");
+            topPersonLine = `${n} (${p}) — ${cnt} marta`;
+          }
+        }
+
+        let topHourLine = "Aniqlanmadi";
+        let topHourCount = 0;
+        for (const [h, cnt] of hours.entries()) {
+          if (cnt > topHourCount) {
+            topHourCount = cnt;
+            const start = String(h).padStart(2, "0") + ":00";
+            const end = String((h + 1) % 24).padStart(2, "0") + ":00";
+            topHourLine = `${start} dan ${end} gacha (${cnt} marta)`;
+          }
+        }
+
+        const statMsg =
+          `📊 Sayt statistikasi\n\n` +
+          `Jami tashriflar: ${rows.length} ta\n` +
+          `Mehmon rejimida: ${guestCount} ta\n` +
+          `Eng koʻp kirgan odam: ${topPersonLine}\n` +
+          `Eng koʻp kirilgan vaqt: ${topHourLine}`;
+
+        await tgSend(chatId, statMsg, true);
+        return res.status(200).json({ ok: true });
+      }
+
 
       await tgSend(chatId, "Menyudan tanlang:", true);
       return res.status(200).json({ ok: true });
