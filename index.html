@@ -220,6 +220,7 @@
       cursor: pointer !important;
     }
     .theme-opt:hover, .theme-opt.active { background: rgba(168, 85, 247, .3) !important; color: var(--a2) !important; }
+        header .pill { white-space: nowrap !important; width: auto !important; flex-shrink: 0 !important; }
   </style>
 </head>
 <body>
@@ -541,8 +542,6 @@
     accMenu.append(mThemes);
     hAct.textContent = "";
     hAct.append(accWrap, openCart, navMoreWrap);
-    hAct.append(openDist, openFeedback, accWrap, openCart, logoutBtn);
-
     header.append(brand, hAct);
 
     const hero = mk("section", "hero glass");
