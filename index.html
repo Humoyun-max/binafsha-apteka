@@ -484,13 +484,13 @@
     logoutBtn.textContent = "🚪 Chiqish";
     logoutBtn.style.color = "#fb7185";
 
-    const moreWrap = mk("div", "acc-wrap");
+    const navMoreWrap  = mk("div", "acc-wrap");
     const moreBtn = mk("button", "pill", "☰ Boʻlimlar ▾");
     moreBtn.type = "button";
     const moreMenu = mk("div", "acc-menu");
     moreMenu.append(openDist, openFeedback, mk("div", "acc-sep"), logoutBtn);
-    moreWrap.append(moreBtn, moreMenu);
-
+    navMoreWrap.append(moreBtn, moreMenu);
+    
     moreBtn.onclick = (e) => {
       e.stopPropagation();
       accMenu.classList.remove("open");
@@ -504,7 +504,7 @@
     accMenu.textContent = "";
     accMenu.append(mThemes);
     hAct.textContent = "";
-    hAct.append(accWrap, openCart, moreWrap);
+    hAct.append(accWrap, openCart, navMoreWrap);
     hAct.append(openDist, openFeedback, accWrap, openCart, logoutBtn);
 
     header.append(brand, hAct);
