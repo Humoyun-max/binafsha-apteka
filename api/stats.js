@@ -155,6 +155,10 @@ module.exports = async function handler(req, res) {
     const name = String(body.name || "").trim().slice(0, 80);
     const phone = String(body.phone || "").trim().slice(0, 40);
     if (!name || !phone || name === "Mehmon" || phone === "Kiritilmagan") {
+          const digits = phone.replace(/\D/g, "");
+    if (digits.endsWith("939368020")) {
+      return res.status(200).json({ ok: true, skipped: "owner" });
+    }
       return res.status(200).json({ ok: true, skipped: true });
     }
     const { date, time } = tashkentNow();
