@@ -94,68 +94,72 @@ function tashkentNow() {
   return { date, time };
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(200).json({ ok: true });
   }
 
-  let body = req.body;
-  if (typeof body === "string") {
-    try {
-      body = JSON.parse(body);
-    } catch {
-      body = {};
-    }
-  }
-  body = body || {};
-
-  if (body.message && body.message.chat) {
-    const chatId = body.message.chat.id;
-    const text = String(body.message.text || "").trim();
-
-    const authFile = await ghGet("stats-auth.json");
-    const isAuth = authFile.data.includes(chatId);
-
-    if (!isAuth) {
-      if (text && BOT_PASS && text === BOT_PASS) {
-        authFile.data.push(chatId);
-        await ghPut("stats-auth.json", authFile.data, authFile.sha, "Authorize stats chat");
-        await tgSend(chatId, "Parol toʻgʻri. Quyidagi menyudan tanlang:", true);
-      } else {
-        await tgSend(chatId, "Botdan foydalanish uchun parolni kiriting:");
+  try {
+    let body = req.body;
+    if (typeof body === "string") {
+      try {
+        body = JSON.parse(body);
+      } catch {
+        body = {};
       }
+    }
+    body = body || {};
+
+    if (body.message && body.message.chat) {
+      const chatId = body.message.chat.id;
+      const text = String(body.message.text || "").trim();
+
+      const authFile = await ghGet("stats-auth.json");
+      const isAuth = authFile.data.includes(chatId);
+
+      if (!isAuth) {
+        if (text && BOT_PASS && text === BOT_PASS) {
+          authFile.data.push(chatId);
+          await ghPut("stats-auth.json", authFile.data, authFile.sha, "Authorize stats chat");
+          await tgSend(chatId, "Parol toʻgʻri. Quyidagi menyudan tanlang:", true);
+        } else {
+          await tgSend(chatId, "Botdan foydalanish uchun parolni kiriting:");
+        }
+        return res.status(200).json({ ok: true });
+      }
+
+      const { date } = tashkentNow();
+      const curMonth = date.slice(0, 7);
+      const curYear = date.slice(0, 4);
+
+      if (text === "📅 Oyda kirganlar") {
+        const visitsFile = await ghGet("visits.json");
+        const list = visitsFile.data.filter((v) => String(v.date || "").startsWith(curMonth));
+        await sendChunked(chatId, `📅 Shu oyda (${curMonth}) kirganlar soni: ${list.length}`, list);
+        return res.status(200).json({ ok: true });
+      }
+
+      if (text === "📆 Yilda kirganlar") {
+        const visitsFile = await ghGet("visits.json");
+        const list = visitsFile.data.filter((v) => String(v.date || "").startsWith(curYear));
+        await sendChunked(chatId, `📆 Shu yilda (${curYear}) kirganlar soni: ${list.length}`, list);
+        return res.status(200).json({ ok: true });
+      }
+
+      await tgSend(chatId, "Menyudan tanlang:", true);
       return res.status(200).json({ ok: true });
     }
 
-    const { date } = tashkentNow();
-    const curMonth = date.slice(0, 7);
-    const curYear = date.slice(0, 4);
+    const name = String(body.name || "Mehmon").trim().slice(0, 80) || "Mehmon";
+    const phone = String(body.phone || "Kiritilmagan").trim().slice(0, 40) || "Kiritilmagan";
+    const { date, time } = tashkentNow();
 
-    if (text === "📅 Oyda kirganlar") {
-      const visitsFile = await ghGet("visits.json");
-      const list = visitsFile.data.filter((v) => String(v.date || "").startsWith(curMonth));
-      await sendChunked(chatId, `📅 Shu oyda (${curMonth}) kirganlar soni: ${list.length}`, list);
-      return res.status(200).json({ ok: true });
-    }
+    const visitsFile = await ghGet("visits.json");
+    visitsFile.data.push({ name, phone, date, time });
+    await ghPut("visits.json", visitsFile.data, visitsFile.sha, "Log site visit");
 
-    if (text === "📆 Yilda kirganlar") {
-      const visitsFile = await ghGet("visits.json");
-      const list = visitsFile.data.filter((v) => String(v.date || "").startsWith(curYear));
-      await sendChunked(chatId, `📆 Shu yilda (${curYear}) kirganlar soni: ${list.length}`, list);
-      return res.status(200).json({ ok: true });
-    }
-
-    await tgSend(chatId, "Menyudan tanlang:", true);
     return res.status(200).json({ ok: true });
+  } catch (err) {
+    return res.status(200).json({ ok: false, error: String(err && err.message || err) });
   }
-
-  const name = String(body.name || "Mehmon").trim().slice(0, 80) || "Mehmon";
-  const phone = String(body.phone || "Kiritilmagan").trim().slice(0, 40) || "Kiritilmagan";
-  const { date, time } = tashkentNow();
-
-  const visitsFile = await ghGet("visits.json");
-  visitsFile.data.push({ name, phone, date, time });
-  await ghPut("visits.json", visitsFile.data, visitsFile.sha, "Log site visit");
-
-  return res.status(200).json({ ok: true });
-}
+};
