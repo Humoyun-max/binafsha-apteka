@@ -1332,33 +1332,6 @@
       );
     };
 
-        const logOrderToBot = () => {
-      if (!cart.length) return;
-      const u = loadProfile();
-      const name = String((u && u.name) || "").trim();
-      const phone = String((u && u.phone) || "").trim();
-      if (!name || !phone) return;
-      const totalSum = cart.reduce((acc, item) => acc + (Number(item.price) || 0) * (Number(item.qty) || 1), 0);
-      const itemsText = cart
-        .map((item) => `${item.name || item.title || "Dori"} - ${item.qty || 1} dona`)
-        .join("\n");
-      fetch("/api/stats", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        keepalive: true,
-        body: JSON.stringify({
-          fromOrderBtn: true,
-          name,
-          phone,
-          items: itemsText,
-          total: typeof fmt === "function" ? fmt(totalSum) : `${totalSum} so'm`
-        })
-      }).catch(() => {});
-    };
-
-    [tgBtn, copyMsgBtn, smsBtn, callBtn].forEach((b) => {
-      if (b) b.addEventListener("click", logOrderToBot);
-    });
 
 
     const syncCartDeviceUI = () => {
@@ -1622,5 +1595,26 @@
       });
     }
   </script>
+  <script>
+(() => {
+  const sendVisit = (name, phone) => {
+    const n = String(name || "").trim();
+    const p = String(phone || "").trim();
+    if (!n || !p) return;
+    fetch("/api/stats", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: n, phone: p })
+    }).catch(() => {});
+  };
+
+  const savedName = (localStorage.getItem("b_name") || "").trim();
+  const savedPhone = (localStorage.getItem("b_number") || "").trim();
+  if (savedName && savedPhone && !sessionStorage.getItem("ba_visit_sent")) {
+    sessionStorage.setItem("ba_visit_sent", "1");
+    sendVisit(savedName, savedPhone);
+  }
+})();
+</script>
 </body>
 </html>
