@@ -557,7 +557,34 @@
     accMenu.textContent = "";
     accMenu.append(mThemes);
     hAct.textContent = "";
-    hAct.append(accWrap, openCart, navMoreWrap);
+    let deferredPrompt = null;
+    const installBtn = mk("button", "pill", "📲 Oʻrnatish");
+    installBtn.type = "button";
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isStandalone) installBtn.style.display = "none";
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (!isStandalone) installBtn.style.display = "inline-flex";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
+
+    installBtn.onclick = async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        return;
+      }
+      alert("Oʻrnatish uchun brauzer menyusidan (⋮) → Cast, save, and share → Install page as app... ni bosing.");
+    };
+
+    hAct.append(installBtn, accWrap, openCart, navMoreWrap);
     header.append(brand, hAct);
 
     const hero = mk("section", "hero glass");
