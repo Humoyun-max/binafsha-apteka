@@ -61,6 +61,19 @@ async function tgSend(chatId, text, withMenu = false) {
   });
 }
 
+function formatEntry(v, idx) {
+  const prefix = idx !== null ? `${idx + 1}. ` : "";
+  const itemsText = v.items || "Koʻrsatilmagan";
+  const totalText = v.total || "Koʻrsatilmagan";
+  return (
+    `${prefix}Ism: ${v.name}\n` +
+    `Tel: ${v.phone}\n` +
+    `Kirgan vaqti: ${v.date} ${v.time}\n` +
+    `Olganlari: ${itemsText}\n` +
+    `Jami: ${totalText}`
+  );
+}
+
 async function sendChunked(chatId, header, items) {
   if (!items.length) {
     await tgSend(chatId, `${header}\n\nHozircha hech kim kirmagan.`, true);
@@ -68,8 +81,7 @@ async function sendChunked(chatId, header, items) {
   }
   let buf = `${header}\n\n`;
   for (let i = 0; i < items.length; i++) {
-    const v = items[i];
-    const line = `${i + 1}. Ism: ${v.name}\n   Tel: ${v.phone}\n   Vaqt: ${v.date} ${v.time}\n\n`;
+    const line = `${formatEntry(items[i], i)}\n\n`;
     if (buf.length + line.length > 3500) {
       await tgSend(chatId, buf.trim(), true);
       buf = "";
@@ -138,14 +150,14 @@ module.exports = async function handler(req, res) {
       if (text === "📅 Oyda kirganlar") {
         const visitsFile = await ghGet("visits.json");
         const list = visitsFile.data.filter((v) => String(v.date || "").startsWith(curMonth));
-        await sendChunked(chatId, `📅 Shu oyda (${curMonth}) kirganlar soni: ${list.length}`, list);
+        await sendChunked(chatId, `📅 Shu oyda (${curMonth}) buyurtmalar soni: ${list.length}`, list);
         return res.status(200).json({ ok: true });
       }
 
       if (text === "📆 Yilda kirganlar") {
         const visitsFile = await ghGet("visits.json");
         const list = visitsFile.data.filter((v) => String(v.date || "").startsWith(curYear));
-        await sendChunked(chatId, `📆 Shu yilda (${curYear}) kirganlar soni: ${list.length}`, list);
+        await sendChunked(chatId, `📆 Shu yilda (${curYear}) buyurtmalar soni: ${list.length}`, list);
         return res.status(200).json({ ok: true });
       }
 
@@ -164,13 +176,17 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true, skipped: "owner" });
     }
 
+    const items = String(body.items || "Koʻrsatilmagan").trim().slice(0, 1200);
+    const total = String(body.total || "Koʻrsatilmagan").trim().slice(0, 80);
     const { date, time } = tashkentNow();
+    const entry = { name, phone, date, time, items, total };
+
     const visitsFile = await ghGet("visits.json");
-    visitsFile.data.push({ name, phone, date, time });
-    await ghPut("visits.json", visitsFile.data, visitsFile.sha, "Log site visit");
+    visitsFile.data.push(entry);
+    await ghPut("visits.json", visitsFile.data, visitsFile.sha, "Log order");
 
     const authFile = await ghGet("stats-auth.json");
-    const alertText = `🟢 Saytga yangi odam kirdi!\nIsm: ${name}\nTel: ${phone}\nVaqt: ${date} ${time}`;
+    const alertText = formatEntry(entry, null);
     for (const cid of authFile.data) {
       await tgSend(cid, alertText);
     }
