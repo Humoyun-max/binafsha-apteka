@@ -49,5 +49,18 @@
     "date": "2026-12-22",
     "time": "12:01:13",
     "status": "confirmed"
+  },
+  {
+    "id": "983060",
+    "name": "Humoyun",
+    "phone": "+998 93 936 80 20",
+    "delivery": "Oʻzim olib ketaman",
+    "items": "- \"The Doctor+ Health & Care\" Balzam dlya gub Shipovnik i maslo jojoba , 3,6 g — 1 pachka (13,000 soʻm)",
+    "sum": 13000,
+    "addr": "Oʻzim olib ketaman (Aptekadan)",
+    "loc": "",
+    "date": "2026-12-22",
+    "time": "12:36:23",
+    "status": "pending"
   }
 ]
