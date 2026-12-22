@@ -775,30 +775,48 @@
     });
     sortSel.onchange = () => { sortBy = sortSel.value; lim = STEP; filter(); };
 
-    const countrySel = mk("select", "sort-sel");
-    const initCountryOpt = mk("option", "", "🌍 Davlat: Umumiy");
-    initCountryOpt.value = "Barchasi";
-    countrySel.append(initCountryOpt);
-    countrySel.onchange = () => { country = countrySel.value; lim = STEP; filter(); };
-
-    const COUNTRY_FLAGS = {
-      "Oʻzbekiston": "🇺🇿",
-      "Rossiya": "🇷🇺",
-      "Hindiston": "🇮🇳",
-      "Turkiya": "🇹🇷",
-      "Germaniya": "🇩🇪",
-      "Ukraina": "🇺🇦",
-      "Sloveniya": "🇸🇮",
-      "Polsha": "🇵🇱",
-      "Xitoy": "🇨🇳",
-      "Belarus": "🇧🇾",
-      "Vengriya": "🇭🇺",
-      "Fransiya": "🇫🇷",
-      "AQSH": "🇺🇸",
-      "Shveysariya": "🇨🇭",
-      "Qozogʻiston": "🇰🇿",
-      "Boshqa davlat": "🌐"
+    const COUNTRY_SVG = {
+      "Barchasi": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="16" rx="2" fill="#1e293b"/><circle cx="12" cy="8" r="5" fill="none" stroke="#38bdf8" stroke-width="1.3"/><ellipse cx="12" cy="8" rx="2.3" ry="5" fill="none" stroke="#38bdf8" stroke-width="1"/><path d="M7 8h10" stroke="#38bdf8" stroke-width="1"/></svg>',
+      "Oʻzbekiston": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="5.3" fill="#0099B5"/><rect y="5.3" width="24" height="0.5" fill="#CE1126"/><rect y="5.8" width="24" height="4.4" fill="#fff"/><rect y="10.2" width="24" height="0.5" fill="#CE1126"/><rect y="10.7" width="24" height="5.3" fill="#1EB53A"/></svg>',
+      "Rossiya": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="5.33" fill="#fff"/><rect y="5.33" width="24" height="5.34" fill="#0039A6"/><rect y="10.67" width="24" height="5.33" fill="#D52B1E"/></svg>',
+      "Hindiston": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="5.33" fill="#FF9933"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#138808"/><circle cx="12" cy="8" r="1.8" fill="none" stroke="#000080" stroke-width="0.9"/></svg>',
+      "Turkiya": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="16" fill="#E30A17"/><circle cx="10" cy="8" r="3.6" fill="#fff"/><circle cx="11.1" cy="8" r="2.9" fill="#E30A17"/><polygon points="14.5,8 16.3,8.6 15.2,7.1 15.2,8.9 16.3,7.4" fill="#fff"/></svg>',
+      "Germaniya": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="5.33" fill="#111"/><rect y="5.33" width="24" height="5.34" fill="#DD0000"/><rect y="10.67" width="24" height="5.33" fill="#FFCE00"/></svg>',
+      "Ukraina": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="8" fill="#0057B7"/><rect y="8" width="24" height="8" fill="#FFD700"/></svg>',
+      "Sloveniya": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="5.33" fill="#fff"/><rect y="5.33" width="24" height="5.34" fill="#005CE6"/><rect y="10.67" width="24" height="5.33" fill="#ED1C24"/><rect x="4" y="3.5" width="3.2" height="3.8" rx="1" fill="#005CE6" stroke="#fff" stroke-width="0.5"/></svg>',
+      "Polsha": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#DC143C"/></svg>',
+      "Xitoy": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="16" fill="#DE2910"/><polygon points="5,2.5 5.7,4.6 7.8,4.6 6.1,5.9 6.7,8 5,6.7 3.3,8 3.9,5.9 2.2,4.6 4.3,4.6" fill="#FFDE00"/></svg>',
+      "Belarus": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="10.6" fill="#D22730"/><rect y="10.6" width="24" height="5.4" fill="#009739"/><rect width="3.5" height="16" fill="#fff"/></svg>',
+      "Vengriya": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="5.33" fill="#CE2939"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#477050"/></svg>',
+      "Fransiya": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="8" height="16" fill="#002395"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ED2939"/></svg>',
+      "AQSH": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="16" fill="#B22234"/><path d="M0 2.4h24M0 5.6h24M0 8.8h24M0 12h24M0 15.2h24" stroke="#fff" stroke-width="1.2"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg>',
+      "Shveysariya": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="16" fill="#D52B1E"/><path d="M12 4v8M8 8h8" stroke="#fff" stroke-width="2.6"/></svg>',
+      "Qozogʻiston": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="16" fill="#00AFCA"/><circle cx="12" cy="8" r="3" fill="#FEC50C"/></svg>',
+      "Boshqa davlat": '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="16" rx="2" fill="#334155"/><circle cx="12" cy="8" r="5" fill="none" stroke="#cbd5e1" stroke-width="1.3"/></svg>'
     };
+
+    const countryWrap = mk("div", "acc-wrap");
+    const countryBtn = mk("button", "sort-sel");
+    countryBtn.type = "button";
+    countryBtn.style.cssText = "display:inline-flex;align-items:center;gap:7px";
+    const countryMenu = mk("div", "acc-menu");
+    countryMenu.style.cssText = "left:0;right:auto;min-width:215px;max-height:310px;overflow-y:auto";
+    countryWrap.append(countryBtn, countryMenu);
+
+    countryBtn.onclick = (e) => {
+      e.stopPropagation();
+      document.querySelectorAll(".acc-menu.open").forEach((m) => { if (m !== countryMenu) m.classList.remove("open"); });
+      countryMenu.classList.toggle("open");
+    };
+    document.addEventListener("click", () => countryMenu.classList.remove("open"));
+
+    const setCountryBtnLabel = (cName, count) => {
+      const svg = COUNTRY_SVG[cName] || COUNTRY_SVG["Boshqa davlat"];
+      const label = cName === "Barchasi" ? `Davlat: Umumiy (${count})` : `${cName} (${count})`;
+      countryBtn.innerHTML = `${svg}<span>${label}</span><span>▾</span>`;
+      delete countryBtn.querySelector("span").dataset.baOrig;
+    };
+    setCountryBtnLabel("Barchasi", 0);
 
     function drawCountries() {
       const counts = new Map();
@@ -811,20 +829,32 @@
         if (b[0] === "Boshqa davlat") return -1;
         return b[1] - a[1];
       });
-      countrySel.textContent = "";
-      const allOpt = mk("option", "", "🌍 Davlat: Umumiy (" + all.length + ")");
-      allOpt.value = "Barchasi";
-      countrySel.append(allOpt);
-      list.forEach(([cName, cnt]) => {
-        const flag = COUNTRY_FLAGS[cName] || "🌐";
-        const o = mk("option", "", flag + " " + cName + " (" + cnt + ")");
-        o.value = cName;
-        if (cName === country) o.selected = true;
-        countrySel.append(o);
-      });
+      countryMenu.textContent = "";
+      const addItem = (cName, cnt) => {
+        const opt = mk("button", "theme-opt" + (country === cName ? " active" : ""));
+        opt.type = "button";
+        opt.style.cssText = "display:flex;align-items:center;gap:8px";
+        const svg = COUNTRY_SVG[cName] || COUNTRY_SVG["Boshqa davlat"];
+        const text = cName === "Barchasi" ? `Davlat: Umumiy (${cnt})` : `${cName} (${cnt})`;
+        opt.innerHTML = `${svg}<span>${text}</span>`;
+        opt.onclick = (e) => {
+          e.stopPropagation();
+          country = cName;
+          lim = STEP;
+          countryMenu.classList.remove("open");
+          setCountryBtnLabel(cName, cnt);
+          drawCountries();
+          filter();
+        };
+        countryMenu.append(opt);
+      };
+      addItem("Barchasi", all.length);
+      list.forEach(([cName, cnt]) => addItem(cName, cnt));
+      const curCount = country === "Barchasi" ? all.length : (counts.get(country) || 0);
+      setCountryBtnLabel(country, curCount);
     }
 
-    controls.append(q, symSel, sortSel, countrySel, st);
+    controls.append(q, symSel, sortSel, countryWrap, st);
 
 
     const tabsTitle = mk("div", "mut", "Dorilarning shakli");
