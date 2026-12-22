@@ -922,6 +922,7 @@
     };
     addrBox.append(addrLabel, rAddr, mapRow, clearAddrBtn, pickMapEl, pinStatus, addrErr);
     const devHint = mk("p", "dev-hint", "");
+    devHint.style.display = "none";
     const cStack = mk("div", "action-stack");
     const tgBtn = mk("a", "pill tg-btn");
     tgBtn.target = "_blank";
@@ -2421,17 +2422,26 @@
       if (el.children.length > 0 && el.tagName !== "A" && el.tagName !== "BUTTON") return;
       if (el.querySelector("svg, input, textarea, select, img, div, p, span")) return;
 
-      if (!el.dataset.baOrig) el.dataset.baOrig = el.textContent;
+      const curTxt = el.textContent || "";
+      if (/^(Savatcha|Корзина|Cart)\s*\(\d+\)$/.test(curTxt)) {
+        const m = curTxt.match(/\((\d+)\)/);
+        const word = lang === "ru" ? "Корзина" : lang === "en" ? "Cart" : "Savatcha";
+        const nextCart = `${word} (${m ? m[1] : 0})`;
+        if (curTxt !== nextCart) el.textContent = nextCart;
+        return;
+      }
+
+      if (!el.dataset.baOrig) el.dataset.baOrig = curTxt;
       const orig = el.dataset.baOrig;
       if (lang === "uz") {
-        if (el.textContent !== orig) el.textContent = orig;
+        if (curTxt !== orig) el.textContent = orig;
         return;
       }
       let next = orig;
       for (const k of keys) {
         if (next.includes(k)) next = next.split(k).join(map[k]);
       }
-      if (el.textContent !== next) el.textContent = next;
+      if (curTxt !== next) el.textContent = next;
     });
   };
 
