@@ -1987,6 +1987,14 @@
       "Retseptli dorilar shifokor retsepti asosida beriladi; aloqa: (55) 810-48-58.": "Рецептурные препараты отпускаются по рецепту врача; связь: (55) 810-48-58.",
       "Narx kafolati": "Гарантия цены",
       "Katalogdagi narxlar amal qiladi va buyurtma vaqtida oʻzgartirilmaydi; qoldiq operator tomonidan tasdiqlanadi.": "Цены в каталоге актуальны и не меняются при заказе; наличие подтверждает оператор.",
+      "✦ Neon": "✦ Неон",
+      "☾ Tungi": "☾ Ночная",
+      "☀ Yorugʻ": "☀ Светлая",
+      "Qabul 24/7": "Приём 24/7",
+      "Dorilar boʻlimiga oʻtish uchun ism, telefon va gadjetni tanlang (manzil savatchada kiritiladi)": "Для перехода в каталог укажите имя, телефон и устройство (адрес вводится в корзине)",
+      "Buyurtma qiladigan gadjetiz:": "Устройство для заказа:",
+      "Telefon": "Телефон",
+      "Noutbuk": "Ноутбук",
       "Oʻrnatish": "Установить",
       "Savatcha": "Корзина",
       "Boʻlimlar ▾": "Разделы ▾",
@@ -2108,6 +2116,14 @@
       "Retseptli dorilar shifokor retsepti asosida beriladi; aloqa: (55) 810-48-58.": "Prescription medicines require a doctor's prescription; contact: (55) 810-48-58.",
       "Narx kafolati": "Price Guarantee",
       "Katalogdagi narxlar amal qiladi va buyurtma vaqtida oʻzgartirilmaydi; qoldiq operator tomonidan tasdiqlanadi.": "Catalog prices are valid and will not change during checkout; stock is confirmed by operator.",
+      "✦ Neon": "✦ Neon",
+      "☾ Tungi": "☾ Dark",
+      "☀ Yorugʻ": "☀ Light",
+      "Qabul 24/7": "Open 24/7",
+      "Dorilar boʻlimiga oʻtish uchun ism, telefon va gadjetni tanlang (manzil savatchada kiritiladi)": "Enter your name, phone, and device to browse medicines (address is entered in cart)",
+      "Buyurtma qiladigan gadjetiz:": "Ordering device:",
+      "Telefon": "Phone",
+      "Noutbuk": "Laptop",
       "Oʻrnatish": "Install",
       "Savatcha": "Cart",
       "Boʻlimlar ▾": "Menu ▾",
@@ -2213,16 +2229,16 @@
     }
   };
 
-  let curLang = localStorage.getItem(LANG_KEY) || "uz";
+  let curLang = "uz";
 
   const UI_SEL = [
-    "header button", ".winter-badge", ".hero h1", ".hero p", ".kpi span",
+    "header button", ".live", ".winter-badge", ".hero h1", ".hero p", ".kpi span",
     ".trust-card strong", ".trust-card p", ".controls button", ".controls option",
     ".badge", ".tabs .tab", ".tabs-bar + div", ".wrap > .mut",
     ".grid button", ".grid .ba-chip", ".grid .vis-tag",
     "#root > div > div > button", "footer strong", "footer p",
     ".modal h3", ".modal button", ".modal a", ".modal p", ".modal div",
-    ".reg-card h1", ".reg-card p", ".reg-card button"
+    ".reg-card h1", ".reg-card p", ".reg-card label", ".reg-card button"
   ].join(",");
 
   const translatePlaceholders = (lang) => {
