@@ -704,7 +704,8 @@
       showInstallModal();
     };
 
-    hAct.append(installBtn, accWrap, openCart, navMoreWrap);
+    moreMenu.style.cssText = "left:0 !important;right:auto !important";
+    hAct.append(navMoreWrap, installBtn, accWrap, openCart);
     header.append(brand, hAct);
 
     const hero = mk("section", "hero glass");
@@ -1441,7 +1442,12 @@
       navigator.geolocation.getCurrentPosition((p) => setMapPoint(p.coords.latitude, p.coords.longitude), () => { addrErr.textContent = "GPS ruxsati berilmadi, xaritadan qoʻlda bosing"; });
     };
 
-    dAddr.oninput = () => { dErr.textContent = ""; rAddr.value = dAddr.value; rAddr.oninput(); refreshDistBox(); };
+    dAddr.oninput = () => {
+      dErr.textContent = "";
+      rAddr.value = dAddr.value;
+      if (!addrFromMap) rAddr.oninput();
+      refreshDistBox();
+    };
     dToggleMap.onclick = () => { if (dMapEl.style.display === "none") initDistMap(); else dMapEl.style.display = "none"; };
     dGpsBtn.onclick = () => {
       initDistMap();
@@ -2527,10 +2533,10 @@
     document.addEventListener("click", () => langMenu.classList.remove("open"));
 
     langWrap.append(langBtn, langMenu);
-    hRow.insertBefore(igLink, hRow.firstChild);
-    hRow.insertBefore(tgLink, hRow.firstChild);
-    hRow.insertBefore(langWrap, hRow.firstChild);
-  };
+    const afterFirst = hRow.children[1] || null;
+    hRow.insertBefore(igLink, afterFirst);
+    hRow.insertBefore(tgLink, afterFirst);
+    hRow.insertBefore(langWrap, afterFirst);
 
   injectTopControls();
   if (curLang !== "uz") translateUI(curLang);
