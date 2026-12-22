@@ -1970,46 +1970,150 @@
 
   const DICT = {
     ru: {
+      "Qishki 24/7 xizmat · Binafsha Apteka": "Зимний сервис 24/7 · Binafsha Apteka",
+      "Bahorgi 24/7 xizmat · Binafsha Apteka": "Весенний сервис 24/7 · Binafsha Apteka",
+      "Yozgi 24/7 xizmat · Binafsha Apteka": "Летний сервис 24/7 · Binafsha Apteka",
+      "Kuzgi 24/7 xizmat · Binafsha Apteka": "Осенний сервис 24/7 · Binafsha Apteka",
+      "Fargʻonada 24/7 onlayn dorixona katalogi": "Онлайн-каталог аптеки 24/7 в Фергане",
+      "Narxlarni solishtiring, lotin yoki kirillda qidiring va savat orqali Telegram, SMS yoki qoʻngʻiroqda buyurtma qoldiring.": "Сравнивайте цены, ищите на латинице или кириллице и оформляйте заказ прямо в каталоге.",
+      "Dori bazasi": "База лекарств",
+      "Faol boʻlim": "Активных разделов",
+      "Buyurtma qabul": "Приём заказов",
+      "Ish tartibi va manzil": "Режим работы и адрес",
+      "24/7 qabul. Fargʻona shahri, Sohibqiron Temur koʻchasi, 42-uy (42/2).": "Приём 24/7. г. Фергана, ул. Сохибкирона Темура, д. 42 (42/2).",
+      "Yetkazib berish narxi": "Стоимость доставки",
+      "Yandex / taksi orqali yetkaziladi: Fargʻona shahri boʻylab odatda 8 000–25 000 soʻm (aniq masofa boʻlimida hisoblanadi).": "Доставка через Яндекс / такси: по Фергане обычно 8 000–25 000 сум (точный расчёт в разделе расстояния).",
+      "Retsept va maslahat": "Рецепт и консультация",
+      "Retseptli dorilar shifokor retsepti asosida beriladi; aloqa: (55) 810-48-58.": "Рецептурные препараты отпускаются по рецепту врача; связь: (55) 810-48-58.",
+      "Narx kafolati": "Гарантия цены",
+      "Katalogdagi narxlar amal qiladi va buyurtma vaqtida oʻzgartirilmaydi; qoldiq operator tomonidan tasdiqlanadi.": "Цены в каталоге актуальны и не меняются при заказе; наличие подтверждает оператор.",
       "Oʻrnatish": "Установить",
+      "Savatcha": "Корзина",
       "Boʻlimlar ▾": "Разделы ▾",
       "Masofa va dostavka": "Расстояние и доставка",
       "Bizga xat va kamchiliklar": "Написать нам / отзывы",
       "Chiqish": "Выйти",
-      "Fargʻonada 24/7 onlayn dorixona katalogi": "Онлайн-каталог аптеки 24/7 в Фергане",
-      "Dori bazasi": "База лекарств",
-      "Faol boʻlim": "Активных разделов",
-      "Buyurtma qabul": "Приём заказов",
       "Oʻzbekistonniki": "Узбекистан",
-      "Buyurtma qilish": "Оформить заказ",
-      "Savatni tozalash": "Очистить корзину",
+      "Jonli baza:": "Живая база:",
+      "ta dori": "препаратов",
+      "Barcha yoʻnalishlar": "Все направления",
+      "Shamollash va yoʻtal": "Простуда и кашель",
+      "Ogʻriq va isitma": "Боль и температура",
+      "Oshqozon va ichak": "Желудок и кишечник",
+      "Allergiya": "Аллергия",
+      "Yurak va qon bosimi": "Сердце и давление",
+      "Vitamin va immunitet": "Витамины и иммунитет",
+      "Teri, kuyish va jarohat": "Кожа, ожоги и раны",
+      "Asab va uyqu": "Нервы и сон",
+      "Koʻz va quloq": "Глаза и уши",
+      "Saralash: Standart": "Сортировка: Стандарт",
+      "Avval arzonlari": "Сначала дешёвые",
+      "Avval qimmatlari": "Сначала дорогие",
+      "Nomi: A → Z": "Название: А → Я",
+      "+ Savatga": "+ В корзину",
+      "Buyurtma asosida": "Под заказ",
+      "Mavjud": "В наличии",
+      "Retsept bilan": "По рецепту",
+      "Retseptsiz": "Без рецепта",
+      "Yana": "Показать ещё",
+      "ta koʻrsatish": "шт.",
+      "qoldi:": "осталось:",
       "Yopish": "Закрыть",
       "Savatcha va buyurtma": "Корзина и заказ",
       "Jami summa": "Итоговая сумма",
+      "Yetkazib berish manzili:": "Адрес доставки:",
+      "Xaritadan belgilash": "Указать на карте",
+      "Mening joylashuvim": "Моё местоположение",
+      "Tozalash": "Очистить",
+      "Buyurtma qilish": "Оформить заказ",
+      "Savatni tozalash": "Очистить корзину",
+      "Mahsulot haqida": "О препарате",
+      "Qanday sotib olasiz?": "Как хотите купить?",
+      "Butun pachka": "Целая упаковка",
+      "Dona": "Поштучно",
+      "Savatga qoʻshish": "Добавить в корзину",
       "Mehmon (gostevoy) rejimida kirish": "Войти в гостевом режиме",
-      "Roʻyxatdan oʻtish va dorilarga oʻtish": "Зарегистрироваться и перейти в каталог"
+      "Roʻyxatdan oʻtish va dorilarga oʻtish": "Зарегистрироваться и перейти в каталог",
+      "Muhim eslatma: saytdagi maʼlumotlar tanishtiruv va buyurtma qoldirish uchun berilgan. Dori vositalarini qoʻllashdan oldin yoʻriqnomani oʻqing va shifokor yoki farmatsevt bilan maslahatlashing.": "Важное примечание: информация на сайте носит ознакомительный характер. Перед применением прочитайте инструкцию и проконсультируйтесь с врачом или фармацевтом."
     },
     en: {
+      "Qishki 24/7 xizmat · Binafsha Apteka": "Winter 24/7 Service · Binafsha Apteka",
+      "Bahorgi 24/7 xizmat · Binafsha Apteka": "Spring 24/7 Service · Binafsha Apteka",
+      "Yozgi 24/7 xizmat · Binafsha Apteka": "Summer 24/7 Service · Binafsha Apteka",
+      "Kuzgi 24/7 xizmat · Binafsha Apteka": "Autumn 24/7 Service · Binafsha Apteka",
+      "Fargʻonada 24/7 onlayn dorixona katalogi": "24/7 Online Pharmacy Catalog in Fergana",
+      "Narxlarni solishtiring, lotin yoki kirillda qidiring va savat orqali Telegram, SMS yoki qoʻngʻiroqda buyurtma qoldiring.": "Compare prices, search in Latin or Cyrillic, and place your order directly online.",
+      "Dori bazasi": "Medicines",
+      "Faol boʻlim": "Categories",
+      "Buyurtma qabul": "Order intake",
+      "Ish tartibi va manzil": "Hours & Address",
+      "24/7 qabul. Fargʻona shahri, Sohibqiron Temur koʻchasi, 42-uy (42/2).": "Open 24/7. Fergana city, Sohibqiron Temur st., 42 (42/2).",
+      "Yetkazib berish narxi": "Delivery Fee",
+      "Yandex / taksi orqali yetkaziladi: Fargʻona shahri boʻylab odatda 8 000–25 000 soʻm (aniq masofa boʻlimida hisoblanadi).": "Delivered via Yandex / taxi: usually 8,000–25,000 UZS across Fergana (exact distance calculated in delivery tab).",
+      "Retsept va maslahat": "Prescription & Advice",
+      "Retseptli dorilar shifokor retsepti asosida beriladi; aloqa: (55) 810-48-58.": "Prescription medicines require a doctor's prescription; contact: (55) 810-48-58.",
+      "Narx kafolati": "Price Guarantee",
+      "Katalogdagi narxlar amal qiladi va buyurtma vaqtida oʻzgartirilmaydi; qoldiq operator tomonidan tasdiqlanadi.": "Catalog prices are valid and will not change during checkout; stock is confirmed by operator.",
       "Oʻrnatish": "Install",
+      "Savatcha": "Cart",
       "Boʻlimlar ▾": "Menu ▾",
       "Masofa va dostavka": "Distance & Delivery",
       "Bizga xat va kamchiliklar": "Feedback & Issues",
       "Chiqish": "Log out",
-      "Fargʻonada 24/7 onlayn dorixona katalogi": "24/7 Online Pharmacy Catalog in Fergana",
-      "Dori bazasi": "Medicines",
-      "Faol boʻlim": "Categories",
-      "Buyurtma qabul": "Order intake",
       "Oʻzbekistonniki": "Made in Uzbekistan",
-      "Buyurtma qilish": "Place Order",
-      "Savatni tozalash": "Clear cart",
+      "Jonli baza:": "Live stock:",
+      "ta dori": "items",
+      "Barcha yoʻnalishlar": "All categories",
+      "Shamollash va yoʻtal": "Cold & Cough",
+      "Ogʻriq va isitma": "Pain & Fever",
+      "Oshqozon va ichak": "Stomach & Digestion",
+      "Allergiya": "Allergy",
+      "Yurak va qon bosimi": "Heart & Blood Pressure",
+      "Vitamin va immunitet": "Vitamins & Immunity",
+      "Teri, kuyish va jarohat": "Skin, Burns & Wounds",
+      "Asab va uyqu": "Nerves & Sleep",
+      "Koʻz va quloq": "Eyes & Ears",
+      "Saralash: Standart": "Sort: Default",
+      "Avval arzonlari": "Price: Low to High",
+      "Avval qimmatlari": "Price: High to Low",
+      "Nomi: A → Z": "Name: A → Z",
+      "+ Savatga": "+ Add to Cart",
+      "Buyurtma asosida": "On order",
+      "Mavjud": "In stock",
+      "Retsept bilan": "Prescription",
+      "Retseptsiz": "OTC",
+      "Yana": "Show",
+      "ta koʻrsatish": "more",
+      "qoldi:": "left:",
       "Yopish": "Close",
       "Savatcha va buyurtma": "Cart & Checkout",
       "Jami summa": "Total amount",
+      "Yetkazib berish manzili:": "Delivery address:",
+      "Xaritadan belgilash": "Pick on map",
+      "Mening joylashuvim": "My location",
+      "Tozalash": "Clear",
+      "Buyurtma qilish": "Place Order",
+      "Savatni tozalash": "Clear cart",
+      "Mahsulot haqida": "Product Details",
+      "Qanday sotib olasiz?": "Select purchase unit",
+      "Butun pachka": "Full pack",
+      "Dona": "Single unit",
+      "Savatga qoʻshish": "Add to cart",
       "Mehmon (gostevoy) rejimida kirish": "Continue as Guest",
-      "Roʻyxatdan oʻtish va dorilarga oʻtish": "Register & Open Catalog"
+      "Roʻyxatdan oʻtish va dorilarga oʻtish": "Register & Open Catalog",
+      "Muhim eslatma: saytdagi maʼlumotlar tanishtiruv va buyurtma qoldirish uchun berilgan. Dori vositalarini qoʻllashdan oldin yoʻriqnomani oʻqing va shifokor yoki farmatsevt bilan maslahatlashing.": "Disclaimer: information on this site is for reference and ordering. Read instructions and consult a doctor or pharmacist before use."
     }
   };
 
   let curLang = localStorage.getItem(LANG_KEY) || "uz";
+
+  const UI_SEL = [
+    "header button", ".winter-badge", ".hero h1", ".hero p", ".kpi span",
+    ".trust-card strong", ".trust-card p", ".controls button", ".controls option",
+    ".badge", ".grid button", ".grid .ba-chip", ".grid .vis-tag",
+    "#root > div > div > button", "footer strong", "footer p",
+    ".modal h3", ".modal button", ".modal p", ".reg-card h1", ".reg-card p", ".reg-card button"
+  ].join(",");
 
   const translateUI = (lang) => {
     curLang = lang;
@@ -2022,25 +2126,26 @@
     const qIn = document.querySelector("input.search");
     if (qIn) {
       qIn.placeholder =
+      qIn.placeholder =
         lang === "ru" ? "Название лекарства или производитель..." :
         lang === "en" ? "Search medicine name or manufacturer..." :
         "Dori nomi yoki ishlab chiqaruvchi (masalan: Akva Maris)...";
     }
 
     const map = DICT[lang] || {};
-    document.querySelectorAll("header button, .hero h1, .kpi span, .controls button, .modal h3, .modal button, .reg-card button").forEach((el) => {
+    document.querySelectorAll(UI_SEL).forEach((el) => {
       if (el.id === "baLangBtn" || el.closest("#baLangWrap")) return;
       if (!el.dataset.baOrig) el.dataset.baOrig = el.textContent;
       const orig = el.dataset.baOrig;
       if (lang === "uz") {
-        el.textContent = orig;
+        if (el.textContent !== orig) el.textContent = orig;
         return;
       }
       let next = orig;
       for (const [k, v] of Object.entries(map)) {
         if (next.includes(k)) next = next.split(k).join(v);
       }
-      el.textContent = next;
+      if (el.textContent !== next) el.textContent = next;
     });
   };
 
@@ -2111,6 +2216,9 @@
 
   injectTopControls();
   if (curLang !== "uz") translateUI(curLang);
+  setInterval(() => {
+    if (curLang !== "uz") translateUI(curLang);
+  }, 600);
 })();
 </script>
 </body>
