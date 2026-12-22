@@ -704,8 +704,8 @@
       showInstallModal();
     };
 
-    moreMenu.style.cssText = "left:0 !important;right:auto !important";
-    hAct.append(navMoreWrap, installBtn, accWrap, openCart);
+    moreMenu.style.cssText = "right:0 !important;left:auto !important";
+    hAct.append(installBtn, accWrap, openCart, navMoreWrap);
     header.append(brand, hAct);
 
     const hero = mk("section", "hero glass");
@@ -2533,10 +2533,9 @@
     document.addEventListener("click", () => langMenu.classList.remove("open"));
 
     langWrap.append(langBtn, langMenu);
-    const afterFirst = hRow.children[1] || null;
-    hRow.insertBefore(igLink, afterFirst);
-    hRow.insertBefore(tgLink, afterFirst);
-    hRow.insertBefore(langWrap, afterFirst);
+    hRow.insertBefore(igLink, hRow.firstChild);
+    hRow.insertBefore(tgLink, hRow.firstChild);
+    hRow.insertBefore(langWrap, hRow.firstChild);
 
   injectTopControls();
   if (curLang !== "uz") translateUI(curLang);
