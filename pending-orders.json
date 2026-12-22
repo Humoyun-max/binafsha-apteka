@@ -62,5 +62,18 @@
     "date": "2026-12-22",
     "time": "12:36:23",
     "status": "cancelled"
+  },
+  {
+    "id": "491873",
+    "name": "Dilnura",
+    "phone": "+998 50 887 04 22",
+    "delivery": "Dostavka",
+    "items": "- Adjisept (klassicheskiy) pastilki №24 — 10 dona (19,000 soʻm)",
+    "sum": 19000,
+    "addr": "228, Farovon Turmush ko'chasi, Chekshoʻra mahallasi",
+    "loc": "https://www.google.com/maps?q=40.381834,71.727198",
+    "date": "2026-12-22",
+    "time": "13:18:11",
+    "status": "pending"
   }
 ]
