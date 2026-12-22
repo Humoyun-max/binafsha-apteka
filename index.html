@@ -1183,14 +1183,16 @@
     closeUnit.onclick = () => uModal.classList.remove("open");
     uModal.onclick = (e) => { if (e.target === uModal) uModal.classList.remove("open"); };
 
-    const openUnitPicker = (p, packCount) => {
-      const piecePrice = calcPiecePrice(p.price, packCount);
+        const openUnitPicker = (p, packCount) => {
+      const hasPieces = packCount > 1;
+      const piecePrice = hasPieces ? calcPiecePrice(p.price, packCount) : 0;
       let mode = "pack";
       uTitle.textContent = p.name;
+      uGrid.style.display = hasPieces ? "grid" : "none";
       uPackBtn.textContent = "Butun pachka (№" + packCount + ") · " + fmt(p.price);
       uPieceBtn.textContent = "Dona · " + fmt(piecePrice);
       uQtyInput.value = "1";
-      uQtyInput.max = String(packCount * 10);
+      uQtyInput.max = String(hasPieces ? packCount * 10 : 100);
 
       const syncUnitUI = () => {
         uPackBtn.classList.toggle("active", mode === "pack");
@@ -1701,11 +1703,9 @@
         const add = mk("button", "pill pri", outOfStock ? "Buyurtma asosida" : "+ Savatga");
         add.type = "button";
         add.onclick = () => {
-          const packCount = detectPackCount(p);
-          if (packCount > 1 && p.price > 0) {
-            openUnitPicker(p, packCount);
-            return;
-          }
+          openUnitPicker(p, detectPackCount(p));
+        };
+
           const ex = cart.find((x) => x.name === p.name && (x.unit || "pachka") === "pachka");
           if (ex) ex.qty++;
           else cart.push({ name: p.name, price: p.price, qty: 1, unit: "pachka" });
