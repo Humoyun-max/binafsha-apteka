@@ -781,6 +781,25 @@
     countrySel.append(initCountryOpt);
     countrySel.onchange = () => { country = countrySel.value; lim = STEP; filter(); };
 
+    const COUNTRY_FLAGS = {
+      "Oʻzbekiston": "🇺🇿",
+      "Rossiya": "🇷🇺",
+      "Hindiston": "🇮🇳",
+      "Turkiya": "🇹🇷",
+      "Germaniya": "🇩🇪",
+      "Ukraina": "🇺🇦",
+      "Sloveniya": "🇸🇮",
+      "Polsha": "🇵🇱",
+      "Xitoy": "🇨🇳",
+      "Belarus": "🇧🇾",
+      "Vengriya": "🇭🇺",
+      "Fransiya": "🇫🇷",
+      "AQSH": "🇺🇸",
+      "Shveysariya": "🇨🇭",
+      "Qozogʻiston": "🇰🇿",
+      "Boshqa davlat": "🌐"
+    };
+
     function drawCountries() {
       const counts = new Map();
       all.forEach((p) => {
@@ -797,7 +816,8 @@
       allOpt.value = "Barchasi";
       countrySel.append(allOpt);
       list.forEach(([cName, cnt]) => {
-        const o = mk("option", "", "🏳️ " + cName + " (" + cnt + ")");
+        const flag = COUNTRY_FLAGS[cName] || "🌐";
+        const o = mk("option", "", flag + " " + cName + " (" + cnt + ")");
         o.value = cName;
         if (cName === country) o.selected = true;
         countrySel.append(o);
