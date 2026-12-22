@@ -1766,10 +1766,10 @@
     const el = e.target && e.target.closest && e.target.closest("button");
     if (!el) return;
     const txt = (el.textContent || "").trim();
-    if (/Chiqish/i.test(txt) || /Roʻyxatdan oʻtish/i.test(txt)) {
+    if (/Chiqish|Выйти|Log out/i.test(txt) || /Roʻyxatdan oʻtish/i.test(txt)) {
       localStorage.removeItem(GUEST_KEY);
       document.documentElement.dataset.guest = "0";
-      if (/Chiqish/i.test(txt)) {
+      if (/Chiqish|Выйти|Log out/i.test(txt)) {
         const reg = document.getElementById("regScreen");
         const app = document.getElementById("appScreen");
         if (reg && app) {
