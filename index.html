@@ -1706,11 +1706,6 @@
           openUnitPicker(p, detectPackCount(p));
         };
 
-          const ex = cart.find((x) => x.name === p.name && (x.unit || "pachka") === "pachka");
-          if (ex) ex.qty++;
-          else cart.push({ name: p.name, price: p.price, qty: 1, unit: "pachka" });
-          saveCart();
-        };
         bot.append(mk("span", "price", fmt(p.price)), add);
         card.append(top, bot);
         grid.append(card);
