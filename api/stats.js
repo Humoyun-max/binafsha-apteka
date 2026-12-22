@@ -248,25 +248,6 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    if (body.type === "order") {
-      const name = String(body.name || "").trim().slice(0, 80);
-      const phone = String(body.phone || "").trim().slice(0, 40);
-      const sum = Math.max(0, Number(body.sum) || 0);
-      const items = String(body.items || "").trim().slice(0, 800);
-      if (!name || !phone || sum <= 0) {
-        return res.status(200).json({ ok: true, skipped: "bad_order" });
-      }
-      const digits = phone.replace(/\D/g, "");
-      if (IGNORED_PHONES.some((p) => digits.endsWith(p))) {
-        return res.status(200).json({ ok: true, skipped: "owner" });
-      }
-      const { date, time } = tashkentNow();
-      const ordersFile = await ghGet("orders.json");
-      ordersFile.data.push({ name, phone, sum, items, date, time });
-      await ghPut("orders.json", ordersFile.data, ordersFile.sha, "Log order sale");
-      return res.status(200).json({ ok: true });
-    }
-
     const isGuest = body.guest === true;
     const name = isGuest ? "Mehmon (Guest mode)" : String(body.name || "").trim().slice(0, 80);
     const phone = isGuest ? "Kiritilmagan" : String(body.phone || "").trim().slice(0, 40);
@@ -274,8 +255,6 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true, skipped: "empty" });
     }
 
-    const digits = phone.replace(/\D/g, "");
-    if (!isGuest && IGNORED_PHONES.some((p) => digits.endsWith(p))) {
     const digits = phone.replace(/\D/g, "");
     if (!isGuest && IGNORED_PHONES.some((p) => digits.endsWith(p))) {
       return res.status(200).json({ ok: true, skipped: "owner" });
