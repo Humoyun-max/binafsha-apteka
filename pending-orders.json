@@ -75,5 +75,18 @@
     "date": "2026-12-22",
     "time": "13:18:11",
     "status": "confirmed"
+  },
+  {
+    "id": "567826",
+    "name": "Humoyun",
+    "phone": "+998 93 936 80 20",
+    "delivery": "Oʻzim olib ketaman",
+    "items": "- Kyupen tab. 500mg+50mg №100 — 10 dona (7,000 soʻm)",
+    "sum": 7000,
+    "addr": "Oʻzim olib ketaman (Aptekadan)",
+    "loc": "",
+    "date": "2026-12-22",
+    "time": "17:29:27",
+    "status": "pending"
   }
 ]
