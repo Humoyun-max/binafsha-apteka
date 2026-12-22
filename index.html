@@ -1790,8 +1790,10 @@
   obs.observe(document.body, { childList: true, subtree: true });
 })();
 </script>
-  <script>
+<script>
 (() => {
+  const MAP_BASE = "https://www.google." + "com/maps?q=";
+
   const hideOldOrderBtns = () => {
     document.querySelectorAll(".action-stack button, .action-stack a").forEach((el) => {
       const txt = (el.textContent || "").trim();
@@ -1799,6 +1801,52 @@
         el.style.display = "none";
       }
     });
+  };
+
+  const askDeliveryMode = (onSelect) => {
+    const old = document.getElementById("baDeliveryModal");
+    if (old) old.remove();
+
+    const ov = document.createElement("div");
+    ov.id = "baDeliveryModal";
+    ov.style.cssText = "position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,1,12,.82);backdrop-filter:blur(8px)";
+
+    const card = document.createElement("div");
+    card.style.cssText = "width:100%;max-width:380px;background:var(--bg,#0d081c);color:inherit;border:1px solid var(--bd,rgba(255,255,255,.18));border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 60px rgba(0,0,0,.8);font-family:inherit;text-align:center";
+
+    const title = document.createElement("div");
+    title.textContent = "Buyurtmani qanday olasiz?";
+    title.style.cssText = "font-size:18px;font-weight:800";
+
+    const sub = document.createElement("div");
+    sub.textContent = "Oʻzingizga qulay usulni tanlang:";
+    sub.style.cssText = "font-size:13px;opacity:.75;margin-bottom:4px";
+
+    const pickupBtn = document.createElement("button");
+    pickupBtn.type = "button";
+    pickupBtn.className = "pill";
+    pickupBtn.textContent = "🏃 Oʻzim olib ketaman (Aptekadan)";
+    pickupBtn.style.cssText = "width:100%;padding:13px 16px;font-size:14px;font-weight:700;border-color:rgba(74,222,128,.45);background:rgba(34,197,94,.16)";
+    pickupBtn.onclick = () => { ov.remove(); onSelect("Oʻzim olib ketaman"); };
+
+    const delivBtn = document.createElement("button");
+    delivBtn.type = "button";
+    delivBtn.className = "pill pri";
+    delivBtn.textContent = "🚕 Dostavka (Yetkazib berish)";
+    delivBtn.style.cssText = "width:100%;padding:13px 16px;font-size:14px;font-weight:700";
+    delivBtn.onclick = () => { ov.remove(); onSelect("Dostavka"); };
+
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "pill";
+    cancelBtn.textContent = "Bekor qilish";
+    cancelBtn.style.cssText = "width:100%;padding:10px 14px;font-size:13px;margin-top:2px;opacity:.8";
+    cancelBtn.onclick = () => ov.remove();
+
+    card.append(title, sub, pickupBtn, delivBtn, cancelBtn);
+    ov.append(card);
+    ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
+    document.body.append(ov);
   };
 
   const attachDirectOrderBtn = () => {
@@ -1815,7 +1863,7 @@
     statusEl.id = "baDirectOrderStatus";
     statusEl.style.cssText = "font-size:13px;font-weight:700;text-align:center;min-height:18px;margin-top:4px";
 
-    btn.onclick = async () => {
+    const submitOrder = async (deliveryMode) => {
       let u = {}, cart = [];
       try {
         u = JSON.parse(localStorage.getItem("binafsha_user") || "{}");
@@ -1828,21 +1876,24 @@
         return;
       }
 
+      const isPickup = deliveryMode === "Oʻzim olib ketaman";
       const addrInput = document.querySelector(".addr-box input.field");
-      const addr = ((addrInput && addrInput.value) || u.addr || "").trim();
-      if (addr.length < 5) {
+      const rawAddr = ((addrInput && addrInput.value) || u.addr || "").trim();
+
+      if (!isPickup && rawAddr.length < 5) {
         statusEl.style.color = "#fb7185";
-        statusEl.textContent = "Avval yetkazib berish manzilini kiriting!";
+        statusEl.textContent = "Dostavka uchun avval manzilni kiriting!";
         if (addrInput) addrInput.focus();
         return;
       }
 
+      const addr = isPickup ? "Oʻzim olib ketaman (Aptekadan)" : rawAddr;
       const sum = cart.reduce((s, x) => s + (Number(x.price) || 0) * (Number(x.qty) || 1), 0);
       const items = cart
         .map((x) => `- ${x.name} — ${x.qty} ${x.unit || "pachka"} (${Number((x.price || 0) * (x.qty || 1)).toLocaleString("en-US")} soʻm)`)
         .join("\n");
-      const loc = typeof u.lat === "number" && typeof u.lng === "number"
-        ? `https://google.com{u.lat},${u.lng}`
+      const loc = !isPickup && typeof u.lat === "number" && typeof u.lng === "number"
+        ? MAP_BASE + u.lat + "," + u.lng
         : "";
 
       btn.disabled = true;
@@ -1857,6 +1908,7 @@
           body: JSON.stringify({
             name: u.name || "Mijoz",
             phone: u.phone || "",
+            delivery: deliveryMode,
             items,
             sum,
             addr,
@@ -1881,6 +1933,17 @@
         btn.disabled = false;
         btn.textContent = "✅ Buyurtma qilish";
       }
+    };
+
+    btn.onclick = () => {
+      let cart = [];
+      try { cart = JSON.parse(localStorage.getItem("binafsha_cart") || "[]"); } catch {}
+      if (!cart.length) {
+        statusEl.style.color = "#fb7185";
+        statusEl.textContent = "Avval savatchaga dori qoʻshing.";
+        return;
+      }
+      askDeliveryMode((mode) => submitOrder(mode));
     };
 
     stack.insertBefore(statusEl, stack.firstChild);
