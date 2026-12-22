@@ -354,7 +354,30 @@
       for (const [key, , re] of SYMPTOMS) if (re && re.test(s)) return key;
       return "Barchasi";
     };
-    const isUzMaker = (m) => /(узбекистан|oʻzbekiston|ozbekiston|uzbekistan|jurabek|remedy|nobel|radiks|nika\s*pharm|merrymed|dentafill|uzpharm|zdrav|temur\s*med)/i.test(String(m || ""));
+    const COUNTRY_RULES = [
+      ["Oʻzbekiston", /(узбекистан|oʻzbekiston|ozbekiston|uzbekistan|jurabek|remedy|nobel|radiks|nika\s*pharm|merrymed|dentafill|uzpharm|zdrav|temur\s*med)/i],
+      ["Rossiya", /(россия|russia|фармстандарт|валента|озон|вертекс|канонфарма|акрихин|биннофарм|нижфарм|синтез|сотекс|эвалар|веровфарм|обновление)/i],
+      ["Hindiston", /(индия|india|cipla|sun\s*pharm|dr\.?\s*reddy|lupin|ranbaxy|cadila|zydus|torrent|alkem|glenmark|macleods|ipca|hetero|aurobindo)/i],
+      ["Germaniya", /(германия|germany|bayer|berlin-chemie|berlin\s*chemie|stada|ratiopharm|sandoz|hexal|bionorica|engelhard|boehringer|merck|fresenius)/i],
+      ["Turkiya", /(турция|turkey|türkiye|abdi\s*ibrahim|bilim|deva|nobel\s*ilac|santa\s*farma|eczacibasi|world\s*medicine)/i],
+      ["Ukraina", /(украина|ukraine|дарница|фармак|артериум|киевмед|борщаговск|юрия-фарм|здоровье)/i],
+      ["Belarus", /(беларусь|белоруссия|belarus|белмедпрепараты|борисовск|лекфарм|минскинтеркапс)/i],
+      ["Fransiya", /(франция|france|sanofi|servier|ipsen|boiron|pierre\s*fabre|mayoly)/i],
+      ["Shveysariya", /(швейцария|switzerland|novartis|roche|acino|sandoz)/i],
+      ["Polsha", /(польша|poland|polpharma|polfa|adamed|hasco)/i],
+      ["Vengriya", /(венгрия|hungary|gedeon\s*richter|гедеон\s*рихтер|egis|эгис)/i],
+      ["Sloveniya", /(словения|slovenia|krka|кркa|lek\b)/i],
+      ["AQSH", /(сша|usa|united\s*states|pfizer|johnson|abbott|msd|merck\s*sharp)/i],
+      ["Xitoy", /(китай|china)/i],
+      ["Qozogʻiston", /(казахстан|kazakhstan|химфарм|santo)/i]
+    ];
+
+    const detectCountry = (m) => {
+      const s = String(m || "");
+      for (const [name, re] of COUNTRY_RULES) if (re.test(s)) return name;
+      return "Boshqa davlat";
+    };
+    const isUzMaker = (m) => detectCountry(m) === "Oʻzbekiston";
     const cleanTitle = (raw) => String(raw || "").replace(/^\s*(\([^)]*\)|\[[^\]]*\]|\d+[\/.\-)]*)\s*/g, "").replace(/\s{2,}/g, " ").trim() || String(raw || "").trim();
     const isNonDrug = (raw) => /(ушастый\s*нянь|гель\s+для\s+душа|шампун|бальзам\s+для\s+волос|мыло|стиральн|порошок\s+стир|зубн\w*\s+паст|дезодорант|освежител|подгузник|салфетк\w*\s+влажн)/i.test(String(raw || ""));
     const formatUzPhone = (val) => {
@@ -735,7 +758,7 @@
     q.placeholder = "Dori nomi yoki ishlab chiqaruvchi (masalan: Akva Maris)...";
     q.title = 'Qidirish uchun "/" bosing';
     const st = mk("span", "badge", "Baza yuklanmoqda...");
-    let sym = "Barchasi", sortBy = "default", onlyUz = false;
+    let sym = "Barchasi", sortBy = "default", country = "Barchasi";
 
     const symSel = mk("select", "sort-sel");
     SYMPTOMS.forEach(([key, label]) => { const o = mk("option", "", (SYM_ICONS[key] || "💊") + " " + label); o.value = key; symSel.append(o); });
@@ -752,10 +775,37 @@
     });
     sortSel.onchange = () => { sortBy = sortSel.value; lim = STEP; filter(); };
 
-    const uzBtn = mk("button", "pill", "🏭 Oʻzbekistonniki");
-    uzBtn.type = "button";
-    uzBtn.onclick = () => { onlyUz = !onlyUz; uzBtn.classList.toggle("active", onlyUz); uzBtn.classList.toggle("tab", onlyUz); lim = STEP; filter(); };
-    controls.append(q, symSel, sortSel, uzBtn, st);
+    const countrySel = mk("select", "sort-sel");
+    const initCountryOpt = mk("option", "", "🌍 Davlat: Umumiy");
+    initCountryOpt.value = "Barchasi";
+    countrySel.append(initCountryOpt);
+    countrySel.onchange = () => { country = countrySel.value; lim = STEP; filter(); };
+
+    function drawCountries() {
+      const counts = new Map();
+      all.forEach((p) => {
+        const c = p.country || "Boshqa davlat";
+        counts.set(c, (counts.get(c) || 0) + 1);
+      });
+      const list = [...counts.entries()].sort((a, b) => {
+        if (a[0] === "Boshqa davlat") return 1;
+        if (b[0] === "Boshqa davlat") return -1;
+        return b[1] - a[1];
+      });
+      countrySel.textContent = "";
+      const allOpt = mk("option", "", "🌍 Davlat: Umumiy (" + all.length + ")");
+      allOpt.value = "Barchasi";
+      countrySel.append(allOpt);
+      list.forEach(([cName, cnt]) => {
+        const o = mk("option", "", "🏳️ " + cName + " (" + cnt + ")");
+        o.value = cName;
+        if (cName === country) o.selected = true;
+        countrySel.append(o);
+      });
+    }
+
+    controls.append(q, symSel, sortSel, countrySel, st);
+
 
     const tabsTitle = mk("div", "mut", "Dorilarning shakli");
     tabsTitle.style.cssText = "margin-top:14px;font-size:13px;font-weight:700;color:var(--a2)";
@@ -1543,7 +1593,7 @@
       filt = all.filter((p) =>
         (cat === "Barchasi" || p.category === cat) &&
         (sym === "Barchasi" || p.symptom === sym) &&
-        (!onlyUz || p.isUz) &&
+        (country === "Barchasi" || p.country === country) &&
         (!qs.length || qs.some((s) =>
           normSearch(p.rawName).includes(s) ||
           normSearch(p.name).includes(s) ||
@@ -1661,7 +1711,7 @@
       .then((d) => {
         const list = (Array.isArray(d) ? d : []).map((p) => {
           const rawTitle = cleanTitle(p.name), nonDrug = isNonDrug(p.name);
-          return { ...p, rawName: rawTitle, name: translitUz(rawTitle), maker: cleanMaker(p.manufacturer), isUz: isUzMaker(p.manufacturer), symptom: detectSymptom(p.name), nonDrug, category: nonDrug ? "Boshqa" : detectFormGroup(rawTitle) };
+          return { ...p, rawName: rawTitle, name: translitUz(rawTitle), maker: cleanMaker(p.manufacturer), country: detectCountry(p.manufacturer), isUz: isUzMaker(p.manufacturer), symptom: detectSymptom(p.name), nonDrug, category: nonDrug ? "Boshqa" : detectFormGroup(rawTitle) };
         });
         const sortUz = (arr) => arr.sort((a, b) => a.name.localeCompare(b.name, "uz"));
         all = [
@@ -1671,6 +1721,7 @@
         ];
         tStat.textContent = all.length;
         st.textContent = "🟢 Jonli baza: " + all.length + " ta dori";
+        drawCountries();
         drawTabs();
         filter();
       })
@@ -2001,7 +2052,23 @@
       "Masofa va dostavka": "Расстояние и доставка",
       "Bizga xat va kamchiliklar": "Написать нам / отзывы",
       "Chiqish": "Выйти",
-      "Oʻzbekistonniki": "Узбекистан",
+      "Davlat: Umumiy": "Страна: Все",
+      "Oʻzbekiston": "Узбекистан",
+      "Rossiya": "Россия",
+      "Hindiston": "Индия",
+      "Germaniya": "Германия",
+      "Turkiya": "Турция",
+      "Ukraina": "Украина",
+      "Belarus": "Беларусь",
+      "Fransiya": "Франция",
+      "Shveysariya": "Швейцария",
+      "Polsha": "Польша",
+      "Vengriya": "Венгрия",
+      "Sloveniya": "Словения",
+      "AQSH": "США",
+      "Xitoy": "Китай",
+      "Qozogʻiston": "Казахстан",
+      "Boshqa davlat": "Другая страна",
       "Jonli baza:": "Живая база:",
       "ta dori": "препаратов",
       "Dorilarning shakli": "Форма выпуска препаратов",
@@ -2130,7 +2197,23 @@
       "Masofa va dostavka": "Distance & Delivery",
       "Bizga xat va kamchiliklar": "Feedback & Issues",
       "Chiqish": "Log out",
-      "Oʻzbekistonniki": "Made in Uzbekistan",
+      "Davlat: Umumiy": "Country: All",
+      "Oʻzbekiston": "Uzbekistan",
+      "Rossiya": "Russia",
+      "Hindiston": "India",
+      "Germaniya": "Germany",
+      "Turkiya": "Turkey",
+      "Ukraina": "Ukraine",
+      "Belarus": "Belarus",
+      "Fransiya": "France",
+      "Shveysariya": "Switzerland",
+      "Polsha": "Poland",
+      "Vengriya": "Hungary",
+      "Sloveniya": "Slovenia",
+      "AQSH": "USA",
+      "Xitoy": "China",
+      "Qozogʻiston": "Kazakhstan",
+      "Boshqa davlat": "Other country",
       "Jonli baza:": "Live stock:",
       "ta dori": "items",
       "Dorilarning shakli": "Dosage Forms",
