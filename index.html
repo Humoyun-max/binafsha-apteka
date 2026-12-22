@@ -2273,8 +2273,18 @@
     const map = DICT[lang] || {};
     const keys = Object.keys(map).sort((a, b) => b.length - a.length);
 
+    const liveNode = document.querySelector(".live");
+    if (liveNode && liveNode.firstChild && liveNode.firstChild.nodeType === 3) {
+      if (!liveNode.dataset.baOrig) liveNode.dataset.baOrig = liveNode.firstChild.nodeValue;
+      const origLive = liveNode.dataset.baOrig;
+      liveNode.firstChild.nodeValue =
+        lang === "ru" ? origLive.replace("Qabul 24/7", "Приём 24/7") :
+        lang === "en" ? origLive.replace("Qabul 24/7", "Open 24/7") :
+        origLive;
+    }
+
     document.querySelectorAll(UI_SEL).forEach((el) => {
-      if (el.id === "baLangBtn" || el.closest("#baLangWrap")) return;
+      if (el.id === "baLangBtn" || el.closest("#baLangWrap") || el.classList.contains("live")) return;
       if (el.children.length > 0 && el.tagName !== "A" && el.tagName !== "BUTTON") return;
       if (el.querySelector("svg, input, textarea, select, img, div, p, span")) return;
 
