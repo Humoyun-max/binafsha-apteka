@@ -2473,7 +2473,18 @@
     const hRow = document.querySelector("header .row");
     if (!hRow || document.getElementById("baLangWrap")) return;
 
-    const socialStyle = "width:36px !important;min-width:36px !important;height:36px !important;padding:0 !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;flex-shrink:0 !important";
+    const hStyle = document.createElement("style");
+    hStyle.textContent = `
+      header .pill { font-size: 14px !important; padding: 9px 15px !important; min-height: 40px !important; }
+      header .brand strong { font-size: 17px !important; }
+      header .live { font-size: 13px !important; }
+      @media (max-width: 600px) {
+        header .pill { font-size: 12.5px !important; padding: 7px 11px !important; min-height: 35px !important; }
+      }
+    `;
+    document.head.append(hStyle);
+
+    const socialStyle = "width:40px !important;min-width:40px !important;height:40px !important;padding:0 !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;flex-shrink:0 !important";
 
     const tgLink = document.createElement("a");
     tgLink.href = "https://t." + "me/binafshaapteka";
