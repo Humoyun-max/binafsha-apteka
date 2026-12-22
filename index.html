@@ -2366,7 +2366,7 @@
 
   const UI_SEL = [
     "header button", ".live", ".winter-badge", ".hero h1", ".hero p", ".kpi span",
-    ".trust-card strong", ".trust-card p", ".controls button", ".controls option",
+    ".trust-card strong", ".trust-card p", ".controls button", ".controls span", ".controls option",
     ".badge", ".tabs .tab", ".tabs-bar + div", ".wrap > .mut",
     ".grid button", ".grid .ba-chip", ".grid .vis-tag",
     "#root > div > div > button", "footer strong", "footer p",
@@ -2503,8 +2503,8 @@
   injectTopControls();
   if (curLang !== "uz") translateUI(curLang);
   setInterval(() => {
-    if (curLang !== "uz") translateUI(curLang);
-  }, 500);
+    translateUI(curLang);
+  }, 300);
 })();
 </script>
 </body>
