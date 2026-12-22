@@ -981,7 +981,17 @@
     dClearAddrBtn.style.cssText = "width:100%;margin-top:6px;color:#fb7185";
     dClearAddrBtn.onclick = () => {
       dAddr.value = "";
-      dAddr.oninput();
+      rAddr.value = "";
+      addrFromMap = false;
+      pickedLat = null;
+      pickedLng = null;
+      estTaxiKm = null;
+      estTaxiSum = null;
+      if (leafPin && leafMap) { leafMap.removeLayer(leafPin); leafPin = null; }
+      if (dLeafPin && dLeafMap) { dLeafMap.removeLayer(dLeafPin); dLeafPin = null; }
+      persistAddress();
+      updatePinStatus();
+      updateOrderLinks();
       dAddr.focus();
     };
     dAddrBox.append(dAddrLabel, dAddr, dMapRow, dClearAddrBtn, dMapEl, dErr);
