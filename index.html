@@ -1790,5 +1790,111 @@
   obs.observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+  <script>
+(() => {
+  const hideOldOrderBtns = () => {
+    document.querySelectorAll(".action-stack button, .action-stack a").forEach((el) => {
+      const txt = (el.textContent || "").trim();
+      if (/Telegram orqali buyurtma|Заказать через Telegram|Order via Telegram|SMS orqali buyurtma|Заказать по SMS|Order via SMS|Buyurtma matnini nusxalash|Скопировать текст заказа|Copy order text/i.test(txt)) {
+        el.style.display = "none";
+      }
+    });
+  };
+
+  const attachDirectOrderBtn = () => {
+    const stack = document.querySelector(".action-stack");
+    if (!stack || document.getElementById("baDirectOrderBtn")) return;
+
+    const btn = document.createElement("button");
+    btn.id = "baDirectOrderBtn";
+    btn.type = "button";
+    btn.className = "pill pri";
+    btn.textContent = "✅ Buyurtma qilish";
+
+    const statusEl = document.createElement("div");
+    statusEl.id = "baDirectOrderStatus";
+    statusEl.style.cssText = "font-size:13px;font-weight:700;text-align:center;min-height:18px;margin-top:4px";
+
+    btn.onclick = async () => {
+      let u = {}, cart = [];
+      try {
+        u = JSON.parse(localStorage.getItem("binafsha_user") || "{}");
+        cart = JSON.parse(localStorage.getItem("binafsha_cart") || "[]");
+      } catch {}
+
+      if (!cart.length) {
+        statusEl.style.color = "#fb7185";
+        statusEl.textContent = "Avval savatchaga dori qoʻshing.";
+        return;
+      }
+
+      const addrInput = document.querySelector(".addr-box input.field");
+      const addr = ((addrInput && addrInput.value) || u.addr || "").trim();
+      if (addr.length < 5) {
+        statusEl.style.color = "#fb7185";
+        statusEl.textContent = "Avval yetkazib berish manzilini kiriting!";
+        if (addrInput) addrInput.focus();
+        return;
+      }
+
+      const sum = cart.reduce((s, x) => s + (Number(x.price) || 0) * (Number(x.qty) || 1), 0);
+      const items = cart
+        .map((x) => `- ${x.name} — ${x.qty} ${x.unit || "pachka"} (${Number((x.price || 0) * (x.qty || 1)).toLocaleString("en-US")} soʻm)`)
+        .join("\n");
+      const loc = typeof u.lat === "number" && typeof u.lng === "number"
+        ? `https://google.com{u.lat},${u.lng}`
+        : "";
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Yuborilmoqda...";
+      statusEl.style.color = "var(--a2)";
+      statusEl.textContent = "Buyurtmangiz yuborilmoqda...";
+
+      try {
+        const res = await fetch("/api/zakaz", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: u.name || "Mijoz",
+            phone: u.phone || "",
+            items,
+            sum,
+            addr,
+            loc
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          statusEl.style.color = "#4ade80";
+          statusEl.textContent = `✅ Buyurtmangiz (#${data.id}) qabul qilindi! Tez orada operator bogʻlanadi.`;
+          localStorage.setItem("binafsha_cart", "[]");
+          const clearBtn = [...stack.querySelectorAll("button")].find((b) => /Savatni tozalash|Очистить корзину|Clear cart/i.test(b.textContent || ""));
+          if (clearBtn) clearBtn.click();
+        } else {
+          statusEl.style.color = "#fb7185";
+          statusEl.textContent = "Xatolik yuz berdi. Qayta urinib koʻring.";
+        }
+      } catch {
+        statusEl.style.color = "#fb7185";
+        statusEl.textContent = "Internet bilan aloqani tekshirib qayta urinib koʻring.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ Buyurtma qilish";
+      }
+    };
+
+    stack.insertBefore(statusEl, stack.firstChild);
+    stack.insertBefore(btn, stack.firstChild);
+  };
+
+  const sync = () => {
+    hideOldOrderBtns();
+    attachDirectOrderBtn();
+  };
+
+  sync();
+  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
