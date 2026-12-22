@@ -50,6 +50,7 @@ async function tgSend(chatId, text, withMenu = false) {
     payload.reply_markup = {
       keyboard: [
         [{ text: "📅 Oyda kirganlar" }, { text: "📆 Yilda kirganlar" }],
+        [{ text: "💰 Oylik savdo" }, { text: "💎 Yillik savdo" }],
         [{ text: "📊 Statistika" }]
       ],
       resize_keyboard: true
@@ -62,19 +63,21 @@ async function tgSend(chatId, text, withMenu = false) {
   });
 }
 
+const fmtSum = (n) => `${Number(n || 0).toLocaleString("en-US")} soʻm`;
+
 function formatVisit(v, idx) {
   const prefix = idx !== null ? `${idx + 1}. ` : "";
   return `${prefix}Ism: ${v.name}\nTel: ${v.phone}\nKirgan vaqti: ${v.date} ${v.time}`;
 }
 
-async function sendChunked(chatId, header, items) {
+async function sendChunked(chatId, header, items, formatter = formatVisit) {
   if (!items.length) {
-    await tgSend(chatId, `${header}\n\nHozircha hech kim kirmagan.`, true);
+    await tgSend(chatId, `${header}\n\nHozircha maʼlumot yoʻq.`, true);
     return;
   }
   let buf = `${header}\n\n`;
   for (let i = 0; i < items.length; i++) {
-    const line = `${formatVisit(items[i], i)}\n\n`;
+    const line = `${formatter(items[i], i)}\n\n`;
     if (buf.length + line.length > 3500) {
       await tgSend(chatId, buf.trim(), true);
       buf = "";
@@ -153,7 +156,34 @@ module.exports = async function handler(req, res) {
         await sendChunked(chatId, `📆 Shu yilda (${curYear}) kirganlar soni: ${list.length}`, list);
         return res.status(200).json({ ok: true });
       }
-            if (text === "📊 Statistika") {
+
+      if (text === "💰 Oylik savdo") {
+        const ordersFile = await ghGet("orders.json");
+        const list = ordersFile.data.filter((o) => String(o.date || "").startsWith(curMonth));
+        const totalSum = list.reduce((s, o) => s + (Number(o.sum) || 0), 0);
+        await sendChunked(
+          chatId,
+          `💰 Shu oyda (${curMonth}) savdo:\nBuyurtmalar: ${list.length} ta\nJami summa: ${fmtSum(totalSum)}`,
+          list,
+          (o, i) => `${i + 1}. ${o.name} (${o.phone})\n   Summa: ${fmtSum(o.sum)}\n   Dorilar: ${o.items}\n   Vaqt: ${o.date} ${o.time}`
+        );
+        return res.status(200).json({ ok: true });
+      }
+
+      if (text === "💎 Yillik savdo") {
+        const ordersFile = await ghGet("orders.json");
+        const list = ordersFile.data.filter((o) => String(o.date || "").startsWith(curYear));
+        const totalSum = list.reduce((s, o) => s + (Number(o.sum) || 0), 0);
+        await sendChunked(
+          chatId,
+          `💎 Shu yilda (${curYear}) savdo:\nBuyurtmalar: ${list.length} ta\nJami summa: ${fmtSum(totalSum)}`,
+          list,
+          (o, i) => `${i + 1}. ${o.name} (${o.phone})\n   Summa: ${fmtSum(o.sum)}\n   Dorilar: ${o.items}\n   Vaqt: ${o.date} ${o.time}`
+        );
+        return res.status(200).json({ ok: true });
+      }
+
+      if (text === "📊 Statistika") {
         const visitsFile = await ghGet("visits.json");
         const rows = visitsFile.data;
         if (!rows.length) {
@@ -214,8 +244,26 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
-
       await tgSend(chatId, "Menyudan tanlang:", true);
+      return res.status(200).json({ ok: true });
+    }
+
+    if (body.type === "order") {
+      const name = String(body.name || "").trim().slice(0, 80);
+      const phone = String(body.phone || "").trim().slice(0, 40);
+      const sum = Math.max(0, Number(body.sum) || 0);
+      const items = String(body.items || "").trim().slice(0, 800);
+      if (!name || !phone || sum <= 0) {
+        return res.status(200).json({ ok: true, skipped: "bad_order" });
+      }
+      const digits = phone.replace(/\D/g, "");
+      if (IGNORED_PHONES.some((p) => digits.endsWith(p))) {
+        return res.status(200).json({ ok: true, skipped: "owner" });
+      }
+      const { date, time } = tashkentNow();
+      const ordersFile = await ghGet("orders.json");
+      ordersFile.data.push({ name, phone, sum, items, date, time });
+      await ghPut("orders.json", ordersFile.data, ordersFile.sha, "Log order sale");
       return res.status(200).json({ ok: true });
     }
 
@@ -227,7 +275,9 @@ module.exports = async function handler(req, res) {
     }
 
     const digits = phone.replace(/\D/g, "");
-    if (IGNORED_PHONES.some((p) => digits.endsWith(p))) {
+    if (!isGuest && IGNORED_PHONES.some((p) => digits.endsWith(p))) {
+    const digits = phone.replace(/\D/g, "");
+    if (!isGuest && IGNORED_PHONES.some((p) => digits.endsWith(p))) {
       return res.status(200).json({ ok: true, skipped: "owner" });
     }
 
