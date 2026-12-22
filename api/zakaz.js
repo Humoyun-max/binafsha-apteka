@@ -76,6 +76,7 @@ function buildOrderCaption(o, statusLine = "") {
     `🆕 Yangi buyurtma (#${o.id})\n\n` +
     `👤 Ism: ${o.name}\n` +
     `📞 Tel: ${o.phone}\n` +
+    `🚚 Usul: ${o.delivery || "Dostavka"}\n` +
     `💊 Dorilar:\n${o.items}\n` +
     `💰 Jami: ${fmtSum(o.sum)}\n` +
     `📍 Manzil: ${o.addr}` +
@@ -223,17 +224,19 @@ module.exports = async function handler(req, res) {
     const name = String(body.name || "").trim().slice(0, 80);
     const phone = String(body.phone || "").trim().slice(0, 40);
     const items = String(body.items || "").trim().slice(0, 1500);
-    const addr = String(body.addr || "").trim().slice(0, 300);
-    const loc = String(body.loc || "").trim().slice(0, 200);
+    const delivery = String(body.delivery || "Dostavka").trim().slice(0, 40);
+    const isPickup = /olib ket/i.test(delivery);
+    const addr = String(body.addr || (isPickup ? "Oʻzim olib ketaman (Aptekadan)" : "")).trim().slice(0, 300);
+    const loc = isPickup ? "" : String(body.loc || "").trim().slice(0, 200);
     const sum = Math.max(0, Number(body.sum) || 0);
 
-    if (!name || !phone || !items || !addr || sum <= 0) {
+    if (!name || !phone || !items || (!isPickup && !addr) || sum <= 0) {
       return res.status(200).json({ ok: false, error: "incomplete_order" });
     }
 
     const { date, time } = tashkentNow();
     const id = String(Date.now()).slice(-6);
-    const order = { id, name, phone, items, sum, addr, loc, date, time, status: "pending" };
+    const order = { id, name, phone, delivery, items, sum, addr, loc, date, time, status: "pending" };
 
     const pendingFile = await ghGet("pending-orders.json");
     pendingFile.data.push(order);
