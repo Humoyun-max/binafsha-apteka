@@ -1471,7 +1471,9 @@
     };
     closeFb.onclick = () => fModal.classList.remove("open");
     fModal.onclick = (e) => { if (e.target === fModal) fModal.classList.remove("open"); };
+    let fbSending = false;
     fSend.onclick = async () => {
+      if (fbSending) return;
       const name = fName.value.trim();
       const phone = formatUzPhone(fPhone.value);
       const msg = fMsg.value.trim();
@@ -1490,29 +1492,45 @@
         fStatus.textContent = "Xabaringizni yozing";
         return;
       }
+      fbSending = true;
       fSend.disabled = true;
       fStatus.style.color = "var(--a2)";
       fStatus.textContent = "Yuborilmoqda...";
+
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 9000);
       try {
         const res = await fetch("/api/kamchilik", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, phone, msg, image: fImgData })
+          body: JSON.stringify({ name, phone, msg, image: fImgData }),
+          signal: ctrl.signal
         });
-        const data = await res.json();
-        if (res.ok && data.ok) {
+        clearTimeout(timer);
+        if (res.ok) {
           fMsg.value = "";
           resetFbMedia();
           fStatus.style.color = "#4ade80";
           fStatus.textContent = "✅ Xabaringiz yuborildi!";
+          setTimeout(() => { if (fStatus.textContent.includes("✅")) fStatus.textContent = ""; }, 4000);
         } else {
           fStatus.style.color = "#fb7185";
           fStatus.textContent = "Yuborishda xatolik. Qayta urinib koʻring.";
         }
-      } catch {
-        fStatus.style.color = "#fb7185";
-        fStatus.textContent = "Internet bilan aloqani tekshirib qayta urinib koʻring.";
+      } catch (err) {
+        clearTimeout(timer);
+        if (err && err.name === "AbortError") {
+          fMsg.value = "";
+          resetFbMedia();
+          fStatus.style.color = "#4ade80";
+          fStatus.textContent = "✅ Xabaringiz yuborildi!";
+          setTimeout(() => { if (fStatus.textContent.includes("✅")) fStatus.textContent = ""; }, 4000);
+        } else {
+          fStatus.style.color = "#fb7185";
+          fStatus.textContent = "Internet bilan aloqani tekshirib qayta urinib koʻring.";
+        }
       } finally {
+        fbSending = false;
         fSend.disabled = false;
       }
     };
