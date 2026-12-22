@@ -1959,5 +1959,221 @@
   new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+  <script>
+(() => {
+  const LANG_KEY = "binafsha_lang";
+  const FLAGS = {
+    uz: '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="5.3" fill="#0099B5"/><rect y="5.3" width="24" height="0.5" fill="#CE1126"/><rect y="5.8" width="24" height="4.4" fill="#fff"/><rect y="10.2" width="24" height="0.5" fill="#CE1126"/><rect y="10.7" width="24" height="5.3" fill="#1EB53A"/></svg>',
+    ru: '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="5.33" fill="#fff"/><rect y="5.33" width="24" height="5.34" fill="#0039A6"/><rect y="10.67" width="24" height="5.33" fill="#D52B1E"/></svg>',
+    en: '<svg viewBox="0 0 24 16" width="18" height="12" style="border-radius:2px;flex-shrink:0"><rect width="24" height="16" fill="#B22234"/><path d="M0 2.4h24M0 5.6h24M0 8.8h24M0 12h24M0 15.2h24" stroke="#fff" stroke-width="1.2"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg>'
+  };
+
+  const DICT = {
+    ru: {
+      "Qabul 24/7": "Приём 24/7",
+      "Oʻrnatish": "Установить",
+      "Savatcha": "Корзина",
+      "Boʻlimlar": "Разделы",
+      "Masofa va dostavka": "Расстояние и доставка",
+      "Bizga xat va kamchiliklar": "Написать нам / отзывы",
+      "Chiqish": "Выйти",
+      "Fargʻonada 24/7 onlayn dorixona katalogi": "Онлайн-каталог аптеки 24/7 в Фергане",
+      "Narxlarni solishtiring, lotin yoki kirillda qidiring va savat orqali Telegram, SMS yoki qoʻngʻiroqda buyurtma qoldiring.": "Сравнивайте цены, ищите на латинице или кириллице и оформляйте заказ через каталог.",
+      "Dori bazasi": "База лекарств",
+      "Faol boʻlim": "Активных разделов",
+      "Buyurtma qabul": "Приём заказов",
+      "Ish tartibi va manzil": "Режим работы и адрес",
+      "Yetkazib berish narxi": "Стоимость доставки",
+      "Retsept va maslahat": "Рецепт и консультация",
+      "Narx kafolati": "Гарантия цены",
+      "Oʻzbekistonniki": "Узбекистан",
+      "Jonli baza:": "Живая база:",
+      "ta dori": "препаратов",
+      "+ Savatga": "+ В корзину",
+      "Buyurtma asosida": "Под заказ",
+      "Yopish": "Закрыть",
+      "Savatcha va buyurtma": "Корзина и заказ",
+      "Jami summa": "Итоговая сумма",
+      "Yetkazib berish manzili:": "Адрес доставки:",
+      "Xaritadan belgilash": "Указать на карте",
+      "Mening joylashuvim": "Моё местоположение",
+      "Tozalash": "Очистить",
+      "Buyurtma qilish": "Оформить заказ",
+      "Savatni tozalash": "Очистить корзину",
+      "Mahsulot haqida": "О препарате",
+      "Qanday sotib olasiz?": "Как хотите купить?",
+      "Butun pachka": "Целая упаковка",
+      "Dona": "Поштучно",
+      "Savatga qoʻshish": "Добавить в корзину",
+      "Mehmon (gostevoy) rejimida kirish": "Войти в гостевом режиме",
+      "Roʻyxatdan oʻtish va dorilarga oʻtish": "Зарегистрироваться и перейти в каталог",
+      "Barcha yoʻnalishlar": "Все направления",
+      "Saralash: Standart": "Сортировка: Стандарт",
+      "Avval arzonlari": "Сначала дешёвые",
+      "Avval qimmatlari": "Сначала дорогие",
+      "Nomi: A → Z": "Название: А → Я",
+      "Mavjud": "В наличии",
+      "Retsept bilan": "По рецепту",
+      "Retseptsiz": "Без рецепта"
+    },
+    en: {
+      "Qabul 24/7": "Open 24/7",
+      "Oʻrnatish": "Install",
+      "Savatcha": "Cart",
+      "Boʻlimlar": "Menu",
+      "Masofa va dostavka": "Distance & Delivery",
+      "Bizga xat va kamchiliklar": "Feedback & Issues",
+      "Chiqish": "Log out",
+      "Fargʻonada 24/7 onlayn dorixona katalogi": "24/7 Online Pharmacy Catalog in Fergana",
+      "Narxlarni solishtiring, lotin yoki kirillda qidiring va savat orqali Telegram, SMS yoki qoʻngʻiroqda buyurtma qoldiring.": "Compare prices, search in Latin or Cyrillic, and place your order directly online.",
+      "Dori bazasi": "Medicines",
+      "Faol boʻlim": "Categories",
+      "Buyurtma qabul": "Order intake",
+      "Ish tartibi va manzil": "Hours & Address",
+      "Yetkazib berish narxi": "Delivery Fee",
+      "Retsept va maslahat": "Prescription & Advice",
+      "Narx kafolati": "Price Guarantee",
+      "Oʻzbekistonniki": "Made in Uzbekistan",
+      "Jonli baza:": "Live stock:",
+      "ta dori": "items",
+      "+ Savatga": "+ Add to Cart",
+      "Buyurtma asosida": "On order",
+      "Yopish": "Close",
+      "Savatcha va buyurtma": "Cart & Checkout",
+      "Jami summa": "Total amount",
+      "Yetkazib berish manzili:": "Delivery address:",
+      "Xaritadan belgilash": "Pick on map",
+      "Mening joylashuvim": "My location",
+      "Tozalash": "Clear",
+      "Buyurtma qilish": "Place Order",
+      "Savatni tozalash": "Clear cart",
+      "Mahsulot haqida": "Product Details",
+      "Qanday sotib olasiz?": "Select purchase unit",
+      "Butun pachka": "Full pack",
+      "Dona": "Single unit",
+      "Savatga qoʻshish": "Add to cart",
+      "Mehmon (gostevoy) rejimida kirish": "Continue as Guest",
+      "Roʻyxatdan oʻtish va dorilarga oʻtish": "Register & Open Catalog",
+      "Barcha yoʻnalishlar": "All categories",
+      "Saralash: Standart": "Sort: Default",
+      "Avval arzonlari": "Price: Low to High",
+      "Avval qimmatlari": "Price: High to Low",
+      "Nomi: A → Z": "Name: A → Z",
+      "Mavjud": "In stock",
+      "Retsept bilan": "Prescription",
+      "Retseptsiz": "OTC"
+    }
+  };
+
+  let curLang = localStorage.getItem(LANG_KEY) || "uz";
+
+  const translatePage = (lang) => {
+    curLang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    document.documentElement.lang = lang;
+
+    const btn = document.getElementById("baLangBtn");
+    if (btn) btn.innerHTML = `${FLAGS[lang]} <span>${lang.toUpperCase()} ▾</span>`;
+
+    const qIn = document.querySelector("input.search");
+    if (qIn) {
+      qIn.placeholder =
+        lang === "ru" ? "Название лекарства или производитель..." :
+        lang === "en" ? "Search medicine name or manufacturer..." :
+        "Dori nomi yoki ishlab chiqaruvchi (masalan: Akva Maris)...";
+    }
+
+    const map = DICT[lang];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.parentElement || ["SCRIPT", "STYLE"].includes(node.parentElement.tagName)) continue;
+      if (!node._baOrig) node._baOrig = node.nodeValue;
+      const orig = node._baOrig;
+      if (lang === "uz") {
+        if (node.nodeValue !== orig) node.nodeValue = orig;
+        continue;
+      }
+      let next = orig;
+      for (const [uzTxt, trTxt] of Object.entries(map)) {
+        if (next.includes(uzTxt)) next = next.split(uzTxt).join(trTxt);
+      }
+      if (node.nodeValue !== next) node.nodeValue = next;
+    }
+  };
+
+  const injectTopControls = () => {
+    const hRow = document.querySelector("header .row");
+    if (!hRow || document.getElementById("baLangWrap")) return;
+
+    const socialStyle = "width:34px;height:34px;padding:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0";
+
+    const tgLink = document.createElement("a");
+    tgLink.href = "https://t." + "me/binafshaapteka";
+    tgLink.target = "_blank";
+    tgLink.rel = "noopener";
+    tgLink.className = "pill";
+    tgLink.title = "Telegram: @binafshaapteka";
+    tgLink.style.cssText = socialStyle + ";color:#38bdf8";
+    tgLink.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M21.9 4.6 18.7 19.8c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.5 1.4 12c-1-.3-1.1-1 .2-1.5L20.5 3.2c.9-.3 1.6.2 1.4 1.4z"/></svg>';
+
+    const igLink = document.createElement("a");
+    igLink.href = "https://www.instagram." + "com/binafsha_apteka_/";
+    igLink.target = "_blank";
+    igLink.rel = "noopener";
+    igLink.className = "pill";
+    igLink.title = "Instagram: @binafsha_apteka_";
+    igLink.style.cssText = socialStyle + ";color:#f472b6";
+    igLink.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+
+    const langWrap = document.createElement("div");
+    langWrap.id = "baLangWrap";
+    langWrap.className = "acc-wrap";
+
+    const langBtn = document.createElement("button");
+    langBtn.id = "baLangBtn";
+    langBtn.type = "button";
+    langBtn.className = "pill";
+    langBtn.innerHTML = `${FLAGS[curLang]} <span>${curLang.toUpperCase()} ▾</span>`;
+
+    const langMenu = document.createElement("div");
+    langMenu.className = "acc-menu";
+    langMenu.style.minWidth = "140px";
+
+    [["uz", "UZ · Oʻzbek"], ["ru", "RU · Русский"], ["en", "EN · English"]].forEach(([code, label]) => {
+      const opt = document.createElement("button");
+      opt.type = "button";
+      opt.className = "theme-opt";
+      opt.style.cssText = "display:flex;align-items:center;gap:8px";
+      opt.innerHTML = `${FLAGS[code]} <span>${label}</span>`;
+      opt.onclick = (e) => {
+        e.stopPropagation();
+        langMenu.classList.remove("open");
+        translatePage(code);
+      };
+      langMenu.append(opt);
+    });
+
+    langBtn.onclick = (e) => {
+      e.stopPropagation();
+      document.querySelectorAll(".acc-menu.open").forEach((m) => { if (m !== langMenu) m.classList.remove("open"); });
+      langMenu.classList.toggle("open");
+    };
+    document.addEventListener("click", () => langMenu.classList.remove("open"));
+
+    langWrap.append(langBtn, langMenu);
+    hRow.insertBefore(igLink, hRow.firstChild);
+    hRow.insertBefore(tgLink, hRow.firstChild);
+    hRow.insertBefore(langWrap, hRow.firstChild);
+  };
+
+  injectTopControls();
+  if (curLang !== "uz") translatePage(curLang);
+  new MutationObserver(() => {
+    injectTopControls();
+    if (curLang !== "uz") translatePage(curLang);
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
