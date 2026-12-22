@@ -2167,12 +2167,20 @@
     hRow.insertBefore(langWrap, hRow.firstChild);
   };
 
-  injectTopControls();
-  if (curLang !== "uz") translatePage(curLang);
-  new MutationObserver(() => {
-    injectTopControls();
-    if (curLang !== "uz") translatePage(curLang);
-  }).observe(document.body, { childList: true, subtree: true });
+  let isTranslating = false;
+  const safeRun = () => {
+    if (isTranslating) return;
+    isTranslating = true;
+    try {
+      injectTopControls();
+      if (curLang !== "uz") translatePage(curLang);
+    } finally {
+      isTranslating = false;
+    }
+  };
+
+  safeRun();
+  new MutationObserver(safeRun).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 </body>
