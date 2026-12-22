@@ -2431,6 +2431,18 @@
         return;
       }
 
+            if (/^(✦|☾|☀)\s*(Neon|Неон|Tungi|Ночная|Dark|Yorugʻ|Светлая|Light)\s*▾$/.test(curTxt)) {
+        const icon = curTxt.trim()[0];
+        const label =
+          icon === "✦" ? (lang === "ru" ? "Неон" : "Neon") :
+          icon === "☾" ? (lang === "ru" ? "Ночная" : lang === "en" ? "Dark" : "Tungi") :
+          (lang === "ru" ? "Светлая" : lang === "en" ? "Light" : "Yorugʻ");
+        const nextTheme = `${icon} ${label} ▾`;
+        if (curTxt !== nextTheme) el.textContent = nextTheme;
+        return;
+      }
+
+
       if (!el.dataset.baOrig) el.dataset.baOrig = curTxt;
       const orig = el.dataset.baOrig;
       if (lang === "uz") {
