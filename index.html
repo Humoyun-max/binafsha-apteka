@@ -2741,10 +2741,45 @@
       ) return;
 
       const dict = [
-        ["Savatcha", "Корзина", "Cart"],
+        ["Fargʻonada 24/7 onlayn dorixona katalogi", "Онлайн-каталог аптеки 24/7 в Фергане", "24/7 Online Pharmacy Catalog in Fergana"],
+        ["Narxlarni solishtiring, lotin yoki kirillda qidiring va savatcha orqali buyurtma bering.", "Сравнивайте цены, ищите на латинице или кириллице и заказывайте через корзину.", "Compare prices, search in Latin or Cyrillic, and order via cart."],
         ["Qishki 24/7 xizmat", "Зимний сервис 24/7", "Winter 24/7 service"],
         ["Jonli baza:", "Живая база:", "Live base:"],
         ["ta dori", "препаратов", "meds"],
+        ["Savatcha", "Корзина", "Cart"],
+        ["Boʻlimlar", "Разделы", "Menu"],
+        ["Tungi", "Тёмная", "Dark"],
+        ["Kunduzgi", "Светлая", "Light"],
+        ["Neon", "Неон", "Neon"],
+        ["Masofa va dostavka narxi", "Расстояние и стоимость доставки", "Distance & delivery cost"],
+        ["Masofa va dostavka", "Расстояние и доставка", "Distance & delivery"],
+        ["Bizga xat va kamchiliklar", "Недостатки и предложения", "Feedback & issues"],
+        ["Kamchilik va takliflar", "Недостатки и предложения", "Issues & suggestions"],
+        ["Chiqish", "Выйти", "Log out"],
+        ["Yopish", "Закрыть", "Close"],
+        ["Apteka manzili: Fargʻona sh., Sohibqiron Temur koʻchasi, 42-uy (42/2). Lokatsiyangizni kiriting — yoʻl masofasi va taxminiy taksi narxi chiqadi.", "Адрес аптеки: г. Фергана, ул. Сохибкирона Темура, д. 42 (42/2). Укажите вашу локацию — покажем расстояние и примерную цену такси.", "Pharmacy address: Fergana, Sohibqiron Temur St, 42 (42/2). Enter your location to see road distance and estimated taxi fare."],
+        ["Yetkazib berish manzili:", "Адрес доставки:", "Delivery address:"],
+        ["Xaritadan belgilash", "Указать на карте", "Pick on map"],
+        ["Mening joylashuvim", "Моё местоположение", "My location"],
+        ["Masofa: lokatsiya belgilanmagan", "Расстояние: локация не указана", "Distance: location not set"],
+        ["Taxminiy dostavka (taksi): —", "Примерная доставка (такси): —", "Estimated delivery (taxi): —"],
+        ["Sayt yoki xizmatda toʻgʻrilanishi kerak boʻlgan kamchilikni yozing — xabar @binafsha_kamchilik_bot ga yuboriladi.", "Опишите проблему или предложение по улучшению сайта — сообщение будет отправлено в @binafsha_kamchilik_bot.", "Describe an issue or suggestion — your message will be sent to @binafsha_kamchilik_bot."],
+        ["Rasm yuklash (ixtiyoriy)", "Загрузить фото (необязательно)", "Upload image (optional)"],
+        ["Yuborish", "Отправить", "Send"],
+        ["Saralash: Standart", "Сортировка: Стандарт", "Sort: Default"],
+        ["Avval arzonlari", "Сначала дешёвые", "Price: Low to High"],
+        ["Avval qimmatlari", "Сначала дорогие", "Price: High to Low"],
+        ["Nomi: A → Z", "Название: A → Z", "Name: A → Z"],
+        ["Barcha yoʻnalishlar", "Все направления", "All categories"],
+        ["Shamollash va yoʻtal", "Простуда и кашель", "Cold & Cough"],
+        ["Ogʻriq va isitma", "Боль и температура", "Pain & Fever"],
+        ["Oshqozon va ichak", "Желудок и кишечник", "Stomach & Digestion"],
+        ["Allergiya", "Аллергия", "Allergy"],
+        ["Yurak va qon bosimi", "Сердце и давление", "Heart & Blood Pressure"],
+        ["Vitamin va immunitet", "Витамины и иммунитет", "Vitamins & Immunity"],
+        ["Teri, kuyish va jarohat", "Кожа, ожоги и раны", "Skin, Burns & Wounds"],
+        ["Asab va uyqu", "Нервы и сон", "Nerves & Sleep"],
+        ["Koʻz va quloq", "Глаза и уши", "Eyes & Ears"],
         ["Davlat: Umumiy", "Страна: Все", "Country: All"],
         ["Davlat:", "Страна:", "Country:"],
         ["Oʻzbekiston", "Узбекистан", "Uzbekistan"],
@@ -2773,7 +2808,12 @@
         ["AQSH", "США", "USA"],
         ["Koreya", "Корея", "Korea"],
         ["Yaponiya", "Япония", "Japan"],
-        ["Barchasi", "Все", "All"],
+        ["Tibbiy buyumlar", "Медизделия", "Medical supplies"],
+        ["Butun pachka", "Целая упаковка", "Full pack"],
+        ["Nechta pachka:", "Сколько упаковок:", "Number of packs:"],
+        ["Nechta dona:", "Сколько штук:", "Number of units:"],
+        ["Savatga", "В корзину", "Add to cart"],
+        ["Tozalash", "Очистить", "Clear"],
         ["Tabletka", "Таблетки", "Tablets"],
         ["Kapsula", "Капсулы", "Capsules"],
         ["Sirop", "Сироп", "Syrup"],
@@ -2795,12 +2835,6 @@
         ["Balzam", "Бальзам", "Balm"],
         ["Choy", "Чай", "Tea"],
         ["Yogʻ", "Масло", "Oil"],
-        ["Tibbiy buyumlar", "Медизделия", "Medical supplies"],
-        ["Savatga", "В корзину", "Add to cart"],
-        ["Tozalash", "Очистить", "Clear"],
-        ["Nechta pachka:", "Сколько упаковок:", "Number of packs:"],
-        ["Nechta dona:", "Сколько штук:", "Number of units:"],
-        ["Butun pachka", "Целая упаковка", "Full pack"],
         ["Dona", "Поштучно", "Single unit"],
         ["Jami", "Итого", "Total"],
         ["soʻm", "сум", "UZS"]
@@ -2813,13 +2847,20 @@
         for (let i = 0; i < 3; i++) {
           if (i === targetIdx) continue;
           const src = pair[i];
-          if (t.includes(src)) {
+          if (src.length <= 4) {
+            t = t.replace(new RegExp(`(^|[\\s(·:])${src.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[\\s).,:])`, "g"), `$1${targetWord}`);
+          } else if (t.includes(src)) {
             t = t.split(src).join(targetWord);
           }
         }
       }
+      if (t.trim() === "Barchasi" || /^Barchasi\s*\(/.test(t.trim()) || t.trim() === "Все" || /^Все\s*\(/.test(t.trim()) || t.trim() === "All" || /^All\s*\(/.test(t.trim())) {
+        const wordAll = lang === "ru" ? "Все" : (lang === "en" ? "All" : "Barchasi");
+        t = t.replace(/^(Barchasi|Все|All)/, wordAll);
+      }
       if (el.textContent !== t) el.textContent = t;
     });
+
 
 
       document.querySelectorAll(".modal label, .modal span, .modal strong, .modal div, .modal button, .price").forEach((el) => {
