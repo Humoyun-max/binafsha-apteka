@@ -604,11 +604,11 @@
         const menu = curWrap.querySelector(".acc-menu.open");
         if (!menu) return;
         if (window.innerWidth <= 768) {
-          menu.style.setProperty("right", "0", "important");
-          menu.style.setProperty("left", "auto", "important");
-        } else {
           menu.style.setProperty("left", "0", "important");
           menu.style.setProperty("right", "auto", "important");
+        } else {
+          menu.style.setProperty("right", "0", "important");
+          menu.style.setProperty("left", "auto", "important");
         }
       }, 0);
     }, true);
