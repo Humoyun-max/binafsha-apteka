@@ -166,5 +166,18 @@
     "date": "2026-12-23",
     "time": "17:03:22",
     "status": "pending"
+  },
+  {
+    "id": "816178",
+    "name": "Humoyun",
+    "phone": "+998 93 936 80 20",
+    "delivery": "Oʻzim olib ketaman",
+    "items": "- A-Plast leykoplastir rulonniy xlopchatobumajniy 2x500sm up. №1 — 1 pachka (6,000 soʻm)",
+    "sum": 6000,
+    "addr": "Oʻzim olib ketaman (Aptekadan)",
+    "loc": "",
+    "date": "2026-12-23",
+    "time": "17:10:16",
+    "status": "pending"
   }
 ]
