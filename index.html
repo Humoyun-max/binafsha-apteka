@@ -2007,13 +2007,17 @@
     if (regEl && !regEl.dataset.baObs) {
       regEl.dataset.baObs = "1";
       new MutationObserver(() => {
-        if (regEl.style.display === "none" && !isGuest() && lastN && lastP && !sessionStorage.getItem("ba_visit_sent")) {
+        if (regEl.style.display === "none" && localStorage.getItem(GUEST_KEY) !== "1" && lastN && lastP && !sessionStorage.getItem("ba_visit_sent")) {
+          const sendN = lastN;
+          const sendP = lastP;
+          lastN = "";
+          lastP = "";
           sessionStorage.setItem("ba_visit_sent", "1");
           fetch("/api/stats", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             keepalive: true,
-            body: JSON.stringify({ name: lastN, phone: lastP })
+            body: JSON.stringify({ name: sendN, phone: sendP })
           }).catch(() => {});
         }
       }).observe(regEl, { attributes: true, attributeFilter: ["style", "class"] });
