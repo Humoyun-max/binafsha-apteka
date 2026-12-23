@@ -332,14 +332,11 @@ module.exports = async function handler(req, res) {
     let alertText = `🆕 Yangi tashrif:\n\n${formatVisit(entry, null)}`;
 
     if (!isGuest && isRegister) {
-      const [regsFile, visitsFile] = await Promise.all([
-        ghGet("registrations.json"),
-        ghGet("visits.json")
-      ]);
+      const regsFile = await ghGet("registrations.json");
       const phoneKey = digits.length >= 9 ? digits.slice(-9) : phone;
-      const alreadyExists =
-        regsFile.data.some((r) => String(r.phone || "").replace(/\D/g, "").endsWith(phoneKey)) ||
-        visitsFile.data.some((v) => String(v.phone || "").replace(/\D/g, "").endsWith(phoneKey));
+      const alreadyExists = regsFile.data.some((r) =>
+        String(r.phone || "").replace(/\D/g, "").endsWith(phoneKey)
+      );
 
       if (!alreadyExists) {
         regsFile.data.push(entry);
