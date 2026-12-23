@@ -2683,8 +2683,67 @@
       }
       if (el.textContent !== t) el.textContent = t;
     });
-  };
 
+
+
+      if (el.children.length > 0 && el.tagName !== "A" && el.tagName !== "BUTTON") return;
+      if (el.querySelector("svg, input, textarea, select, img, div, p, span")) return;
+
+      const curTxt = el.textContent || "";
+      if (/^(Savatcha|Корзина|Cart)\s*\(\d+\)$/.test(curTxt)) {
+        const m = curTxt.match(/\((\d+)\)/);
+        const word = lang === "ru" ? "Корзина" : lang === "en" ? "Cart" : "Savatcha";
+        const nextCart = `${word} (${m ? m[1] : 0})`;
+        if (curTxt !== nextCart) el.textContent = nextCart;
+        return;
+      }
+
+            if (/^(✦|☾|☀)\s*(Neon|Неон|Tungi|Ночная|Dark|Yorugʻ|Светлая|Light)\s*▾$/.test(curTxt)) {
+        const icon = curTxt.trim()[0];
+        const label =
+          icon === "✦" ? (lang === "ru" ? "Неон" : "Neon") :
+          icon === "☾" ? (lang === "ru" ? "Ночная" : lang === "en" ? "Dark" : "Tungi") :
+          (lang === "ru" ? "Светлая" : lang === "en" ? "Light" : "Yorugʻ");
+        const nextTheme = `${icon} ${label} ▾`;
+        if (curTxt !== nextTheme) el.textContent = nextTheme;
+        return;
+      }
+
+
+      if (!el.dataset.baOrig) el.dataset.baOrig = curTxt;
+      const orig = el.dataset.baOrig;
+      if (lang === "uz") {
+        if (curTxt !== orig) el.textContent = orig;
+        return;
+      }
+      let next = orig;
+      for (const k of keys) {
+        if (next.includes(k)) next = next.split(k).join(map[k]);
+      }
+      if (curTxt !== next) el.textContent = next;
+    });
+      document.querySelectorAll(".modal label, .modal span, .modal strong, .modal div, .modal button, .price").forEach((el) => {
+      if (el.children.length > 0) return;
+      let t = el.textContent || "";
+      if (lang === "ru") {
+        t = t.replace(/Nechta pachka:|Number of packs:/g, "Сколько упаковок:")
+             .replace(/Nechta dona:|Number of units:/g, "Сколько штук:")
+             .replace(/Jami|Total/g, "Итого")
+             .replace(/soʻm|UZS/g, "сум");
+      } else if (lang === "en") {
+        t = t.replace(/Nechta pachka:|Сколько упаковок:/g, "Number of packs:")
+             .replace(/Nechta dona:|Сколько штук:/g, "Number of units:")
+             .replace(/Jami|Итого/g, "Total")
+             .replace(/soʻm|сум/g, "UZS");
+      } else {
+        t = t.replace(/Сколько упаковок:|Number of packs:/g, "Nechta pachka:")
+             .replace(/Сколько штук:|Number of units:/g, "Nechta dona:")
+             .replace(/Итого|Total/g, "Jami")
+             .replace(/сум|UZS/g, "soʻm");
+      }
+      if (el.textContent !== t) el.textContent = t;
+    });
+  };
 
   const injectTopControls = () => {
     const hRow = document.querySelector("header .row");
