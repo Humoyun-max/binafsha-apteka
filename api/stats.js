@@ -341,7 +341,7 @@ module.exports = async function handler(req, res) {
       if (!alreadyExists) {
         regsFile.data.push(entry);
         await ghPut("registrations.json", regsFile.data, regsFile.sha, "Log new registration");
-        alertText = `🆕 New registration:\n\n${formatReg(entry, null)}`;
+        alertText = `🆕 Yangi registratsiya:\n\n${formatReg(entry, null)}`;
       }
     }
 
