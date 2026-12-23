@@ -2863,6 +2863,27 @@
         ["Yogʻ", "Масло", "Oil"],
         ["Shakl:", "Форма:", "Form:"],
         ["Dona", "Поштучно", "Single unit"],
+          ["Dorilarning shakli", "Форма выпуска", "Dosage form"],
+        ["In'eksiya (ukol)", "Инъекции (укол)", "Injection (shot)"],
+        ["Inʼeksiya (ukol)", "Инъекции (укол)", "Injection (shot)"],
+        ["Infuziya (kapelnitsa)", "Инфузия (капельница)", "Infusion (IV drip)"],
+        ["Suppazitoriy (shamcha)", "Суппозитории (свечи)", "Suppositories"],
+        ["Chayish eritmasi", "Раствор для полоскания", "Rinsing solution"],
+        ["Kosmetika va gigiyena", "Косметика и гигиена", "Cosmetics & hygiene"],
+        ["Kosmetika va", "Косметика и", "Cosmetics &"],
+        ["Ingalyator", "Ингалятор", "Inhaler"],
+        ["Granula", "Гранулы", "Granules"],
+        ["Pastilka", "Пастилки", "Pastilles"],
+        ["Ledenets", "Леденцы", "Lozenges"],
+        ["Pasta", "Паста", "Paste"],
+        ["Boshqa", "Другое", "Other"],
+        ["Buyurtmani qanday olasiz?", "Как вы получите заказ?", "How would you like to receive your order?"],
+        ["Oʻzingizga qulay usulni tanlang:", "Выберите удобный для вас способ:", "Choose your preferred option:"],
+        ["Dostavka (Yetkazib berish)", "Доставка (Курьер / Такси)", "Delivery (Courier / Taxi)"],
+        ["Bekor qilish", "Отмена", "Cancel"],
+        ["Yoʻl masofasi:", "Расстояние по дороге:", "Road distance:"],
+        ["Taxminiy taksi:", "Примерное такси:", "Estimated taxi:"],
+        ["Jami summa", "Итоговая сумма", "Total amount"],
         ["Jami", "Итого", "Total"],
         ["soʻm", "сум", "UZS"]
       ];
@@ -2875,16 +2896,15 @@
           if (i === targetIdx) continue;
           const src = pair[i];
           if (src.length <= 5) {
-            t = t.replace(new RegExp(`(^|[\\s(·:])${src.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[\\s).,:])`, "g"), `$1${targetWord}`);
+            t = t.replace(new RegExp(`(^|[\\s(·:0-9])${src.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[\\s).,:])`, "g"), `$1${targetWord}`);
           } else if (t.includes(src)) {
             t = t.split(src).join(targetWord);
           }
         }
       }
-      const trimT = t.trim();
-      if (/^(Barchasi|Все|All)(\s*\(\d+\))?$/.test(trimT)) {
+      if (/(Barchasi|Все|All)\s*\(\d+\)/.test(t) || /^(Barchasi|Все|All)$/.test(t.trim())) {
         const wordAll = lang === "ru" ? "Все" : (lang === "en" ? "All" : "Barchasi");
-        t = t.replace(/(Barchasi|Все|All)/, wordAll);
+        t = t.replace(/(Barchasi|Все|All)/g, wordAll);
       }
       if (el.textContent !== t) el.textContent = t;
     });
