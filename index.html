@@ -2592,7 +2592,7 @@
     if (!document.getElementById("baTopCss")) {
       const hStyle = document.createElement("style");
       hStyle.id = "baTopCss";
-      hStyle.textContent = "header{position:sticky!important;top:10px!important;z-index:1000!important}header .row{flex-wrap:wrap!important;gap:8px!important}header .pill{font-size:13.5px!important;padding:8px 13px!important;min-height:38px!important}header .brand strong{font-size:17px!important}header .live{font-size:13px!important}@media(max-width:600px){header .pill{font-size:12px!important;padding:7px 10px!important;min-height:34px!important}}";
+      hStyle.textContent = "header{position:sticky!important;top:10px!important;z-index:1000!important}header .row{flex-wrap:wrap!important;gap:8px!important}#baLangWrap{position:relative!important;z-index:1200!important}header .acc-menu{z-index:1300!important}header .pill{font-size:13.5px!important;padding:8px 13px!important;min-height:38px!important}header .brand strong{font-size:17px!important}header .live{font-size:13px!important}@media(max-width:600px){header .pill{font-size:12px!important;padding:7px 10px!important;min-height:34px!important}}";
       document.head.append(hStyle);
     }
 
