@@ -7,16 +7,32 @@ const TG_API = "https://api." + "telegram.org";
 const IGNORED_PHONES = ["939368020"];
 
 async function ghGet(path) {
-  const r = await fetch(`${GH_API}/repos/${REPO}/contents/${path}`, {
+  const r = await fetch(`${GH_API}/repos/${REPO}/contents/${path}?t=${Date.now()}`, {
     headers: {
       Authorization: `Bearer ${GH_TOKEN}`,
       Accept: "application/vnd.github+json",
+      "Cache-Control": "no-cache",
       "User-Agent": "binafsha-stats"
     }
   });
   if (!r.ok) return { data: [], sha: null };
   const j = await r.json();
-  const txt = Buffer.from(j.content || "", "base64").toString("utf8").trim();
+  let txt = "";
+  if (j.content) {
+    txt = Buffer.from(j.content, "base64").toString("utf8").trim();
+  } else if (j.sha) {
+    const rb = await fetch(`${GH_API}/repos/${REPO}/git/blobs/${j.sha}`, {
+      headers: {
+        Authorization: `Bearer ${GH_TOKEN}`,
+        Accept: "application/vnd.github+json",
+        "User-Agent": "binafsha-stats"
+      }
+    });
+    if (rb.ok) {
+      const jb = await rb.json();
+      txt = Buffer.from(jb.content || "", "base64").toString("utf8").trim();
+    }
+  }
   let data = [];
   try {
     data = txt ? JSON.parse(txt) : [];
