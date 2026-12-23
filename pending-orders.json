@@ -114,5 +114,18 @@
     "date": "2026-12-23",
     "time": "14:53:18",
     "status": "cancelled"
+  },
+  {
+    "id": "237530",
+    "name": "Humoyun",
+    "phone": "+998 93 936 80 20",
+    "delivery": "Dostavka",
+    "items": "- Adjigra tab. p/o 100mg №4 — 1 pachka (12,000 soʻm)",
+    "sum": 12000,
+    "addr": "228, Farovon Turmush ko'chasi, Chekshoʻra mahallasi",
+    "loc": "https://www.google.com/maps?q=40.381748,71.727257",
+    "date": "2026-12-23",
+    "time": "16:43:57",
+    "status": "pending"
   }
 ]
