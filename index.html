@@ -593,6 +593,26 @@
       accMenu.classList.remove("open");
       moreMenu.classList.toggle("open");
     };
+        document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".acc-wrap > button, .acc-wrap > .pill, .acc-wrap > .sort-sel");
+      if (!btn) return;
+      const curWrap = btn.closest(".acc-wrap");
+      document.querySelectorAll(".acc-wrap").forEach((w) => {
+        if (w !== curWrap) w.querySelectorAll(".acc-menu.open").forEach((m) => m.classList.remove("open"));
+      });
+      setTimeout(() => {
+        const menu = curWrap.querySelector(".acc-menu.open");
+        if (!menu) return;
+        const r = btn.getBoundingClientRect();
+        if (r.left + 230 > window.innerWidth) {
+          menu.style.setProperty("right", "0", "important");
+          menu.style.setProperty("left", "auto", "important");
+        } else {
+          menu.style.setProperty("left", "0", "important");
+          menu.style.setProperty("right", "auto", "important");
+        }
+      }, 0);
+    }, true);
     openDist.addEventListener("click", () => moreMenu.classList.remove("open"));
     openFeedback.addEventListener("click", () => moreMenu.classList.remove("open"));
     logoutBtn.addEventListener("click", () => moreMenu.classList.remove("open"));
