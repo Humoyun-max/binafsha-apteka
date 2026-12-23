@@ -1899,10 +1899,12 @@
     fetch("/api/stats", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      keepalive: true,
       body: JSON.stringify({ name: n, phone: p })
     }).catch(() => {});
   };
 
+  window.baSendVisit = sendVisit;
   const savedName = (localStorage.getItem("b_name") || "").trim();
   const savedPhone = (localStorage.getItem("b_number") || "").trim();
   if (savedName && savedPhone && !sessionStorage.getItem("ba_visit_sent")) {
@@ -1977,6 +1979,8 @@
     const txt = (el.textContent || "").trim();
     if (/Chiqish|Выйти|Log out/i.test(txt) || /Roʻyxatdan oʻtish/i.test(txt)) {
       localStorage.removeItem(GUEST_KEY);
+      sessionStorage.removeItem("ba_visit_sent");
+      sessionStorage.removeItem("ba_guest_sent");
       document.documentElement.dataset.guest = "0";
       if (/Chiqish|Выйти|Log out/i.test(txt)) {
         const reg = document.getElementById("regScreen");
