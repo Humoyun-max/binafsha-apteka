@@ -2588,11 +2588,9 @@
       const txt = (el.textContent || "").trim();
       if (
         !txt ||
-        /\d/.test(txt) ||
         el.id === "baLangBtn" ||
         el.id === "baDirectOrderStatus" ||
         el.closest("#baLangWrap") ||
-        el.classList.contains("live") ||
         el.classList.contains("price") ||
         el.classList.contains("name") ||
         el.classList.contains("maker") ||
@@ -2604,6 +2602,88 @@
         (typeof dPriceLine !== "undefined" && el === dPriceLine) ||
         /^(Baza yuklanmoqda|Masofa|Aptekagacha|Yoʻl masofasi|Nuqta|Belgilangan|Taxminiy|Hisoblanmoqda|Yuborilmoqda|✅|❌|⚠️|Ismingizni|Telefon|Xabaringizni|Yuborishda|Internet|Buyurtma)/.test(txt)
       ) return;
+
+      const dict = [
+        ["Savatcha", "Корзина", "Cart"],
+        ["Qishki 24/7 xizmat", "Зимний сервис 24/7", "Winter 24/7 service"],
+        ["Jonli baza:", "Живая база:", "Live base:"],
+        ["ta dori", "препаратов", "meds"],
+        ["Davlat: Umumiy", "Страна: Все", "Country: All"],
+        ["Davlat:", "Страна:", "Country:"],
+        ["Oʻzbekiston", "Узбекистан", "Uzbekistan"],
+        ["Rossiya", "Россия", "Russia"],
+        ["Hindiston", "Индия", "India"],
+        ["Turkiya", "Турция", "Turkey"],
+        ["Germaniya", "Германия", "Germany"],
+        ["Ukraina", "Украина", "Ukraine"],
+        ["Sloveniya", "Словения", "Slovenia"],
+        ["Polsha", "Польша", "Poland"],
+        ["Vengriya", "Венгрия", "Hungary"],
+        ["Italiya", "Италия", "Italy"],
+        ["Fransiya", "Франция", "France"],
+        ["Ispaniya", "Испания", "Spain"],
+        ["Shveytsariya", "Швейцария", "Switzerland"],
+        ["Xitoy", "Китай", "China"],
+        ["Qozogʻiston", "Казахстан", "Kazakhstan"],
+        ["Belarus", "Беларусь", "Belarus"],
+        ["Bolgariya", "Болгария", "Bulgaria"],
+        ["Ruminiya", "Румыния", "Romania"],
+        ["Serbiya", "Сербия", "Serbia"],
+        ["Avstriya", "Австрия", "Austria"],
+        ["Belgiya", "Бельгия", "Belgium"],
+        ["Niderlandiya", "Нидерланды", "Netherlands"],
+        ["Buyuk Britaniya", "Великобритания", "United Kingdom"],
+        ["AQSH", "США", "USA"],
+        ["Koreya", "Корея", "Korea"],
+        ["Yaponiya", "Япония", "Japan"],
+        ["Barchasi", "Все", "All"],
+        ["Tabletka", "Таблетки", "Tablets"],
+        ["Kapsula", "Капсулы", "Capsules"],
+        ["Sirop", "Сироп", "Syrup"],
+        ["Sprey", "Спрей", "Spray"],
+        ["Aerozol", "Аэрозоль", "Aerosol"],
+        ["Tomchi", "Капли", "Drops"],
+        ["Suspenziya", "Суспензия", "Suspension"],
+        ["Emulsiya", "Эмульсия", "Emulsion"],
+        ["Nastoyka", "Настойка", "Tincture"],
+        ["Ekstrakt", "Экстракт", "Extract"],
+        ["Inʼeksiya", "Инъекции", "Injection"],
+        ["Maz", "Мазь", "Ointment"],
+        ["Gel", "Гель", "Gel"],
+        ["Krem", "Крем", "Cream"],
+        ["Kukun", "Порошок", "Powder"],
+        ["Eritma", "Раствор", "Solution"],
+        ["Shamcha", "Свечи", "Suppositories"],
+        ["Plastir", "Пластырь", "Patch"],
+        ["Balzam", "Бальзам", "Balm"],
+        ["Choy", "Чай", "Tea"],
+        ["Yogʻ", "Масло", "Oil"],
+        ["Tibbiy buyumlar", "Медизделия", "Medical supplies"],
+        ["Savatga", "В корзину", "Add to cart"],
+        ["Tozalash", "Очистить", "Clear"],
+        ["Nechta pachka:", "Сколько упаковок:", "Number of packs:"],
+        ["Nechta dona:", "Сколько штук:", "Number of units:"],
+        ["Butun pachka", "Целая упаковка", "Full pack"],
+        ["Dona", "Поштучно", "Single unit"],
+        ["Jami", "Итого", "Total"],
+        ["soʻm", "сум", "UZS"]
+      ];
+
+      let t = el.textContent || "";
+      const targetIdx = lang === "ru" ? 1 : (lang === "en" ? 2 : 0);
+      for (const pair of dict) {
+        const targetWord = pair[targetIdx];
+        for (let i = 0; i < 3; i++) {
+          if (i === targetIdx) continue;
+          const src = pair[i];
+          if (t.includes(src)) {
+            t = t.split(src).join(targetWord);
+          }
+        }
+      }
+      if (el.textContent !== t) el.textContent = t;
+    });
+
 
 
       if (el.children.length > 0 && el.tagName !== "A" && el.tagName !== "BUTTON") return;
