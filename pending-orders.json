@@ -101,5 +101,18 @@
     "date": "2026-12-23",
     "time": "14:21:47",
     "status": "cancelled"
+  },
+  {
+    "id": "598646",
+    "name": "Akbar",
+    "phone": "+998 95 897 05 89",
+    "delivery": "Dostavka",
+    "items": "- A.A.G. Aktivniy kaltsiy (banan) susp. 330ml №1 — 12 pachka (144,000 soʻm)",
+    "sum": 144000,
+    "addr": "Glaznoy dispanser, Dexqon koʻchasi, Oybek mahallasi",
+    "loc": "https://www.google.com/maps?q=40.386405,71.794774",
+    "date": "2026-12-23",
+    "time": "14:53:18",
+    "status": "pending"
   }
 ]
