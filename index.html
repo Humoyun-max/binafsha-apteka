@@ -2726,21 +2726,14 @@
         !txt ||
         el.children.length > 0 ||
         el.id === "baLangBtn" ||
-        el.id === "baDirectOrderStatus" ||
         el.closest("#baLangWrap") ||
-        el.classList.contains("price") ||
         el.classList.contains("name") ||
-        el.classList.contains("maker") ||
-        (typeof st !== "undefined" && el === st) ||
-        (typeof uTitle !== "undefined" && el === uTitle) ||
-        (typeof uSumVal !== "undefined" && el === uSumVal) ||
-        (typeof fStatus !== "undefined" && el === fStatus) ||
-        (typeof dKmLine !== "undefined" && el === dKmLine) ||
-        (typeof dPriceLine !== "undefined" && el === dPriceLine) ||
-        /^(Baza yuklanmoqda|Masofa|Aptekagacha|Yoʻl masofasi|Nuqta|Belgilangan|Taxminiy|Hisoblanmoqda|Yuborilmoqda|✅|❌|⚠️|Ismingizni|Telefon|Xabaringizni|Yuborishda|Internet|Buyurtma)/.test(txt)
+        el.classList.contains("maker")
       ) return;
 
       const dict = [
+        ["Muhim eslatma: saytdagi maʼlumotlar tanishtiruv va buyurtma qoldirish uchun berilgan. Dori vositalarini qoʻllashdan oldin yoʻriqnomani oʻqing va shifokor yoki farmatsevt bilan maslahatlashing.", "Важное примечание: информация на сайте представлена для ознакомления и оформления заказа. Перед применением лекарств ознакомьтесь с инструкцией и проконсультируйтесь с врачом или фармацевтом.", "Important note: information on the site is provided for reference and ordering. Read the instructions and consult a doctor or pharmacist before use."],
+        ["Binafsha Apteka — Fargʻona shahri, Sohibqiron Temur koʻchasi, 42-uy (42/2) · Aloqa: (55) 810-48-58 · Telegram: @binafshaapteka", "Binafsha Apteka — г. Фергана, ул. Сохибкирона Темура, д. 42 (42/2) · Контакт: (55) 810-48-58 · Telegram: @binafshaapteka", "Binafsha Apteka — Fergana city, Sohibqiron Temur st., 42 (42/2) · Contact: (55) 810-48-58 · Telegram: @binafshaapteka"],
         ["Fargʻonada 24/7 onlayn dorixona katalogi", "Онлайн-каталог аптеки 24/7 в Фергане", "24/7 Online Pharmacy Catalog in Fergana"],
         ["Narxlarni solishtiring, lotin yoki kirillda qidiring va savatcha orqali buyurtma bering.", "Сравнивайте цены, ищите на латинице или кириллице и заказывайте через корзину.", "Compare prices, search in Latin or Cyrillic, and order via cart."],
         ["Apteka manzili: Fargʻona sh., Sohibqiron Temur koʻchasi, 42-uy (42/2). Lokatsiyangizni kiriting — yoʻl masofasi va taxminiy taksi narxi chiqadi.", "Адрес аптеки: г. Фергана, ул. Сохибкирона Темура, д. 42 (42/2). Укажите вашу локацию — покажем расстояние и примерную цену такси.", "Pharmacy address: Fergana, Sohibqiron Temur St, 42 (42/2). Enter your location to see road distance and estimated taxi fare."],
@@ -2751,8 +2744,15 @@
         ["Sayt yoki xizmatda toʻgʻrilanishi kerak boʻlgan kamchilikni yozing — xabar @binafsha_kamchilik_bot ga yuboriladi.", "Опишите проблему или предложение по улучшению сайта — сообщение будет отправлено в @binafsha_kamchilik_bot.", "Describe an issue or suggestion — your message will be sent to @binafsha_kamchilik_bot."],
         ["Eslatma: aniq tarkib, retsept talabi va qoʻllash tartibini farmatsevtdan tasdiqlang.", "Примечание: точный состав, необходимость рецепта и способ применения уточните у фармацевта.", "Note: confirm exact composition, prescription requirement, and dosage with a pharmacist."],
         ["Savatcha hozircha boʻsh. Katalogdan dori qoʻshing.", "Корзина пока пуста. Добавьте лекарства из каталога.", "Cart is currently empty. Add medicines from the catalog."],
+        ["Buyurtmangiz qabul qilindi! Operator tez orada bogʻlanadi.", "Ваш заказ принят! Оператор скоро свяжется с вами.", "Your order has been received! An operator will contact you shortly."],
+        ["Buyurtmangiz qabul qilindi", "Ваш заказ принят", "Your order has been received"],
+        ["Oʻzim olib ketaman (Aptekadan)", "Самовывоз (из аптеки)", "Self-pickup (from pharmacy)"],
+        ["Oʻzim olib ketaman", "Самовывоз", "Self-pickup"],
+        ["Yetkazib berish (Taksi / Kuryer)", "Доставка (Такси / Курьер)", "Delivery (Taxi / Courier)"],
+        ["Google Maps da marshrutni ochish", "Открыть маршрут в Google Maps", "Open route in Google Maps"],
+        ["Aptekagacha masofa:", "Расстояние до аптеки:", "Distance to pharmacy:"],
         ["Masofa: lokatsiya belgilanmagan", "Расстояние: локация не указана", "Distance: location not set"],
-        ["Taxminiy dostavka (taksi): —", "Примерная доставка (такси): —", "Estimated delivery (taxi): —"],
+        ["Taxminiy dostavka (taksi):", "Примерная доставка (такси):", "Estimated delivery (taxi):"],
         ["Masofa va dostavka narxi", "Расстояние и стоимость доставки", "Distance & delivery cost"],
         ["Masofa va dostavka", "Расстояние и доставка", "Distance & delivery"],
         ["Bizga xat va kamchiliklar", "Недостатки и предложения", "Feedback & issues"],
@@ -2766,6 +2766,7 @@
         ["Raqamni nusxalash:", "Скопировать номер:", "Copy number:"],
         ["Savatni tozalash", "Очистить корзину", "Clear cart"],
         ["Savatga qoʻshish", "Добавить в корзину", "Add to cart"],
+        ["Buyurtma qilish", "Оформить заказ", "Place order"],
         ["Qanday sotib olasiz?", "Как хотите купить?", "Select purchase unit"],
         ["Mahsulot haqida", "О препарате", "Product details"],
         ["Ishlab chiqaruvchi:", "Производитель:", "Manufacturer:"],
@@ -2776,6 +2777,9 @@
         ["Qishki 24/7 xizmat", "Зимний сервис 24/7", "Winter 24/7 service"],
         ["Jonli baza:", "Живая база:", "Live base:"],
         ["ta dori", "препаратов", "meds"],
+        ["ta koʻrsatish", "показать ещё", "show more"],
+        ["Yana ", "Ещё ", "Show "],
+        ["qoldi:", "осталось:", "left:"],
         ["Dori bazasi", "База лекарств", "Medicine base"],
         ["Faol boʻlim", "Активных разделов", "Active categories"],
         ["Buyurtma qabul", "Приём заказов", "Order acceptance"],
