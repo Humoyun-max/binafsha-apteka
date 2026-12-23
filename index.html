@@ -1190,8 +1190,11 @@
       let mode = "pack";
       uTitle.textContent = p.name;
       uGrid.style.display = hasPieces ? "grid" : "none";
-      uPackBtn.textContent = "Butun pachka (№" + packCount + ") · " + fmt(p.price);
-      uPieceBtn.textContent = "Dona · " + fmt(piecePrice);
+      const l = localStorage.getItem("binafsha_lang") || "uz";
+      const pWord = l === "ru" ? "Целая упаковка" : l === "en" ? "Full pack" : "Butun pachka";
+      const dWord = l === "ru" ? "Поштучно" : l === "en" ? "Single unit" : "Dona";
+      uPackBtn.textContent = pWord + " (№" + packCount + ") · " + fmt(p.price);
+      uPieceBtn.textContent = dWord + " · " + fmt(piecePrice);
       uQtyInput.value = "1";
       uQtyInput.max = String(hasPieces ? packCount * 10 : 100);
 
@@ -2450,6 +2453,7 @@
     document.querySelectorAll(UI_SEL).forEach((el) => {
       if (
         el.id === "baLangBtn" ||
+        /^(Butun pachka|Целая упаковка|Full pack|Dona|Поштучно|Single unit)\s*(\(|·)/.test((el.textContent || "").trim()) ||
         el.closest("#baLangWrap") ||
         el.classList.contains("live") ||
         el.id === "baDirectOrderStatus" ||
