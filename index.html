@@ -2456,6 +2456,8 @@
     document.querySelectorAll(UI_SEL).forEach((el) => {
       const txt = (el.textContent || "").trim();
       if (
+        !txt ||
+        /\d/.test(txt) ||
         el.id === "baLangBtn" ||
         el.id === "baDirectOrderStatus" ||
         el.closest("#baLangWrap") ||
@@ -2463,15 +2465,13 @@
         el.classList.contains("price") ||
         el.classList.contains("name") ||
         el.classList.contains("maker") ||
+        (typeof st !== "undefined" && el === st) ||
         (typeof uTitle !== "undefined" && el === uTitle) ||
         (typeof uSumVal !== "undefined" && el === uSumVal) ||
         (typeof fStatus !== "undefined" && el === fStatus) ||
         (typeof dKmLine !== "undefined" && el === dKmLine) ||
         (typeof dPriceLine !== "undefined" && el === dPriceLine) ||
-        /^(Savatcha|Корзина|Cart)\s*\(\d+\)$/.test(txt) ||
-        /^(Butun pachka|Целая упаковка|Full pack|Dona|Поштучно|Single unit)\s*(\(|·)/.test(txt) ||
-        /^(Masofa|Aptekagacha masofa|Yoʻl masofasi|Nuqta belgilandi|Belgilangan nuqta|Taxminiy dostavka|Hisoblanmoqda)/.test(txt) ||
-        /^(Yuborilmoqda|✅|❌|⚠️|Ismingizni|Telefon|Xabaringizni|Yuborishda|Internet|Buyurtma)/.test(txt)
+        /^(Baza yuklanmoqda|Masofa|Aptekagacha|Yoʻl masofasi|Nuqta|Belgilangan|Taxminiy|Hisoblanmoqda|Yuborilmoqda|✅|❌|⚠️|Ismingizni|Telefon|Xabaringizni|Yuborishda|Internet|Buyurtma)/.test(txt)
       ) return;
 
 
