@@ -704,7 +704,7 @@
       showInstallModal();
     };
 
-    moreMenu.style.cssText = "right:0 !important;left:auto !important";
+    moreMenu.style.cssText = "left:0 !important;right:auto !important";
     hAct.append(installBtn, accWrap, openCart, navMoreWrap);
     header.append(brand, hAct);
 
@@ -2663,6 +2663,16 @@
       langMenu.classList.toggle("open");
     };
     document.addEventListener("click", () => langMenu.classList.remove("open"));
+
+        document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".acc-wrap > button, .acc-wrap > .pill, .acc-wrap > .sort-sel");
+      if (!btn) return;
+      const curWrap = btn.closest(".acc-wrap");
+      document.querySelectorAll(".acc-wrap").forEach((w) => {
+        if (w !== curWrap) w.querySelectorAll(".acc-menu.open").forEach((m) => m.classList.remove("open"));
+      });
+    }, true);
+
 
     langWrap.append(langBtn, langMenu);
     hRow.insertBefore(igLink, hRow.firstChild);
