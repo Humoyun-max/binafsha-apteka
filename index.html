@@ -2720,11 +2720,13 @@
         origLive;
     }
 
-    document.querySelectorAll(UI_SEL).forEach((el) => {
+    document.body.querySelectorAll("*").forEach((el) => {
+      if (el.children.length > 0) return;
+      const tag = el.tagName;
+      if (tag === "SCRIPT" || tag === "STYLE" || tag === "INPUT" || tag === "TEXTAREA") return;
       const txt = (el.textContent || "").trim();
       if (
         !txt ||
-        el.children.length > 0 ||
         el.id === "baLangBtn" ||
         el.closest("#baLangWrap") ||
         el.classList.contains("name") ||
@@ -2744,15 +2746,29 @@
         ["Sayt yoki xizmatda toʻgʻrilanishi kerak boʻlgan kamchilikni yozing — xabar @binafsha_kamchilik_bot ga yuboriladi.", "Опишите проблему или предложение по улучшению сайта — сообщение будет отправлено в @binafsha_kamchilik_bot.", "Describe an issue or suggestion — your message will be sent to @binafsha_kamchilik_bot."],
         ["Eslatma: aniq tarkib, retsept talabi va qoʻllash tartibini farmatsevtdan tasdiqlang.", "Примечание: точный состав, необходимость рецепта и способ применения уточните у фармацевта.", "Note: confirm exact composition, prescription requirement, and dosage with a pharmacist."],
         ["Savatcha hozircha boʻsh. Katalogdan dori qoʻshing.", "Корзина пока пуста. Добавьте лекарства из каталога.", "Cart is currently empty. Add medicines from the catalog."],
+        ["Avval savatchaga dori qoʻshing.", "Сначала добавьте лекарства в корзину.", "Add medicines to the cart first."],
+        ["Avval savatchaga dori qo'shing.", "Сначала добавьте лекарства в корзину.", "Add medicines to the cart first."],
         ["Buyurtmangiz qabul qilindi! Operator tez orada bogʻlanadi.", "Ваш заказ принят! Оператор скоро свяжется с вами.", "Your order has been received! An operator will contact you shortly."],
         ["Buyurtmangiz qabul qilindi", "Ваш заказ принят", "Your order has been received"],
+        ["Buyurtmangiz yuborilmoqda...", "Ваш заказ отправляется...", "Sending your order..."],
+        ["Yuborilmoqda...", "Отправка...", "Sending..."],
+        ["Buyurtmani qanday olasiz?", "Как вы получите заказ?", "How would you like to receive your order?"],
+        ["Oʻzingizga qulay usulni tanlang:", "Выберите удобный для вас способ:", "Choose your preferred option:"],
+        ["O'zingizga qulay usulni tanlang:", "Выберите удобный для вас способ:", "Choose your preferred option:"],
         ["Oʻzim olib ketaman (Aptekadan)", "Самовывоз (из аптеки)", "Self-pickup (from pharmacy)"],
+        ["O'zim olib ketaman (Aptekadan)", "Самовывоз (из аптеки)", "Self-pickup (from pharmacy)"],
         ["Oʻzim olib ketaman", "Самовывоз", "Self-pickup"],
+        ["O'zim olib ketaman", "Самовывоз", "Self-pickup"],
+        ["Dostavka (Yetkazib berish)", "Доставка (Курьер / Такси)", "Delivery (Courier / Taxi)"],
         ["Yetkazib berish (Taksi / Kuryer)", "Доставка (Такси / Курьер)", "Delivery (Taxi / Courier)"],
+        ["Bekor qilish", "Отмена", "Cancel"],
         ["Google Maps da marshrutni ochish", "Открыть маршрут в Google Maps", "Open route in Google Maps"],
         ["Aptekagacha masofa:", "Расстояние до аптеки:", "Distance to pharmacy:"],
         ["Masofa: lokatsiya belgilanmagan", "Расстояние: локация не указана", "Distance: location not set"],
+        ["Masofa:", "Расстояние:", "Distance:"],
+        ["Yoʻl masofasi:", "Расстояние по дороге:", "Road distance:"],
         ["Taxminiy dostavka (taksi):", "Примерная доставка (такси):", "Estimated delivery (taxi):"],
+        ["Taxminiy taksi:", "Примерное такси:", "Estimated taxi:"],
         ["Masofa va dostavka narxi", "Расстояние и стоимость доставки", "Distance & delivery cost"],
         ["Masofa va dostavka", "Расстояние и доставка", "Distance & delivery"],
         ["Bizga xat va kamchiliklar", "Недостатки и предложения", "Feedback & issues"],
@@ -2783,6 +2799,7 @@
         ["Dori bazasi", "База лекарств", "Medicine base"],
         ["Faol boʻlim", "Активных разделов", "Active categories"],
         ["Buyurtma qabul", "Приём заказов", "Order acceptance"],
+        ["Dorilarning shakli", "Форма выпуска", "Dosage form"],
         ["Jami summa", "Итоговая сумма", "Total amount"],
         ["Savatcha", "Корзина", "Cart"],
         ["Boʻlimlar", "Разделы", "Menu"],
@@ -2815,6 +2832,9 @@
         ["Germaniya", "Германия", "Germany"],
         ["Ukraina", "Украина", "Ukraine"],
         ["Sloveniya", "Словения", "Slovenia"],
+        ["Latviya", "Латвия", "Latvia"],
+        ["Litva", "Литва", "Lithuania"],
+        ["Estoniya", "Эстония", "Estonia"],
         ["Polsha", "Польша", "Poland"],
         ["Vengriya", "Венгрия", "Hungary"],
         ["Italiya", "Италия", "Italy"],
@@ -2834,6 +2854,20 @@
         ["AQSH", "США", "USA"],
         ["Koreya", "Корея", "Korea"],
         ["Yaponiya", "Япония", "Japan"],
+        ["In'eksiya (ukol)", "Инъекции (укол)", "Injection (shot)"],
+        ["Inʼeksiya (ukol)", "Инъекции (укол)", "Injection (shot)"],
+        ["Infuziya (kapelnitsa)", "Инфузия (капельница)", "Infusion (IV drip)"],
+        ["Suppazitoriy (shamcha)", "Суппозитории (свечи)", "Suppositories"],
+        ["Chayish eritmasi", "Раствор для полоскания", "Rinsing solution"],
+        ["Kosmetika va gigiyena", "Косметика и гигиена", "Cosmetics & hygiene"],
+        ["Kosmetika va", "Косметика и", "Cosmetics &"],
+        ["Ingalyator", "Ингалятор", "Inhaler"],
+        ["Granula", "Гранулы", "Granules"],
+        ["Pastilka", "Пастилки", "Pastilles"],
+        ["Ledenets", "Леденцы", "Lozenges"],
+        ["Draje", "Драже", "Dragee"],
+        ["Pasta", "Паста", "Paste"],
+        ["Boshqa", "Другое", "Other"],
         ["Tibbiy buyumlar", "Медизделия", "Medical supplies"],
         ["Butun pachka", "Целая упаковка", "Full pack"],
         ["Nechta pachka:", "Сколько упаковок:", "Number of packs:"],
@@ -2863,29 +2897,9 @@
         ["Yogʻ", "Масло", "Oil"],
         ["Shakl:", "Форма:", "Form:"],
         ["Dona", "Поштучно", "Single unit"],
-          ["Dorilarning shakli", "Форма выпуска", "Dosage form"],
-        ["In'eksiya (ukol)", "Инъекции (укол)", "Injection (shot)"],
-        ["Inʼeksiya (ukol)", "Инъекции (укол)", "Injection (shot)"],
-        ["Infuziya (kapelnitsa)", "Инфузия (капельница)", "Infusion (IV drip)"],
-        ["Suppazitoriy (shamcha)", "Суппозитории (свечи)", "Suppositories"],
-        ["Chayish eritmasi", "Раствор для полоскания", "Rinsing solution"],
-        ["Kosmetika va gigiyena", "Косметика и гигиена", "Cosmetics & hygiene"],
-        ["Kosmetika va", "Косметика и", "Cosmetics &"],
-        ["Ingalyator", "Ингалятор", "Inhaler"],
-        ["Granula", "Гранулы", "Granules"],
-        ["Pastilka", "Пастилки", "Pastilles"],
-        ["Ledenets", "Леденцы", "Lozenges"],
-        ["Pasta", "Паста", "Paste"],
-        ["Boshqa", "Другое", "Other"],
-        ["Buyurtmani qanday olasiz?", "Как вы получите заказ?", "How would you like to receive your order?"],
-        ["Oʻzingizga qulay usulni tanlang:", "Выберите удобный для вас способ:", "Choose your preferred option:"],
-        ["Dostavka (Yetkazib berish)", "Доставка (Курьер / Такси)", "Delivery (Courier / Taxi)"],
-        ["Bekor qilish", "Отмена", "Cancel"],
-        ["Yoʻl masofasi:", "Расстояние по дороге:", "Road distance:"],
-        ["Taxminiy taksi:", "Примерное такси:", "Estimated taxi:"],
-        ["Jami summa", "Итоговая сумма", "Total amount"],
         ["Jami", "Итого", "Total"],
-        ["soʻm", "сум", "UZS"]
+        ["soʻm", "сум", "UZS"],
+        ["so'm", "сум", "UZS"]
       ];
 
       let t = el.textContent || "";
@@ -2908,7 +2922,7 @@
       }
       if (el.textContent !== t) el.textContent = t;
     });
-  };
+
 
   const injectTopControls = () => {
     const hRow = document.querySelector("header .row");
