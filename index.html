@@ -2460,6 +2460,7 @@
         el.closest("#baLangWrap") ||
         el.classList.contains("live") ||
         el.id === "baDirectOrderStatus" ||
+        /^(Aptekagacha masofa|Yoʻl masofasi|Nuqta belgilandi|Belgilangan nuqta|Taxminiy dostavka \(taksi\): ~|Hisoblanmoqda)/.test((el.textContent || "").trim()) ||
         /^(Yuborilmoqda|✅|❌|Ismingizni|Telefon|Xabaringizni|Yuborishda|Internet)/.test((el.textContent || "").trim())
       ) return;
 
