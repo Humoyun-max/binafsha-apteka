@@ -603,8 +603,7 @@
       setTimeout(() => {
         const menu = curWrap.querySelector(".acc-menu.open");
         if (!menu) return;
-        const r = btn.getBoundingClientRect();
-        if (r.left + 230 > window.innerWidth) {
+        if (window.innerWidth <= 768) {
           menu.style.setProperty("right", "0", "important");
           menu.style.setProperty("left", "auto", "important");
         } else {
