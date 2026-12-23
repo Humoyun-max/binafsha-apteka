@@ -2743,28 +2743,50 @@
       const dict = [
         ["Fargʻonada 24/7 onlayn dorixona katalogi", "Онлайн-каталог аптеки 24/7 в Фергане", "24/7 Online Pharmacy Catalog in Fergana"],
         ["Narxlarni solishtiring, lotin yoki kirillda qidiring va savatcha orqali buyurtma bering.", "Сравнивайте цены, ищите на латинице или кириллице и заказывайте через корзину.", "Compare prices, search in Latin or Cyrillic, and order via cart."],
+        ["Apteka manzili: Fargʻona sh., Sohibqiron Temur koʻchasi, 42-uy (42/2). Lokatsiyangizni kiriting — yoʻl masofasi va taxminiy taksi narxi chiqadi.", "Адрес аптеки: г. Фергана, ул. Сохибкирона Темура, д. 42 (42/2). Укажите вашу локацию — покажем расстояние и примерную цену такси.", "Pharmacy address: Fergana, Sohibqiron Temur St, 42 (42/2). Enter your location to see road distance and estimated taxi fare."],
+        ["24/7 qabul. Fargʻona shahri, Sohibqiron Temur koʻchasi, 42-uy (42/2).", "Приём 24/7. г. Фергана, ул. Сохибкирона Темура, д. 42 (42/2).", "Open 24/7. Fergana city, Sohibqiron Temur street, 42 (42/2)."],
+        ["Yandex / taksi orqali yetkaziladi; Fargʻona shahri boʻylab odatda 8 000–25 000 soʻm (aniq masofa boʻlimida hisoblanadi).", "Доставка через Яндекс / такси; по городу Фергана обычно 8 000–25 000 сум (точный расчёт в разделе расстояния).", "Delivered via Yandex / taxi; usually 8,000–25,000 UZS across Fergana (calculated in the distance section)."],
+        ["Retseptli dorilar shifokor retsepti asosida beriladi; aloqa: (55) 810-48-58.", "Рецептурные препараты отпускаются по рецепту врача; связь: (55) 810-48-58.", "Prescription drugs require a doctor's prescription; contact: (55) 810-48-58."],
+        ["Katalogdagi narxlar amal qiladi va buyurtma vaqtida oʻzgartirilmaydi; qoldiq operator tomonidan tasdiqlanadi.", "Цены в каталоге актуальны и не меняются при заказе; наличие подтверждается оператором.", "Catalog prices are valid and do not change upon ordering; stock is confirmed by an operator."],
+        ["Sayt yoki xizmatda toʻgʻrilanishi kerak boʻlgan kamchilikni yozing — xabar @binafsha_kamchilik_bot ga yuboriladi.", "Опишите проблему или предложение по улучшению сайта — сообщение будет отправлено в @binafsha_kamchilik_bot.", "Describe an issue or suggestion — your message will be sent to @binafsha_kamchilik_bot."],
+        ["Eslatma: aniq tarkib, retsept talabi va qoʻllash tartibini farmatsevtdan tasdiqlang.", "Примечание: точный состав, необходимость рецепта и способ применения уточните у фармацевта.", "Note: confirm exact composition, prescription requirement, and dosage with a pharmacist."],
+        ["Savatcha hozircha boʻsh. Katalogdan dori qoʻshing.", "Корзина пока пуста. Добавьте лекарства из каталога.", "Cart is currently empty. Add medicines from the catalog."],
+        ["Masofa: lokatsiya belgilanmagan", "Расстояние: локация не указана", "Distance: location not set"],
+        ["Taxminiy dostavka (taksi): —", "Примерная доставка (такси): —", "Estimated delivery (taxi): —"],
+        ["Masofa va dostavka narxi", "Расстояние и стоимость доставки", "Distance & delivery cost"],
+        ["Masofa va dostavka", "Расстояние и доставка", "Distance & delivery"],
+        ["Bizga xat va kamchiliklar", "Недостатки и предложения", "Feedback & issues"],
+        ["Kamchilik va takliflar", "Недостатки и предложения", "Issues & suggestions"],
+        ["Savatcha va buyurtma", "Корзина и заказ", "Cart & order"],
+        ["Yetkazib berish manzili:", "Адрес доставки:", "Delivery address:"],
+        ["Yetkazib berish narxi", "Стоимость доставки", "Delivery cost"],
+        ["Ish tartibi va manzil", "Режим работы и адрес", "Hours & address"],
+        ["Retsept va maslahat", "Рецепт и консультация", "Prescription & advice"],
+        ["Narx kafolati", "Гарантия цены", "Price guarantee"],
+        ["Raqamni nusxalash:", "Скопировать номер:", "Copy number:"],
+        ["Savatni tozalash", "Очистить корзину", "Clear cart"],
+        ["Savatga qoʻshish", "Добавить в корзину", "Add to cart"],
+        ["Qanday sotib olasiz?", "Как хотите купить?", "Select purchase unit"],
+        ["Mahsulot haqida", "О препарате", "Product details"],
+        ["Ishlab chiqaruvchi:", "Производитель:", "Manufacturer:"],
+        ["Retsept rasmini Telegram’da yuborish", "Отправить фото рецепта в Telegram", "Send prescription photo on Telegram"],
+        ["Rasm yuklash (ixtiyoriy)", "Загрузить фото (необязательно)", "Upload image (optional)"],
+        ["Xaritadan belgilash", "Указать на карте", "Pick on map"],
+        ["Mening joylashuvim", "Моё местоположение", "My location"],
         ["Qishki 24/7 xizmat", "Зимний сервис 24/7", "Winter 24/7 service"],
         ["Jonli baza:", "Живая база:", "Live base:"],
         ["ta dori", "препаратов", "meds"],
+        ["Dori bazasi", "База лекарств", "Medicine base"],
+        ["Faol boʻlim", "Активных разделов", "Active categories"],
+        ["Buyurtma qabul", "Приём заказов", "Order acceptance"],
+        ["Jami summa", "Итоговая сумма", "Total amount"],
         ["Savatcha", "Корзина", "Cart"],
         ["Boʻlimlar", "Разделы", "Menu"],
         ["Tungi", "Тёмная", "Dark"],
         ["Kunduzgi", "Светлая", "Light"],
         ["Neon", "Неон", "Neon"],
-        ["Masofa va dostavka narxi", "Расстояние и стоимость доставки", "Distance & delivery cost"],
-        ["Masofa va dostavka", "Расстояние и доставка", "Distance & delivery"],
-        ["Bizga xat va kamchiliklar", "Недостатки и предложения", "Feedback & issues"],
-        ["Kamchilik va takliflar", "Недостатки и предложения", "Issues & suggestions"],
         ["Chiqish", "Выйти", "Log out"],
         ["Yopish", "Закрыть", "Close"],
-        ["Apteka manzili: Fargʻona sh., Sohibqiron Temur koʻchasi, 42-uy (42/2). Lokatsiyangizni kiriting — yoʻl masofasi va taxminiy taksi narxi chiqadi.", "Адрес аптеки: г. Фергана, ул. Сохибкирона Темура, д. 42 (42/2). Укажите вашу локацию — покажем расстояние и примерную цену такси.", "Pharmacy address: Fergana, Sohibqiron Temur St, 42 (42/2). Enter your location to see road distance and estimated taxi fare."],
-        ["Yetkazib berish manzili:", "Адрес доставки:", "Delivery address:"],
-        ["Xaritadan belgilash", "Указать на карте", "Pick on map"],
-        ["Mening joylashuvim", "Моё местоположение", "My location"],
-        ["Masofa: lokatsiya belgilanmagan", "Расстояние: локация не указана", "Distance: location not set"],
-        ["Taxminiy dostavka (taksi): —", "Примерная доставка (такси): —", "Estimated delivery (taxi): —"],
-        ["Sayt yoki xizmatda toʻgʻrilanishi kerak boʻlgan kamchilikni yozing — xabar @binafsha_kamchilik_bot ga yuboriladi.", "Опишите проблему или предложение по улучшению сайта — сообщение будет отправлено в @binafsha_kamchilik_bot.", "Describe an issue or suggestion — your message will be sent to @binafsha_kamchilik_bot."],
-        ["Rasm yuklash (ixtiyoriy)", "Загрузить фото (необязательно)", "Upload image (optional)"],
         ["Yuborish", "Отправить", "Send"],
         ["Saralash: Standart", "Сортировка: Стандарт", "Sort: Default"],
         ["Avval arzonlari", "Сначала дешёвые", "Price: Low to High"],
@@ -2835,6 +2857,7 @@
         ["Balzam", "Бальзам", "Balm"],
         ["Choy", "Чай", "Tea"],
         ["Yogʻ", "Масло", "Oil"],
+        ["Shakl:", "Форма:", "Form:"],
         ["Dona", "Поштучно", "Single unit"],
         ["Jami", "Итого", "Total"],
         ["soʻm", "сум", "UZS"]
@@ -2847,44 +2870,21 @@
         for (let i = 0; i < 3; i++) {
           if (i === targetIdx) continue;
           const src = pair[i];
-          if (src.length <= 4) {
+          if (src.length <= 5) {
             t = t.replace(new RegExp(`(^|[\\s(·:])${src.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[\\s).,:])`, "g"), `$1${targetWord}`);
           } else if (t.includes(src)) {
             t = t.split(src).join(targetWord);
           }
         }
       }
-      if (t.trim() === "Barchasi" || /^Barchasi\s*\(/.test(t.trim()) || t.trim() === "Все" || /^Все\s*\(/.test(t.trim()) || t.trim() === "All" || /^All\s*\(/.test(t.trim())) {
+      const trimT = t.trim();
+      if (/^(Barchasi|Все|All)(\s*\(\d+\))?$/.test(trimT)) {
         const wordAll = lang === "ru" ? "Все" : (lang === "en" ? "All" : "Barchasi");
-        t = t.replace(/^(Barchasi|Все|All)/, wordAll);
+        t = t.replace(/(Barchasi|Все|All)/, wordAll);
       }
       if (el.textContent !== t) el.textContent = t;
     });
 
-
-
-      document.querySelectorAll(".modal label, .modal span, .modal strong, .modal div, .modal button, .price").forEach((el) => {
-      if (el.children.length > 0) return;
-      let t = el.textContent || "";
-      if (lang === "ru") {
-        t = t.replace(/Nechta pachka:|Number of packs:/g, "Сколько упаковок:")
-             .replace(/Nechta dona:|Number of units:/g, "Сколько штук:")
-             .replace(/Jami|Total/g, "Итого")
-             .replace(/soʻm|UZS/g, "сум");
-      } else if (lang === "en") {
-        t = t.replace(/Nechta pachka:|Сколько упаковок:/g, "Number of packs:")
-             .replace(/Nechta dona:|Сколько штук:/g, "Number of units:")
-             .replace(/Jami|Итого/g, "Total")
-             .replace(/soʻm|сум/g, "UZS");
-      } else {
-        t = t.replace(/Сколько упаковок:|Number of packs:/g, "Nechta pachka:")
-             .replace(/Сколько штук:|Number of units:/g, "Nechta dona:")
-             .replace(/Итого|Total/g, "Jami")
-             .replace(/сум|UZS/g, "soʻm");
-      }
-      if (el.textContent !== t) el.textContent = t;
-    });
-  };
 
   const injectTopControls = () => {
     const hRow = document.querySelector("header .row");
