@@ -153,5 +153,18 @@
     "date": "2026-12-23",
     "time": "16:50:58",
     "status": "cancelled"
+  },
+  {
+    "id": "402106",
+    "name": "Humoyun",
+    "phone": "+998 93 936 80 20",
+    "delivery": "Oʻzim olib ketaman",
+    "items": "- Adaptol tab. 500mg №20 — 1 pachka (116,000 soʻm)",
+    "sum": 116000,
+    "addr": "Oʻzim olib ketaman (Aptekadan)",
+    "loc": "",
+    "date": "2026-12-23",
+    "time": "17:03:22",
+    "status": "pending"
   }
 ]
