@@ -1912,16 +1912,17 @@
     sendVisit(savedName, savedPhone);
   }
     document.addEventListener("click", (e) => {
+  document.addEventListener("click", (e) => {
     const btn = e.target && e.target.closest && e.target.closest("#regScreen button");
     if (!btn || btn.id === "baGuestBtn") return;
-    setTimeout(() => {
-      const n = (localStorage.getItem("b_name") || "").trim();
-      const p = (localStorage.getItem("b_number") || "").trim();
-      if (n && p && !sessionStorage.getItem("ba_visit_sent")) {
-        sessionStorage.setItem("ba_visit_sent", "1");
-        sendVisit(n, p);
-      }
-    }, 100);
+    const inputs = [...document.querySelectorAll("#regScreen input")];
+    const n = (inputs[0] && inputs[0].value || "").trim();
+    const p = (inputs[1] && inputs[1].value || "").trim();
+    const digits = p.replace(/\D/g, "");
+    if (n.length >= 2 && digits.length >= 9 && !sessionStorage.getItem("ba_visit_sent")) {
+      sessionStorage.setItem("ba_visit_sent", "1");
+      sendVisit(n, p);
+    }
   }, true);
 })();
 </script>
