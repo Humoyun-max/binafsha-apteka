@@ -2502,21 +2502,22 @@
         document.querySelectorAll(".modal label, .modal span, .modal strong, .modal div, .modal button, .price").forEach((el) => {
       if (el.children.length > 0) return;
       let t = el.textContent || "";
+    document.querySelectorAll(".modal label, .modal span, .modal strong, .modal div, .modal button, .price").forEach((el) => {
+      if (el.children.length > 0) return;
+      let t = el.textContent || "";
       if (lang === "ru") {
-        t = t.replace("Nechta pachka:", "Сколько упаковок:")
-             .replace("Nechta dona:", "Сколько штук:")
-             .replace("Jami", "Итого")
-             .replace(/soʻm/g, "сум");
+        t = t.replace(/Nechta pachka:|Number of packs:/g, "Сколько упаковок:")
+             .replace(/Nechta dona:|Number of units:/g, "Сколько штук:")
+             .replace(/Jami|Total/g, "Итого")
+             .replace(/soʻm|UZS/g, "сум");
       } else if (lang === "en") {
-        t = t.replace("Nechta pachka:", "Number of packs:")
-             .replace("Nechta dona:", "Number of units:")
-             .replace("Jami", "Total")
-             .replace(/soʻm/g, "UZS");
+        t = t.replace(/Nechta pachka:|Сколько упаковок:/g, "Number of packs:")
+             .replace(/Nechta dona:|Сколько штук:/g, "Number of units:")
+             .replace(/Jami|Итого/g, "Total")
+             .replace(/soʻm|сум/g, "UZS");
       } else {
-        t = t.replace("Сколько упаковок:", "Nechta pachka:")
-             .replace("Сколько штук:", "Nechta dona:")
-             .replace("Number of packs:", "Nechta pachka:")
-             .replace("Number of units:", "Nechta dona:")
+        t = t.replace(/Сколько упаковок:|Number of packs:/g, "Nechta pachka:")
+             .replace(/Сколько штук:|Number of units:/g, "Nechta dona:")
              .replace(/Итого|Total/g, "Jami")
              .replace(/сум|UZS/g, "soʻm");
       }
