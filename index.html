@@ -1905,8 +1905,10 @@
   };
 
   window.baSendVisit = sendVisit;
-  const savedName = (localStorage.getItem("b_name") || "").trim();
-  const savedPhone = (localStorage.getItem("b_number") || "").trim();
+  let savedUser = null;
+  try { savedUser = JSON.parse(localStorage.getItem("ba_saved_user") || "null"); } catch {}
+  const savedName = (savedUser && savedUser.name || localStorage.getItem("b_name") || "").trim();
+  const savedPhone = (savedUser && savedUser.phone || localStorage.getItem("b_number") || "").trim();
   if (savedName && savedPhone && !sessionStorage.getItem("ba_visit_sent")) {
     sessionStorage.setItem("ba_visit_sent", "1");
     sendVisit(savedName, savedPhone);
@@ -2013,6 +2015,7 @@
           lastN = "";
           lastP = "";
           sessionStorage.setItem("ba_visit_sent", "1");
+          try { localStorage.setItem("ba_saved_user", JSON.stringify({ name: sendN, phone: sendP })); } catch {}
           fetch("/api/stats", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -2032,6 +2035,7 @@
     if (/Chiqish|Выйти|Log out/i.test(txt) || /Roʻyxatdan oʻtish/i.test(txt)) {
       localStorage.removeItem(GUEST_KEY);
       sessionStorage.removeItem("ba_visit_sent");
+      localStorage.removeItem("ba_saved_user");
       sessionStorage.removeItem("ba_guest_sent");
       document.documentElement.dataset.guest = "0";
       if (/Chiqish|Выйти|Log out/i.test(txt)) {
