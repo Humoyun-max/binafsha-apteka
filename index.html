@@ -2454,16 +2454,26 @@
     }
 
     document.querySelectorAll(UI_SEL).forEach((el) => {
+      const txt = (el.textContent || "").trim();
       if (
         el.id === "baLangBtn" ||
-        el === uTitle ||
-        /^(Butun pachka|Целая упаковка|Full pack|Dona|Поштучно|Single unit)\s*(\(|·)/.test((el.textContent || "").trim()) ||
+        el.id === "baDirectOrderStatus" ||
         el.closest("#baLangWrap") ||
         el.classList.contains("live") ||
-        el.id === "baDirectOrderStatus" ||
-        /^(Aptekagacha masofa|Yoʻl masofasi|Nuqta belgilandi|Belgilangan nuqta|Taxminiy dostavka \(taksi\): ~|Hisoblanmoqda)/.test((el.textContent || "").trim()) ||
-        /^(Yuborilmoqda|✅|❌|Ismingizni|Telefon|Xabaringizni|Yuborishda|Internet)/.test((el.textContent || "").trim())
+        el.classList.contains("price") ||
+        el.classList.contains("name") ||
+        el.classList.contains("maker") ||
+        (typeof uTitle !== "undefined" && el === uTitle) ||
+        (typeof uSumVal !== "undefined" && el === uSumVal) ||
+        (typeof fStatus !== "undefined" && el === fStatus) ||
+        (typeof dKmLine !== "undefined" && el === dKmLine) ||
+        (typeof dPriceLine !== "undefined" && el === dPriceLine) ||
+        /^(Savatcha|Корзина|Cart)\s*\(\d+\)$/.test(txt) ||
+        /^(Butun pachka|Целая упаковка|Full pack|Dona|Поштучно|Single unit)\s*(\(|·)/.test(txt) ||
+        /^(Masofa|Aptekagacha masofa|Yoʻl masofasi|Nuqta belgilandi|Belgilangan nuqta|Taxminiy dostavka|Hisoblanmoqda)/.test(txt) ||
+        /^(Yuborilmoqda|✅|❌|⚠️|Ismingizni|Telefon|Xabaringizni|Yuborishda|Internet|Buyurtma)/.test(txt)
       ) return;
+
 
       if (el.children.length > 0 && el.tagName !== "A" && el.tagName !== "BUTTON") return;
       if (el.querySelector("svg, input, textarea, select, img, div, p, span")) return;
