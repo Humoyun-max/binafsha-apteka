@@ -1995,26 +1995,29 @@
       }
       markGuestTargets();
     };
-    const realLoginBtn = [...regCard.querySelectorAll("button")].find((b) => b.id !== "baGuestBtn");
-    if (realLoginBtn && !realLoginBtn.dataset.baStatsHooked) {
-      realLoginBtn.dataset.baStatsHooked = "1";
-      realLoginBtn.addEventListener("click", () => {
-        const inputs = [...regCard.querySelectorAll("input")];
-        const n = (inputs[0] && inputs[0].value || "").trim();
-        const p = (inputs[1] && inputs[1].value || "").trim();
-        if (n.length >= 2 && p.replace(/\D/g, "").length >= 9) {
-          localStorage.removeItem(GUEST_KEY);
+    let lastN = "", lastP = "";
+    regCard.addEventListener("input", () => {
+      const vals = [...regCard.querySelectorAll("input")].map((i) => (i.value || "").trim()).filter(Boolean);
+      for (const v of vals) {
+        if (v.replace(/\D/g, "").length >= 9) lastP = v;
+        else if (v.length >= 2) lastN = v;
+      }
+    }, true);
+    const regEl = document.getElementById("regScreen");
+    if (regEl && !regEl.dataset.baObs) {
+      regEl.dataset.baObs = "1";
+      new MutationObserver(() => {
+        if (regEl.style.display === "none" && !isGuest() && lastN && lastP && !sessionStorage.getItem("ba_visit_sent")) {
           sessionStorage.setItem("ba_visit_sent", "1");
           fetch("/api/stats", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             keepalive: true,
-            body: JSON.stringify({ name: n, phone: p })
+            body: JSON.stringify({ name: lastN, phone: lastP })
           }).catch(() => {});
         }
-      }, true);
+      }).observe(regEl, { attributes: true, attributeFilter: ["style", "class"] });
     }
-
     regCard.append(btn);
   };
 
