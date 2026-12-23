@@ -704,7 +704,7 @@
       showInstallModal();
     };
 
-    moreMenu.style.cssText = "left:0 !important;right:auto !important";
+    moreMenu.id = "baMoreMenu";
     hAct.append(installBtn, accWrap, openCart, navMoreWrap);
     header.append(brand, hAct);
 
@@ -2598,6 +2598,8 @@
         "header .acc-wrap{position:relative!important;z-index:1100!important}",
         "header .acc-wrap:has(.open){z-index:1500!important}",
         "header .acc-menu,header .acc-menu[style]{left:0!important;right:auto!important;z-index:1600!important}",
+        "@media(min-width:769px){#baMoreMenu,#baMoreMenu[style]{right:0!important;left:auto!important}}",
+        "@media(max-width:768px){#baMoreMenu,#baMoreMenu[style]{left:0!important;right:auto!important}}",
         ".controls .acc-wrap[style]{z-index:5!important}",
         ".controls .acc-wrap:has(.open),.controls .acc-wrap[style]:has(.open){z-index:200!important}",
         ".controls .acc-menu{z-index:300!important}",
