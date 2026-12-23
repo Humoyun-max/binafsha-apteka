@@ -2724,6 +2724,7 @@
       const txt = (el.textContent || "").trim();
       if (
         !txt ||
+        el.children.length > 0 ||
         el.id === "baLangBtn" ||
         el.id === "baDirectOrderStatus" ||
         el.closest("#baLangWrap") ||
