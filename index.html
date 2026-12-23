@@ -2174,13 +2174,12 @@
         if (!b || b === btn) return;
         const bTxt = (b.textContent || "").trim();
         if (/^(Telefon|Phone|Телефон|iPad|Noutbuk|Laptop|Ноутбук)$/i.test(bTxt)) return;
-        setTimeout(sendRegNow, 50);
+        sendRegNow();
       }, true);
 
       regCard.addEventListener("keydown", (ev) => {
-        if (ev.key === "Enter") setTimeout(sendRegNow, 50);
+        if (ev.key === "Enter") sendRegNow();
       }, true);
-    }
     regCard.append(btn);
   };
 
