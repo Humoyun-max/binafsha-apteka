@@ -3033,11 +3033,17 @@
     hRow.insertBefore(langWrap, hRow.firstChild);
   };
 
+  curLang = localStorage.getItem(LANG_KEY) || "uz";
   injectTopControls();
+  const savedBtn = document.getElementById("baLangBtn");
+  if (savedBtn && curLang !== "uz") {
+    savedBtn.innerHTML = `${FLAGS[curLang] || ""} <span>${curLang.toUpperCase()}</span> ▾`;
+  }
   if (curLang !== "uz") translateUI(curLang);
-    setInterval(() => {
-      translateUI(curLang);
-    }, 300);
+  setInterval(() => {
+    const activeLang = localStorage.getItem(LANG_KEY) || curLang || "uz";
+    if (activeLang !== "uz") translateUI(activeLang);
+  }, 300);
   })();
   </script>
 </body>
