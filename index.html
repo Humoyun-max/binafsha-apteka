@@ -2721,7 +2721,6 @@
         if (next.includes(k)) next = next.split(k).join(map[k]);
       }
       if (curTxt !== next) el.textContent = next;
-    });
       document.querySelectorAll(".modal label, .modal span, .modal strong, .modal div, .modal button, .price").forEach((el) => {
       if (el.children.length > 0) return;
       let t = el.textContent || "";
