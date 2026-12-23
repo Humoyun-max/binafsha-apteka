@@ -2985,9 +2985,10 @@
 
   injectTopControls();
   if (curLang !== "uz") translateUI(curLang);
-  setInterval(() => {
-    translateUI(curLang);
-  }, 300);
-</script>
+    setInterval(() => {
+      translateUI(curLang);
+    }, 300);
+  })();
+  </script>
 </body>
 </html>
