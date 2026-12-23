@@ -2666,8 +2666,8 @@
     }
   };
 
-  let curLang = "uz";
-
+  let curLang = localStorage.getItem("ba_lang") || "uz";
+  
   const UI_SEL = [
     "header button", ".live", ".winter-badge", ".hero h1", ".hero p", ".kpi span",
     ".trust-card strong", ".trust-card p", ".controls button", ".controls span", ".controls option",
