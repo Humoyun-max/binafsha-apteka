@@ -2007,7 +2007,7 @@
     if (regEl && !regEl.dataset.baObs) {
       regEl.dataset.baObs = "1";
       new MutationObserver(() => {
-        if (regEl.style.display === "none" && localStorage.getItem(GUEST_KEY) !== "1" && lastN && lastP && !sessionStorage.getItem("ba_visit_sent")) {
+        if (regEl.style.display === "none" && lastN && lastP && !sessionStorage.getItem("ba_visit_sent")) {
           const sendN = lastN;
           const sendP = lastP;
           lastN = "";
