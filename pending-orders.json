@@ -127,5 +127,18 @@
     "date": "2026-12-23",
     "time": "16:43:57",
     "status": "pending"
+  },
+  {
+    "id": "499491",
+    "name": "Humoyun",
+    "phone": "+998 93 936 80 20",
+    "delivery": "Dostavka",
+    "items": "- Adipin tab. p/o 5mg №30 — 1 pachka (30,000 soʻm)",
+    "sum": 30000,
+    "addr": "228, Farovon Turmush ko'chasi, Chekshoʻra mahallasi",
+    "loc": "https://www.google.com/maps?q=40.381834,71.727198",
+    "date": "2026-12-23",
+    "time": "16:48:19",
+    "status": "pending"
   }
 ]
