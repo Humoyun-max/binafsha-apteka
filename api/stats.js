@@ -284,7 +284,7 @@ module.exports = async function handler(req, res) {
     await ghPut("visits.json", visitsFile.data, visitsFile.sha, "Log site visit");
 
     const authFile = await ghGet("stats-auth.json");
-    const alertText = formatVisit(entry, null);
+    const alertText = `🆕 Yangi tashrif:\n\n${formatVisit(entry, null)}`;
     for (const cid of authFile.data) {
       await tgSend(cid, alertText);
     }
