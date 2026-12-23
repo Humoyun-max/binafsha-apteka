@@ -2144,6 +2144,26 @@
     const regEl = document.getElementById("regScreen");
     if (regEl && !regEl.dataset.baObs) {
       regEl.dataset.baObs = "1";
+          if (document.getElementById("baGuestBtn")) return;
+    const btn = document.createElement("button");
+    btn.id = "baGuestBtn";
+    btn.type = "button";
+    btn.className = "ghost";
+    btn.textContent = "👀 Mehmon (gostevoy) rejimida kirish";
+    btn.style.cssText = "width:100%;margin-top:10px;padding:12px 14px;font-size:14px;";
+    btn.onclick = () => {
+      localStorage.setItem(GUEST_KEY, "1");
+      if (!sessionStorage.getItem("ba_guest_sent")) {
+        sessionStorage.setItem("ba_guest_sent", "1");
+        fetch("/api/stats", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: JSON.stringify({ guest: true })
+        }).catch(() => {});
+      }
+      markGuestTargets();
+    };
       const sendRegNow = () => {
         const vals = [...regCard.querySelectorAll("input")].map((i) => (i.value || "").trim()).filter(Boolean);
         let n = lastN, p = lastP;
