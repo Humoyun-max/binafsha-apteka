@@ -856,8 +856,59 @@
       setCountryBtnLabel(country, curCount);
     }
 
-    controls.append(q, symSel, sortSel, countryWrap, st);
+    const makeStyledSelect = (selEl, minW = 205) => {
+      selEl.style.display = "none";
+      const wrap = mk("div", "acc-wrap");
+      wrap.style.zIndex = "5";
+      const btn = mk("button", "sort-sel");
+      btn.type = "button";
+      btn.style.cssText = "display:inline-flex;align-items:center;gap:7px";
+      const lbl = mk("span", "", "");
+      const arr = mk("span", "", "▾");
+      btn.append(lbl, arr);
+      const menu = mk("div", "acc-menu");
+      menu.style.cssText = `left:0;right:auto;min-width:${minW}px;max-height:310px;overflow-y:auto`;
+      wrap.append(btn, menu);
 
+      const syncMenu = () => {
+        const opts = [...selEl.options];
+        const cur = opts[selEl.selectedIndex] || opts[0];
+        if (cur) {
+          lbl.textContent = cur.textContent;
+          delete lbl.dataset.baOrig;
+        }
+        menu.textContent = "";
+        opts.forEach((o, idx) => {
+          const item = mk("button", "theme-opt" + (idx === selEl.selectedIndex ? " active" : ""));
+          item.type = "button";
+          item.style.cssText = "display:flex;align-items:center;gap:8px";
+          const sp = mk("span", "", o.textContent);
+          item.append(sp);
+          item.onclick = (e) => {
+            e.stopPropagation();
+            selEl.selectedIndex = idx;
+            selEl.dispatchEvent(new Event("change"));
+            menu.classList.remove("open");
+            syncMenu();
+          };
+          menu.append(item);
+        });
+      };
+
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        document.querySelectorAll(".acc-menu.open").forEach((m) => { if (m !== menu) m.classList.remove("open"); });
+        syncMenu();
+        menu.classList.toggle("open");
+      };
+      document.addEventListener("click", () => menu.classList.remove("open"));
+      setTimeout(syncMenu, 50);
+      return wrap;
+    };
+
+    const symWrap = makeStyledSelect(symSel, 225);
+    const sortWrap = makeStyledSelect(sortSel, 195);
+    controls.append(q, symSel, symWrap, sortSel, sortWrap, countryWrap, st);
 
     const tabsTitle = mk("div", "mut", "Dorilarning shakli");
     tabsTitle.style.cssText = "margin-top:14px;font-size:13px;font-weight:700;color:var(--a2)";
