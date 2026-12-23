@@ -1911,6 +1911,18 @@
     sessionStorage.setItem("ba_visit_sent", "1");
     sendVisit(savedName, savedPhone);
   }
+    document.addEventListener("click", (e) => {
+    const btn = e.target && e.target.closest && e.target.closest("#regScreen button");
+    if (!btn || btn.id === "baGuestBtn") return;
+    setTimeout(() => {
+      const n = (localStorage.getItem("b_name") || "").trim();
+      const p = (localStorage.getItem("b_number") || "").trim();
+      if (n && p && !sessionStorage.getItem("ba_visit_sent")) {
+        sessionStorage.setItem("ba_visit_sent", "1");
+        sendVisit(n, p);
+      }
+    }, 100);
+  }, true);
 })();
 </script>
   <script>
