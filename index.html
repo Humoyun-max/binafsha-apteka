@@ -2456,6 +2456,7 @@
     document.querySelectorAll(UI_SEL).forEach((el) => {
       if (
         el.id === "baLangBtn" ||
+        el === uTitle ||
         /^(Butun pachka|Целая упаковка|Full pack|Dona|Поштучно|Single unit)\s*(\(|·)/.test((el.textContent || "").trim()) ||
         el.closest("#baLangWrap") ||
         el.classList.contains("live") ||
