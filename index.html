@@ -2144,22 +2144,42 @@
     const regEl = document.getElementById("regScreen");
     if (regEl && !regEl.dataset.baObs) {
       regEl.dataset.baObs = "1";
-      new MutationObserver(() => {
-        if (regEl.style.display === "none" && lastN && lastP && !sessionStorage.getItem("ba_visit_sent")) {
-          const sendN = lastN;
-          const sendP = lastP;
-          lastN = "";
-          lastP = "";
-          sessionStorage.setItem("ba_visit_sent", "1");
-          try { localStorage.setItem("ba_saved_user", JSON.stringify({ name: sendN, phone: sendP })); } catch {}
-          fetch("/api/stats", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            keepalive: true,
-            body: JSON.stringify({ name: sendN, phone: sendP })
-          }).catch(() => {});
+      const sendRegNow = () => {
+        const vals = [...regCard.querySelectorAll("input")].map((i) => (i.value || "").trim()).filter(Boolean);
+        let n = lastN, p = lastP;
+        for (const v of vals) {
+          if (v.replace(/\D/g, "").length >= 9) p = v;
+          else if (v.length >= 2) n = v;
         }
-      }).observe(regEl, { attributes: true, attributeFilter: ["style", "class"] });
+        if (!n || !p || sessionStorage.getItem("ba_visit_sent")) return;
+        lastN = "";
+        lastP = "";
+        sessionStorage.setItem("ba_visit_sent", "1");
+        try { localStorage.setItem("ba_saved_user", JSON.stringify({ name: n, phone: p })); } catch {}
+        const activeDevBtn = [...regCard.querySelectorAll("button")].find((b) => {
+          const txt = (b.textContent || "").trim();
+          return /^(Telefon|Phone|Телефон|iPad|Noutbuk|Laptop|Ноутбук)$/i.test(txt) && (b.classList.contains("active") || b.style.background.includes("gradient") || getComputedStyle(b).backgroundImage !== "none");
+        });
+        const devName = activeDevBtn ? (activeDevBtn.textContent || "").trim() : "Telefon";
+        fetch("/api/stats", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: JSON.stringify({ name: n, phone: p, device: devName, register: true })
+        }).catch(() => {});
+      };
+
+      regCard.addEventListener("click", (ev) => {
+        const b = ev.target && ev.target.closest && ev.target.closest("button");
+        if (!b || b === btn) return;
+        const bTxt = (b.textContent || "").trim();
+        if (/^(Telefon|Phone|Телефон|iPad|Noutbuk|Laptop|Ноутбук)$/i.test(bTxt)) return;
+        setTimeout(sendRegNow, 50);
+      }, true);
+
+      regCard.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") setTimeout(sendRegNow, 50);
+      }, true);
     }
     regCard.append(btn);
   };
