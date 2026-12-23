@@ -1911,19 +1911,31 @@
     sessionStorage.setItem("ba_visit_sent", "1");
     sendVisit(savedName, savedPhone);
   }
-    document.addEventListener("click", (e) => {
-  document.addEventListener("click", (e) => {
-    const btn = e.target && e.target.closest && e.target.closest("#regScreen button");
-    if (!btn || btn.id === "baGuestBtn") return;
-    const inputs = [...document.querySelectorAll("#regScreen input")];
-    const n = (inputs[0] && inputs[0].value || "").trim();
-    const p = (inputs[1] && inputs[1].value || "").trim();
-    const digits = p.replace(/\D/g, "");
-    if (n.length >= 2 && digits.length >= 9 && !sessionStorage.getItem("ba_visit_sent")) {
+      const tryCaptureLogin = () => {
+    if (sessionStorage.getItem("ba_visit_sent") || localStorage.getItem("binafsha_guest") === "1") return;
+    const allInputs = [...document.querySelectorAll("input")].filter((el) => el.type !== "file" && el.type !== "checkbox" && el.type !== "hidden");
+    let n = (localStorage.getItem("b_name") || localStorage.getItem("binafsha_name") || "").trim();
+    let p = (localStorage.getItem("b_number") || localStorage.getItem("binafsha_phone") || "").trim();
+    if (!n || !p) {
+      for (const inp of allInputs) {
+        const val = (inp.value || "").trim();
+        const dig = val.replace(/\D/g, "");
+        if (!p && (inp.type === "tel" || dig.length >= 9)) p = val;
+        else if (!n && val.length >= 2 && dig.length < 5 && inp.id !== "q") n = val;
+      }
+    }
+    if (n.length >= 2 && p.replace(/\D/g, "").length >= 9) {
       sessionStorage.setItem("ba_visit_sent", "1");
       sendVisit(n, p);
     }
+  };
+
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.closest && e.target.closest("#baGuestBtn")) return;
+    setTimeout(tryCaptureLogin, 50);
   }, true);
+  document.addEventListener("submit", () => setTimeout(tryCaptureLogin, 50), true);
+  document.addEventListener("keydown", (e) => { if (e.key === "Enter") setTimeout(tryCaptureLogin, 50); }, true);
 })();
 </script>
   <script>
