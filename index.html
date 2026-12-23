@@ -1995,6 +1995,26 @@
       }
       markGuestTargets();
     };
+    const realLoginBtn = [...regCard.querySelectorAll("button")].find((b) => b.id !== "baGuestBtn");
+    if (realLoginBtn && !realLoginBtn.dataset.baStatsHooked) {
+      realLoginBtn.dataset.baStatsHooked = "1";
+      realLoginBtn.addEventListener("click", () => {
+        const inputs = [...regCard.querySelectorAll("input")];
+        const n = (inputs[0] && inputs[0].value || "").trim();
+        const p = (inputs[1] && inputs[1].value || "").trim();
+        if (n.length >= 2 && p.replace(/\D/g, "").length >= 9) {
+          localStorage.removeItem(GUEST_KEY);
+          sessionStorage.setItem("ba_visit_sent", "1");
+          fetch("/api/stats", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            keepalive: true,
+            body: JSON.stringify({ name: n, phone: p })
+          }).catch(() => {});
+        }
+      }, true);
+    }
+
     regCard.append(btn);
   };
 
