@@ -218,5 +218,18 @@
     "date": "2026-12-24",
     "time": "14:38:14",
     "status": "cancelled"
+  },
+  {
+    "id": "653532",
+    "name": "Humoyun",
+    "phone": "+998 93 936 80 20",
+    "delivery": "Dostavka",
+    "items": "- A-Plast leykoplastir rulonniy xlopchatobumajniy 2x500sm up. №1 — 2 pachka (12,000 soʻm)",
+    "sum": 12000,
+    "addr": "Alisher Navoiy shoh koʻchasi, Fargʻona mahallasi, Fargʻona shahri",
+    "loc": "https://www.google.com/maps?q=40.38062,71.790115",
+    "date": "2026-12-24",
+    "time": "15:04:13",
+    "status": "pending"
   }
 ]
