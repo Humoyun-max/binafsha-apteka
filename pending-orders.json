@@ -244,5 +244,18 @@
     "date": "2026-12-24",
     "time": "15:05:20",
     "status": "cancelled"
+  },
+  {
+    "id": "974116",
+    "name": "Humoyun",
+    "phone": "+998 93 936 80 20",
+    "delivery": "Dostavka",
+    "items": "- A-Plast leykoplastir rulonniy xlopchatobumajniy 2x500sm up. №1 — 1 dona (6,000 soʻm)\n- Adjigra tab. p/o 100mg №4 — 8 pachka (96,000 soʻm)",
+    "sum": 102000,
+    "addr": "228, Farovon Turmush ko'chasi, Chekshoʻra mahallasi",
+    "loc": "https://www.google.com/maps?q=40.381748,71.727257",
+    "date": "2026-12-24",
+    "time": "15:09:34",
+    "status": "pending"
   }
 ]
