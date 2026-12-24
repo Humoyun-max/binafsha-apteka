@@ -192,5 +192,18 @@
     "date": "2026-12-24",
     "time": "13:35:34",
     "status": "cancelled"
+  },
+  {
+    "id": "579235",
+    "name": "Humoyun",
+    "phone": "+998 93 936 80 20",
+    "delivery": "Dostavka",
+    "items": "- A-Plast leykoplastir rulonniy xlopchatobumajniy 2x500sm up. №1 — 1 pachka (6,000 soʻm)",
+    "sum": 6000,
+    "addr": "228, Farovon Turmush ko'chasi, Chekshoʻra mahallasi",
+    "loc": "https://www.google.com/maps?q=40.381834,71.727198",
+    "date": "2026-12-24",
+    "time": "13:39:39",
+    "status": "pending"
   }
 ]
