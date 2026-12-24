@@ -246,6 +246,45 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
+            if (text === "📦 Oxirgi buyurtmalar") {
+        const ordersFile = await ghGet("orders.json");
+        const recent = [...ordersFile.data].reverse().slice(0, 10);
+        await sendChunked(
+          chatId,
+          `📦 Eng soʻnggi ${recent.length} ta buyurtma:`,
+          recent,
+          (o, i) => `${i + 1}. ${o.name} (${o.phone})\n   Summa: ${fmtSum(o.sum)}\n   Dorilar: ${o.items}\n   Vaqt: ${o.date} ${o.time}`
+        );
+        return res.status(200).json({ ok: true });
+      }
+
+      if (text === "👑 Doimiy mijozlar") {
+        const ordersFile = await ghGet("orders.json");
+        const clients = new Map();
+        for (const o of ordersFile.data) {
+          const name = String(o.name || "").trim();
+          const phone = String(o.phone || "").trim();
+          if (!phone) continue;
+          const digits = phone.replace(/\D/g, "");
+          const key = digits.length >= 9 ? digits.slice(-9) : phone;
+          const prev = clients.get(key) || { name, phone, count: 0, total: 0 };
+          prev.name = name || prev.name;
+          prev.count += 1;
+          prev.total += Number(o.sum) || 0;
+          clients.set(key, prev);
+        }
+        const topClients = [...clients.values()]
+          .sort((a, b) => b.count - a.count || b.total - a.total)
+          .slice(0, 10);
+        await sendChunked(
+          chatId,
+          `👑 Eng faol Top-${topClients.length} doimiy mijozlar:`,
+          topClients,
+          (c, i) => `${i + 1}. ${c.name} (${c.phone})\n   Buyurtmalar: ${c.count} marta\n   Jami xarid: ${fmtSum(c.total)}`
+        );
+        return res.status(200).json({ ok: true });
+      }
+
       if (text === "📊 Statistika") {
         const visitsFile = await ghGet("visits.json");
         const rows = visitsFile.data;
