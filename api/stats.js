@@ -65,7 +65,6 @@ async function tgSend(chatId, text, withMenu = false) {
   if (withMenu) {
     payload.reply_markup = {
       keyboard: [
-      keyboard: [
         [{ text: "👥 Registratsiyalar" }, { text: "📊 Statistika" }],
         [{ text: "💰 Oylik savdo" }, { text: "💎 Yillik savdo" }]
       ],
@@ -84,6 +83,38 @@ const fmtSum = (n) => `${Number(n || 0).toLocaleString("en-US")} soʻm`;
 function formatVisit(v, idx) {
   const prefix = idx !== null ? `${idx + 1}. ` : "";
   return `${prefix}Ism: ${v.name}\nTel: ${v.phone}\nKirgan vaqti: ${v.date} ${v.time}`;
+}
+
+function formatReg(r, idx) {
+  const prefix = idx !== null ? `${idx + 1}. ` : "";
+  const dev = r.device ? `\nGadjet: ${r.device}` : "";
+  return `${prefix}Ism: ${r.name}\nTel: ${r.phone}${dev}\nVaqti: ${r.date} ${r.time}`;
+}
+
+function getUniqueRegistrations(regList, visitList) {
+  const map = new Map();
+  const addRow = (row) => {
+    const name = String(row.name || "").trim();
+    const phone = String(row.phone || "").trim();
+    if (!name || !phone || name === "Mehmon (Guest mode)" || phone === "Kiritilmagan") return;
+    const digits = phone.replace(/\D/g, "");
+    if (IGNORED_PHONES.some((p) => digits.endsWith(p))) return;
+    const key = digits.length >= 9 ? digits.slice(-9) : `${name.toLowerCase()}_${phone}`;
+    if (!map.has(key)) {
+      map.set(key, {
+        name,
+        phone,
+        device: row.device || "",
+        date: row.date || "",
+        time: row.time || ""
+      });
+    } else if (row.device && !map.get(key).device) {
+      map.get(key).device = row.device;
+    }
+  };
+  for (const r of regList) addRow(r);
+  for (const v of visitList) addRow(v);
+  return [...map.values()];
 }
 
 async function sendChunked(chatId, header, items, formatter = formatVisit) {
@@ -159,7 +190,20 @@ module.exports = async function handler(req, res) {
       const curMonth = date.slice(0, 7);
       const curYear = date.slice(0, 4);
 
-
+      if (text === "👥 Registratsiyalar") {
+        const [regsFile, visitsFile] = await Promise.all([
+          ghGet("registrations.json"),
+          ghGet("visits.json")
+        ]);
+        const uniqueList = getUniqueRegistrations(regsFile.data, visitsFile.data);
+        await sendChunked(
+          chatId,
+          `👥 Jami registratsiya qilganlar: ${uniqueList.length} ta`,
+          uniqueList,
+          formatReg
+        );
+        return res.status(200).json({ ok: true });
+      }
 
       if (text === "💰 Oylik savdo") {
         const ordersFile = await ghGet("orders.json");
@@ -253,8 +297,10 @@ module.exports = async function handler(req, res) {
     }
 
     const isGuest = body.guest === true;
+    const isGuest = body.guest === true;
     const name = isGuest ? "Mehmon (Guest mode)" : String(body.name || "").trim().slice(0, 80);
     const phone = isGuest ? "Kiritilmagan" : String(body.phone || "").trim().slice(0, 40);
+    const device = String(body.device || "").trim().slice(0, 40);
     if (!isGuest && (!name || !phone || name === "Mehmon" || phone === "Kiritilmagan")) {
       return res.status(200).json({ ok: true, skipped: "empty" });
     }
@@ -265,14 +311,32 @@ module.exports = async function handler(req, res) {
     }
 
     const { date, time } = tashkentNow();
-    const entry = { name, phone, date, time };
+    const entry = { name, phone, ...(device ? { device } : {}), date, time };
+
+    const authFile = await ghGet("stats-auth.json");
+    let alertText = `🆕 Yangi tashrif:\n\n${formatVisit(entry, null)}`;
+
+    if (!isGuest) {
+      const [regsFile, visitsFile] = await Promise.all([
+        ghGet("registrations.json"),
+        ghGet("visits.json")
+      ]);
+      const phoneKey = digits.length >= 9 ? digits.slice(-9) : phone;
+      const alreadyExists =
+        regsFile.data.some((r) => String(r.phone || "").replace(/\D/g, "").endsWith(phoneKey)) ||
+        visitsFile.data.some((v) => String(v.phone || "").replace(/\D/g, "").endsWith(phoneKey));
+
+      if (!alreadyExists) {
+        regsFile.data.push(entry);
+        await ghPut("registrations.json", regsFile.data, regsFile.sha, "Log new registration");
+        alertText = `🆕 Yangi registratsiya:\n\n${formatReg(entry, null)}`;
+      }
+    }
 
     const visitsFile = await ghGet("visits.json");
     visitsFile.data.push(entry);
     await ghPut("visits.json", visitsFile.data, visitsFile.sha, "Log site visit");
 
-    const authFile = await ghGet("stats-auth.json");
-    const alertText = `🆕 Yangi tashrif:\n\n${formatVisit(entry, null)}`;
     for (const cid of authFile.data) {
       await tgSend(cid, alertText);
     }
