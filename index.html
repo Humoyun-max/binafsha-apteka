@@ -3046,14 +3046,22 @@
     savedBtn.innerHTML = `${FLAGS[curLang] || ""} <span>${curLang.toUpperCase()}</span> ▾`;
   }
   if (curLang !== "uz") translateUI(curLang);
-  let __baTrTimer = null;
-  const __baLangObs = new MutationObserver(() => {
-    const activeLang = localStorage.getItem(LANG_KEY) || curLang || "uz";
-    if (activeLang === "uz") return;
-    clearTimeout(__baTrTimer);
-    __baTrTimer = setTimeout(() => {
-      translateUI(activeLang);
-    }, 150);
+    let __baLock = false;
+  const __baLangObs = new MutationObserver((mutations) => {
+    if (__baLock || curLang === "uz") return;
+    __baLock = true;
+    try {
+      for (const m of mutations) {
+        for (const node of m.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          const cls = String(node.className || "");
+          if (cls.includes("snow") || cls.includes("flake")) continue;
+          translateUI(curLang, node);
+        }
+      }
+    } finally {
+      __baLock = false;
+    }
   });
   __baLangObs.observe(document.body, { childList: true, subtree: true });
   })();
