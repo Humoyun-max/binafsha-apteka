@@ -313,7 +313,7 @@ module.exports = async function handler(req, res) {
     const entry = { name, phone, ...(device ? { device } : {}), date, time };
 
     const authFile = await ghGet("stats-auth.json");
-    let alertText = `🆕 Yangi tashrif:\n\n${formatVisit(entry, null)}`;
+    let alertText = "";
 
     if (!isGuest) {
       const [regsFile, visitsFile] = await Promise.all([
@@ -336,8 +336,10 @@ module.exports = async function handler(req, res) {
     visitsFile.data.push(entry);
     await ghPut("visits.json", visitsFile.data, visitsFile.sha, "Log site visit");
 
-    for (const cid of authFile.data) {
-      await tgSend(cid, alertText);
+    if (alertText) {
+      for (const cid of authFile.data) {
+        await tgSend(cid, alertText);
+      }
     }
 
     return res.status(200).json({ ok: true });
