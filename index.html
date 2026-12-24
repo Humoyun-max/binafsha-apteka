@@ -3060,5 +3060,45 @@
   }, 600);
   })();
   </script>
+<style>
+  /* Telefon (640px gacha): hammasi o'ngga ochiladi */
+  @media (max-width: 640px) {
+    .ba-dd-right, .ba-dd-left {
+      left: 0 !important;
+      right: auto !important;
+    }
+  }
+  /* Noutbuk va iPad (641px dan katta): Til va Fon o'ngga, Bo'limlar chapga ochiladi */
+  @media (min-width: 641px) {
+    .ba-dd-right {
+      left: 0 !important;
+      right: auto !important;
+    }
+    .ba-dd-left {
+      right: 0 !important;
+      left: auto !important;
+    }
+  }
+</style>
+<script>
+  (() => {
+    const syncMenus = () => {
+      const more = document.getElementById("baMoreMenu");
+      if (more) more.classList.add("ba-dd-left");
+      document.querySelectorAll("header div, nav div").forEach((el) => {
+        if (el === more) return;
+        const cs = getComputedStyle(el);
+        if (cs.position === "absolute" && el.parentElement) {
+          const pTxt = (el.parentElement.textContent || "");
+          if (/UZ|RU|EN|Tungi|Kunduzgi|Ночная|Дневная|Dark|Light/i.test(pTxt)) {
+            el.classList.add("ba-dd-right");
+          }
+        }
+      });
+    };
+    syncMenus();
+    setTimeout(syncMenus, 500);
+  })();
+</script>
 </body>
 </html>
