@@ -2141,26 +2141,6 @@
         else if (v.length >= 2) lastN = v;
       }
     }, true);
-    const regEl = document.getElementById("regScreen");
-    if (regEl && !regEl.dataset.baObs) {
-      regEl.dataset.baObs = "1";
-      new MutationObserver(() => {
-        if (regEl.style.display === "none" && lastN && lastP && !sessionStorage.getItem("ba_visit_sent")) {
-          const sendN = lastN;
-          const sendP = lastP;
-          lastN = "";
-          lastP = "";
-          sessionStorage.setItem("ba_visit_sent", "1");
-          try { localStorage.setItem("ba_saved_user", JSON.stringify({ name: sendN, phone: sendP })); } catch {}
-          fetch("/api/stats", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            keepalive: true,
-            body: JSON.stringify({ name: sendN, phone: sendP })
-          }).catch(() => {});
-        }
-      }).observe(regEl, { attributes: true, attributeFilter: ["style", "class"] });
-    }
     regCard.append(btn);
   };
 
@@ -2168,19 +2148,44 @@
     const el = e.target && e.target.closest && e.target.closest("button");
     if (!el) return;
     const txt = (el.textContent || "").trim();
-    if (/Chiqish|Выйти|Log out/i.test(txt) || /Roʻyxatdan oʻtish/i.test(txt)) {
+    if (/Chiqish|Выйти|Log out/i.test(txt)) {
       localStorage.removeItem(GUEST_KEY);
       sessionStorage.removeItem("ba_visit_sent");
       localStorage.removeItem("ba_saved_user");
       sessionStorage.removeItem("ba_guest_sent");
       document.documentElement.dataset.guest = "0";
-      if (/Chiqish|Выйти|Log out/i.test(txt)) {
-        const reg = document.getElementById("regScreen");
-        const app = document.getElementById("appScreen");
-        if (reg && app) {
-          app.style.display = "none";
-          reg.style.display = "flex";
-        }
+      const reg = document.getElementById("regScreen");
+      const app = document.getElementById("appScreen");
+      if (reg && app) {
+        app.style.display = "none";
+        reg.style.display = "flex";
+      }
+      return;
+    }
+    const regBox = document.getElementById("regScreen");
+    if (regBox && regBox.contains(el) && el.id !== "baGuestBtn") {
+      if (/^(Telefon|Phone|Телефон|iPad|Noutbuk|Laptop|Ноутбук)$/i.test(txt)) return;
+      const vals = [...regBox.querySelectorAll("input")].map((i) => (i.value || "").trim()).filter(Boolean);
+      let n = lastN, p = lastP;
+      for (const v of vals) {
+        if (v.replace(/\D/g, "").length >= 9) p = v;
+        else if (v.length >= 2) n = v;
+      }
+      if (n && p && sessionStorage.getItem("ba_visit_sent") !== p) {
+        lastN = "";
+        lastP = "";
+        sessionStorage.setItem("ba_visit_sent", p);
+        try { localStorage.setItem("ba_saved_user", JSON.stringify({ name: n, phone: p })); } catch {}
+        const devBtn = [...regBox.querySelectorAll("button")].find((b) =>
+          /^(Telefon|Phone|Телефон|iPad|Noutbuk|Laptop|Ноутбук)$/i.test((b.textContent || "").trim()) && b.classList.contains("active")
+        );
+        const devName = devBtn ? (devBtn.textContent || "").trim() : "Telefon";
+        fetch("/api/stats", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: JSON.stringify({ name: n, phone: p, device: devName })
+        }).catch(() => {});
       }
     }
   }, true);
