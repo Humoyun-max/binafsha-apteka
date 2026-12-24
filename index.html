@@ -2324,6 +2324,10 @@
         if (res.ok && data.ok) {
           statusEl.style.color = "#4ade80";
           statusEl.textContent = `✅ Buyurtmangiz (#${data.id}) qabul qilindi! Tez orada operator bogʻlanadi.`;
+          clearTimeout(window.__baOrderMsgTimer);
+          window.__baOrderMsgTimer = setTimeout(() => {
+          statusEl.textContent = "";
+        }, 4000);
           localStorage.setItem("binafsha_cart", "[]");
           const clearBtn = [...stack.querySelectorAll("button")].find((b) => /Savatni tozalash|Очистить корзину|Clear cart/i.test(b.textContent || ""));
           if (clearBtn) clearBtn.click();
