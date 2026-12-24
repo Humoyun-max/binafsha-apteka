@@ -297,7 +297,6 @@ module.exports = async function handler(req, res) {
     }
 
     const isGuest = body.guest === true;
-    const isGuest = body.guest === true;
     const name = isGuest ? "Mehmon (Guest mode)" : String(body.name || "").trim().slice(0, 80);
     const phone = isGuest ? "Kiritilmagan" : String(body.phone || "").trim().slice(0, 40);
     const device = String(body.device || "").trim().slice(0, 40);
