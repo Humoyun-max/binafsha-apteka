@@ -2738,6 +2738,8 @@
       ) return;
 
       const dict = [
+        ["Mos mahsulot topilmadi. Boshqa soʻz yoki filtr bilan qidirib koʻring.", "Подходящих товаров не найдено. Попробуйте другое слово или фильтр.", "No matching products found. Try another word or filter."],
+        ["Mos mahsulot topilmadi. Boshqa so'z yoki filtr bilan qidirib ko'ring.", "Подходящих товаров не найдено. Попробуйте другое слово или фильтр.", "No matching products found. Try another word or filter."],
         ["Dorilar boʻlimiga oʻtish uchun ism, telefon va gadjetni tanlang (manzil savatchada kiritiladi)", "Введите имя, телефон и выберите устройство для перехода к каталогу (адрес указывается в корзине)", "Enter your name, phone, and select a device to view medicines (address is entered in the cart)"],
         ["Roʻyxatdan oʻtish va dorilarga oʻtish", "Зарегистрироваться и перейти к лекарствам", "Register and go to medicines"],
         ["Mehmon (gostevoy) rejimida kirish", "Войти в гостевом режиме", "Enter in guest mode"],
@@ -3044,10 +3046,19 @@
     savedBtn.innerHTML = `${FLAGS[curLang] || ""} <span>${curLang.toUpperCase()}</span> ▾`;
   }
   if (curLang !== "uz") translateUI(curLang);
-  setInterval(() => {
+  let __baTrBusy = false;
+  const __baLangObs = new MutationObserver(() => {
+    if (__baTrBusy) return;
     const activeLang = localStorage.getItem(LANG_KEY) || curLang || "uz";
-    if (activeLang !== "uz") translateUI(activeLang);
-  }, 300);
+    if (activeLang === "uz") return;
+    __baTrBusy = true;
+    try {
+      translateUI(activeLang);
+    } finally {
+      __baTrBusy = false;
+    }
+  });
+  __baLangObs.observe(document.body, { childList: true, subtree: true });
   })();
   </script>
 </body>
