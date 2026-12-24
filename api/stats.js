@@ -285,7 +285,7 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
-            if (text === "🔥 Top dorilar") {
+      if (text === "🔥 Top dorilar") {
         const ordersFile = await ghGet("orders.json");
         const counts = new Map();
         for (const o of ordersFile.data) {
@@ -300,7 +300,7 @@ module.exports = async function handler(req, res) {
             }
           }
         }
-        const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+        const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
         await sendChunked(
           chatId,
           `🔥 Eng koʻp sotilgan Top-${top.length} dorilar:`,
@@ -312,7 +312,7 @@ module.exports = async function handler(req, res) {
 
       if (text === "📦 Oxirgi buyurtmalar") {
         const ordersFile = await ghGet("orders.json");
-        const recent = [...ordersFile.data].reverse().slice(0, 10);
+        const recent = [...ordersFile.data].reverse().slice(0, 5);
         await sendChunked(
           chatId,
           `📦 Eng soʻnggi ${recent.length} ta buyurtma:`,
@@ -339,7 +339,7 @@ module.exports = async function handler(req, res) {
         }
         const topClients = [...clients.values()]
           .sort((a, b) => b.count - a.count || b.total - a.total)
-          .slice(0, 10);
+          .slice(0, 3);
         await sendChunked(
           chatId,
           `👑 Eng faol Top-${topClients.length} doimiy mijozlar:`,
