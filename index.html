@@ -758,9 +758,9 @@
     accMenu.append(mThemes);
     hAct.textContent = "";
         let deferredPrompt = null;
-    const installBtn = mk("button", "more-item", "📲 Oʻrnatish");
+    const installBtn = mk("button", "", "📲 Oʻrnatish");
     installBtn.type = "button";
-    installBtn.style.cssText = "width:100%;justify-content:flex-start;font-weight:700;color:#c084fc;";
+    installBtn.style.cssText = "width:100%;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(168,85,247,.38);background:linear-gradient(135deg,rgba(168,85,247,.25),rgba(124,58,237,.18));color:#e9d5ff;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:6px;";
     if (typeof moreMenu !== "undefined" && moreMenu) {
       moreMenu.prepend(installBtn);
     }
