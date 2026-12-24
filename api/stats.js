@@ -4,7 +4,7 @@ const BOT_TOKEN = process.env.STATS_BOT_TOKEN;
 const BOT_PASS = process.env.STATS_BOT_PASSWORD;
 const GH_API = "https://api." + "github.com";
 const TG_API = "https://api." + "telegram.org";
-const IGNORED_PHONES = ["939368020"];
+const IGNORED_PHONES = [];
 
 async function ghGet(path) {
   const r = await fetch(`${GH_API}/repos/${REPO}/contents/${path}?t=${Date.now()}`, {
