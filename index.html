@@ -1422,7 +1422,7 @@
       uQtyInput.oninput = syncUnitUI;
       uAddBtn.onclick = () => {
         const qty = Math.max(1, parseInt(uQtyInput.value, 10) || 1);
-        const unit = mode === "pack" ? "pachka" : "dona";
+        const unit = (hasPieces && mode === "pack") ? "pachka" : "dona";
         const price = mode === "pack" ? p.price : piecePrice;
         const ex = cart.find((x) => x.name === p.name && (x.unit || "pachka") === unit);
         if (ex) ex.qty += qty;
