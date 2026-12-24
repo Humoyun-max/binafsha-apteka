@@ -65,7 +65,7 @@ async function tgSend(chatId, text, withMenu = false) {
   if (withMenu) {
     payload.reply_markup = {
       keyboard: [
-        [{ text: "👥 Registratsiyalar" }, { text: "📊 Statistika" }],
+        [{ text: "👥 Registratsiyalar" }],
         [{ text: "💰 Oylik savdo" }, { text: "💎 Yillik savdo" }]
       ],
       resize_keyboard: true
