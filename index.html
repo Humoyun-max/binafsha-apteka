@@ -757,21 +757,21 @@
     accMenu.textContent = "";
     accMenu.append(mThemes);
     hAct.textContent = "";
-    let deferredPrompt = null;
-    const installBtn = mk("button", "pill", "📲 Oʻrnatish");
+        let deferredPrompt = null;
+    const installBtn = mk("button", "more-item", "📲 Oʻrnatish");
     installBtn.type = "button";
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    if (isStandalone) installBtn.style.display = "none";
+    installBtn.style.cssText = "width:100%;justify-content:flex-start;font-weight:700;color:#c084fc;";
+    if (typeof moreMenu !== "undefined" && moreMenu) {
+      moreMenu.prepend(installBtn);
+    }
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      if (!isStandalone) installBtn.style.display = "inline-flex";
     });
 
     window.addEventListener("appinstalled", () => {
       deferredPrompt = null;
-      installBtn.style.display = "none";
     });
 
     const showInstallModal = () => {
