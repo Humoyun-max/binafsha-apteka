@@ -2087,11 +2087,11 @@
 
     document.querySelectorAll("button, a").forEach((el) => {
       const txt = (el.textContent || "").trim();
-      const shouldHide =
-        /^Savatcha\s*\(/i.test(txt) ||
-        /^\+\s*Savatga$/i.test(txt) ||
-        /^Buyurtma asosida$/i.test(txt) ||
-        /xat va kamchiliklar/i.test(txt)
+    const shouldHide =
+    /^Savat\s*\(/i.test(txt) ||
+    /^\+\s*Savatga$/i.test(txt) ||
+    /^Buyurtma asosida$/i.test(txt) ||
+    /xat va kamchiliklar/i.test(txt);
       if (shouldHide) el.classList.add("ba-guest-hide");
     });
 
