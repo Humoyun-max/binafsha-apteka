@@ -3081,24 +3081,28 @@
   }
 </style>
 <script>
-  (() => {
-    const syncMenus = () => {
+  document.addEventListener("click", (e) => {
+    const btn = e.target && e.target.closest && e.target.closest("button");
+    if (!btn) return;
+    setTimeout(() => {
       const more = document.getElementById("baMoreMenu");
-      if (more) more.classList.add("ba-dd-left");
-      document.querySelectorAll("header div, nav div").forEach((el) => {
-        if (el === more) return;
-        const cs = getComputedStyle(el);
-        if (cs.position === "absolute" && el.parentElement) {
-          const pTxt = (el.parentElement.textContent || "");
-          if (/UZ|RU|EN|Tungi|Kunduzgi|Ночная|Дневная|Dark|Light/i.test(pTxt)) {
-            el.classList.add("ba-dd-right");
-          }
+      if (more) {
+        more.classList.remove("ba-dd-right");
+        more.classList.add("ba-dd-left");
+      }
+      const wrap = btn.parentElement;
+      if (!wrap) return;
+      wrap.querySelectorAll("div").forEach((d) => {
+        if (d === more || d.id === "baMoreMenu") return;
+        const cs = getComputedStyle(d);
+        if (cs.position === "absolute" && cs.display !== "none") {
+          d.classList.add("ba-dd-right");
+          d.style.left = "0px";
+          d.style.right = "auto";
         }
       });
-    };
-    syncMenus();
-    setTimeout(syncMenus, 500);
-  })();
+    }, 10);
+  }, true);
 </script>
 </body>
 </html>
