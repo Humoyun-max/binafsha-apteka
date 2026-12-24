@@ -159,19 +159,7 @@ module.exports = async function handler(req, res) {
       const curMonth = date.slice(0, 7);
       const curYear = date.slice(0, 4);
 
-      if (text === "📅 Oyda kirganlar") {
-        const visitsFile = await ghGet("visits.json");
-        const list = visitsFile.data.filter((v) => String(v.date || "").startsWith(curMonth));
-        await sendChunked(chatId, `📅 Shu oyda (${curMonth}) kirganlar soni: ${list.length}`, list);
-        return res.status(200).json({ ok: true });
-      }
 
-      if (text === "📆 Yilda kirganlar") {
-        const visitsFile = await ghGet("visits.json");
-        const list = visitsFile.data.filter((v) => String(v.date || "").startsWith(curYear));
-        await sendChunked(chatId, `📆 Shu yilda (${curYear}) kirganlar soni: ${list.length}`, list);
-        return res.status(200).json({ ok: true });
-      }
 
       if (text === "💰 Oylik savdo") {
         const ordersFile = await ghGet("orders.json");
