@@ -2045,12 +2045,12 @@
   try { savedUser = JSON.parse(localStorage.getItem("ba_saved_user") || "null"); } catch {}
   const savedName = (savedUser && savedUser.name || localStorage.getItem("b_name") || "").trim();
   const savedPhone = (savedUser && savedUser.phone || localStorage.getItem("b_number") || "").trim();
-  if (savedName && savedPhone && !sessionStorage.getItem("ba_visit_sent")) {
-    sessionStorage.setItem("ba_visit_sent", "1");
+    if (savedName && savedPhone && sessionStorage.getItem("ba_visit_sent") !== savedPhone) {
+    sessionStorage.setItem("ba_visit_sent", savedPhone);
     sendVisit(savedName, savedPhone);
   }
-      const tryCaptureLogin = () => {
-    if (sessionStorage.getItem("ba_visit_sent") || localStorage.getItem("binafsha_guest") === "1") return;
+  const tryCaptureLogin = () => {
+    if (localStorage.getItem("binafsha_guest") === "1") return;
     const allInputs = [...document.querySelectorAll("input")].filter((el) => el.type !== "file" && el.type !== "checkbox" && el.type !== "hidden");
     let n = (localStorage.getItem("b_name") || localStorage.getItem("binafsha_name") || "").trim();
     let p = (localStorage.getItem("b_number") || localStorage.getItem("binafsha_phone") || "").trim();
@@ -2062,8 +2062,8 @@
         else if (!n && val.length >= 2 && dig.length < 5 && inp.id !== "q") n = val;
       }
     }
-    if (n.length >= 2 && p.replace(/\D/g, "").length >= 9) {
-      sessionStorage.setItem("ba_visit_sent", "1");
+    if (n.length >= 2 && p.replace(/\D/g, "").length >= 9 && sessionStorage.getItem("ba_visit_sent") !== p) {
+      sessionStorage.setItem("ba_visit_sent", p);
       sendVisit(n, p);
     }
   };
