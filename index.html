@@ -3046,17 +3046,14 @@
     savedBtn.innerHTML = `${FLAGS[curLang] || ""} <span>${curLang.toUpperCase()}</span> ▾`;
   }
   if (curLang !== "uz") translateUI(curLang);
-  let __baTrBusy = false;
+  let __baTrTimer = null;
   const __baLangObs = new MutationObserver(() => {
-    if (__baTrBusy) return;
     const activeLang = localStorage.getItem(LANG_KEY) || curLang || "uz";
     if (activeLang === "uz") return;
-    __baTrBusy = true;
-    try {
+    clearTimeout(__baTrTimer);
+    __baTrTimer = setTimeout(() => {
       translateUI(activeLang);
-    } finally {
-      __baTrBusy = false;
-    }
+    }, 150);
   });
   __baLangObs.observe(document.body, { childList: true, subtree: true });
   })();
