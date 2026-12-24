@@ -65,8 +65,10 @@ async function tgSend(chatId, text, withMenu = false) {
   if (withMenu) {
     payload.reply_markup = {
       keyboard: [
-        [{ text: "👥 Registratsiyalar" }],
-        [{ text: "💰 Oylik savdo" }, { text: "💎 Yillik savdo" }]
+        [{ text: "👥 Registratsiyalar" }, { text: "💵 Bugungi savdo" }],
+        [{ text: "💰 Oylik savdo" }, { text: "💎 Yillik savdo" }],
+        [{ text: "🔥 Top dorilar" }, { text: "📦 Oxirgi buyurtmalar" }],
+        [{ text: "👑 Doimiy mijozlar" }]
       ],
       resize_keyboard: true
     };
@@ -201,6 +203,19 @@ module.exports = async function handler(req, res) {
           `👥 Jami registratsiya qilganlar: ${uniqueList.length} ta`,
           uniqueList,
           formatReg
+        );
+        return res.status(200).json({ ok: true });
+      }
+
+            if (text === "💵 Bugungi savdo") {
+        const ordersFile = await ghGet("orders.json");
+        const list = ordersFile.data.filter((o) => String(o.date || "") === date);
+        const totalSum = list.reduce((s, o) => s + (Number(o.sum) || 0), 0);
+        await sendChunked(
+          chatId,
+          `💵 Bugungi (${date}) savdo:\nBuyurtmalar: ${list.length} ta\nJami summa: ${fmtSum(totalSum)}`,
+          list,
+          (o, i) => `${i + 1}. ${o.name} (${o.phone})\n   Summa: ${fmtSum(o.sum)}\n   Dorilar: ${o.items}\n   Vaqt: ${o.time}`
         );
         return res.status(200).json({ ok: true });
       }
