@@ -2151,8 +2151,12 @@
     if (/Chiqish|Выйти|Log out/i.test(txt)) {
       localStorage.removeItem(GUEST_KEY);
       sessionStorage.removeItem("ba_visit_sent");
-      localStorage.removeItem("ba_saved_user");
       sessionStorage.removeItem("ba_guest_sent");
+      localStorage.removeItem("ba_saved_user");
+      localStorage.removeItem("b_name");
+      localStorage.removeItem("b_number");
+      localStorage.removeItem("binafsha_name");
+      localStorage.removeItem("binafsha_phone");
       document.documentElement.dataset.guest = "0";
       const reg = document.getElementById("regScreen");
       const app = document.getElementById("appScreen");
