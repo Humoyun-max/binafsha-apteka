@@ -205,5 +205,18 @@
     "date": "2026-12-24",
     "time": "13:39:39",
     "status": "confirmed"
+  },
+  {
+    "id": "094928",
+    "name": "Humoyun",
+    "phone": "+998 93 936 80 20",
+    "delivery": "Oʻzim olib ketaman",
+    "items": "- A.A.G. Aktivniy kaltsiy (banan) susp. 330ml №1 — 1 pachka (12,000 soʻm)",
+    "sum": 12000,
+    "addr": "Oʻzim olib ketaman (Aptekadan)",
+    "loc": "",
+    "date": "2026-12-24",
+    "time": "14:38:14",
+    "status": "pending"
   }
 ]
