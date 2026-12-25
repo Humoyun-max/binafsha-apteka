@@ -1482,6 +1482,30 @@
       `;
       pBody.append(infoBox);
 
+            window.__baInfoCache = window.__baInfoCache || {};
+      const cKey = (p.name || "").toLowerCase();
+      if (window.__baInfoCache[cKey]) {
+        const d = window.__baInfoCache[cKey];
+        infoBox.querySelectorAll("div")[0].innerHTML = `<strong style="color:#c084fc;">📌 Nima uchun ishlatiladi:</strong> ${d.useFor}`;
+        infoBox.querySelectorAll("div")[1].innerHTML = `<strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> ${d.howTo}`;
+      } else {
+        infoBox.querySelectorAll("div")[1].innerHTML = `<strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> <span style="opacity:.75;">Aniq qoʻllanma yuklanmoqda...</span>`;
+        fetch("/api/info?name=" + encodeURIComponent(p.name || ""))
+          .then((r) => r.json())
+          .then((d) => {
+            if (d && d.ok && d.useFor && d.howTo) {
+              window.__baInfoCache[cKey] = d;
+              infoBox.querySelectorAll("div")[0].innerHTML = `<strong style="color:#c084fc;">📌 Nima uchun ishlatiladi:</strong> ${d.useFor}`;
+              infoBox.querySelectorAll("div")[1].innerHTML = `<strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> ${d.howTo}`;
+            } else {
+              infoBox.querySelectorAll("div")[1].innerHTML = `<strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> ${howTo}`;
+            }
+          })
+          .catch(() => {
+            infoBox.querySelectorAll("div")[1].innerHTML = `<strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> ${howTo}`;
+          });
+      }
+
 
       pModal.classList.add("open");
     };
