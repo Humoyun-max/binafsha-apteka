@@ -2009,19 +2009,6 @@
           ...sortUz(list.filter((p) => p.nonDrug))
         ];
         tStat.textContent = all.length;
-        st.className = countryBtn ? countryBtn.className : "pill";
-        st.textContent = "🔥 Top dorilar";
-        st.style.cssText = "cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;";
-        if (typeof countryBtn !== "undefined" && countryBtn) {
-          const cs = getComputedStyle(countryBtn);
-          st.style.height = cs.height;
-          st.style.padding = cs.padding;
-          st.style.borderRadius = cs.borderRadius;
-          st.style.background = cs.background;
-          st.style.border = cs.border;
-          st.style.fontSize = cs.fontSize;
-          st.style.fontWeight = cs.fontWeight;
-        }
 
         st.onclick = () => window.__baOpenTopModal && window.__baOpenTopModal(all, { openProdModal, openUnitPicker, detectPackCount, fmt });
         drawCountries();
