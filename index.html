@@ -861,7 +861,7 @@
     };
 
     moreMenu.id = "baMoreMenu";
-    hAct.append(tgHead, igHead, langWrap, themeWrap, openCart, navMoreWrap);
+    hAct.append(accWrap, openCart, navMoreWrap);
     header.append(brand, hAct);
 
     const hero = mk("section", "hero glass");
@@ -3196,5 +3196,13 @@
   };
 })();
 </script>
+<style>
+  header .row > * { order: 10; }
+  header .row > *:has(a[href*="t.me"]),
+  header .row > a[href*="t.me"] { order: 1 !important; }
+  header .row > *:has(a[href*="instagram"]),
+  header .row > a[href*="instagram"] { order: 2 !important; }
+  header .row > *:has(.caret):first-of-type { order: 3 !important; }
+</style>
 </body>
 </html>
