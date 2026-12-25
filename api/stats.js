@@ -155,6 +155,38 @@ function tashkentNow() {
 }
 
 module.exports = async function handler(req, res) {
+  if (req.method === "GET") {
+    try {
+      const repo = process.env.GITHUB_REPO || "Humoyun-max/binafsha-apteka";
+      const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+      const gh = await fetch(`https://github.com{repo}/contents/orders.json`, {
+        headers: {
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          Accept: "application/vnd.github+json"
+        }
+      });
+      const data = gh.ok ? await gh.json() : null;
+      const orders = data && data.content
+        ? JSON.parse(Buffer.from(data.content, "base64").toString("utf8"))
+        : [];
+      const counts = {};
+      for (const o of orders) {
+        if (o.status === "cancelled") continue;
+        for (const it of (o.items || [])) {
+          const name = String(it.name || "").trim();
+          if (!name) continue;
+          counts[name] = (counts[name] || 0) + (Number(it.qty) || 1);
+        }
+      }
+      const top = Object.entries(counts)
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 10);
+      return res.status(200).json({ ok: true, top });
+    } catch (e) {
+      return res.status(200).json({ ok: true, top: [] });
+    }
+  }
   if (req.method !== "POST") {
     return res.status(200).json({ ok: true });
   }
