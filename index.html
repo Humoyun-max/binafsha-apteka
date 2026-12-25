@@ -914,7 +914,8 @@
     const q = mk("input", "search");
     q.placeholder = "Dori nomi yoki ishlab chiqaruvchi (masalan: Akva Maris)...";
     q.title = 'Qidirish uchun "/" bosing';
-    const st = mk("span", "badge", "🔥 Top dorilar");
+    const st = mk("button", "pill", "🔥 Top dorilar");
+    st.style.cssText = "border-radius:12px;cursor:pointer;";
     let sym = "Barchasi", sortBy = "default", country = "Barchasi";
 
     const symSel = mk("select", "sort-sel");
@@ -2009,6 +2010,7 @@
         ];
         tStat.textContent = all.length;
         st.className = "pill";
+        st.style.borderRadius = "12px";
         st.textContent = "🔥 Top dorilar";
         st.style.cursor = "pointer";
         st.onclick = () => window.__baOpenTopModal && window.__baOpenTopModal(all, { openProdModal, openUnitPicker, detectPackCount, fmt });
@@ -3169,6 +3171,7 @@
           <div style="font-size:12px;color:#c4b5fd;margin-top:4px;">🛒 ${soldTxt} • <span style="color:#4ade80;font-weight:700;">${priceTxt}</span></div>
         `;
         info.onclick = () => {
+          modal.style.display = "none";
           if (openProdModal) openProdModal(p);
         };
 
@@ -3179,6 +3182,7 @@
         addBtn.style.whiteSpace = "nowrap";
         addBtn.onclick = (e) => {
           e.stopPropagation();
+          modal.style.display = "none";
           if (openUnitPicker && detectPackCount) {
             openUnitPicker(p, detectPackCount(p));
           }
