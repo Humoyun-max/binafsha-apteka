@@ -20,18 +20,26 @@ Qoidalar:
 3. Faqat sof JSON qaytar, boshqa hech narsa yozma:
 {"useFor":"...","howTo":"..."}`;
 
-    const host = ["aiplatform", "googleapis", "com"].join(".");
-    const path = "/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
+    const isExpress = apiKey.startsWith("AQ.");
+    const host = isExpress
+      ? ["aiplatform", "googleapis", "com"].join(".")
+      : ["generativelanguage", "googleapis", "com"].join(".");
+    const path = isExpress
+      ? "/v1beta1/publishers/google/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey)
+      : "/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
+
     const r = await fetch("https://" + host + path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
         generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
       })
     });
 
-    const data = await r.json();
+    const txt = await r.text();
+    if (!txt) return res.status(200).json({ ok: false, status: r.status, err: "EMPTY_BODY" });
+    const data = JSON.parse(txt);
     const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
     const parsed = JSON.parse(raw);
 
@@ -42,6 +50,9 @@ Qoidalar:
     }
     return res.status(200).json({ ok: false, raw: data });
   } catch (e) {
+    return res.status(200).json({ ok: false, err: String(e) });
+  }
+};
     return res.status(200).json({ ok: false, err: String(e) });
   }
 };
