@@ -2011,9 +2011,18 @@
         tStat.textContent = all.length;
         st.className = "pill";
         st.textContent = "🔥 Top dorilar";
-        st.style.cssText = "border-radius:12px;cursor:pointer;background:rgba(15,10,31,0.85);border:1px solid rgba(168,85,247,0.3);";
-        st.style.borderRadius = "12px";
-        st.style.cursor = "pointer";
+        st.style.cssText = "cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;";
+        const cRef = document.querySelector(".country-btn, [id*='country'], .filter-pill") || st.previousElementSibling;
+        if (cRef) {
+          const cs = getComputedStyle(cRef);
+          st.style.height = cs.height;
+          st.style.padding = cs.padding;
+          st.style.borderRadius = cs.borderRadius;
+          st.style.background = cs.background;
+          st.style.border = cs.border;
+          st.style.fontSize = cs.fontSize;
+          st.style.fontWeight = cs.fontWeight;
+        }
         st.onclick = () => window.__baOpenTopModal && window.__baOpenTopModal(all, { openProdModal, openUnitPicker, detectPackCount, fmt });
         drawCountries();
         drawTabs();
