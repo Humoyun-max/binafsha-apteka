@@ -994,7 +994,7 @@
         opt.type = "button";
         opt.style.cssText = "display:flex;align-items:center;gap:8px";
         const svg = COUNTRY_SVG[cName] || COUNTRY_SVG["Boshqa davlat"];
-        const text = cName === "Barchasi" ? `Davlat: Umumiy (${cnt})` : `${cName} (${cnt})`;
+      const text = cName === "Barchasi" ? "Davlat: Umumiy" : cName;
         opt.innerHTML = `${svg}<span>${text}</span>`;
         opt.onclick = (e) => {
           e.stopPropagation();
@@ -1876,7 +1876,7 @@
         if (c !== "Barchasi" && cnt === 0) return;
         if (c !== "Barchasi") activeGroups++;
         const ico = c === "Barchasi" ? "✨" : (FORM_ICONS[c] || "💊");
-        const b = mk("button", "pill tab" + (c === cat ? " active" : ""), ico + " " + c + " (" + cnt + ")");
+        const b = mk("button", "pill tab" + (cat === c ? " active" : ""), ico + " " + c);
         b.type = "button";
         b.onclick = () => { cat = c; lim = STEP; filter(); drawTabs(); };
         tabs.append(b);
@@ -2009,12 +2009,11 @@
           ...sortUz(list.filter((p) => p.nonDrug))
         ];
         tStat.textContent = all.length;
-        st.className = "pill";
+        st.className = countryBtn ? countryBtn.className : "pill";
         st.textContent = "🔥 Top dorilar";
         st.style.cssText = "cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;";
-        const cRef = document.querySelector(".country-btn, [id*='country'], .filter-pill") || st.previousElementSibling;
-        if (cRef) {
-          const cs = getComputedStyle(cRef);
+        if (typeof countryBtn !== "undefined" && countryBtn) {
+          const cs = getComputedStyle(countryBtn);
           st.style.height = cs.height;
           st.style.padding = cs.padding;
           st.style.borderRadius = cs.borderRadius;
@@ -2023,6 +2022,7 @@
           st.style.fontSize = cs.fontSize;
           st.style.fontWeight = cs.fontWeight;
         }
+
         st.onclick = () => window.__baOpenTopModal && window.__baOpenTopModal(all, { openProdModal, openUnitPicker, detectPackCount, fmt });
         drawCountries();
         drawTabs();
