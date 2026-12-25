@@ -914,7 +914,19 @@
     const q = mk("input", "search");
     q.placeholder = "Dori nomi yoki ishlab chiqaruvchi (masalan: Akva Maris)...";
     q.title = 'Qidirish uchun "/" bosing';
-    const st = mk("button", "pill", "🔥 Top dorilar");
+    const st = mk("button", countryBtn ? countryBtn.className : "pill", "🔥 Top dorilar");
+    st.style.cssText = "cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;";
+    if (typeof countryBtn !== "undefined" && countryBtn) {
+      const cs = getComputedStyle(countryBtn);
+      st.style.height = cs.height;
+      st.style.padding = cs.padding;
+      st.style.borderRadius = cs.borderRadius;
+      st.style.background = cs.background;
+      st.style.border = cs.border;
+      st.style.fontSize = cs.fontSize;
+      st.style.fontWeight = cs.fontWeight;
+    }
+
     st.style.cssText = "border-radius:12px;cursor:pointer;";
     let sym = "Barchasi", sortBy = "default", country = "Barchasi";
 
@@ -969,11 +981,10 @@
     };
     document.addEventListener("click", () => countryMenu.classList.remove("open"));
 
-    const setCountryBtnLabel = (cName, count) => {
+    const setCountryBtnLabel = (cName) => {
       const svg = COUNTRY_SVG[cName] || COUNTRY_SVG["Boshqa davlat"];
-      const label = cName === "Barchasi" ? `Davlat: Umumiy (${count})` : `${cName} (${count})`;
-      countryBtn.innerHTML = `${svg}<span>${label}</span><span>▾</span>`;
-      delete countryBtn.querySelector("span").dataset.baOrig;
+      const text = cName === "Barchasi" ? "Davlat: Umumiy" : cName;
+      countryBtn.innerHTML = `${svg}<span>${text}</span><span class="caret">▼</span>`;
     };
     setCountryBtnLabel("Barchasi", 0);
 
