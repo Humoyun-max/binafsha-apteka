@@ -20,7 +20,7 @@ Qoidalar:
 3. Faqat sof JSON qaytar, boshqa hech narsa yozma:
 {"useFor":"...","howTo":"..."}`;
 
-    const host = "https://googleapis.com";
+    const host = ["generativelanguage", "googleapis", "com"].join(".");
     const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
     const r = await fetch("https://" + host + path, {
       method: "POST",
