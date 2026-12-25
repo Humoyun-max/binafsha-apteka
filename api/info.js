@@ -20,39 +20,33 @@ Qoidalar:
 3. Faqat sof JSON qaytar, boshqa hech narsa yozma:
 {"useFor":"...","howTo":"..."}`;
 
-    const isExpress = apiKey.startsWith("AQ.");
-    const host = isExpress
-      ? ["aiplatform", "googleapis", "com"].join(".")
-      : ["generativelanguage", "googleapis", "com"].join(".");
-    const path = isExpress
-      ? "/v1beta1/publishers/google/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey)
-      : "/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
-
-    const r = await fetch("https://" + host + path, {
+    const host = ["openrouter", "ai"].join(".");
+    const r = await fetch("https://" + host + "/api/v1/chat/completions", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + apiKey
+      },
       body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
+        model: "openrouter/free",
+        temperature: 0.2,
+        messages: [{ role: "user", content: prompt }]
       })
     });
 
-    const txt = await r.text();
-    if (!txt) return res.status(200).json({ ok: false, status: r.status, err: "EMPTY_BODY" });
-
-    const data = JSON.parse(txt);
+    const data = await r.json();
     if (!r.ok) return res.status(200).json({ ok: false, status: r.status, err: data });
 
-    const raw = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || "";
-    const clean = raw.replace(/```json|```/g, "").trim();
-    const parsed = JSON.parse(clean);
+    const raw = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
+    const match = raw.match(/\{[\s\S]*\}/);
+    const parsed = JSON.parse(match ? match[0] : raw);
 
     if (parsed.useFor && parsed.howTo) {
       const result = { useFor: String(parsed.useFor), howTo: String(parsed.howTo) };
       cache.set(key, result);
       return res.status(200).json({ ok: true, ...result });
     }
-    return res.status(200).json({ ok: false, raw: clean });
+    return res.status(200).json({ ok: false, raw });
   } catch (e) {
     return res.status(200).json({ ok: false, err: String(e) });
   }
