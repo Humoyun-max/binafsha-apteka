@@ -1,13 +1,13 @@
 const cache = new Map();
 
 module.exports = async function handler(req, res) {
-  const name = String(req.query.name || "").trim();
+  const name = String((req.query && req.query.name) || "").trim();
   if (!name) return res.status(400).json({ ok: false });
 
   const key = name.toLowerCase();
   if (cache.has(key)) return res.status(200).json({ ok: true, ...cache.get(key) });
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = String(process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) return res.status(200).json({ ok: false, err: "NO_KEY" });
 
   try {
@@ -16,7 +16,7 @@ Mahsulot: "${name}"
 
 Qoidalar:
 1. "useFor": Nima uchun ishlatilishi (1 ta qisqa gap).
-2. "howTo": Qanday ishlatilishi — aniq misol bilan (masalan: "1 paketcha Teraflyuni 1 stakan issiq suvda eritib iching (har 4–6 soatda, kuniga ko'pi bilan 3–4 ta)." yoki "Kattalarga 20–30 tomchidan kuniga 3–4 marta ovqatdan oldin ozroq suv bilan ichiladi.").
+2. "howTo": Qanday ishlatilishi — aniq misol bilan (masalan: "1 paketcha Teraflyuni 1 stakan issiq suvda eritib iching (har 4–6 soatda, kuniga ko'pi bilan 3–4 ta)." yoki "Kattalarga 1 tabletkadan kuniga 2–3 marta ovqatdan keyin suv bilan ichiladi.").
 3. Faqat sof JSON qaytar, boshqa hech narsa yozma:
 {"useFor":"...","howTo":"..."}`;
 
@@ -39,20 +39,21 @@ Qoidalar:
 
     const txt = await r.text();
     if (!txt) return res.status(200).json({ ok: false, status: r.status, err: "EMPTY_BODY" });
+
     const data = JSON.parse(txt);
-    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    const parsed = JSON.parse(raw);
+    if (!r.ok) return res.status(200).json({ ok: false, status: r.status, err: data });
+
+    const raw = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || "";
+    const clean = raw.replace(/```json|```/g, "").trim();
+    const parsed = JSON.parse(clean);
 
     if (parsed.useFor && parsed.howTo) {
       const result = { useFor: String(parsed.useFor), howTo: String(parsed.howTo) };
       cache.set(key, result);
       return res.status(200).json({ ok: true, ...result });
     }
-    return res.status(200).json({ ok: false, raw: data });
+    return res.status(200).json({ ok: false, raw: clean });
   } catch (e) {
-    return res.status(200).json({ ok: false, err: String(e) });
-  }
-};
     return res.status(200).json({ ok: false, err: String(e) });
   }
 };
