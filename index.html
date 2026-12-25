@@ -1440,9 +1440,7 @@
       pBody.textContent = "";
       pBody.append(
         mk("h3", "", p.name),
-        mk("div", "price", fmt(p.price)),
-        mk("p", "mut", "Shakl: " + (p.category || "Boshqa")),
-        mk("p", "mut", "Ishlab chiqaruvchi: " + (p.maker || "Koʻrsatilmagan"))
+        mk("div", "price", fmt(p.price))
       );
       if (p.composition) pBody.append(mk("p", "mut", "Tarkibi: " + p.composition));
       if (p.expiry) pBody.append(mk("p", "mut", "Yaroqlilik muddati: " + p.expiry));
@@ -1480,30 +1478,10 @@
       infoBox.innerHTML = `
         <div style="font-size:13px;line-height:1.45;color:#f5f3ff;"><strong style="color:#c084fc;">📌 Nima uchun ishlatiladi:</strong> ${useFor}</div>
         <div style="font-size:13px;line-height:1.45;color:#f5f3ff;"><strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> ${howTo}</div>
+        <div style="font-size:12px;line-height:1.4;color:#d8b4fe;border-top:1px solid rgba(168,85,247,.2);padding-top:8px;">⚠️ <strong>Eslatma:</strong> aniq doza, retsept talabi va qarshi koʻrsatmalarni shifokor yoki farmatsevtdan tasdiqlang.</div>
       `;
       pBody.append(infoBox);
 
-      pBody.append(
-        mk("p", "mut", "⚠️ Eslatma: aniq doza, retsept talabi va qarshi koʻrsatmalarni shifokor yoki farmatsevtdan tasdiqlang.")
-      );
-
-
-      if (p.symptom && p.symptom !== "Barchasi") {
-        const alts = all
-          .filter((x) => x.name !== p.name && x.symptom === p.symptom && x.price > 0 && x.price < p.price)
-          .sort((a, b) => a.price - b.price)
-          .slice(0, 3);
-        if (alts.length) {
-          const ttl = mk("div", "mut", "Shu yoʻnalishdagi arzonroq variantlar (tarkibini farmatsevtdan soʻrang):");
-          ttl.style.cssText = "margin-top:12px;font-weight:700;color:var(--a2)";
-          pBody.append(ttl);
-          alts.forEach((a) => {
-            const row = mk("div", "citem");
-            row.append(mk("span", "", a.name), mk("strong", "", fmt(a.price)));
-            pBody.append(row);
-          });
-        }
-      }
 
       pModal.classList.add("open");
     };
