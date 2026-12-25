@@ -915,7 +915,7 @@
     q.placeholder = "Dori nomi yoki ishlab chiqaruvchi (masalan: Akva Maris)...";
     q.title = 'Qidirish uchun "/" bosing';
     const st = mk("button", "pill", "🔥 Top dorilar");
-    st.style.cssText = "cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:rgba(15,10,31,.82);border:1px solid rgba(168,85,247,.28);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;";
+    st.style.cssText = "cursor:pointer !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:6px !important;background:rgba(15,10,31,.82) !important;border:1px solid rgba(168,85,247,.28) !important;border-radius:999px !important;padding:10px 16px !important;font-size:14px !important;font-weight:700 !important;color:#f5f3ff !important;transition:none !important;";
 
     st.style.cssText = "border-radius:12px;cursor:pointer;";
     let sym = "Barchasi", sortBy = "default", country = "Barchasi";
@@ -974,7 +974,7 @@
     const setCountryBtnLabel = (cName) => {
       const svg = COUNTRY_SVG[cName] || COUNTRY_SVG["Boshqa davlat"];
       const text = cName === "Barchasi" ? "Davlat: Umumiy" : cName;
-      countryBtn.innerHTML = `${svg}<span>${text}</span><span style="font-size:11px;opacity:.8;margin-left:2px;">▾</span>`;
+      countryBtn.innerHTML = `${svg}<span>${text}</span><span style="font-size:14px;opacity:.85;margin-left:3px;">▾</span>`;
     };
     setCountryBtnLabel("Barchasi", 0);
 
