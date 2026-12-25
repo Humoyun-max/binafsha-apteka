@@ -8,7 +8,7 @@ module.exports = async function handler(req, res) {
   if (cache.has(key)) return res.status(200).json({ ok: true, ...cache.get(key) });
 
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return res.status(200).json({ ok: false });
+  if (!apiKey) return res.status(200).json({ ok: false, err: "NO_KEY" });
 
   try {
     const prompt = `Sen tajribali farmatsevtsan. Quyidagi dori yoki dorixona mahsuloti uchun o'zbek tilida (lotin yozuvida) juda qisqa, aniq va tushunarli 2 ta ma'lumot ber.
@@ -16,21 +16,20 @@ Mahsulot: "${name}"
 
 Qoidalar:
 1. "useFor": Nima uchun ishlatilishi (1 ta qisqa gap).
-2. "howTo": Qanday ishlatilishi — aniq misol bilan (masalan: "1 paketcha Teraflyuni 1 stakan issiq suvda eritib iching (har 4–6 soatda, kuniga ko'pi bilan 3–4 ta)." yoki "Kattalarga 1 tabletkadan kuniga 2–3 marta ovqatdan keyin suv bilan ichiladi.").
+2. "howTo": Qanday ishlatilishi — aniq misol bilan (masalan: "1 paketcha Teraflyuni 1 stakan issiq suvda eritib iching (har 4–6 soatda, kuniga ko'pi bilan 3–4 ta)." yoki "Kattalarga 20–30 tomchidan kuniga 3–4 marta ovqatdan oldin ozroq suv bilan ichiladi.").
 3. Faqat sof JSON qaytar, boshqa hech narsa yozma:
 {"useFor":"...","howTo":"..."}`;
 
-    const r = await fetch(
-      `https://googleapis.com{apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
-        })
-      }
-    );
+    const host = "https://googleapis.com";
+    const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
+    const r = await fetch("https://" + host + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
+      })
+    });
 
     const data = await r.json();
     const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
@@ -41,8 +40,8 @@ Qoidalar:
       cache.set(key, result);
       return res.status(200).json({ ok: true, ...result });
     }
-    return res.status(200).json({ ok: false });
+    return res.status(200).json({ ok: false, raw: data });
   } catch (e) {
-    return res.status(200).json({ ok: false });
+    return res.status(200).json({ ok: false, err: String(e) });
   }
 };
