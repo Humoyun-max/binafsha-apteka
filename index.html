@@ -1446,10 +1446,47 @@
       );
       if (p.composition) pBody.append(mk("p", "mut", "Tarkibi: " + p.composition));
       if (p.expiry) pBody.append(mk("p", "mut", "Yaroqlilik muddati: " + p.expiry));
-      if (p.instruction) pBody.append(mk("p", "mut", "Qoʻllash: " + p.instruction));
+
+      const nm = (p.name || "").toLowerCase();
+      const ct = (p.category || "").toLowerCase();
+      let useFor = p.indication || "";
+      let howTo = p.instruction || "";
+
+      if (!useFor) {
+        if (/alezan/.test(nm)) useFor = "Boʻgʻimlar, mushaklar va paylardagi ogʻriq, shish hamda yalligʻlanishni kamaytirish uchun tashqi surtma.";
+        else if (/paratsetamol|ibuprofen|nimesil|sitramon|analgin|ketonal|diklofenak/.test(nm)) useFor = "Isitmani tushirish, bosh, tish, mushak va boʻgʻim ogʻriqlarini qoldirish uchun.";
+        else if (/amoksiklav|azitromitsin|seftriakson|siprofloksatsin|levofloksatsin/.test(nm)) useFor = "Bakterial infeksiyalar (nafas yoʻllari, tomoq, quloq, siydik yoʻllari yalligʻlanishi) da shifokor retsepti bilan.";
+        else if (/teraflu|koldreks|ferveks|rinza|gripp/.test(nm)) useFor = "Shamollash va gripp belgilari (isitma, burun bitishi, bosh ogʻrigʻi, holsizlik) ni yengillashtirish uchun.";
+        else if (/mezim|festal|kreon|pankreatin|omeprazol|almagel|smekta|enterosgel/.test(nm)) useFor = "Ovqat hazm qilishni yaxshilash, oshqozon-ichak bezovtaligi, jigʻildon qaynashi yoki ich buzilishida.";
+        else if (/suprastin|setirizin|loratadin|tavegil|zodak|fenistil/.test(nm)) useFor = "Allergik reaksiyalar (qichishish, toshma, aksirish, koʻz yoshlanishi) ni bartaraf etish uchun.";
+        else if (/nazivin|otrivin|akvamaris|ingalipt|tantum|strepsils|ambroksol|lasolvan/.test(nm)) useFor = "Burun bitishi, tomoq ogʻrigʻi va yoʻtalni yengillashtirish uchun.";
+        else if (p.symptom && p.symptom !== "Barchasi") useFor = p.symptom + " yoʻnalishidagi holatlarni yengillashtirish va davolash majmuasida qoʻllaniladi.";
+        else useFor = "Organizm holatini qoʻllab-quvvatlash va tegishli simptomlarni bartaraf etish uchun moʻljallangan vosita.";
+      }
+
+      if (!howTo) {
+        if (/gel|maz|krem|balzam|surtma/.test(ct + " " + nm)) howTo = "Toza va quruq terining ogʻriqli yoki shikastlangan joyiga kuniga 2–3 marta yupqa qilib surtiladi, yengil uqalanadi (koʻz va shilliq qavatlarga tegmasin).";
+        else if (/tabletka|kapsula|draje/.test(ct + " " + nm)) howTo = "Odatda ovqatdan keyin (yoki yoʻriqnomaga koʻra) yetarli miqdorda toza suv bilan butunligicha ichiladi.";
+        else if (/sirop|suspenziya/.test(ct + " " + nm)) howTo = "Ishlatishdan oldin flakon yaxshilab chayqatiladi va oʻlchov qoshiqchasi yordamida yoshga mos dozada ichiladi.";
+        else if (/sprey|aerozol/.test(ct + " " + nm)) howTo = "Kuniga 2–4 marta kerakli sohaga (burun yoki tomoqqa) 1–2 bosishda sepiladi.";
+        else if (/tomchi/.test(ct + " " + nm)) howTo = "Koʻrsatilgan tomchi soni boʻyicha kuniga 2–3 marta tomiziladi (ishlatishdan oldin flakonni qoʻlda biroz iliting).";
+        else if (/ukol|ampula|inʼeksiya|flakon/.test(ct + " " + nm)) howTo = "Faqat tibbiyot xodimi nazorati ostida mushak ichiga yoki vena ichiga yuboriladi.";
+        else if (/shamcha|suppozitoriy/.test(ct + " " + nm)) howTo = "Gigiyena qoidalariga rioya qilgan holda kuniga 1–2 marta qoʻllaniladi.";
+        else howTo = "Qadoqdagi rasmiy qoʻllanma va shifokor belgilagan tartib asosida qabul qilinadi.";
+      }
+
+      const infoBox = mk("div", "");
+      infoBox.style.cssText = "margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(168,85,247,.10);border:1px solid rgba(168,85,247,.25);display:flex;flex-direction:column;gap:8px;";
+      infoBox.innerHTML = `
+        <div style="font-size:13px;line-height:1.45;color:#f5f3ff;"><strong style="color:#c084fc;">📌 Nima uchun ishlatiladi:</strong> ${useFor}</div>
+        <div style="font-size:13px;line-height:1.45;color:#f5f3ff;"><strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> ${howTo}</div>
+      `;
+      pBody.append(infoBox);
+
       pBody.append(
-        mk("p", "mut", "Eslatma: aniq tarkib, retsept talabi va qoʻllash tartibini farmatsevtdan tasdiqlang.")
+        mk("p", "mut", "⚠️ Eslatma: aniq doza, retsept talabi va qarshi koʻrsatmalarni shifokor yoki farmatsevtdan tasdiqlang.")
       );
+
 
       if (p.symptom && p.symptom !== "Barchasi") {
         const alts = all
