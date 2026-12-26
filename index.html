@@ -3338,6 +3338,25 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+    ["Masofa va dostavka", "Расстояние и доставка"],
+    ["Bizga xat va kamchiliklar", "Недостатки и предложения"],
+    ["Chiqish", "Выйти"],
+    ["Barcha yo‘nalishlar", "Все направления"],
+    ["Barcha yo’nalishlar", "Все направления"],
+    ["Barcha yo'nalishlar", "Все направления"],
+    ["Barcha yoʻnalishlar", "Все направления"],
+    ["Saralash: Standart", "Сортировка: Стандарт"],
+    ["Davlat: Umumiy", "Страна: Все"],
+    ["Taxminiy dostavka (taksi):", "Примерная доставка (такси):"],
+    ["Yo‘l masofasi:", "Расстояние по дороге:"],
+    ["Yo’l masofasi:", "Расстояние по дороге:"],
+    ["Yo'l masofasi:", "Расстояние по дороге:"],
+    ["Yoʻl masofasi:", "Расстояние по дороге:"],
+    ["Taxminiy taksi:", "Примерное такси:"],
+    ["Avval savatchaga dori qo‘shing.", "Сначала добавьте лекарство в корзину."],
+    ["Avval savatchaga dori qo’shing.", "Сначала добавьте лекарство в корзину."],
+    ["Avval savatchaga dori qo'shing.", "Сначала добавьте лекарство в корзину."],
+    ["Avval savatchaga dori qoʻshing.", "Сначала добавьте лекарство в корзину."],
     ["All categories", "Все направления"],
     ["Barcha yo‘nalishlar", "Все направления"],
     ["Barcha yo'nalishlar", "Все направления"],
@@ -3477,6 +3496,23 @@ const _extraDict = {
     ["soʻm", "сум"]
   ],
   en: [
+    ["Masofa va dostavka", "Distance & delivery"],
+    ["Bizga xat va kamchiliklar", "Feedback & suggestions"],
+    ["Chiqish", "Log out"],
+    ["Barcha yo‘nalishlar", "All categories"],
+    ["Barcha yo’nalishlar", "All categories"],
+    ["Barcha yo'nalishlar", "All categories"],
+    ["Barcha yoʻnalishlar", "All categories"],
+    ["Taxminiy dostavka (taksi):", "Estimated delivery (taxi):"],
+    ["Yo‘l masofasi:", "Route distance:"],
+    ["Yo’l masofasi:", "Route distance:"],
+    ["Yo'l masofasi:", "Route distance:"],
+    ["Yoʻl masofasi:", "Route distance:"],
+    ["Taxminiy taksi:", "Estimated taxi:"],
+    ["Avval savatchaga dori qo‘shing.", "Please add medicine to the cart first."],
+    ["Avval savatchaga dori qo’shing.", "Please add medicine to the cart first."],
+    ["Avval savatchaga dori qo'shing.", "Please add medicine to the cart first."],
+    ["Avval savatchaga dori qoʻshing.", "Please add medicine to the cart first."],
     ["Distance: lokatsiya belgilanmagan", "Distance: location not set"],
     ["Masofa: lokatsiya belgilanmagan", "Distance: location not set"],
     ["lokatsiya belgilanmagan", "location not set"],
@@ -3693,7 +3729,16 @@ const _fixNode = (root) => {
     if (sp && sp.textContent !== defForm) sp.textContent = defForm;
   }
 
-  if (L === "uz") return;
+  if (L === "uz") {
+    const wUz = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let u;
+    while ((u = wUz.nextNode())) {
+      if (u.nodeValue.includes("Топ лекарства") || u.nodeValue.includes("Top medicines")) {
+        u.nodeValue = u.nodeValue.replace(/Топ лекарства|Top medicines/g, "Top dorilar");
+      }
+    }
+    return;
+  }
 
   root.querySelectorAll?.("input[placeholder]").forEach((inp) => {
     if (L === "en" && /Фергане|Farg/i.test(inp.placeholder)) {
@@ -3763,9 +3808,10 @@ _obs.observe(document.body, { childList: true, subtree: true, characterData: tru
 
 document.addEventListener("click", () => {
   _fixNode(document.body);
-  setTimeout(() => _fixNode(document.body), 20);
-  setTimeout(() => _fixNode(document.body), 150);
-  setTimeout(() => _fixNode(document.body), 350);
+  setTimeout(() => _fixNode(document.body), 10);
+  setTimeout(() => _fixNode(document.body), 80);
+  setTimeout(() => _fixNode(document.body), 200);
+  setTimeout(() => _fixNode(document.body), 500);
 });
 </script>
 <style>
