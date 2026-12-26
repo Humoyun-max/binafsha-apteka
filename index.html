@@ -1445,8 +1445,8 @@
       if (p.composition) pBody.append(mk("p", "mut", "Tarkibi: " + p.composition));
       if (p.expiry) pBody.append(mk("p", "mut", "Yaroqlilik muddati: " + p.expiry));
 
-      const curL = (typeof lang !== "undefined" ? lang : (localStorage.getItem("lang") || "uz")).toLowerCase();
-      const L = curL.startsWith("ru") ? "ru" : curL.startsWith("en") ? "en" : "uz";
+      const hTxt = (document.querySelector("#pModal h2, #pModal .mhd, .modal.open h2")?.textContent || "").toLowerCase();
+      const L = /препарат|товар|продукт/.test(hTxt) ? "ru" : /about|product|details/.test(hTxt) ? "en" : "uz";
 
       const nm = (p.name || "").toLowerCase();
       const ct = (p.category || "").toLowerCase();
