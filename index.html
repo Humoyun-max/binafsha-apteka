@@ -3038,7 +3038,20 @@
         ["Dona", "Поштучно", "Single unit"],
         ["Jami", "Итого", "Total"],
         ["soʻm", "сум", "UZS"],
-        ["so'm", "сум", "UZS"]
+        ["so'm", "сум", "UZS"],
+        ["🔥 Top dorilar", "🔥 Топ лекарства", "🔥 Top medicines"],
+        ["Top dorilar", "Топ лекарства", "Top medicines"],
+        ["✨ Barchasi", "✨ Все", "✨ All"],
+        ["Barchasi", "Все", "All"],
+        ["📲 Oʻrnatish", "📲 Установить", "📲 Install app"],
+        ["Oʻrnatish", "Установить", "Install app"],
+        ["O'rnatish", "Установить", "Install app"],
+        ["Ointment (malham)", "Мазь", "Ointment"],
+        ["Powder (poroshok)", "Порошок", "Powder"],
+        ["Solution (eritma)", "Раствор", "Solution"],
+        ["Tincture (nastoyka)", "Настойка", "Tincture"],
+        ["Suppositories (shamcha)", "Свечи", "Suppositories"],
+        ["Tea / Herbs (choy)", "Чай / Сбор", "Tea / Herbs"]
       ];
 
       let t = el.textContent || "";
@@ -3318,42 +3331,6 @@
     renderTop(3);
   };
 })();
-  (function fixUiLang() {
-    const MAP = {
-      en: {
-        "Top dorilar": "Top medicines",
-        "Barchasi": "All",
-        "Oʻrnatish": "Install app",
-        "O'rnatish": "Install app",
-        "Ointment (malham)": "Ointment",
-        "Powder (poroshok)": "Powder",
-        "Solution (eritma)": "Solution",
-        "Tincture (nastoyka)": "Tincture",
-        "Suppositories (shamcha)": "Suppositories",
-        "Tea / Herbs (choy)": "Tea / Herbs"
-      },
-      ru: {
-        "Top dorilar": "Топ лекарства",
-        "Barchasi": "Все",
-        "Oʻrnatish": "Установить",
-        "O'rnatish": "Установить"
-      }
-    };
-    const walk = (root, dict) => {
-      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      let n;
-      while ((n = w.nextNode())) {
-        const s = n.nodeValue.trim();
-        if (dict[s]) n.nodeValue = n.nodeValue.replace(s, dict[s]);
-      }
-    };
-    setInterval(() => {
-      const btn = document.querySelector("#langBtn, .lang-btn, [id*='lang']");
-      const txt = (btn ? btn.textContent : "").toUpperCase();
-      const L = txt.includes("EN") ? "en" : txt.includes("RU") ? "ru" : "uz";
-      if (L !== "uz" && MAP[L]) walk(document.body, MAP[L]);
-    }, 350);
-  })();
 </script>
 <style>
   header .row > * { order: 10; }
