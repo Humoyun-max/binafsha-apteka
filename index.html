@@ -3672,7 +3672,9 @@ const _extraDict = {
   ]
 };
 
+window._pickedLang = "";
 const _getLang = () => {
+  if (window._pickedLang) return window._pickedLang;
   const btns = [...document.querySelectorAll("header button")];
   for (const b of btns) {
     if (b.offsetParent === null) continue;
@@ -3795,11 +3797,14 @@ const _obs = new MutationObserver((muts) => {
 _obs.observe(document.body, { childList: true, subtree: true, characterData: true });
 
 document.addEventListener("pointerdown", () => setTimeout(() => _fixNode(document.body), 0));
-document.addEventListener("click", () => {
+document.addEventListener("click", (e) => {
+  const txt = (e.target?.closest("button, [role='menuitem'], [data-lang], li, a")?.textContent || "").replace(/[▾▼]/g, "").trim();
+  if (/^(🇺🇸|🇬🇧)?\s*EN$/i.test(txt)) window._pickedLang = "en";
+  else if (/^(🇷🇺)?\s*RU$/i.test(txt)) window._pickedLang = "ru";
+  else if (/^(🇺🇿)?\s*UZ$/i.test(txt)) window._pickedLang = "uz";
   _fixNode(document.body);
-  setTimeout(() => _fixNode(document.body), 30);
+  setTimeout(() => _fixNode(document.body), 20);
   setTimeout(() => _fixNode(document.body), 100);
-  setTimeout(() => _fixNode(document.body), 250);
 });
 </script>
 <style>
