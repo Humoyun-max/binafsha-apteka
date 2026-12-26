@@ -3333,12 +3333,24 @@ const _hideTags = [
   "digestion & stomach",
   "allergy & skin",
   "eye & ear",
-  "kids & baby",
-  "medical supplies"
+  "kids & baby"
 ];
 
 const _extraDict = {
   ru: [
+    ["Barcha yo‘nalishlar", "Все направления"],
+    ["Barcha yo'nalishlar", "Все направления"],
+    ["Saralash: Standart", "Сортировка: Стандарт"],
+    ["Davlat: Umumiy", "Страна: Все"],
+    ["Sirop", "Сироп"],
+    ["Sprey", "Спрей"],
+    ["Aerozol", "Аэрозоль"],
+    ["Tomchi", "Капли"],
+    ["Suspenziya", "Суспензия"],
+    ["Emulsiya", "Эмульсия"],
+    ["Nastoyka", "Настойка"],
+    ["Ekstrakt", "Экстракт"],
+    ["Top medicines", "Топ лекарства"],
     ["Nusxadan qo‘yish", "Вставить из буфера"],
     ["Nusxadan qo'yish", "Вставить из буфера"],
     ["Nusxadan qoʻyish", "Вставить из буфера"],
@@ -3441,6 +3453,26 @@ const _extraDict = {
     ["soʻm", "сум"]
   ],
   en: [
+    ["Barcha yo‘nalishlar", "All categories"],
+    ["Barcha yo'nalishlar", "All categories"],
+    ["Все направления", "All categories"],
+    ["Saralash: Standart", "Sort: Default"],
+    ["Сортировка: Стандарт", "Sort: Default"],
+    ["Davlat: Umumiy", "Country: All"],
+    ["Страна: Все", "Country: All"],
+    ["Расстояние и доставка", "Distance & delivery"],
+    ["Недостатки и предложения", "Feedback & suggestions"],
+    ["Выйти", "Log out"],
+    ["Сироп", "Syrup"],
+    ["Спрей", "Spray"],
+    ["Аэрозоль", "Aerosol"],
+    ["Капли", "Drops"],
+    ["Суспензия", "Suspension"],
+    ["Эмульсия", "Emulsion"],
+    ["Настойка", "Tincture"],
+    ["Экстракт", "Extract"],
+    ["Инъекции", "Injection"],
+    ["Медтовары", "Medical Supplies"],
     ["Distance: lokatsiya belgilanmagan", "Distance: location not set"],
     ["lokatsiya belgilanmagan", "location not set"],
     ["Топ лекарства", "Top medicines"],
@@ -3680,10 +3712,11 @@ document.addEventListener("click", () => {
   setTimeout(() => _fixNode(document.body), 150);
 });
 let _bootCount = 0;
+let _bootCount = 0;
 const _bootFast = setInterval(() => {
   _fixNode(document.body);
-  if (++_bootCount >= 15) clearInterval(_bootFast);
-}, 200);
+  if (++_bootCount >= 50) clearInterval(_bootFast);
+}, 150);
 </script>
 <style>
   header .row > * { order: 10; }
