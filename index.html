@@ -3325,7 +3325,8 @@ new MutationObserver(() => {
     renderTop(3);
   };
 })();
-const _hideCats = ["vitamins & immunity", "heart & blood pressure", "pain & fever"];
+const _hideTags = ["vitamins & immunity", "nerves & sleep", "heart & blood pressure", "cold & cough", "pain & fever"];
+
 const _extraDict = {
   ru: [
     ["✨ Barchasi", "✨ Все"],
@@ -3336,6 +3337,37 @@ const _extraDict = {
     ["+ Savatga", "+ В корзину"],
     ["Masofa: lokatsiya belgilanmagan", "Расстояние: локация не указана"],
     ["Taxminiy dostavka (taksi): —", "Примерная доставка (такси): —"],
+    ["In’eksiya (ukol)", "Инъекция (укол)"],
+    ["In'eksiya (ukol)", "Инъекция (укол)"],
+    ["Inʻeksiya (ukol)", "Инъекция (укол)"],
+    ["Infuziya (kapelnitsa)", "Инфузия (капельница)"],
+    ["Kukun (poroshok)", "Порошок"],
+    ["Maz (malham)", "Мазь"],
+    ["Suppazitoriy (shamcha)", "Свечи"],
+    ["Chayish eritmasi", "Раствор для полоскания"],
+    ["Kosmetika va gigiyena", "Косметика и гигиена"],
+    ["Tibbiy buyumlar", "Медтовары"],
+    ["Vitamin va immunitet", "Витамины и иммунитет"],
+    ["Asab va uyqu", "Нервы и сон"],
+    ["Tabletka", "Таблетки"],
+    ["Kapsula", "Капсулы"],
+    ["Draje", "Драже"],
+    ["Granula", "Гранулы"],
+    ["Pastilka", "Пастилки"],
+    ["Ledenets", "Леденцы"],
+    ["Gel", "Гель"],
+    ["Krem", "Крем"],
+    ["Pasta", "Паста"],
+    ["Ingalyator", "Ингалятор"],
+    ["Sirop", "Сироп"],
+    ["Sprey", "Спрей"],
+    ["Aerozol", "Аэрозоль"],
+    ["Tomchi", "Капли"],
+    ["Suspenziya", "Суспензия"],
+    ["Emulsiya", "Эмульсия"],
+    ["Nastoyka", "Настойка"],
+    ["Ekstrakt", "Экстракт"],
+    ["Boshqa", "Другое"],
     ["so‘m", "сум"],
     ["so'm", "сум"],
     ["soʻm", "сум"]
@@ -3349,6 +3381,37 @@ const _extraDict = {
     ["+ Savatga", "+ Add to cart"],
     ["Masofa: lokatsiya belgilanmagan", "Distance: location not set"],
     ["Taxminiy dostavka (taksi): —", "Estimated delivery (taxi): —"],
+    ["In’eksiya (ukol)", "Injection"],
+    ["In'eksiya (ukol)", "Injection"],
+    ["Inʻeksiya (ukol)", "Injection"],
+    ["Infuziya (kapelnitsa)", "Infusion (IV)"],
+    ["Kukun (poroshok)", "Powder"],
+    ["Maz (malham)", "Ointment"],
+    ["Suppazitoriy (shamcha)", "Suppositories"],
+    ["Chayish eritmasi", "Gargle solution"],
+    ["Kosmetika va gigiyena", "Cosmetics & Hygiene"],
+    ["Tibbiy buyumlar", "Medical Supplies"],
+    ["Vitamin va immunitet", "Vitamins & Immunity"],
+    ["Asab va uyqu", "Nerves & Sleep"],
+    ["Tabletka", "Tablet"],
+    ["Kapsula", "Capsule"],
+    ["Draje", "Dragee"],
+    ["Granula", "Granules"],
+    ["Pastilka", "Lozenge"],
+    ["Ledenets", "Pastille"],
+    ["Gel", "Gel"],
+    ["Krem", "Cream"],
+    ["Pasta", "Paste"],
+    ["Ingalyator", "Inhaler"],
+    ["Sirop", "Syrup"],
+    ["Sprey", "Spray"],
+    ["Aerozol", "Aerosol"],
+    ["Tomchi", "Drops"],
+    ["Suspenziya", "Suspension"],
+    ["Emulsiya", "Emulsion"],
+    ["Nastoyka", "Tincture"],
+    ["Ekstrakt", "Extract"],
+    ["Boshqa", "Other"],
     ["so‘m", "UZS"],
     ["so'm", "UZS"],
     ["soʻm", "UZS"]
@@ -3362,12 +3425,13 @@ const _getLang = () => {
 
 const _fixNode = (root) => {
   if (!root || root.nodeType !== 1) return;
-  if (root.matches?.("button, .chip, .pill")) {
-    if (_hideCats.includes(root.textContent.trim().toLowerCase())) root.style.display = "none";
+  const all = [root, ...(root.querySelectorAll ? root.querySelectorAll("*") : [])];
+  for (const el of all) {
+    if (el.children.length === 0) {
+      const t = el.textContent.trim().toLowerCase();
+      if (_hideTags.includes(t)) el.style.display = "none";
+    }
   }
-  root.querySelectorAll?.("button, .chip, .pill").forEach((el) => {
-    if (_hideCats.includes(el.textContent.trim().toLowerCase())) el.style.display = "none";
-  });
   const L = _getLang();
   if (L === "uz") return;
   const pairs = _extraDict[L] || [];
