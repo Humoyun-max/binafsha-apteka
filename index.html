@@ -1447,30 +1447,40 @@
 
       const nm = (p.name || "").toLowerCase();
       const ct = (p.category || "").toLowerCase();
+      const fullTxt = (nm + " " + ct).replace(/['ʻ’`]/g, "");
       let useFor = p.indication || "";
       let howTo = p.instruction || "";
 
       if (!useFor) {
-        if (/alezan/.test(nm)) useFor = "Boʻgʻimlar, mushaklar va paylardagi ogʻriq, shish hamda yalligʻlanishni kamaytirish uchun tashqi surtma.";
-        else if (/paratsetamol|ibuprofen|nimesil|sitramon|analgin|ketonal|diklofenak/.test(nm)) useFor = "Isitmani tushirish, bosh, tish, mushak va boʻgʻim ogʻriqlarini qoldirish uchun.";
-        else if (/amoksiklav|azitromitsin|seftriakson|siprofloksatsin|levofloksatsin/.test(nm)) useFor = "Bakterial infeksiyalar (nafas yoʻllari, tomoq, quloq, siydik yoʻllari yalligʻlanishi) da shifokor retsepti bilan.";
-        else if (/teraflu|koldreks|ferveks|rinza|gripp/.test(nm)) useFor = "Shamollash va gripp belgilari (isitma, burun bitishi, bosh ogʻrigʻi, holsizlik) ni yengillashtirish uchun.";
-        else if (/mezim|festal|kreon|pankreatin|omeprazol|almagel|smekta|enterosgel/.test(nm)) useFor = "Ovqat hazm qilishni yaxshilash, oshqozon-ichak bezovtaligi, jigʻildon qaynashi yoki ich buzilishida.";
-        else if (/suprastin|setirizin|loratadin|tavegil|zodak|fenistil/.test(nm)) useFor = "Allergik reaksiyalar (qichishish, toshma, aksirish, koʻz yoshlanishi) ni bartaraf etish uchun.";
-        else if (/nazivin|otrivin|akvamaris|ingalipt|tantum|strepsils|ambroksol|lasolvan/.test(nm)) useFor = "Burun bitishi, tomoq ogʻrigʻi va yoʻtalni yengillashtirish uchun.";
-        else if (p.symptom && p.symptom !== "Barchasi") useFor = p.symptom + " yoʻnalishidagi holatlarni yengillashtirish va davolash majmuasida qoʻllaniladi.";
-        else useFor = "Organizm holatini qoʻllab-quvvatlash va tegishli simptomlarni bartaraf etish uchun moʻljallangan vosita.";
+        if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) useFor = "Jarohat, kesilgan joy yoki bogʻlamlarni himoyalash va mahkamlash uchun tibbiy vosita.";
+        else if (/shprits|sistema|kateter|igna/.test(fullTxt)) useFor = "Dori vositalarini teri ostiga, mushak ichiga yoki vena ichiga yuborish uchun sterillangan tibbiy buyum.";
+        else if (/balzam dlya gub|lab/.test(fullTxt)) useFor = "Lab terisini yumshatish, namlantirish hamda yorilish va qurishdan himoya qilish uchun.";
+        else if (/alezan/.test(fullTxt)) useFor = "Boʻgʻimlar, mushaklar va paylardagi ogʻriq, shish hamda yalligʻlanishni kamaytirish uchun tashqi surtma.";
+        else if (/paratsetamol|ibuprofen|nimesil|sitramon|analgin|ketonal|diklofenak|nurofen|mig/.test(fullTxt)) useFor = "Isitmani tushirish, bosh, tish, mushak va boʻgʻim ogʻriqlarini qoldirish uchun.";
+        else if (/amoksiklav|azitromitsin|seftriakson|siprofloksatsin|levofloksatsin|sumamed|augmentin/.test(fullTxt)) useFor = "Bakterial infeksiyalar (nafas yoʻllari, tomoq, quloq, siydik yoʻllari yalligʻlanishi) da shifokor retsepti bilan.";
+        else if (/teraflu|teraflyu|koldreks|ferveks|rinza|gripp|antigrippin/.test(fullTxt)) useFor = "Shamollash va gripp belgilari (isitma, burun bitishi, bosh ogʻrigʻi, holsizlik) ni yengillashtirish uchun.";
+        else if (/mezim|festal|kreon|pankreatin|omeprazol|almagel|smekta|enterosgel|linex|lineks|espumizan/.test(fullTxt)) useFor = "Ovqat hazm qilishni yaxshilash, oshqozon-ichak bezovtaligi yoki ich buzilishida.";
+        else if (/suprastin|setirizin|loratadin|tavegil|zodak|fenistil|klaritin/.test(fullTxt)) useFor = "Allergik reaksiyalar (qichishish, toshma, aksirish, koʻz yoshlanishi) ni bartaraf etish uchun.";
+        else if (/nazivin|otrivin|akvamaris|ingalipt|tantum|strepsils|ambroksol|lasolvan|mukaltin|gerbion/.test(fullTxt)) useFor = "Burun bitishi, tomoq ogʻrigʻi va yoʻtalni yengillashtirish uchun.";
+        else if (/valerian|validol|korvalol|kardiomagnil|panangin|asparkam/.test(fullTxt)) useFor = "Yurak-qon tomir tizimini qoʻllab-quvvatlash va asabiy zoʻriqishni tinchlantirish uchun.";
+        else if (p.symptom && p.symptom !== "Barchasi") useFor = p.symptom + " yoʻnalishidagi holatlarni yengillashtirish va davolashda qoʻllaniladi.";
+        else useFor = "Tegishli simptomlarni yengillashtirish va salomatlikni tiklash uchun moʻljallangan vosita.";
       }
 
       if (!howTo) {
-        if (/gel|maz|krem|balzam|surtma/.test(ct + " " + nm)) howTo = "Toza va quruq terining ogʻriqli yoki shikastlangan joyiga kuniga 2–3 marta yupqa qilib surtiladi, yengil uqalanadi (koʻz va shilliq qavatlarga tegmasin).";
-        else if (/tabletka|kapsula|draje/.test(ct + " " + nm)) howTo = "Odatda ovqatdan keyin (yoki yoʻriqnomaga koʻra) yetarli miqdorda toza suv bilan butunligicha ichiladi.";
-        else if (/sirop|suspenziya/.test(ct + " " + nm)) howTo = "Ishlatishdan oldin flakon yaxshilab chayqatiladi va oʻlchov qoshiqchasi yordamida yoshga mos dozada ichiladi.";
-        else if (/sprey|aerozol/.test(ct + " " + nm)) howTo = "Kuniga 2–4 marta kerakli sohaga (burun yoki tomoqqa) 1–2 bosishda sepiladi.";
-        else if (/tomchi/.test(ct + " " + nm)) howTo = "Koʻrsatilgan tomchi soni boʻyicha kuniga 2–3 marta tomiziladi (ishlatishdan oldin flakonni qoʻlda biroz iliting).";
-        else if (/ukol|ampula|inʼeksiya|flakon/.test(ct + " " + nm)) howTo = "Faqat tibbiyot xodimi nazorati ostida mushak ichiga yoki vena ichiga yuboriladi.";
-        else if (/shamcha|suppozitoriy/.test(ct + " " + nm)) howTo = "Gigiyena qoidalariga rioya qilgan holda kuniga 1–2 marta qoʻllaniladi.";
-        else howTo = "Qadoqdagi rasmiy qoʻllanma va shifokor belgilagan tartib asosida qabul qilinadi.";
+        if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) howTo = "Toza va quruq teri yuzasiga yoki bogʻlam ustiga kerakli oʻlchamda kesib yopishtiriladi (zaruratga qarab almashtiriladi).";
+        else if (/shprits|sistema|kateter/.test(fullTxt)) howTo = "Faqat bir marta ishlatish uchun: qadoqni ochib, tibbiyot xodimi koʻrsatmasi bilan qoʻllaniladi va utilizatsiya qilinadi.";
+        else if (/balzam dlya gub|lab/.test(fullTxt)) howTo = "Toza va quruq lab terisiga kuniga 2–3 marta yoki kerak boʻlganda yupqa qilib surtiladi.";
+        else if (/por\.|poroshok|kukun|sashe|paket|granul|d\/r-ra/.test(fullTxt)) howTo = "1 paket kukun 1 stakan (150–200 ml) iliq yoki issiq qaynatilgan suvda toʻliq eritilib ichiladi.";
+        else if (/gel|maz|krem|balzam|surtma|liniment|pasta/.test(fullTxt)) howTo = "Toza va quruq terining ogʻriqli yoki shikastlangan joyiga kuniga 2–3 marta yupqa qilib surtiladi.";
+        else if (/tab\.|tabletka|kaps\.|kapsula|draje|pastil|ledens/.test(fullTxt)) howTo = "Odatda ovqatdan keyin yetarli miqdorda toza suv bilan butunligicha ichiladi (soʻriladigan pastilkalar ogʻizda eritiladi).";
+        else if (/sirop|suspenziya|eliksir|eritma|nastoyka/.test(fullTxt)) howTo = "Ishlatishdan oldin flakon yaxshilab chayqatiladi va yoshga mos dozada suv bilan yoki oʻlchov qoshiqchasida ichiladi.";
+        else if (/sprey|aerozol|ingalyator/.test(fullTxt)) howTo = "Kuniga 2–4 marta kerakli sohaga (burun yoki tomoqqa) 1–2 bosishda sepiladi.";
+        else if (/kap\.|tomchi|glaz|ushn/.test(fullTxt)) howTo = "Koʻrsatilgan tomchi soni boʻyicha kuniga 2–3 marta tomiziladi (ishlatishdan oldin flakonni qoʻlda biroz iliting).";
+        else if (/ukol|amp\.|ampula|inʼeksiya|r-r d\/in|flakon/.test(fullTxt)) howTo = "Faqat tibbiyot xodimi nazorati ostida mushak ichiga yoki vena ichiga yuboriladi.";
+        else if (/svech|shamcha|suppozitoriy/.test(fullTxt)) howTo = "Gigiyena qoidalariga rioya qilgan holda kuniga 1–2 marta mahalliy qoʻllaniladi.";
+        else if (/choy|sbor|giyoh|fito/.test(fullTxt)) howTo = "1–2 filtr-paket ustiga 200 ml qaynoq suv quyilib, 10–15 daqiqa damlab ichiladi.";
+        else howTo = "Ichish uchun moʻljallangan vosita boʻlsa suv bilan qabul qilinadi, tashqi vosita boʻlsa toza teriga surtiladi.";
       }
 
       const infoBox = mk("div", "");
@@ -1482,30 +1492,29 @@
       `;
       pBody.append(infoBox);
 
-            window.__baInfoCache = window.__baInfoCache || {};
+      const LS_KEY = "ba_drug_info_v2";
+      window.__baInfoCache = window.__baInfoCache || JSON.parse(localStorage.getItem(LS_KEY) || "{}");
       const cKey = (p.name || "").toLowerCase();
-      if (window.__baInfoCache[cKey]) {
-        const d = window.__baInfoCache[cKey];
+
+      const applyInfo = (d) => {
         infoBox.querySelectorAll("div")[0].innerHTML = `<strong style="color:#c084fc;">📌 Nima uchun ishlatiladi:</strong> ${d.useFor}`;
         infoBox.querySelectorAll("div")[1].innerHTML = `<strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> ${d.howTo}`;
+      };
+
+      if (window.__baInfoCache[cKey]) {
+        applyInfo(window.__baInfoCache[cKey]);
       } else {
-        infoBox.querySelectorAll("div")[1].innerHTML = `<strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> <span style="opacity:.75;">Aniq qoʻllanma yuklanmoqda...</span>`;
         fetch("/api/info?name=" + encodeURIComponent(p.name || ""))
           .then((r) => r.json())
           .then((d) => {
             if (d && d.ok && d.useFor && d.howTo) {
               window.__baInfoCache[cKey] = d;
-              infoBox.querySelectorAll("div")[0].innerHTML = `<strong style="color:#c084fc;">📌 Nima uchun ishlatiladi:</strong> ${d.useFor}`;
-              infoBox.querySelectorAll("div")[1].innerHTML = `<strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> ${d.howTo}`;
-            } else {
-              infoBox.querySelectorAll("div")[1].innerHTML = `<strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> ${howTo}`;
+              try { localStorage.setItem(LS_KEY, JSON.stringify(window.__baInfoCache)); } catch (_) {}
+              applyInfo(d);
             }
           })
-          .catch(() => {
-            infoBox.querySelectorAll("div")[1].innerHTML = `<strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> ${howTo}`;
-          });
+          .catch(() => {});
       }
-
 
       pModal.classList.add("open");
     };
