@@ -3441,6 +3441,14 @@ const _extraDict = {
     ["soʻm", "сум"]
   ],
   en: [
+    ["Distance: lokatsiya belgilanmagan", "Distance: location not set"],
+    ["lokatsiya belgilanmagan", "location not set"],
+    ["Топ лекарства", "Top medicines"],
+    ["Все", "All"],
+    ["Инъекция (укол)", "Injection"],
+    ["Установить", "Install app"],
+    ["Вставить из буфера", "Paste from clipboard"],
+    ["Выбрать файл", "Choose file"],
     ["Nusxadan qo‘yish", "Paste from clipboard"],
     ["Nusxadan qo'yish", "Paste from clipboard"],
     ["Nusxadan qoʻyish", "Paste from clipboard"],
@@ -3552,12 +3560,12 @@ const _extraDict = {
 };
 
 const _getLang = () => {
-  const btns = [...document.querySelectorAll("header button, nav button, [class*='lang']")];
+  const btns = [...document.querySelectorAll("button")];
   for (const b of btns) {
-    const t = b.textContent.replace(/[▾▼]/g, "").trim().toUpperCase();
-    if (t === "EN" || t.endsWith(" EN") || t.includes("🇺🇸") || t.includes("🇬🇧")) return "en";
-    if (t === "RU" || t.endsWith(" RU") || t.includes("🇷🇺")) return "ru";
-    if (t === "UZ" || t.endsWith(" UZ") || t.includes("🇺🇿")) return "uz";
+    const t = b.textContent.replace(/[▾▼]/g, "").trim();
+    if (/^(🇺🇸|🇬🇧)?\s*EN$/i.test(t)) return "en";
+    if (/^(🇷🇺)?\s*RU$/i.test(t)) return "ru";
+    if (/^(🇺🇿)?\s*UZ$/i.test(t)) return "uz";
   }
   const hdr = document.querySelector("header")?.textContent || "";
   if (hdr.includes("Cart")) return "en";
