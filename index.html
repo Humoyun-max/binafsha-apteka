@@ -3339,6 +3339,14 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+    ["Aptekagacha masofa:", "Расстояние до аптеки:"],
+    ["Мазь (malham)", "Мазь"],
+    ["O‘rnatish", "Установить"],
+    ["O'rnatish", "Установить"],
+        ["Мазь (malham)", "Мазь"],
+    ["Masofa:", "Расстояние:"],
+    ["O‘rnatish", "Установить"],
+    ["O'rnatish", "Установить"],
     ["Yo‘l masofasi:", "Расстояние по дороге:"],
     ["Yo'l masofasi:", "Расстояние по дороге:"],
     ["Yoʻl masofasi:", "Расстояние по дороге:"],
@@ -3424,6 +3432,10 @@ const _extraDict = {
     ["soʻm", "сум"]
   ],
   en: [
+    ["Aptekagacha masofa:", "Distance to pharmacy:"],
+    ["Мазь (malham)", "Ointment"],
+      ["Мазь (malham)", "Ointment"],
+    ["Masofa:", "Distance:"],
     ["Закрыть", "Close"],
     ["Yopish", "Close"],
     ["Отмена", "Cancel"],
@@ -3527,13 +3539,16 @@ const _extraDict = {
 };
 
 const _getLang = () => {
-  const act = document.querySelector(".lang-opt.active, [data-lang].active, #langBtn, .lang-btn");
-  const t = (act ? act.textContent : "").toUpperCase();
-  if (t.includes("EN")) return "en";
-  if (t.includes("RU")) return "ru";
-  if (t.includes("UZ")) return "uz";
-  const sv = (localStorage.getItem("lang") || localStorage.getItem("ba_lang") || "").toLowerCase();
-  if (sv === "en" || sv === "ru" || sv === "uz") return sv;
+  const btns = [...document.querySelectorAll("header button, nav button, [class*='lang']")];
+  for (const b of btns) {
+    const t = b.textContent.replace(/[▾▼]/g, "").trim().toUpperCase();
+    if (t === "EN" || t.endsWith(" EN") || t.includes("🇺🇸") || t.includes("🇬🇧")) return "en";
+    if (t === "RU" || t.endsWith(" RU") || t.includes("🇷🇺")) return "ru";
+    if (t === "UZ" || t.endsWith(" UZ") || t.includes("🇺🇿")) return "uz";
+  }
+  const hdr = document.querySelector("header")?.textContent || "";
+  if (hdr.includes("Cart")) return "en";
+  if (hdr.includes("Корзина")) return "ru";
   return "uz";
 };
 
@@ -3644,10 +3659,7 @@ document.addEventListener("click", () => {
   setTimeout(() => _fixNode(document.body), 150);
 });
 let _bootRuns = 0;
-const _bootTimer = setInterval(() => {
-  _fixNode(document.body);
-  if (++_bootRuns >= 20) clearInterval(_bootTimer);
-}, 150);
+setInterval(() => _fixNode(document.body), 500);
 
 </script>
 <style>
