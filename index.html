@@ -3709,7 +3709,6 @@ document.addEventListener("click", () => {
   setTimeout(() => _fixNode(document.body), 150);
 });
 let _bootCount = 0;
-let _bootCount = 0;
 const _bootFast = setInterval(() => {
   _fixNode(document.body);
   if (++_bootCount >= 50) clearInterval(_bootFast);
