@@ -3366,9 +3366,10 @@ setInterval(() => {
     const t = el.textContent.trim().toLowerCase();
     if (_hideCats.includes(t)) el.style.display = "none";
   });
-  if (curLang !== "uz") {
-    translateUI(curLang);
-    const pairs = _extraDict[curLang] || [];
+  const hdr = (document.querySelector("header")?.textContent || "");
+  const L = hdr.includes("Cart") ? "en" : hdr.includes("Корзина") ? "ru" : "uz";
+  if (L !== "uz") {
+    const pairs = _extraDict[L] || [];
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let n;
     while ((n = w.nextNode())) {
