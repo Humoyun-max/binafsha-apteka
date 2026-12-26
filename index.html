@@ -3340,6 +3340,13 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+    ["Saytni telefoningiz yoki kompyuteringizda alohida ilova oynasida oching", "Откройте сайт в отдельном окне приложения на телефоне или компьютере"],
+    ["Binafsha Apteka — 24/7 Onlayn Dorixona", "Binafsha Apteka — Онлайн-аптека 24/7"],
+    ["Brauzer menyusidan (⋮) → Cast, save, and share → Install page as app... ni bosing.", "В меню браузера (⋮) выберите «Сохранить и поделиться» → «Установить страницу как приложение...»."],
+    ["Buyurtma qilish", "Оформить заказ"],
+    ["Savatcha hozircha bo‘sh. Katalogdan dori qo‘shing.", "Корзина пока пуста. Добавьте лекарства из каталога."],
+    ["Savatcha hozircha bo'sh. Katalogdan dori qo'shing.", "Корзина пока пуста. Добавьте лекарства из каталога."],
+    ["Savatcha (", "Корзина ("],
     ["✨ Barchasi", "✨ Все"],
     ["Barchasi", "Все"],
     ["🔥 Top dorilar", "🔥 Топ лекарства"],
@@ -3348,8 +3355,6 @@ const _extraDict = {
     ["O’rnatish", "Установить"],
     ["O'rnatish", "Установить"],
     ["Oʻrnatish", "Установить"],
-    ["Savatcha hozircha bo‘sh. Katalogdan dori qo‘shing.", "Корзина пока пуста. Добавьте лекарства из каталога."],
-    ["Savatcha hozircha bo'sh. Katalogdan dori qo'shing.", "Корзина пока пуста. Добавьте лекарства из каталога."],
     ["Ommabop mahsulot", "Популярный товар"],
     ["+ Savatga", "+ В корзину"],
     ["Masofa: lokatsiya belgilanmagan", "Расстояние: локация не указана"],
@@ -3390,6 +3395,13 @@ const _extraDict = {
     ["soʻm", "сум"]
   ],
   en: [
+    ["Saytni telefoningiz yoki kompyuteringizda alohida ilova oynasida oching", "Open the site in a standalone app window on your phone or computer"],
+    ["Binafsha Apteka — 24/7 Onlayn Dorixona", "Binafsha Apteka — 24/7 Online Pharmacy"],
+    ["Brauzer menyusidan (⋮) → Cast, save, and share → Install page as app... ni bosing.", "From the browser menu (⋮), click Cast, save, and share → Install page as app..."],
+    ["Buyurtma qilish", "Place order"],
+    ["Savatcha hozircha bo‘sh. Katalogdan dori qo‘shing.", "Cart is empty. Add medicines from the catalog."],
+    ["Savatcha hozircha bo'sh. Katalogdan dori qo'shing.", "Cart is empty. Add medicines from the catalog."],
+    ["Savatcha (", "Cart ("],
     ["✨ Barchasi", "✨ All"],
     ["Barchasi", "All"],
     ["🔥 Top dorilar", "🔥 Top medicines"],
@@ -3398,8 +3410,6 @@ const _extraDict = {
     ["O’rnatish", "Install app"],
     ["O'rnatish", "Install app"],
     ["Oʻrnatish", "Install app"],
-    ["Savatcha hozircha bo‘sh. Katalogdan dori qo‘shing.", "Cart is empty. Add medicines from the catalog."],
-    ["Savatcha hozircha bo'sh. Katalogdan dori qo'shing.", "Cart is empty. Add medicines from the catalog."],
     ["Ommabop mahsulot", "Popular product"],
     ["+ Savatga", "+ Add to cart"],
     ["Masofa: lokatsiya belgilanmagan", "Distance: location not set"],
@@ -3454,7 +3464,7 @@ const _fixNode = (root) => {
   for (const el of all) {
     if (el.children.length === 0) {
       const t = el.textContent.trim().toLowerCase();
-      if (_hideTags.includes(t)) el.style.display = "none";
+      if (_hideTags.includes(t) && el.style.display !== "none") el.style.display = "none";
     }
   }
   const L = _getLang();
@@ -3473,6 +3483,12 @@ const _fixNode = (root) => {
       v = L === "ru"
         ? `Показать ещё ${mMore[1]} (осталось: ${mMore[2]})`
         : `Show ${mMore[1]} more (left: ${mMore[2]})`;
+    }
+    const mOrd = v.match(/Buyurtmangiz\s*\((#\d+)\)\s*qabul\s*qilindi!\s*Tez\s*orada\s*operator\s*bog.{0,3}lanadi\.?/i);
+    if (mOrd) {
+      v = L === "ru"
+        ? `Ваш заказ (${mOrd[1]}) принят! Оператор скоро свяжется с вами.`
+        : `Your order (${mOrd[1]}) has been received! An operator will contact you shortly.`;
     }
     for (const [from, to] of pairs) {
       if (v.includes(from)) v = v.split(from).join(to);
@@ -3495,7 +3511,11 @@ const _obs = new MutationObserver((muts) => {
   _obs.observe(document.body, { childList: true, subtree: true, characterData: true });
 });
 _obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-document.addEventListener("click", () => setTimeout(() => _fixNode(document.body), 15));
+document.addEventListener("click", () => {
+  _fixNode(document.body);
+  setTimeout(() => _fixNode(document.body), 20);
+  setTimeout(() => _fixNode(document.body), 150);
+});
 </script>
 <style>
   header .row > * { order: 10; }
