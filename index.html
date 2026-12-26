@@ -3326,6 +3326,41 @@ new MutationObserver(() => {
   };
 })();
 const _hideCats = ["vitamins & immunity", "heart & blood pressure", "pain & fever"];
+const _extraDict = {
+  ru: [
+    ["✨ Barchasi", "✨ Все"],
+    ["Barchasi", "Все"],
+    ["🔥 Top dorilar", "🔥 Топ лекарства"],
+    ["Top dorilar", "Топ лекарства"],
+    ["Ma’lumotlar yuklanmoqda...", "Загрузка данных..."],
+    ["Ma'lumotlar yuklanmoqda...", "Загрузка данных..."],
+    ["Maʻlumotlar yuklanmoqda...", "Загрузка данных..."],
+    ["Ommabop mahsulot", "Популярный товар"],
+    ["+ Savatga", "+ В корзину"],
+    ["Masofa: lokatsiya belgilanmagan", "Расстояние: локация не указана"],
+    ["Taxminiy dostavka (taksi): —", "Примерная доставка (такси): —"],
+    ["so‘m", "сум"],
+    ["so'm", "сум"],
+    ["soʻm", "сум"]
+  ],
+  en: [
+    ["✨ Barchasi", "✨ All"],
+    ["Barchasi", "All"],
+    ["🔥 Top dorilar", "🔥 Top medicines"],
+    ["Top dorilar", "Top medicines"],
+    ["Ma’lumotlar yuklanmoqda...", "Loading data..."],
+    ["Ma'lumotlar yuklanmoqda...", "Loading data..."],
+    ["Maʻlumotlar yuklanmoqda...", "Loading data..."],
+    ["Ommabop mahsulot", "Popular product"],
+    ["+ Savatga", "+ Add to cart"],
+    ["Masofa: lokatsiya belgilanmagan", "Distance: location not set"],
+    ["Taxminiy dostavka (taksi): —", "Estimated delivery (taxi): —"],
+    ["so‘m", "UZS"],
+    ["so'm", "UZS"],
+    ["soʻm", "UZS"]
+  ]
+};
+
 setInterval(() => {
   document.querySelectorAll("button, .chip, .pill").forEach((el) => {
     const t = el.textContent.trim().toLowerCase();
@@ -3333,13 +3368,16 @@ setInterval(() => {
   });
   if (curLang !== "uz") {
     translateUI(curLang);
-    document.querySelectorAll("div, span").forEach((el) => {
-      if (el.children.length === 0 && el.textContent.includes("Ommabop mahsulot")) {
-        el.textContent = el.textContent
-          .replace("Ommabop mahsulot", curLang === "ru" ? "Популярный товар" : "Popular product")
-          .replace("so‘m", curLang === "ru" ? "сум" : "UZS");
+    const pairs = _extraDict[curLang] || [];
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      let v = n.nodeValue;
+      for (const [from, to] of pairs) {
+        if (v.includes(from)) v = v.split(from).join(to);
       }
-    });
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
   }
 }, 120);
 </script>
