@@ -3325,7 +3325,18 @@ new MutationObserver(() => {
     renderTop(3);
   };
 })();
-const _hideTags = ["vitamins & immunity", "nerves & sleep", "heart & blood pressure", "cold & cough", "pain & fever"];
+const _hideTags = [
+  "vitamins & immunity",
+  "nerves & sleep",
+  "heart & blood pressure",
+  "cold & cough",
+  "pain & fever",
+  "digestion & stomach",
+  "allergy & skin",
+  "eye & ear",
+  "kids & baby",
+  "medical supplies"
+];
 
 const _extraDict = {
   ru: [
@@ -3333,6 +3344,12 @@ const _extraDict = {
     ["Barchasi", "Все"],
     ["🔥 Top dorilar", "🔥 Топ лекарства"],
     ["Top dorilar", "Топ лекарства"],
+    ["O‘rnatish", "Установить"],
+    ["O’rnatish", "Установить"],
+    ["O'rnatish", "Установить"],
+    ["Oʻrnatish", "Установить"],
+    ["Savatcha hozircha bo‘sh. Katalogdan dori qo‘shing.", "Корзина пока пуста. Добавьте лекарства из каталога."],
+    ["Savatcha hozircha bo'sh. Katalogdan dori qo'shing.", "Корзина пока пуста. Добавьте лекарства из каталога."],
     ["Ommabop mahsulot", "Популярный товар"],
     ["+ Savatga", "+ В корзину"],
     ["Masofa: lokatsiya belgilanmagan", "Расстояние: локация не указана"],
@@ -3377,6 +3394,12 @@ const _extraDict = {
     ["Barchasi", "All"],
     ["🔥 Top dorilar", "🔥 Top medicines"],
     ["Top dorilar", "Top medicines"],
+    ["O‘rnatish", "Install app"],
+    ["O’rnatish", "Install app"],
+    ["O'rnatish", "Install app"],
+    ["Oʻrnatish", "Install app"],
+    ["Savatcha hozircha bo‘sh. Katalogdan dori qo‘shing.", "Cart is empty. Add medicines from the catalog."],
+    ["Savatcha hozircha bo'sh. Katalogdan dori qo'shing.", "Cart is empty. Add medicines from the catalog."],
     ["Ommabop mahsulot", "Popular product"],
     ["+ Savatga", "+ Add to cart"],
     ["Masofa: lokatsiya belgilanmagan", "Distance: location not set"],
@@ -3420,7 +3443,9 @@ const _extraDict = {
 
 const _getLang = () => {
   const hdr = document.querySelector("header")?.textContent || "";
-  return hdr.includes("Cart") ? "en" : hdr.includes("Корзина") ? "ru" : "uz";
+  if (/\bEN\b/.test(hdr) || hdr.includes("Cart")) return "en";
+  if (/\bRU\b/.test(hdr) || hdr.includes("Корзина")) return "ru";
+  return "uz";
 };
 
 const _fixNode = (root) => {
@@ -3443,6 +3468,12 @@ const _fixNode = (root) => {
     if (/ma.{0,3}lumotlar yuklanmoqda/i.test(v)) {
       v = v.replace(/ma.{0,3}lumotlar yuklanmoqda\.*/i, loadTxt);
     }
+    const mMore = v.match(/Yana\s+(\d+)\s+ta\s+ko.{0,3}rsatish\s*\(qoldi:\s*(\d+)\)/i);
+    if (mMore) {
+      v = L === "ru"
+        ? `Показать ещё ${mMore[1]} (осталось: ${mMore[2]})`
+        : `Show ${mMore[1]} more (left: ${mMore[2]})`;
+    }
     for (const [from, to] of pairs) {
       if (v.includes(from)) v = v.split(from).join(to);
     }
@@ -3451,14 +3482,20 @@ const _fixNode = (root) => {
 };
 
 _fixNode(document.body);
-new MutationObserver((muts) => {
+const _obs = new MutationObserver((muts) => {
+  _obs.disconnect();
   for (const m of muts) {
+    if (m.type === "characterData" && m.target.parentElement) {
+      _fixNode(m.target.parentElement);
+    }
     for (const node of m.addedNodes) {
       if (node.nodeType === 1) _fixNode(node);
     }
   }
-}).observe(document.body, { childList: true, subtree: true });
-document.addEventListener("click", () => setTimeout(() => _fixNode(document.body), 10));
+  _obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+});
+_obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+document.addEventListener("click", () => setTimeout(() => _fixNode(document.body), 15));
 </script>
 <style>
   header .row > * { order: 10; }
