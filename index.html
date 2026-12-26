@@ -2177,7 +2177,7 @@
       for (const inp of allInputs) {
         const val = (inp.value || "").trim();
         const dig = val.replace(/\D/g, "");
-        if (!p && (inp.type === "tel" || dig.length >= 9)) p = val;
+        if (!p && !/[().]/.test(val) && (inp.type === "tel" || (dig.length >= 9 && dig.length <= 13))) p = val;
         else if (!n && val.length >= 2 && dig.length < 5 && inp.id !== "q") n = val;
       }
     }
@@ -2255,7 +2255,7 @@
     regCard.addEventListener("input", () => {
       const vals = [...regCard.querySelectorAll("input")].map((i) => (i.value || "").trim()).filter(Boolean);
       for (const v of vals) {
-        if (v.replace(/\D/g, "").length >= 9) lastP = v;
+      if (!/[().]/.test(v) && v.replace(/\D/g, "").length >= 9 && v.replace(/\D/g, "").length <= 13) lastP = v;
         else if (v.length >= 2) lastN = v;
       }
     }, true);
@@ -2290,7 +2290,7 @@
       const vals = [...regBox.querySelectorAll("input")].map((i) => (i.value || "").trim()).filter(Boolean);
       let n = lastN, p = lastP;
       for (const v of vals) {
-        if (v.replace(/\D/g, "").length >= 9) p = v;
+      if (!/[().]/.test(v) && v.replace(/\D/g, "").length >= 9 && v.replace(/\D/g, "").length <= 13) p = v;
         else if (v.length >= 2) n = v;
       }
       if (n && p && sessionStorage.getItem("ba_visit_sent") !== p) {
@@ -3344,9 +3344,35 @@ const _extraDict = {
     ["Binafsha Apteka — 24/7 Onlayn Dorixona", "Binafsha Apteka — Онлайн-аптека 24/7"],
     ["Brauzer menyusidan (⋮) → Cast, save, and share → Install page as app... ni bosing.", "В меню браузера (⋮) выберите «Сохранить и поделиться» → «Установить страницу как приложение...»."],
     ["Buyurtma qilish", "Оформить заказ"],
+    ["Avval savatchaga dori qo‘shing.", "Сначала добавьте лекарство в корзину."],
+    ["Avval savatchaga dori qo'shing.", "Сначала добавьте лекарство в корзину."],
     ["Savatcha hozircha bo‘sh. Katalogdan dori qo‘shing.", "Корзина пока пуста. Добавьте лекарства из каталога."],
     ["Savatcha hozircha bo'sh. Katalogdan dori qo'shing.", "Корзина пока пуста. Добавьте лекарства из каталога."],
     ["Savatcha (", "Корзина ("],
+    ["Davlat: Umumiy", "Страна: Все"],
+    ["O‘zbekiston", "Узбекистан"],
+    ["O'zbekiston", "Узбекистан"],
+    ["Oʻzbekiston", "Узбекистан"],
+    ["Rossiya", "Россия"],
+    ["Hindiston", "Индия"],
+    ["Turkiya", "Турция"],
+    ["Germaniya", "Германия"],
+    ["Ukraina", "Украина"],
+    ["Sloveniya", "Словения"],
+    ["Xitoy", "Китай"],
+    ["Polsha", "Польша"],
+    ["Vengriya", "Венгрия"],
+    ["Fransiya", "Франция"],
+    ["Italiya", "Италия"],
+    ["Ispaniya", "Испания"],
+    ["Shveytsariya", "Швейцария"],
+    ["AQSH", "США"],
+    ["Buyuk Britaniya", "Великобритания"],
+    ["Koreya", "Корея"],
+    ["Yaponiya", "Япония"],
+    ["Belarus", "Беларусь"],
+    ["Qozog‘iston", "Казахстан"],
+    ["Qozog'iston", "Казахстан"],
     ["✨ Barchasi", "✨ Все"],
     ["Barchasi", "Все"],
     ["🔥 Top dorilar", "🔥 Топ лекарства"],
@@ -3399,9 +3425,35 @@ const _extraDict = {
     ["Binafsha Apteka — 24/7 Onlayn Dorixona", "Binafsha Apteka — 24/7 Online Pharmacy"],
     ["Brauzer menyusidan (⋮) → Cast, save, and share → Install page as app... ni bosing.", "From the browser menu (⋮), click Cast, save, and share → Install page as app..."],
     ["Buyurtma qilish", "Place order"],
+    ["Avval savatchaga dori qo‘shing.", "Please add medicine to the cart first."],
+    ["Avval savatchaga dori qo'shing.", "Please add medicine to the cart first."],
     ["Savatcha hozircha bo‘sh. Katalogdan dori qo‘shing.", "Cart is empty. Add medicines from the catalog."],
     ["Savatcha hozircha bo'sh. Katalogdan dori qo'shing.", "Cart is empty. Add medicines from the catalog."],
     ["Savatcha (", "Cart ("],
+    ["Davlat: Umumiy", "Country: All"],
+    ["O‘zbekiston", "Uzbekistan"],
+    ["O'zbekiston", "Uzbekistan"],
+    ["Oʻzbekiston", "Uzbekistan"],
+    ["Rossiya", "Russia"],
+    ["Hindiston", "India"],
+    ["Turkiya", "Turkey"],
+    ["Germaniya", "Germany"],
+    ["Ukraina", "Ukraine"],
+    ["Sloveniya", "Slovenia"],
+    ["Xitoy", "China"],
+    ["Polsha", "Poland"],
+    ["Vengriya", "Hungary"],
+    ["Fransiya", "France"],
+    ["Italiya", "Italy"],
+    ["Ispaniya", "Spain"],
+    ["Shveytsariya", "Switzerland"],
+    ["AQSH", "USA"],
+    ["Buyuk Britaniya", "United Kingdom"],
+    ["Koreya", "Korea"],
+    ["Yaponiya", "Japan"],
+    ["Belarus", "Belarus"],
+    ["Qozog‘iston", "Kazakhstan"],
+    ["Qozog'iston", "Kazakhstan"],
     ["✨ Barchasi", "✨ All"],
     ["Barchasi", "All"],
     ["🔥 Top dorilar", "🔥 Top medicines"],
@@ -3468,21 +3520,51 @@ const _fixNode = (root) => {
     }
   }
   const L = _getLang();
+  const defForm = L === "ru" ? "Таблетки" : L === "en" ? "Tablet" : "Tabletka";
+  for (const el of all) {
+    if (el.children.length === 0 && el.textContent.trim() === "💊" && el.parentElement) {
+      const box = el.parentElement;
+      box.querySelectorAll("*").forEach((c) => {
+        if (c.style.display === "none") c.style.display = "";
+      });
+      if (!box.querySelector(".ba-auto-form") && box.textContent.trim() === "💊") {
+        const sp = document.createElement("span");
+        sp.className = "pill ba-auto-form";
+        sp.style.cssText = "margin-left:6px;font-size:12px;padding:2px 10px;";
+        sp.textContent = defForm;
+        box.appendChild(sp);
+      }
+    }
+    if (el.classList?.contains("ba-auto-form") && el.textContent !== defForm) {
+      el.textContent = defForm;
+    }
+  }
   if (L === "uz") return;
   const pairs = _extraDict[L] || [];
   const loadTxt = L === "ru" ? "Загрузка данных..." : "Loading data...";
+
+  for (const el of all) {
+    if (el.id === "loadMoreBtn" || /Yana\s+\d+\s+ta\s+ko/i.test(el.textContent)) {
+      const m = el.textContent.match(/Yana\s+(\d+)\s+ta\s+ko.{0,4}rsatish\s*\(qoldi:\s*(\d+)\)/i);
+      if (m) {
+        el.textContent = L === "ru"
+          ? `Показать ещё ${m[1]} (осталось: ${m[2]})`
+          : `Show ${m[1]} more (left: ${m[2]})`;
+      }
+    }
+    if (/Savatcha hozircha bo/i.test(el.textContent) && el.children.length === 0) {
+      el.textContent = L === "ru"
+        ? "Корзина пока пуста. Добавьте лекарства из каталога."
+        : "Cart is empty. Add medicines from the catalog.";
+    }
+  }
+
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   let n;
   while ((n = w.nextNode())) {
     let v = n.nodeValue;
     if (/ma.{0,3}lumotlar yuklanmoqda/i.test(v)) {
       v = v.replace(/ma.{0,3}lumotlar yuklanmoqda\.*/i, loadTxt);
-    }
-    const mMore = v.match(/Yana\s+(\d+)\s+ta\s+ko.{0,3}rsatish\s*\(qoldi:\s*(\d+)\)/i);
-    if (mMore) {
-      v = L === "ru"
-        ? `Показать ещё ${mMore[1]} (осталось: ${mMore[2]})`
-        : `Show ${mMore[1]} more (left: ${mMore[2]})`;
     }
     const mOrd = v.match(/Buyurtmangiz\s*\((#\d+)\)\s*qabul\s*qilindi!\s*Tez\s*orada\s*operator\s*bog.{0,3}lanadi\.?/i);
     if (mOrd) {
