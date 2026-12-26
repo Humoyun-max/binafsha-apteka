@@ -1452,7 +1452,8 @@
       let howTo = p.instruction || "";
 
       if (!useFor) {
-        if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) useFor = "Jarohat, kesilgan joy yoki bogʻlamlarni himoyalash va mahkamlash uchun tibbiy vosita.";
+        if (/karandash|d\/ingal/.test(fullTxt)) useFor = "Shamollash, tumov va burun bitishida nafas olishni yengillashtirish uchun qalam-ingalyator.";
+        else if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) useFor = "Jarohat, kesilgan joy yoki bogʻlamlarni himoyalash va mahkamlash uchun tibbiy vosita.";
         else if (/shprits|sistema|kateter|igna/.test(fullTxt)) useFor = "Dori vositalarini teri ostiga, mushak ichiga yoki vena ichiga yuborish uchun sterillangan tibbiy buyum.";
         else if (/balzam dlya gub|lab/.test(fullTxt)) useFor = "Lab terisini yumshatish, namlantirish hamda yorilish va qurishdan himoya qilish uchun.";
         else if (/alezan/.test(fullTxt)) useFor = "Boʻgʻimlar, mushaklar va paylardagi ogʻriq, shish hamda yalligʻlanishni kamaytirish uchun tashqi surtma.";
@@ -1468,7 +1469,8 @@
       }
 
       if (!howTo) {
-        if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) howTo = "Avval jarohat yoki teri yuzasini tozalab quriting. Soʻng kerakli oʻlchamda kesib (yoki yechib), teriga tekis qilib yopishtiring yoki bogʻlang. Ifloslanganda yoki namlanganda yangisiga almashtiring.";
+        if (/karandash|d\/ingal/.test(fullTxt)) howTo = "Qalam-ingalyator qopqogʻini oching, bir burun teshigini barmoq bilan yopib, ikkinchi burun teshigiga qalam uchini yaqinlashtiring va 1–2 marta chuqur nafas oling. Kuniga 5–10 marta zaruratga qarab hidlash mumkin (teriga surtilmaydi).";
+        else if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) howTo = "Avval jarohat yoki teri yuzasini tozalab quriting. Soʻng kerakli oʻlchamda kesib (yoki yechib), teriga tekis qilib yopishtiring yoki bogʻlang. Ifloslanganda yoki namlanganda yangisiga almashtiring.";
         else if (/shprits|sistema|kateter/.test(fullTxt)) howTo = "Faqat bir marta ishlatish uchun moʻljallangan. Qadoq butunligini tekshirib oching, faqat malakali tibbiyot xodimi koʻrsatmasi va nazorati ostida qoʻllang, ishlatilgandan soʻng xavfsiz tarzda utilizatsiya qiling.";
         else if (/balzam dlya gub|lab/.test(fullTxt)) howTo = "Lab terisini avval tozalab quriting. Balzamni lab yuzasiga tekis va yupqa qilib surting. Kuniga 2–3 marta, shuningdek sovuq havoda koʻchaga chiqishdan oldin yoki lab qurib yorilganda qoʻllash tavsiya etiladi.";
         else if (/por\.|poroshok|kukun|sashe|paket|granul|d\/r-ra/.test(fullTxt)) howTo = "1 paket kukunni 1 stakan (150–200 ml) issiq yoki iliq qaynatilgan suvga solib, toʻliq eriguncha aralashtiring va iliq holda iching. Odatda har 4–6 soatda 1 paketdan (kuniga koʻpi bilan 3–4 paket) qabul qilinadi.";
@@ -1493,7 +1495,7 @@
       `;
       pBody.append(infoBox);
 
-      const LS_KEY = "ba_drug_info_v4"; 
+      const LS_KEY = "ba_drug_info_v5";
       window.__baInfoCache = window.__baInfoCache || JSON.parse(localStorage.getItem(LS_KEY) || "{}");
       const cKey = (p.name || "").toLowerCase();
 
