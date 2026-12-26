@@ -3689,99 +3689,87 @@ const _getLang = () => {
 
 const _fixNode = (root) => {
   if (!root || root.nodeType !== 1) return;
-  const all = [root, ...(root.querySelectorAll ? root.querySelectorAll("*") : [])];
-
-  for (const el of all) {
-    if (el.children.length <= 1) {
-      const t = el.textContent.trim().toLowerCase();
-      if (t.length > 0 && t.length < 35 && _hideTags.some((tag) => t === tag || t.endsWith(tag))) {
-        if (el.style.display !== "none") el.style.display = "none";
-      }
-    }
-  }
-
   const L = _getLang();
   const defForm = L === "ru" ? "Таблетки" : L === "en" ? "Tablet" : "Tabletka";
 
-  const wPill = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  let tn;
-  const pillBoxes = [];
-  while ((tn = wPill.nextNode())) {
-    if (tn.nodeValue.trim() === "💊" && tn.parentElement) {
-      const box = tn.parentElement.children.length === 0 && tn.parentElement.parentElement
-        ? tn.parentElement.parentElement
-        : tn.parentElement;
-      if (box && box.textContent.trim().length <= 15) pillBoxes.push(box);
-    }
-  }
-
-  for (const box of pillBoxes) {
-    box.querySelectorAll("*").forEach((c) => {
-      if (c.style.display === "none") c.style.display = "";
-    });
-    let sp = box.querySelector(".ba-auto-form");
-    if (!sp && box.textContent.trim() === "💊") {
-      sp = document.createElement("span");
-      sp.className = "pill ba-auto-form";
-      sp.style.cssText = "margin-left:6px;font-size:12px;padding:2px 10px;";
-      box.appendChild(sp);
-    }
-    if (sp && sp.textContent !== defForm) sp.textContent = defForm;
-  }
-
-  if (L === "uz") {
-    const wUz = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let u;
-    while ((u = wUz.nextNode())) {
-      if (u.nodeValue.includes("Топ лекарства") || u.nodeValue.includes("Top medicines")) {
-        u.nodeValue = u.nodeValue.replace(/Топ лекарства|Top medicines/g, "Top dorilar");
-      }
-    }
-    return;
-  }
-
-  root.querySelectorAll?.("input[placeholder]").forEach((inp) => {
-    if (L === "en" && /Фергане|Farg/i.test(inp.placeholder)) {
-      inp.placeholder = "Your address in Fergana (street, house, apt)";
-    }
-  });
-
-  const pairs = _extraDict[L] || [];
-  const loadTxt = L === "ru" ? "Загрузка данных..." : "Loading data...";
-
-  for (const el of all) {
-    if (el.children.length === 0 && (el.id === "loadMoreBtn" || el.id === "more" || /Yana\s+\d+\s+ta\s+ko/i.test(el.textContent))) {
-      const m = el.textContent.match(/Yana\s+(\d+)\s+ta\s+ko.{0,4}rsatish\s*\(qoldi:\s*(\d+)\)/i);
-      if (m) {
-        el.textContent = L === "ru"
-          ? `Показать ещё ${m[1]} (осталось: ${m[2]})`
-          : `Show ${m[1]} more (left: ${m[2]})`;
-      }
-    }
-    if (el.children.length === 0 && /Savatcha hozircha bo/i.test(el.textContent)) {
-      el.textContent = L === "ru"
-        ? "Корзина пока пуста. Добавьте лекарства из каталога."
-        : "Cart is empty. Add medicines from the catalog.";
-    }
-  }
-
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   let n;
+  const pairs = L === "uz"
+    ? [
+        ["Install app", "O‘rnatish"],
+        ["Установить", "O‘rnatish"],
+        ["Топ лекарства", "Top dorilar"],
+        ["Top medicines", "Top dorilar"]
+      ]
+    : (_extraDict[L] || []);
+  const loadTxt = L === "ru" ? "Загрузка данных..." : "Loading data...";
+
   while ((n = w.nextNode())) {
+    const p = n.parentElement;
+    if (!p) continue;
     let v = n.nodeValue;
-    if (/ma.{0,3}lumotlar yuklanmoqda/i.test(v)) {
-      v = v.replace(/ma.{0,3}lumotlar yuklanmoqda\.*/i, loadTxt);
+    const tr = v.trim();
+
+    if (tr.length > 0 && tr.length < 35 && _hideTags.some((tag) => tr.toLowerCase() === tag || tr.toLowerCase().endsWith(tag))) {
+      if (p.style.display !== "none") p.style.display = "none";
+      continue;
     }
-    const mOrd = v.match(/Buyurtmangiz\s*\((#\d+)\)\s*qabul\s*qilindi!\s*Tez\s*orada\s*operator\s*bog.{0,3}lanadi\.?/i);
-    if (mOrd) {
-      v = L === "ru"
-        ? `Ваш заказ (${mOrd[1]}) принят! Оператор скоро свяжется с вами.`
-        : `Your order (${mOrd[1]}) has been received! An operator will contact you shortly.`;
+
+    if (tr === "💊") {
+      const box = p.children.length === 0 && p.parentElement ? p.parentElement : p;
+      if (box && box.textContent.trim().length <= 15) {
+        let sp = box.querySelector(".ba-auto-form");
+        if (!sp && box.textContent.trim() === "💊") {
+          sp = document.createElement("span");
+          sp.className = "pill ba-auto-form";
+          sp.style.cssText = "margin-left:6px;font-size:12px;padding:2px 10px;";
+          box.appendChild(sp);
+        }
+        if (sp && sp.textContent !== defForm) sp.textContent = defForm;
+      }
+      continue;
     }
+
+    if (p.classList?.contains("ba-auto-form")) {
+      if (v !== defForm) n.nodeValue = defForm;
+      continue;
+    }
+
+    if (L !== "uz") {
+      if (/ma.{0,3}lumotlar yuklanmoqda/i.test(v)) {
+        v = v.replace(/ma.{0,3}lumotlar yuklanmoqda\.*/i, loadTxt);
+      }
+      const mMore = v.match(/Yana\s+(\d+)\s+ta\s+ko.{0,4}rsatish\s*\(qoldi:\s*(\d+)\)/i);
+      if (mMore) {
+        v = L === "ru"
+          ? `Показать ещё ${mMore[1]} (осталось: ${mMore[2]})`
+          : `Show ${mMore[1]} more (left: ${mMore[2]})`;
+      }
+      const mOrd = v.match(/Buyurtmangiz\s*\((#\d+)\)\s*qabul\s*qilindi!\s*Tez\s*orada\s*operator\s*bog.{0,3}lanadi\.?/i);
+      if (mOrd) {
+        v = L === "ru"
+          ? `Ваш заказ (${mOrd[1]}) принят! Оператор скоро свяжется с вами.`
+          : `Your order (${mOrd[1]}) has been received! An operator will contact you shortly.`;
+      }
+      if (/Savatcha hozircha bo/i.test(v)) {
+        v = L === "ru"
+          ? "Корзина пока пуста. Добавьте лекарства из каталога."
+          : "Cart is empty. Add medicines from the catalog.";
+      }
+    }
+
     for (const [from, to] of pairs) {
       if (v.includes(from)) v = v.split(from).join(to);
     }
     if (v !== n.nodeValue) n.nodeValue = v;
+  }
+
+  if (L === "en") {
+    root.querySelectorAll?.("input[placeholder]").forEach((inp) => {
+      if (/Фергане|Farg/i.test(inp.placeholder)) {
+        inp.placeholder = "Your address in Fergana (street, house, apt)";
+      }
+    });
   }
 };
 
@@ -3789,8 +3777,8 @@ _fixNode(document.body);
 let _bootCount = 0;
 const _bootFast = setInterval(() => {
   _fixNode(document.body);
-  if (++_bootCount >= 50) clearInterval(_bootFast);
-}, 150);
+  if (++_bootCount >= 25) clearInterval(_bootFast);
+}, 60);
 
 const _obs = new MutationObserver((muts) => {
   _obs.disconnect();
@@ -3806,12 +3794,10 @@ const _obs = new MutationObserver((muts) => {
 });
 _obs.observe(document.body, { childList: true, subtree: true, characterData: true });
 
+document.addEventListener("pointerdown", () => setTimeout(() => _fixNode(document.body), 0));
 document.addEventListener("click", () => {
   _fixNode(document.body);
-  setTimeout(() => _fixNode(document.body), 10);
-  setTimeout(() => _fixNode(document.body), 80);
-  setTimeout(() => _fixNode(document.body), 200);
-  setTimeout(() => _fixNode(document.body), 500);
+  setTimeout(() => _fixNode(document.body), 30);
 });
 </script>
 <style>
