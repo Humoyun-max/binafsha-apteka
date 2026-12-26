@@ -3610,6 +3610,12 @@ document.addEventListener("click", () => {
   setTimeout(() => _fixNode(document.body), 20);
   setTimeout(() => _fixNode(document.body), 150);
 });
+let _bootRuns = 0;
+const _bootTimer = setInterval(() => {
+  _fixNode(document.body);
+  if (++_bootRuns >= 20) clearInterval(_bootTimer);
+}, 150);
+
 </script>
 <style>
   header .row > * { order: 10; }
