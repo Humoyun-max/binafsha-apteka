@@ -17,7 +17,7 @@ Mahsulot: "${name}"
 Muhim qoidalar:
 1. Ruscha so'zlarni hech qachon buzib yoki harfma-harf o'girib yozma (masalan, "gub" emas "lab", "maz" emas "surtma" deb to'g'ri o'zbek tilida yoz).
 2. "useFor": Nima uchun ishlatilishi (1 ta aniq, ravon o'zbekcha gap).
-3. "howTo": Qanday ishlatilishi (1 ta aniq ko'rsatma, masalan: "1 paketcha Teraflyuni 1 stakan issiq suvda eritib iching (har 4–6 soatda, kuniga ko'pi bilan 3–4 ta)." yoki "Toza va quruq lab terisiga kuniga 2–3 marta yupqa qilib surting.").
+3. "howTo": Qanday ishlatilishi — oddiy odam 100% tushunadigan qilib 2–3 ta to'liq gap bilan yoz (qachon, necha marta, qanday miqdorda va qay tarzda qo'llashni tushuntir, masalan: "1 paketcha Teraflyuni 1 stakan (200 ml) issiq qaynatilgan suvga solib, to'liq eriguncha aralashtiring va iliq holda iching. Har 4–6 soatda 1 paketdan ichish mumkin, kuniga ko'pi bilan 3–4 paketdan oshirmang.").
 4. Faqat sof JSON qaytar, boshqa hech narsa yozma:
 {"useFor":"...","howTo":"..."}`;
 
@@ -38,7 +38,7 @@ Muhim qoidalar:
           body: JSON.stringify({
             model: mdl,
             temperature: 0.2,
-            max_tokens: 220,
+            max_tokens: 350,
             messages: [{ role: "user", content: prompt }]
           })
         });
