@@ -3513,32 +3513,45 @@ const _getLang = () => {
 const _fixNode = (root) => {
   if (!root || root.nodeType !== 1) return;
   const all = [root, ...(root.querySelectorAll ? root.querySelectorAll("*") : [])];
+
   for (const el of all) {
-    if (el.children.length === 0) {
+    if (el.children.length <= 1) {
       const t = el.textContent.trim().toLowerCase();
-      if (_hideTags.includes(t) && el.style.display !== "none") el.style.display = "none";
-    }
-  }
-  const L = _getLang();
-  const defForm = L === "ru" ? "Таблетки" : L === "en" ? "Tablet" : "Tabletka";
-  for (const el of all) {
-    if (el.children.length === 0 && el.textContent.trim() === "💊" && el.parentElement) {
-      const box = el.parentElement;
-      box.querySelectorAll("*").forEach((c) => {
-        if (c.style.display === "none") c.style.display = "";
-      });
-      if (!box.querySelector(".ba-auto-form") && box.textContent.trim() === "💊") {
-        const sp = document.createElement("span");
-        sp.className = "pill ba-auto-form";
-        sp.style.cssText = "margin-left:6px;font-size:12px;padding:2px 10px;";
-        sp.textContent = defForm;
-        box.appendChild(sp);
+      if (t.length > 0 && t.length < 35 && _hideTags.some((tag) => t === tag || t.endsWith(tag))) {
+        if (el.style.display !== "none") el.style.display = "none";
       }
     }
-    if (el.classList?.contains("ba-auto-form") && el.textContent !== defForm) {
-      el.textContent = defForm;
+  }
+
+  const L = _getLang();
+  const defForm = L === "ru" ? "Таблетки" : L === "en" ? "Tablet" : "Tabletka";
+
+  const wPill = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let tn;
+  const pillBoxes = [];
+  while ((tn = wPill.nextNode())) {
+    if (tn.nodeValue.trim() === "💊" && tn.parentElement) {
+      const box = tn.parentElement.children.length === 0 && tn.parentElement.parentElement
+        ? tn.parentElement.parentElement
+        : tn.parentElement;
+      if (box && box.textContent.trim().length <= 15) pillBoxes.push(box);
     }
   }
+
+  for (const box of pillBoxes) {
+    box.querySelectorAll("*").forEach((c) => {
+      if (c.style.display === "none") c.style.display = "";
+    });
+    let sp = box.querySelector(".ba-auto-form");
+    if (!sp && box.textContent.trim() === "💊") {
+      sp = document.createElement("span");
+      sp.className = "pill ba-auto-form";
+      sp.style.cssText = "margin-left:6px;font-size:12px;padding:2px 10px;";
+      box.appendChild(sp);
+    }
+    if (sp && sp.textContent !== defForm) sp.textContent = defForm;
+  }
+
   if (L === "uz") return;
   const pairs = _extraDict[L] || [];
   const loadTxt = L === "ru" ? "Загрузка данных..." : "Loading data...";
