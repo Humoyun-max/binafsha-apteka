@@ -1525,29 +1525,38 @@
           howNast: "Shake well before use. For oral use, dilute the required drops in 50 ml of warm water before meals; for gargling, dissolve 1 teaspoon in a glass of warm water.",
           howSir: "Shake the bottle well before use. Take the age-appropriate dose 2–3 times daily using a measuring spoon.",
           howSprey: "Shake gently and remove the cap. Spray 1–2 puffs into the nasal passages or throat 2–4 times daily.",
-        else if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) useFor = T.uPla;
-        else if (/shprits|sistema|kateter|igna/.test(fullTxt)) useFor = T.uShp;
-        else if (/balzam dlya gub|бальзам dlya gub|lab/.test(fullTxt)) useFor = T.uLab;
-        else useFor = T.uDef;
+          howKap: "Warm the bottle in your hands for 1–2 minutes. Instill the prescribed number of drops 2–3 times daily without touching the dropper tip to skin or eyes.",
+          howSvech: "Wash hands thoroughly and remove the wrapper. Use locally 1–2 times daily (usually at bedtime) following hygiene rules.",
+          howChoy: "Pour 200 ml of boiling water over 1–2 filter bags, steep for 10–15 minutes, and drink warm 2–3 times daily.",
+          howDefault: "If for oral use, take after meals with water; if for external use, apply to clean, dry skin 2–3 times daily."
+        }
+      }[L];
+
+      if (!useFor) {
+        if (/karandash|d\/ingal/.test(fullTxt)) useFor = T.useKarandash || T.uKar;
+        else if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) useFor = T.usePlastir || T.uPla;
+        else if (/shprits|sistema|kateter|igna/.test(fullTxt)) useFor = T.useShprits || T.uShp;
+        else if (/balzam dlya gub|бальзам dlya gub|lab/.test(fullTxt)) useFor = T.useLab || T.uLab;
+        else useFor = T.useDefault || T.uDef;
       }
 
 
       if (!howTo) {
-        if (/karandash|d\/ingal/.test(fullTxt)) howTo = T.hKar;
-        else if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) howTo = T.hPla;
-        else if (/shprits|sistema|kateter/.test(fullTxt)) howTo = T.hShp;
-        else if (/balzam dlya gub|бальзам dlya gub|lab/.test(fullTxt)) howTo = T.hLab;
-        else if (/ukol|amp\.|ampula|inʼeksiya|r-r d\/in|r-r d\/p\/k|r-r d\/m\/v|r-r d\/v\/v|vvedeniya|flakon|liof|liofilizat/.test(fullTxt)) howTo = T.hUko;
-        else if (/por\.|poroshok|kukun|sashe|paket|granul|d\/r-ra/.test(fullTxt)) howTo = T.hPor;
-        else if (/gel|maz|krem|balzam|surtma|liniment|pasta|emulsiya|loson/.test(fullTxt)) howTo = T.hGel;
-        else if (/tab\.|tabletka|kaps\.|kapsula|draje|pastil|ledents|ledens|konfet/.test(fullTxt)) howTo = T.hTab;
-        else if (/nastoyka/.test(fullTxt)) howTo = T.hNas;
-        else if (/sirop|suspenziya|eliksir|eritma/.test(fullTxt)) howTo = T.hSir;
-        else if (/sprey|aerozol|ingalyator/.test(fullTxt)) howTo = T.hSpr;
-        else if (/kap\.|tomchi|glaz|ushn/.test(fullTxt)) howTo = T.hKap;
-        else if (/svech|shamcha|suppozitoriy/.test(fullTxt)) howTo = T.hSve;
-        else if (/choy|sbor|giyoh|fito/.test(fullTxt)) howTo = T.hCho;
-        else howTo = T.hDef;
+        if (/karandash|d\/ingal/.test(fullTxt)) howTo = T.howKarandash;
+        else if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) howTo = T.howPlastir;
+        else if (/shprits|sistema|kateter/.test(fullTxt)) howTo = T.howShprits;
+        else if (/balzam dlya gub|бальзам dlya gub|lab/.test(fullTxt)) howTo = T.howLab;
+        else if (/ukol|amp\.|ampula|inʼeksiya|r-r d\/in|r-r d\/p\/k|r-r d\/m\/v|r-r d\/v\/v|vvedeniya|flakon|liof|liofilizat/.test(fullTxt)) howTo = T.howUkol;
+        else if (/por\.|poroshok|kukun|sashe|paket|granul|d\/r-ra/.test(fullTxt)) howTo = T.howPor;
+        else if (/gel|maz|krem|balzam|surtma|liniment|pasta|emulsiya|loson/.test(fullTxt)) howTo = T.howGel;
+        else if (/tab\.|tabletka|kaps\.|kapsula|draje|pastil|ledents|ledens|konfet/.test(fullTxt)) howTo = T.howTab;
+        else if (/nastoyka/.test(fullTxt)) howTo = T.howNast;
+        else if (/sirop|suspenziya|eliksir|eritma/.test(fullTxt)) howTo = T.howSir;
+        else if (/sprey|aerozol|ingalyator/.test(fullTxt)) howTo = T.howSprey;
+        else if (/kap\.|tomchi|glaz|ushn/.test(fullTxt)) howTo = T.howKap;
+        else if (/svech|shamcha|suppozitoriy/.test(fullTxt)) howTo = T.howSvech;
+        else if (/choy|sbor|giyoh|fito/.test(fullTxt)) howTo = T.howChoy;
+        else howTo = T.howDefault;
       }
 
       const infoBox = mk("div", "");
