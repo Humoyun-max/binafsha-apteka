@@ -1445,74 +1445,135 @@
       if (p.composition) pBody.append(mk("p", "mut", "Tarkibi: " + p.composition));
       if (p.expiry) pBody.append(mk("p", "mut", "Yaroqlilik muddati: " + p.expiry));
 
+      const curL = (typeof lang !== "undefined" ? lang : (localStorage.getItem("lang") || "uz")).toLowerCase();
+      const L = curL.startsWith("ru") ? "ru" : curL.startsWith("en") ? "en" : "uz";
+
       const nm = (p.name || "").toLowerCase();
       const ct = (p.category || "").toLowerCase();
       const fullTxt = (nm + " " + ct).replace(/['ʻ’`]/g, "");
       let useFor = p.indication || "";
       let howTo = p.instruction || "";
 
-      if (!useFor) {
-        if (/karandash|d\/ingal/.test(fullTxt)) useFor = "Shamollash, tumov va burun bitishida nafas olishni yengillashtirish uchun qalam-ingalyator.";
-        else if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) useFor = "Jarohat, kesilgan joy yoki bogʻlamlarni himoyalash va mahkamlash uchun tibbiy vosita.";
-        else if (/shprits|sistema|kateter|igna/.test(fullTxt)) useFor = "Dori vositalarini teri ostiga, mushak ichiga yoki vena ichiga yuborish uchun sterillangan tibbiy buyum.";
-        else if (/balzam dlya gub|lab/.test(fullTxt)) useFor = "Lab terisini yumshatish, namlantirish hamda yorilish va qurishdan himoya qilish uchun.";
-        else if (/alezan/.test(fullTxt)) useFor = "Boʻgʻimlar, mushaklar va paylardagi ogʻriq, shish hamda yalligʻlanishni kamaytirish uchun tashqi surtma.";
-        else if (/paratsetamol|ibuprofen|nimesil|sitramon|analgin|ketonal|diklofenak|nurofen|mig/.test(fullTxt)) useFor = "Isitmani tushirish, bosh, tish, mushak va boʻgʻim ogʻriqlarini qoldirish uchun.";
-        else if (/amoksiklav|azitromitsin|seftriakson|siprofloksatsin|levofloksatsin|sumamed|augmentin/.test(fullTxt)) useFor = "Bakterial infeksiyalar (nafas yoʻllari, tomoq, quloq, siydik yoʻllari yalligʻlanishi) da shifokor retsepti bilan.";
-        else if (/teraflu|teraflyu|koldreks|ferveks|rinza|gripp|antigrippin/.test(fullTxt)) useFor = "Shamollash va gripp belgilari (isitma, burun bitishi, bosh ogʻrigʻi, holsizlik) ni yengillashtirish uchun.";
-        else if (/mezim|festal|kreon|pankreatin|omeprazol|almagel|smekta|enterosgel|linex|lineks|espumizan/.test(fullTxt)) useFor = "Ovqat hazm qilishni yaxshilash, oshqozon-ichak bezovtaligi yoki ich buzilishida.";
-        else if (/suprastin|setirizin|loratadin|tavegil|zodak|fenistil|klaritin/.test(fullTxt)) useFor = "Allergik reaksiyalar (qichishish, toshma, aksirish, koʻz yoshlanishi) ni bartaraf etish uchun.";
-        else if (/nazivin|otrivin|akvamaris|ingalipt|tantum|strepsils|ambroksol|lasolvan|mukaltin|gerbion/.test(fullTxt)) useFor = "Burun bitishi, tomoq ogʻrigʻi va yoʻtalni yengillashtirish uchun.";
-        else if (/valerian|validol|korvalol|kardiomagnil|panangin|asparkam/.test(fullTxt)) useFor = "Yurak-qon tomir tizimini qoʻllab-quvvatlash va asabiy zoʻriqishni tinchlantirish uchun.";
-        else if (p.symptom && p.symptom !== "Barchasi") useFor = p.symptom + " yoʻnalishidagi holatlarni yengillashtirish va davolashda qoʻllaniladi.";
-        else useFor = "Tegishli simptomlarni yengillashtirish va salomatlikni tiklash uchun moʻljallangan vosita.";
+      const T = {
+        uz: {
+          lblUse: "📌 Nima uchun ishlatiladi:",
+          lblHow: "📋 Qanday ishlatiladi:",
+          note: "⚠️ <strong>Eslatma:</strong> aniq doza, retsept talabi va qarshi koʻrsatmalarni shifokor yoki farmatsevtdan tasdiqlang.",
+          useKarandash: "Shamollash, tumov va burun bitishida nafas olishni yengillashtirish uchun qalam-ingalyator.",
+          usePlastir: "Jarohat, kesilgan joy yoki bogʻlamlarni himoyalash va mahkamlash uchun tibbiy vosita.",
+          useShprits: "Dori vositalarini teri ostiga, mushak ichiga yoki vena ichiga yuborish uchun sterillangan tibbiy buyum.",
+          useLab: "Lab terisini yumshatish, namlantirish hamda yorilish va qurishdan himoya qilish uchun.",
+          useDefault: "Tegishli simptomlarni yengillashtirish va salomatlikni tiklash uchun moʻljallangan vosita.",
+          howKarandash: "Qalam-ingalyator qopqogʻini oching, bir burun teshigini barmoq bilan yopib, ikkinchi burun teshigiga qalam uchini yaqinlashtiring va 1–2 marta chuqur nafas oling. Kuniga 5–10 marta zaruratga qarab hidlash mumkin (teriga surtilmaydi).",
+          howPlastir: "Avval jarohat yoki teri yuzasini tozalab quriting. Soʻng kerakli oʻlchamda kesib, teriga tekis qilib yopishtiring yoki bogʻlang. Ifloslanganda yangisiga almashtiring.",
+          howShprits: "Faqat bir marta ishlatish uchun: qadoqni ochib, tibbiyot xodimi koʻrsatmasi bilan qoʻllang va utilizatsiya qiling.",
+          howLab: "Lab terisini avval tozalab quriting. Balzamni lab yuzasiga tekis va yupqa qilib surting. Kuniga 2–3 marta, shuningdek sovuq havoda koʻchaga chiqishdan oldin qoʻllash tavsiya etiladi.",
+          howUkol: "Ushbu dori vositasi faqat shifokor tayinlovi asosida va malakali tibbiyot xodimi tomonidan teri ostiga, mushak ichiga yoki vena ichiga yuboriladi. Oʻzboshimchalik bilan uyda qoʻllash mumkin emas.",
+          howPor: "1 paket kukunni 1 stakan (150–200 ml) issiq yoki iliq qaynatilgan suvga solib, toʻliq eriguncha aralashtiring va iliq holda iching. Odatda har 4–6 soatda 1 paketdan (kuniga koʻpi bilan 3–4 paket) qabul qilinadi.",
+          howGel: "Avval terining ogʻriqli yoki shikastlangan joyini tozalab quriting. Vositaning ozroq miqdorini kuniga 2–3 marta yupqa qilib surting va yengil singdiring (ichishga moʻljallanmagan).",
+          howTab: "Odatda ovqatdan keyin 1 tabletkadan (yoki shifokor belgilagan dozada) kuniga 2–3 marta toza suv bilan butunligicha ichiladi. Soʻriladigan pastilka va ledentslar esa ogʻizda toʻliq eriguncha shimiladi.",
+          howNast: "Ishlatishdan oldin flakonni yengil chayqating. Ichish uchun boʻlsa, kerakli tomchi miqdorini ozroq (50 ml) iliq suvga tomizib ovqatdan oldin iching; chayish uchun esa 1 stakan iliq suvga 1 choy qoshiq eritib qoʻllang.",
+          howSir: "Ishlatishdan oldin flakonni yaxshilab chayqating. Oʻlchov qoshiqchasi yordamida yoshga mos dozada (kuniga 2–3 marta) iching.",
+          howSprey: "Ishlatishdan oldin flakonni yengil chayqating. Kerakli sohaga (burun yoki tomoqqa) kuniga 2–4 marta 1–2 bosishda seping.",
+          howKap: "Flakonni qoʻlda biroz iliting. Koʻrsatilgan tomchi soni boʻyicha kuniga 2–3 marta tomizing, tomizgich uchi teri yoki koʻzga tegmasin.",
+          howSvech: "Qoʻllarni yaxshilab yuvib, himoya qobigʻini oching. Odatda kuniga 1–2 marta gigiyena qoidalariga rioya qilgan holda mahalliy qoʻllaniladi.",
+          howChoy: "1–2 filtr-paket ustiga 200 ml qaynoq suv quying, 10–15 daqiqa damlang va kuniga 2–3 marta iliq holda iching.",
+          howDefault: "Ichish uchun moʻljallangan boʻlsa, ovqatdan keyin toza suv bilan belgilangan dozada ichiladi; tashqi vosita boʻlsa, toza teriga kuniga 2–3 marta surtiladi."
+        },
+        ru: {
+          lblUse: "📌 Для чего применяется:",
+          lblHow: "📋 Способ применения:",
+          note: "⚠️ <strong>Примечание:</strong> точную дозировку, необходимость рецепта и противопоказания уточните у врача или фармацевта.",
+          useKarandash: "Карандаш-ингалятор для облегчения носового дыхания при простуде, насморке и заложенности носа.",
+          usePlastir: "Медицинское перевязочное средство для защиты и фиксации ран, ссадин и повязок.",
+          useShprits: "Стерильное медицинское изделие для подкожного, внутримышечного или внутривенного введения лекарств.",
+          useLab: "Для смягчения, увлажнения и защиты кожи губ от сухости, обветривания и трещин.",
+          useDefault: "Средство, предназначенное для облегчения соответствующих симптомов и поддержки здоровья.",
+          howKarandash: "Снимите колпачок, зажмите одну ноздрю пальцем, поднесите карандаш к другой ноздре и сделайте 1–2 глубоких вдоха. Применять 5–10 раз в день по необходимости (не наносить на кожу).",
+          howPlastir: "Очистите и подсушите кожу вокруг раны. Отрежьте нужный размер, снимите защитный слой и ровно наклейте на кожу. Меняйте по мере загрязнения.",
+          howShprits: "Только для однократного применения: вскройте упаковку, используйте по назначению медработника и утилизируйте.",
+          howLab: "Предварительно очистите и высушите кожу губ. Наносите бальзам тонким слоем 2–3 раза в день, а также перед выходом на улицу в холодную погоду.",
+          howUkol: "Препарат вводится только по назначению врача квалифицированным медработником (подкожно, внутримышечно или внутривенно). Самостоятельное применение дома не допускается.",
+          howPor: "Растворите содержимое 1 пакетика в 1 стакане (150–200 мл) горячей или теплой кипяченой воды до полного растворения и выпейте теплым. Обычно принимают каждые 4–6 часов (не более 3–4 пакетиков в сутки).",
+          howGel: "Очистите и подсушите участок кожи. Наносите средство тонким слоем 2–3 раза в день легкими движениями (не для приема внутрь).",
+          howTab: "Обычно принимают после еды по 1 таблетке/капсуле 2–3 раза в день, запивая достаточным количеством воды. Пастилки и леденцы рассасывают во рту до полного растворения.",
+          howNast: "Перед применением взболтайте флакон. Для приема внутрь разведите нужное количество капель в 50 мл теплой воды до еды; для полоскания растворите 1 чайную ложку в стакане теплой воды.",
+          howSir: "Перед применением тщательно взболтайте флакон. Принимайте с помощью мерной ложки в возрастной дозировке 2–3 раза в день.",
+          howSprey: "Встряхните флакон и снимите колпачок. Распыляйте в носовые ходы или горло по 1–2 нажатия 2–4 раза в день.",
+          howKap: "Согрейте флакон в руке 1–2 минуты. Закапывайте указанное количество капель 2–3 раза в день, не касаясь кончиком пипетки кожи или слизистой.",
+          howSvech: "Вымойте руки и освободите суппозиторий от упаковки. Применяйте местно 1–2 раза в день (обычно на ночь) с соблюдением гигиены.",
+          howChoy: "Залейте 1–2 фильтр-пакета 200 мл кипятка, настаивайте 10–15 минут и пейте в теплом виде 2–3 раза в день.",
+          howDefault: "Если средство предназначено для приема внутрь — принимайте после еды, запивая водой; если наружное — наносите на чистую кожу 2–3 раза в день."
+        },
+        en: {
+          lblUse: "📌 What it is used for:",
+          lblHow: "📋 How to use:",
+          note: "⚠️ <strong>Note:</strong> confirm exact dosage, prescription requirements, and contraindications with a doctor or pharmacist.",
+          useKarandash: "Inhaler stick to relieve nasal congestion and ease breathing during colds and runny nose.",
+          usePlastir: "Medical dressing aid for protecting and securing minor wounds, cuts, and bandages.",
+          useShprits: "Sterile medical device for subcutaneous, intramuscular, or intravenous administration of medications.",
+          useLab: "To soften, moisturize, and protect lip skin from dryness, chapping, and cracking.",
+          useDefault: "Product intended to relieve relevant symptoms and support recovery.",
+          howKarandash: "Remove the cap, close one nostril with a finger, place the inhaler near the other nostril and take 1–2 deep breaths. Use 5–10 times daily as needed (do not apply to skin).",
+          howPlastir: "Clean and dry the skin area first. Cut to the desired size and apply smoothly onto the skin. Replace if wet or soiled.",
+          howShprits: "For single use only: open the sterile package, use under medical supervision, and dispose of safely.",
+          howLab: "Clean and dry lips first. Apply a thin, even layer 2–3 times daily and before going outdoors in cold weather.",
+          howUkol: "Administered only by a qualified healthcare professional as prescribed by a doctor (subcutaneously, intramuscularly, or intravenously). Do not self-administer at home.",
+          howPor: "Dissolve 1 packet in 1 glass (150–200 ml) of hot or warm boiled water, stir until fully dissolved, and drink warm. Usually taken every 4–6 hours (max 3–4 packets per day).",
+          howGel: "Clean and dry the affected skin area. Apply a thin layer 2–3 times daily and rub in gently (for external use only).",
+          howTab: "Usually taken after meals, 1 tablet/capsule 2–3 times daily swallowed whole with water. Lozenges should be dissolved slowly in the mouth.",
+          howNast: "Shake well before use. For oral use, dilute the required drops in 50 ml of warm water before meals; for gargling, dissolve 1 teaspoon in a glass of warm water.",
+          howSir: "Shake the bottle well before use. Take the age-appropriate dose 2–3 times daily using a measuring spoon.",
+          howSprey: "Shake gently and remove the cap. Spray 1–2 puffs into the nasal passages or throat 2–4 times daily.",
+        else if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) useFor = T.uPla;
+        else if (/shprits|sistema|kateter|igna/.test(fullTxt)) useFor = T.uShp;
+        else if (/balzam dlya gub|бальзам dlya gub|lab/.test(fullTxt)) useFor = T.uLab;
+        else useFor = T.uDef;
       }
 
       if (!howTo) {
-        if (/karandash|d\/ingal/.test(fullTxt)) howTo = "Qalam-ingalyator qopqogʻini oching, bir burun teshigini barmoq bilan yopib, ikkinchi burun teshigiga qalam uchini yaqinlashtiring va 1–2 marta chuqur nafas oling. Kuniga 5–10 marta zaruratga qarab hidlash mumkin (teriga surtilmaydi).";
-        else if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) howTo = "Avval jarohat yoki teri yuzasini tozalab quriting. Soʻng kerakli oʻlchamda kesib (yoki yechib), teriga tekis qilib yopishtiring yoki bogʻlang. Ifloslanganda yoki namlanganda yangisiga almashtiring.";
-        else if (/shprits|sistema|kateter/.test(fullTxt)) howTo = "Faqat bir marta ishlatish uchun moʻljallangan. Qadoq butunligini tekshirib oching, faqat malakali tibbiyot xodimi koʻrsatmasi va nazorati ostida qoʻllang, ishlatilgandan soʻng xavfsiz tarzda utilizatsiya qiling.";
-        else if (/balzam dlya gub|lab/.test(fullTxt)) howTo = "Lab terisini avval tozalab quriting. Balzamni lab yuzasiga tekis va yupqa qilib surting. Kuniga 2–3 marta, shuningdek sovuq havoda koʻchaga chiqishdan oldin yoki lab qurib yorilganda qoʻllash tavsiya etiladi.";
-        else if (/ukol|amp\.|ampula|inʼeksiya|r-r d\/in|r-r d\/p\/k|r-r d\/m\/v|r-r d\/v\/v|vvedeniya|flakon|liof|liofilizat/.test(fullTxt)) howTo = "Ushbu dori vositasi faqat shifokor tayinlovi asosida va malakali tibbiyot xodimi tomonidan teri ostiga, mushak ichiga yoki vena ichiga ukol (inʼeksiya) shaklida yuboriladi. Oʻzboshimchalik bilan uyda qoʻllash yoki ichish mumkin emas.";
-        else if (/por\.|poroshok|kukun|sashe|paket|granul|d\/r-ra/.test(fullTxt)) howTo = "1 paket kukunni 1 stakan (150–200 ml) issiq yoki iliq qaynatilgan suvga solib, toʻliq eriguncha aralashtiring va iliq holda iching. Odatda har 4–6 soatda 1 paketdan (kuniga koʻpi bilan 3–4 paket) qabul qilinadi.";
-        else if (/gel|maz|krem|balzam|surtma|liniment|pasta|emulsiya|loson/.test(fullTxt)) howTo = "Avval terining ogʻriqli yoki shikastlangan joyini tozalab quriting. Vositaning ozroq miqdorini kuniga 2–3 marta yupqa qilib surting va yengil harakatlar bilan singdiring. Koʻz va shilliq qavatlarga tegishidan ehtiyot boʻling (ichishga moʻljallanmagan).";
-        else if (/tab\.|tabletka|kaps\.|kapsula|draje|pastil|ledents|ledens|konfet/.test(fullTxt)) howTo = "Odatda ovqatdan keyin 1 tabletkadan (yoki shifokor belgilagan dozada) kuniga 2–3 marta yetarli miqdorda toza suv bilan butunligicha ichiladi. Soʻriladigan pastilka va ledentslar esa ogʻizda toʻliq eriguncha shimiladi.";
-        else if (/nastoyka/.test(fullTxt)) howTo = "Ishlatishdan oldin flakonni yengil chayqating. Ichish uchun boʻlsa, kerakli tomchi miqdorini ozroq (50 ml) iliq suvga tomizib ovqatdan oldin iching; ogʻiz-tomoq chayish yoki teriga surtish uchun (masalan, kalendula) 1 stakan iliq suvga 1 choy qoshiq eritib qoʻllang.";
-        else if (/sirop|suspenziya|eliksir|eritma/.test(fullTxt)) howTo = "Ishlatishdan oldin flakonni yaxshilab chayqating. Oʻlchov qoshiqchasi yoki tomizgich yordamida yoshga mos dozada (kuniga 2–3 marta) iching, zarur boʻlsa ustidan ozroq suv ichish mumkin.";
-        else if (/sprey|aerozol|ingalyator/.test(fullTxt)) howTo = "Ishlatishdan oldin flakonni yengil chayqating va qopqogʻini oching. Kerakli sohaga (burun yoʻllari yoki tomoqqa) kuniga 2–4 marta 1–2 bosishda seping, purkash vaqtida yengil nafas oling.";
-        else if (/kap\.|tomchi|glaz|ushn/.test(fullTxt)) howTo = "Ishlatishdan oldin flakonni qoʻlda 1–2 daqiqa ushlab tana haroratigacha iliting. Koʻrsatilgan tomchi soni boʻyicha kuniga 2–3 marta tomizing, tomizgich uchi teri yoki koʻzga tegib ketmasin.";
-        else if (/svech|shamcha|suppozitoriy/.test(fullTxt)) howTo = "Qoʻllashdan oldin qoʻllarni yaxshilab yuving va himoya qobigʻini ehtiyotkorlik bilan oching. Odatda kuniga 1–2 marta (koʻpincha kechqurun uyqudan oldin) gigiyena qoidalariga rioya qilgan holda qoʻllaniladi.";
-        else if (/choy|sbor|giyoh|fito/.test(fullTxt)) howTo = "1–2 ta filtr-paket (yoki 1 osh qoshiq quruq giyoh) ustiga 200 ml qaynoq suv quying. Qopqogʻini yopib 10–15 daqiqa damlang, soʻng suzib olib kuniga 2–3 marta ovqatdan oldin iliq holda iching.";
-        else howTo = "Mahsulot ichish uchun moʻljallangan boʻlsa, ovqatdan keyin toza suv bilan belgilangan dozada ichiladi; tashqi vosita boʻlsa, toza va quruq teriga kuniga 2–3 marta surtiladi. Aniq tartibni qadoqdagi yoʻriqnomadan tekshiring.";
+        if (/karandash|d\/ingal/.test(fullTxt)) howTo = T.hKar;
+        else if (/leykoplastir|plastir|bint|marlya|paxta|vata|salfetka/.test(fullTxt)) howTo = T.hPla;
+        else if (/shprits|sistema|kateter/.test(fullTxt)) howTo = T.hShp;
+        else if (/balzam dlya gub|бальзам dlya gub|lab/.test(fullTxt)) howTo = T.hLab;
+        else if (/ukol|amp\.|ampula|inʼeksiya|r-r d\/in|r-r d\/p\/k|r-r d\/m\/v|r-r d\/v\/v|vvedeniya|flakon|liof|liofilizat/.test(fullTxt)) howTo = T.hUko;
+        else if (/por\.|poroshok|kukun|sashe|paket|granul|d\/r-ra/.test(fullTxt)) howTo = T.hPor;
+        else if (/gel|maz|krem|balzam|surtma|liniment|pasta|emulsiya|loson/.test(fullTxt)) howTo = T.hGel;
+        else if (/tab\.|tabletka|kaps\.|kapsula|draje|pastil|ledents|ledens|konfet/.test(fullTxt)) howTo = T.hTab;
+        else if (/nastoyka/.test(fullTxt)) howTo = T.hNas;
+        else if (/sirop|suspenziya|eliksir|eritma/.test(fullTxt)) howTo = T.hSir;
+        else if (/sprey|aerozol|ingalyator/.test(fullTxt)) howTo = T.hSpr;
+        else if (/kap\.|tomchi|glaz|ushn/.test(fullTxt)) howTo = T.hKap;
+        else if (/svech|shamcha|suppozitoriy/.test(fullTxt)) howTo = T.hSve;
+        else if (/choy|sbor|giyoh|fito/.test(fullTxt)) howTo = T.hCho;
+        else howTo = T.hDef;
       }
 
       const infoBox = mk("div", "");
       infoBox.style.cssText = "margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(168,85,247,.10);border:1px solid rgba(168,85,247,.25);display:flex;flex-direction:column;gap:8px;";
-      infoBox.innerHTML = `
-        <div style="font-size:13px;line-height:1.45;color:#f5f3ff;"><strong style="color:#c084fc;">📌 Nima uchun ishlatiladi:</strong> ${useFor}</div>
-        <div style="font-size:13px;line-height:1.45;color:#f5f3ff;"><strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> ${howTo}</div>
-        <div style="font-size:12px;line-height:1.4;color:#d8b4fe;border-top:1px solid rgba(168,85,247,.2);padding-top:8px;">⚠️ <strong>Eslatma:</strong> aniq doza, retsept talabi va qarshi koʻrsatmalarni shifokor yoki farmatsevtdan tasdiqlang.</div>
-      `;
+      infoBox.innerHTML = `<div style="font-size:13px;line-height:1.45;color:#f5f3ff;"><strong style="color:#c084fc;">${T.lblUse}</strong> ${useFor}</div><div style="font-size:13px;line-height:1.45;color:#f5f3ff;"><strong style="color:#c084fc;">${T.lblHow}</strong> ${howTo}</div><div style="font-size:12px;line-height:1.4;color:#d8b4fe;border-top:1px solid rgba(168,85,247,.2);padding-top:8px;">${T.note}</div>`;
       pBody.append(infoBox);
 
-      const LS_KEY = "ba_drug_info_v7"; 
-      window.__baInfoCache = window.__baInfoCache || JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+      const LS_KEY = "ba_drug_info_v12_" + L;
+      window.__baInfoCache = window.__baInfoCache || {};
+      window.__baInfoCache[L] = window.__baInfoCache[L] || JSON.parse(localStorage.getItem(LS_KEY) || "{}");
       const cKey = (p.name || "").toLowerCase();
 
       const applyInfo = (d) => {
-        infoBox.querySelectorAll("div")[0].innerHTML = `<strong style="color:#c084fc;">📌 Nima uchun ishlatiladi:</strong> ${d.useFor}`;
-        infoBox.querySelectorAll("div")[1].innerHTML = `<strong style="color:#c084fc;">📋 Qanday ishlatiladi:</strong> ${d.howTo}`;
+        const divs = infoBox.querySelectorAll("div");
+        if (divs[0]) divs[0].innerHTML = `<strong style="color:#c084fc;">${T.lblUse}</strong> ${d.useFor}`;
+        if (divs[1]) divs[1].innerHTML = `<strong style="color:#c084fc;">${T.lblHow}</strong> ${d.howTo}`;
       };
 
-      if (window.__baInfoCache[cKey]) {
-        applyInfo(window.__baInfoCache[cKey]);
-      } else {
+      if (window.__baInfoCache[L][cKey]) {
+        applyInfo(window.__baInfoCache[L][cKey]);
+      } else if (L === "uz") {
         fetch("/api/info?name=" + encodeURIComponent(p.name || ""))
           .then((r) => r.json())
           .then((d) => {
             if (d && d.ok && d.useFor && d.howTo) {
-              window.__baInfoCache[cKey] = d;
-              try { localStorage.setItem(LS_KEY, JSON.stringify(window.__baInfoCache)); } catch (_) {}
+              window.__baInfoCache[L][cKey] = d;
+              try { localStorage.setItem(LS_KEY, JSON.stringify(window.__baInfoCache[L])); } catch (_) {}
               applyInfo(d);
             }
           })
