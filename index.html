@@ -2033,10 +2033,10 @@
         if (p.image) {
           const im = document.createElement("img");
           im.src = p.image; im.alt = p.name; im.loading = "lazy";
-          im.onerror = () => { vis.textContent = ""; vis.append(mk("span", "vis-ico", FORM_ICONS[p.category] || "💊"), mk("span", "vis-tag", p.category || "Boshqa")); };
+          im.onerror = () => { vis.textContent = ""; vis.append(mk("span", "vis-ico", FORM_ICONS[p.category] || "💊"), mk("span", "vis-tag", p.category || "Tabletka")); };
           vis.append(im);
         } else {
-          vis.append(mk("span", "vis-ico", FORM_ICONS[p.category] || "💊"), mk("span", "vis-tag", p.category || "Boshqa"));
+          vis.append(mk("span", "vis-ico", FORM_ICONS[p.category] || "💊"), mk("span", "vis-tag", p.category || "Tabletka"));
         }
         const bot = mk("div", "row");
         bot.style.justifyContent = "space-between";
@@ -2047,7 +2047,6 @@
         top.append(
           vis,
           h3,
-          p.symptom && p.symptom !== "Barchasi" ? mk("span", "vis-tag", SYM_LABELS[p.symptom] || p.symptom) : "",
           mk("div", "mut", p.maker || "Ishlab chiqaruvchi koʻrsatilmagan")
         );
         const add = mk("button", "pill pri", outOfStock ? "Buyurtma asosida" : "+ Savatga");
