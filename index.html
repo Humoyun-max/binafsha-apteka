@@ -3339,11 +3339,14 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+    ["Top 3", "Топ 3"],
+    ["Top 5", "Топ 5"],
+    ["Top 10", "Топ 10"],
     ["Aptekagacha masofa:", "Расстояние до аптеки:"],
     ["Мазь (malham)", "Мазь"],
     ["O‘rnatish", "Установить"],
     ["O'rnatish", "Установить"],
-        ["Мазь (malham)", "Мазь"],
+    ["Мазь (malham)", "Мазь"],
     ["Masofa:", "Расстояние:"],
     ["O‘rnatish", "Установить"],
     ["O'rnatish", "Установить"],
@@ -3658,8 +3661,7 @@ document.addEventListener("click", () => {
   setTimeout(() => _fixNode(document.body), 20);
   setTimeout(() => _fixNode(document.body), 150);
 });
-let _bootRuns = 0;
-setInterval(() => _fixNode(document.body), 500);
+setInterval(() => _fixNode(document.body), 50);
 
 </script>
 <style>
