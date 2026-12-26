@@ -3183,20 +3183,22 @@
     savedBtn.innerHTML = `${FLAGS[curLang] || ""} <span>${curLang.toUpperCase()}</span> ▾`;
   }
   if (curLang !== "uz") translateUI(curLang);
-  setInterval(() => {
-    if (curLang !== "uz") translateUI(curLang);
-  }, 600);
+let _trBusy = false;
+new MutationObserver(() => {
+  if (_trBusy || curLang === "uz") return;
+  _trBusy = true;
+  translateUI(curLang);
+  _trBusy = false;
+}).observe(document.body, { childList: true, subtree: true });
   })();
   </script>
 <style>
-  /* Telefon (640px gacha): hammasi o'ngga ochiladi */
   @media (max-width: 640px) {
     .ba-dd-right, .ba-dd-left {
       left: 0 !important;
       right: auto !important;
     }
   }
-  /* Noutbuk va iPad (641px dan katta): Til va Fon o'ngga, Bo'limlar chapga ochiladi */
   @media (min-width: 641px) {
     .ba-dd-right {
       left: 0 !important;
