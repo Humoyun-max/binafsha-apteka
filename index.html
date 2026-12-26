@@ -2032,7 +2032,7 @@
         const card = mk("div", "card glass"), top = mk("div"), vis = mk("div", "card-vis");
         if (p.image) {
           const im = document.createElement("img");
-          im.src = p.image; im.alt = p.name; im.loading = "lazy";
+          im.src = p.image; im.alt = p.name; 
           im.onerror = () => { vis.textContent = ""; vis.append(mk("span", "vis-ico", FORM_ICONS[p.category] || "💊"), mk("span", "vis-tag", (p.category && p.category.trim()) || "Tabletka")); };
           vis.append(im);
         } else {
@@ -3339,6 +3339,8 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+    ["Расстояние: lokatsiya belgilanmagan", "Расстояние: локация не указана"],
+    ["lokatsiya belgilanmagan", "локация не указана"],
     ["Top 3", "Топ 3"],
     ["Top 5", "Топ 5"],
     ["Top 10", "Топ 10"],
@@ -3661,8 +3663,6 @@ document.addEventListener("click", () => {
   setTimeout(() => _fixNode(document.body), 20);
   setTimeout(() => _fixNode(document.body), 150);
 });
-setInterval(() => _fixNode(document.body), 50);
-
 </script>
 <style>
   header .row > * { order: 10; }
