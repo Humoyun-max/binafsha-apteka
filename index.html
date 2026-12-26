@@ -3544,7 +3544,7 @@ const _fixNode = (root) => {
   const loadTxt = L === "ru" ? "Загрузка данных..." : "Loading data...";
 
   for (const el of all) {
-    if (el.id === "loadMoreBtn" || /Yana\s+\d+\s+ta\s+ko/i.test(el.textContent)) {
+    if (el.children.length === 0 && (el.id === "loadMoreBtn" || /Yana\s+\d+\s+ta\s+ko/i.test(el.textContent))) {
       const m = el.textContent.match(/Yana\s+(\d+)\s+ta\s+ko.{0,4}rsatish\s*\(qoldi:\s*(\d+)\)/i);
       if (m) {
         el.textContent = L === "ru"
@@ -3552,7 +3552,7 @@ const _fixNode = (root) => {
           : `Show ${m[1]} more (left: ${m[2]})`;
       }
     }
-    if (/Savatcha hozircha bo/i.test(el.textContent) && el.children.length === 0) {
+    if (el.children.length === 0 && /Savatcha hozircha bo/i.test(el.textContent)) {
       el.textContent = L === "ru"
         ? "Корзина пока пуста. Добавьте лекарства из каталога."
         : "Cart is empty. Add medicines from the catalog.";
