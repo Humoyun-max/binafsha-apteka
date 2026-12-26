@@ -3672,21 +3672,11 @@ const _extraDict = {
   ]
 };
 
-window._pickedLang = "";
-const _getLang = () => {
-  if (window._pickedLang) return window._pickedLang;
-  const btns = [...document.querySelectorAll("header button")];
-  for (const b of btns) {
-    if (b.offsetParent === null) continue;
-    const t = b.textContent.replace(/[▾▼]/g, "").trim();
-    if (/^(🇺🇸|🇬🇧)?\s*EN$/i.test(t)) return "en";
-    if (/^(🇷🇺)?\s*RU$/i.test(t)) return "ru";
-    if (/^(🇺🇿)?\s*UZ$/i.test(t)) return "uz";
-  }
-  const hdr = document.querySelector("header")?.textContent || "";
-  if (hdr.includes("Cart")) return "en";
-  if (hdr.includes("Корзина")) return "ru";
-  return "uz";
+const _getLang = () => localStorage.getItem("ba_lang") || "uz";
+const _origSetItem = localStorage.setItem.bind(localStorage);
+localStorage.setItem = (k, v) => {
+  _origSetItem(k, v);
+  if (k === "ba_lang") setTimeout(() => _fixNode(document.body), 0);
 };
 
 const _fixNode = (root) => {
@@ -3776,11 +3766,6 @@ const _fixNode = (root) => {
 };
 
 _fixNode(document.body);
-let _bootCount = 0;
-const _bootFast = setInterval(() => {
-  _fixNode(document.body);
-  if (++_bootCount >= 25) clearInterval(_bootFast);
-}, 60);
 
 const _obs = new MutationObserver((muts) => {
   _obs.disconnect();
