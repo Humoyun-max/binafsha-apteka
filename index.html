@@ -3037,24 +3037,12 @@
         ["Shakl:", "Форма:", "Form:"],
         ["Dona", "Поштучно", "Single unit"],
         ["Jami", "Итого", "Total"],
-        ["soʻm", "сум", "UZS"],
-        ["so'm", "сум", "UZS"],
-        ["🔥 Top dorilar", "🔥 Топ лекарства", "🔥 Top medicines"],
-        ["Top dorilar", "Топ лекарства", "Top medicines"],
-        ["✨ Barchasi", "✨ Все", "✨ All"],
-        ["Barchasi", "Все", "All"],
-        ["📲 Oʻrnatish", "📲 Установить", "📲 Install app"],
-        ["Oʻrnatish", "Установить", "Install app"],
-        ["O'rnatish", "Установить", "Install app"],
-        ["Ointment (malham)", "Мазь", "Ointment"],
-        ["Powder (poroshok)", "Порошок", "Powder"],
-        ["Solution (eritma)", "Раствор", "Solution"],
-        ["Tincture (nastoyka)", "Настойка", "Tincture"],
-        ["Suppositories (shamcha)", "Свечи", "Suppositories"],
-        ["Tea / Herbs (choy)", "Чай / Сбор", "Tea / Herbs"],
-        ["Saytni telefoningiz yoki kompyuteringizda alohida ilova oynasida oching", "Откройте сайт в отдельном окне приложения на телефоне или компьютере", "Open the site in a standalone app window on your phone or computer"],
-        ["Binafsha Apteka — 24/7 Onlayn Dorixona", "Binafsha Apteka — Онлайн-аптека 24/7", "Binafsha Apteka — 24/7 Online Pharmacy"],
-        ["Brauzer menyusidan (⋮) → Cast, save, and share → Install page as app... ni bosing.", "В меню браузера (⋮) выберите «Сохранить и поделиться» → «Установить страницу как приложение...».", "From the browser menu (⋮), click Cast, save, and share → Install page as app..."]
+        ["so‘m", "сум", "UZS"],
+        ["Ommabop mahsulot", "Популярный товар", "Popular product"],
+        ["+ Savatga", "+ В корзину", "+ Add to cart"],
+        ["Masofa: lokatsiya belgilanmagan", "Расстояние: локация не указана", "Distance: location not set"],
+        ["Taxminiy dostavka (taksi): —", "Примерная доставка (такси): —", "Estimated delivery (taxi): —"],
+        ["Brauzer menyusidan (⋮) → Cast, save, and share → Install page as app... ni bosing.", "В меню браузера (⋮) выберите «Сохранить и поделиться» → «Установить страницу как приложение...».", "From the browser menu (⋮), click Cast, save, and share → Install page as app..."],
       ];
 
       let t = el.textContent || "";
@@ -3337,6 +3325,23 @@ new MutationObserver(() => {
     renderTop(3);
   };
 })();
+const _hideCats = ["vitamins & immunity", "heart & blood pressure", "pain & fever"];
+setInterval(() => {
+  document.querySelectorAll("button, .chip, .pill").forEach((el) => {
+    const t = el.textContent.trim().toLowerCase();
+    if (_hideCats.includes(t)) el.style.display = "none";
+  });
+  if (curLang !== "uz") {
+    translateUI(curLang);
+    document.querySelectorAll("div, span").forEach((el) => {
+      if (el.children.length === 0 && el.textContent.includes("Ommabop mahsulot")) {
+        el.textContent = el.textContent
+          .replace("Ommabop mahsulot", curLang === "ru" ? "Популярный товар" : "Popular product")
+          .replace("so‘m", curLang === "ru" ? "сум" : "UZS");
+      }
+    });
+  }
+}, 120);
 </script>
 <style>
   header .row > * { order: 10; }
