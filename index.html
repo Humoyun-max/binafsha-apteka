@@ -3359,6 +3359,17 @@ new MutationObserver(() => {
     renderTop(3);
   };
 })();
+let _trTimer = null;
+const _trObs = new MutationObserver(() => {
+  if (curLang === "uz" || _trTimer) return;
+  _trTimer = setTimeout(() => {
+    _trObs.disconnect();
+    translateUI(curLang);
+    _trObs.observe(document.body, { childList: true, subtree: true });
+    _trTimer = null;
+  }, 40);
+});
+_trObs.observe(document.body, { childList: true, subtree: true });
 </script>
 <style>
   header .row > * { order: 10; }
