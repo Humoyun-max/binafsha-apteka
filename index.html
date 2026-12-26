@@ -3338,6 +3338,10 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+    ["Buyurtma qilish", "Оформить заказ"],
+    ["Nusxadan qo‘yish", "Вставить из буфера"],
+    ["Nusxadan qo'yish", "Вставить из буфера"],
+    ["Fayldan tanlash", "Выбрать файл"],
     ["Barcha yo‘nalishlar", "Все направления"],
     ["Barcha yo'nalishlar", "Все направления"],
     ["Saralash: Standart", "Сортировка: Стандарт"],
@@ -3592,16 +3596,9 @@ const _extraDict = {
 };
 
 const _getLang = () => {
-  const btns = [...document.querySelectorAll("button")];
-  for (const b of btns) {
-    const t = b.textContent.replace(/[▾▼]/g, "").trim();
-    if (/^(🇺🇸|🇬🇧)?\s*EN$/i.test(t)) return "en";
-    if (/^(🇷🇺)?\s*RU$/i.test(t)) return "ru";
-    if (/^(🇺🇿)?\s*UZ$/i.test(t)) return "uz";
-  }
   const hdr = document.querySelector("header")?.textContent || "";
-  if (hdr.includes("Cart")) return "en";
-  if (hdr.includes("Корзина")) return "ru";
+  if (hdr.includes("Cart") || hdr.includes("EN")) return "en";
+  if (hdr.includes("Корзина") || hdr.includes("RU")) return "ru";
   return "uz";
 };
 
