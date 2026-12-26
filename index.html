@@ -2033,10 +2033,10 @@
         if (p.image) {
           const im = document.createElement("img");
           im.src = p.image; im.alt = p.name; im.loading = "lazy";
-          im.onerror = () => { vis.textContent = ""; vis.append(mk("span", "vis-ico", FORM_ICONS[p.category] || "💊"), mk("span", "vis-tag", p.category || "Tabletka")); };
+          im.onerror = () => { vis.textContent = ""; vis.append(mk("span", "vis-ico", FORM_ICONS[p.category] || "💊"), mk("span", "vis-tag", (p.category && p.category.trim()) || "Tabletka")); };
           vis.append(im);
         } else {
-          vis.append(mk("span", "vis-ico", FORM_ICONS[p.category] || "💊"), mk("span", "vis-tag", p.category || "Tabletka"));
+          vis.append(mk("span", "vis-ico", FORM_ICONS[p.category] || "💊"), mk("span", "vis-tag", (p.category && p.category.trim()) || "Tabletka"));
         }
         const bot = mk("div", "row");
         bot.style.justifyContent = "space-between";
@@ -3339,6 +3339,10 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+    ["Yo‘l masofasi:", "Расстояние по дороге:"],
+    ["Yo'l masofasi:", "Расстояние по дороге:"],
+    ["Yoʻl masofasi:", "Расстояние по дороге:"],
+    ["Taxminiy taksi:", "Примерное такси:"],
     ["Saytni telefoningiz yoki kompyuteringizda alohida ilova oynasida oching", "Откройте сайт в отдельном окне приложения на телефоне или компьютере"],
     ["Binafsha Apteka — 24/7 Onlayn Dorixona", "Binafsha Apteka — Онлайн-аптека 24/7"],
     ["Brauzer menyusidan (⋮) → Cast, save, and share → Install page as app... ni bosing.", "В меню браузера (⋮) выберите «Сохранить и поделиться» → «Установить страницу как приложение...»."],
@@ -3420,6 +3424,26 @@ const _extraDict = {
     ["soʻm", "сум"]
   ],
   en: [
+    ["Закрыть", "Close"],
+    ["Yopish", "Close"],
+    ["Отмена", "Cancel"],
+    ["Bekor qilish", "Cancel"],
+    ["Расстояние и стоимость доставки", "Distance and delivery cost"],
+    ["Masofa va yetkazib berish narxi", "Distance and delivery cost"],
+    ["Адрес аптеки: г. Фергана, ул. Сохибкирона Темура, д. 42 (42/2). Укажите вашу локацию — покажем расстояние и примерную цену такси.", "Pharmacy address: Fergana, Sohibkiron Temur St., 42 (42/2). Set your location — we will show the distance and estimated taxi price."],
+    ["Dorixona manzili: Farg‘ona sh., Sohibqiron Temur ko‘chasi, 42-uy (42/2). Lokatsiyangizni belgilang — masofa va taxminiy taksi narxini ko‘rsatamiz.", "Pharmacy address: Fergana, Sohibkiron Temur St., 42 (42/2). Set your location — we will show the distance and estimated taxi price."],
+    ["Адрес доставки:", "Delivery address:"],
+    ["Yetkazib berish manzili:", "Delivery address:"],
+    ["Указать на карте", "Pick on map"],
+    ["Xaritadan belgilash", "Pick on map"],
+    ["Моё местоположение", "My location"],
+    ["Mening joylashuvim", "My location"],
+    ["Очистить", "Clear"],
+    ["Tozalash", "Clear"],
+    ["Yo‘l masofasi:", "Route distance:"],
+    ["Yo'l masofasi:", "Route distance:"],
+    ["Yoʻl masofasi:", "Route distance:"],
+    ["Taxminiy taksi:", "Estimated taxi:"],
     ["Saytni telefoningiz yoki kompyuteringizda alohida ilova oynasida oching", "Open the site in a standalone app window on your phone or computer"],
     ["Binafsha Apteka — 24/7 Onlayn Dorixona", "Binafsha Apteka — 24/7 Online Pharmacy"],
     ["Brauzer menyusidan (⋮) → Cast, save, and share → Install page as app... ni bosing.", "From the browser menu (⋮), click Cast, save, and share → Install page as app..."],
@@ -3503,9 +3527,13 @@ const _extraDict = {
 };
 
 const _getLang = () => {
-  const hdr = document.querySelector("header")?.textContent || "";
-  if (/\bEN\b/.test(hdr) || hdr.includes("Cart")) return "en";
-  if (/\bRU\b/.test(hdr) || hdr.includes("Корзина")) return "ru";
+  const act = document.querySelector(".lang-opt.active, [data-lang].active, #langBtn, .lang-btn");
+  const t = (act ? act.textContent : "").toUpperCase();
+  if (t.includes("EN")) return "en";
+  if (t.includes("RU")) return "ru";
+  if (t.includes("UZ")) return "uz";
+  const sv = (localStorage.getItem("lang") || localStorage.getItem("ba_lang") || "").toLowerCase();
+  if (sv === "en" || sv === "ru" || sv === "uz") return sv;
   return "uz";
 };
 
@@ -3552,6 +3580,11 @@ const _fixNode = (root) => {
   }
 
   if (L === "uz") return;
+    root.querySelectorAll?.("input[placeholder]").forEach((inp) => {
+    if (L === "en" && /Фергане|Farg/i.test(inp.placeholder)) {
+      inp.placeholder = "Your address in Fergana (street, house, apt)";
+    }
+  });
   const pairs = _extraDict[L] || [];
   const loadTxt = L === "ru" ? "Загрузка данных..." : "Loading data...";
 
