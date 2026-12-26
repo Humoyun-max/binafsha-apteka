@@ -3339,6 +3339,10 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+    ["Nusxadan qo‘yish", "Вставить из буфера"],
+    ["Nusxadan qo'yish", "Вставить из буфера"],
+    ["Nusxadan qoʻyish", "Вставить из буфера"],
+    ["Fayldan tanlash", "Выбрать файл"],
     ["Расстояние: lokatsiya belgilanmagan", "Расстояние: локация не указана"],
     ["lokatsiya belgilanmagan", "локация не указана"],
     ["Top 3", "Топ 3"],
@@ -3437,9 +3441,13 @@ const _extraDict = {
     ["soʻm", "сум"]
   ],
   en: [
+    ["Nusxadan qo‘yish", "Paste from clipboard"],
+    ["Nusxadan qo'yish", "Paste from clipboard"],
+    ["Nusxadan qoʻyish", "Paste from clipboard"],
+    ["Fayldan tanlash", "Choose file"],
     ["Aptekagacha masofa:", "Distance to pharmacy:"],
     ["Мазь (malham)", "Ointment"],
-      ["Мазь (malham)", "Ointment"],
+    ["Мазь (malham)", "Ointment"],
     ["Masofa:", "Distance:"],
     ["Закрыть", "Close"],
     ["Yopish", "Close"],
@@ -3663,6 +3671,11 @@ document.addEventListener("click", () => {
   setTimeout(() => _fixNode(document.body), 20);
   setTimeout(() => _fixNode(document.body), 150);
 });
+let _bootCount = 0;
+const _bootFast = setInterval(() => {
+  _fixNode(document.body);
+  if (++_bootCount >= 15) clearInterval(_bootFast);
+}, 200);
 </script>
 <style>
   header .row > * { order: 10; }
