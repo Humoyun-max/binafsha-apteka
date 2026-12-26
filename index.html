@@ -3798,6 +3798,8 @@ document.addEventListener("pointerdown", () => setTimeout(() => _fixNode(documen
 document.addEventListener("click", () => {
   _fixNode(document.body);
   setTimeout(() => _fixNode(document.body), 30);
+  setTimeout(() => _fixNode(document.body), 100);
+  setTimeout(() => _fixNode(document.body), 250);
 });
 </script>
 <style>
