@@ -3183,13 +3183,14 @@
     savedBtn.innerHTML = `${FLAGS[curLang] || ""} <span>${curLang.toUpperCase()}</span> ▾`;
   }
   if (curLang !== "uz") translateUI(curLang);
-let _trBusy = false;
+let _trTimer = null;
 new MutationObserver(() => {
-  if (_trBusy || curLang === "uz") return;
-  _trBusy = true;
-  translateUI(curLang);
-  _trBusy = false;
-}).observe(document.body, { childList: true, subtree: true });
+  if (curLang === "uz" || _trTimer) return;
+  _trTimer = setTimeout(() => {
+    translateUI(curLang);
+    _trTimer = null;
+  }, 50);
+}).observe(document.body, { childList: true });
   })();
   </script>
 <style>
