@@ -36,6 +36,7 @@ async function ghGet(path) {
   let data = [];
   try {
     data = txt ? JSON.parse(txt) : [];
+    if (Array.isArray(data)) data = data.filter(x => !String(x.phone || "").includes("("));
   } catch {
     data = [];
   }
