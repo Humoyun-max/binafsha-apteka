@@ -1474,7 +1474,8 @@
         else if (/por\.|poroshok|kukun|sashe|paket|granul|d\/r-ra/.test(fullTxt)) howTo = "1 paket kukunni 1 stakan (150–200 ml) issiq yoki iliq qaynatilgan suvga solib, toʻliq eriguncha aralashtiring va iliq holda iching. Odatda har 4–6 soatda 1 paketdan (kuniga koʻpi bilan 3–4 paket) qabul qilinadi.";
         else if (/gel|maz|krem|balzam|surtma|liniment|pasta/.test(fullTxt)) howTo = "Avval terining ogʻriqli yoki shikastlangan joyini tozalab quriting. Vositaning ozroq miqdorini kuniga 2–3 marta yupqa qilib surting va yengil harakatlar bilan singdiring. Koʻz va shilliq qavatlarga tegishidan ehtiyot boʻling.";
         else if (/tab\.|tabletka|kaps\.|kapsula|draje|pastil|ledens/.test(fullTxt)) howTo = "Odatda ovqatdan keyin 1 tabletkadan (yoki shifokor belgilagan dozada) kuniga 2–3 marta yetarli miqdorda toza suv bilan butunligicha ichiladi. Soʻriladigan pastilkalar esa ogʻizda toʻliq eriguncha shimiladi.";
-        else if (/sirop|suspenziya|eliksir|eritma|nastoyka/.test(fullTxt)) howTo = "Ishlatishdan oldin flakonni yaxshilab chayqating. Oʻlchov qoshiqchasi yoki tomizgich yordamida yoshga mos dozada (kuniga 2–3 marta) iching, zarur boʻlsa ustidan ozroq suv ichish mumkin.";
+        else if (/nastoyka/.test(fullTxt)) howTo = "Ishlatishdan oldin flakonni yengil chayqating. Kerakli tomchi miqdorini ozroq (taxminan 50 ml) qaynatilgan iliq suvga tomizib aralashtiring va odatda ovqatdan 20–30 daqiqa oldin kuniga 2–3 marta iching.";
+        else if (/sirop|suspenziya|eliksir|eritma/.test(fullTxt)) howTo = "Ishlatishdan oldin flakonni yaxshilab chayqating. Oʻlchov qoshiqchasi yoki tomizgich yordamida yoshga mos dozada (kuniga 2–3 marta) iching, zarur boʻlsa ustidan ozroq suv ichish mumkin.";
         else if (/sprey|aerozol|ingalyator/.test(fullTxt)) howTo = "Ishlatishdan oldin flakonni yengil chayqating va qopqogʻini oching. Kerakli sohaga (burun yoʻllari yoki tomoqqa) kuniga 2–4 marta 1–2 bosishda seping, purkash vaqtida yengil nafas oling.";
         else if (/kap\.|tomchi|glaz|ushn/.test(fullTxt)) howTo = "Ishlatishdan oldin flakonni qoʻlda 1–2 daqiqa ushlab tana haroratigacha iliting. Koʻrsatilgan tomchi soni boʻyicha kuniga 2–3 marta tomizing, tomizgich uchi teri yoki koʻzga tegib ketmasin.";
         else if (/ukol|amp\.|ampula|inʼeksiya|r-r d\/in|flakon/.test(fullTxt)) howTo = "Ushbu dori vositasi faqat shifokor tayinlovi asosida va malakali tibbiyot xodimi tomonidan mushak ichiga yoki vena ichiga yuboriladi. Oʻzboshimchalik bilan uyda qoʻllash tavsiya etilmaydi.";
@@ -1492,7 +1493,7 @@
       `;
       pBody.append(infoBox);
 
-      const LS_KEY = "ba_drug_info_v3";
+      const LS_KEY = "ba_drug_info_v4"; 
       window.__baInfoCache = window.__baInfoCache || JSON.parse(localStorage.getItem(LS_KEY) || "{}");
       const cKey = (p.name || "").toLowerCase();
 
