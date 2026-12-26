@@ -3355,33 +3355,46 @@ const _extraDict = {
   ]
 };
 
-const _applyFastFix = () => {
-  document.querySelectorAll("button, .chip, .pill").forEach((el) => {
-    const t = el.textContent.trim().toLowerCase();
-    if (_hideCats.includes(t) && el.style.display !== "none") el.style.display = "none";
-  });
-  const hdr = (document.querySelector("header")?.textContent || "");
-  const L = hdr.includes("Cart") ? "en" : hdr.includes("Корзина") ? "ru" : "uz";
-  if (L !== "uz") {
-    const pairs = _extraDict[L] || [];
-    const loadTxt = L === "ru" ? "Загрузка данных..." : "Loading data...";
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let n;
-    while ((n = w.nextNode())) {
-      let v = n.nodeValue;
-      if (/ma.{0,3}lumotlar yuklanmoqda/i.test(v)) {
-        v = v.replace(/ma.{0,3}lumotlar yuklanmoqda\.*/i, loadTxt);
-      }
-      for (const [from, to] of pairs) {
-        if (v.includes(from)) v = v.split(from).join(to);
-      }
-      if (v !== n.nodeValue) n.nodeValue = v;
-    }
-  }
-  requestAnimationFrame(_applyFastFix);
+const _getLang = () => {
+  const hdr = document.querySelector("header")?.textContent || "";
+  return hdr.includes("Cart") ? "en" : hdr.includes("Корзина") ? "ru" : "uz";
 };
 
-requestAnimationFrame(_applyFastFix);
+const _fixNode = (root) => {
+  if (!root || root.nodeType !== 1) return;
+  if (root.matches?.("button, .chip, .pill")) {
+    if (_hideCats.includes(root.textContent.trim().toLowerCase())) root.style.display = "none";
+  }
+  root.querySelectorAll?.("button, .chip, .pill").forEach((el) => {
+    if (_hideCats.includes(el.textContent.trim().toLowerCase())) el.style.display = "none";
+  });
+  const L = _getLang();
+  if (L === "uz") return;
+  const pairs = _extraDict[L] || [];
+  const loadTxt = L === "ru" ? "Загрузка данных..." : "Loading data...";
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    let v = n.nodeValue;
+    if (/ma.{0,3}lumotlar yuklanmoqda/i.test(v)) {
+      v = v.replace(/ma.{0,3}lumotlar yuklanmoqda\.*/i, loadTxt);
+    }
+    for (const [from, to] of pairs) {
+      if (v.includes(from)) v = v.split(from).join(to);
+    }
+    if (v !== n.nodeValue) n.nodeValue = v;
+  }
+};
+
+_fixNode(document.body);
+new MutationObserver((muts) => {
+  for (const m of muts) {
+    for (const node of m.addedNodes) {
+      if (node.nodeType === 1) _fixNode(node);
+    }
+  }
+}).observe(document.body, { childList: true, subtree: true });
+document.addEventListener("click", () => setTimeout(() => _fixNode(document.body), 10));
 </script>
 <style>
   header .row > * { order: 10; }
