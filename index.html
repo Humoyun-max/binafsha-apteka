@@ -3332,6 +3332,7 @@ const _extraDict = {
     ["Barchasi", "Все"],
     ["🔥 Top dorilar", "🔥 Топ лекарства"],
     ["Top dorilar", "Топ лекарства"],
+    ["Ma‘lumotlar yuklanmoqda...", "Загрузка данных..."],
     ["Ma’lumotlar yuklanmoqda...", "Загрузка данных..."],
     ["Ma'lumotlar yuklanmoqda...", "Загрузка данных..."],
     ["Maʻlumotlar yuklanmoqda...", "Загрузка данных..."],
@@ -3348,6 +3349,7 @@ const _extraDict = {
     ["Barchasi", "All"],
     ["🔥 Top dorilar", "🔥 Top medicines"],
     ["Top dorilar", "Top medicines"],
+    ["Ma‘lumotlar yuklanmoqda...", "Loading data..."],
     ["Ma’lumotlar yuklanmoqda...", "Loading data..."],
     ["Ma'lumotlar yuklanmoqda...", "Loading data..."],
     ["Maʻlumotlar yuklanmoqda...", "Loading data..."],
@@ -3361,26 +3363,28 @@ const _extraDict = {
   ]
 };
 
-setInterval(() => {
+const _applyFastFix = () => {
   document.querySelectorAll("button, .chip, .pill").forEach((el) => {
     const t = el.textContent.trim().toLowerCase();
-    if (_hideCats.includes(t)) el.style.display = "none";
+    if (_hideCats.includes(t) && el.style.display !== "none") el.style.display = "none";
   });
   const hdr = (document.querySelector("header")?.textContent || "");
   const L = hdr.includes("Cart") ? "en" : hdr.includes("Корзина") ? "ru" : "uz";
-  if (L !== "uz") {
-    const pairs = _extraDict[L] || [];
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let n;
-    while ((n = w.nextNode())) {
-      let v = n.nodeValue;
-      for (const [from, to] of pairs) {
-        if (v.includes(from)) v = v.split(from).join(to);
-      }
-      if (v !== n.nodeValue) n.nodeValue = v;
+  if (L === "uz") return;
+  const pairs = _extraDict[L] || [];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    let v = n.nodeValue;
+    for (const [from, to] of pairs) {
+      if (v.includes(from)) v = v.split(from).join(to);
     }
+    if (v !== n.nodeValue) n.nodeValue = v;
   }
-}, 120);
+};
+
+_applyFastFix();
+setInterval(_applyFastFix, 40);
 </script>
 <style>
   header .row > * { order: 10; }
