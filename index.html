@@ -3798,13 +3798,16 @@ _obs.observe(document.body, { childList: true, subtree: true, characterData: tru
 
 document.addEventListener("pointerdown", () => setTimeout(() => _fixNode(document.body), 0));
 document.addEventListener("click", (e) => {
-  const txt = (e.target?.closest("button, [role='menuitem'], [data-lang], li, a")?.textContent || "").replace(/[▾▼]/g, "").trim();
-  if (/^(🇺🇸|🇬🇧)?\s*EN$/i.test(txt)) window._pickedLang = "en";
-  else if (/^(🇷🇺)?\s*RU$/i.test(txt)) window._pickedLang = "ru";
-  else if (/^(🇺🇿)?\s*UZ$/i.test(txt)) window._pickedLang = "uz";
+  const el = e.target?.closest("button, [role='menuitem'], [data-lang], li, a, div");
+  const raw = (el?.getAttribute("data-lang") || el?.textContent || "").replace(/[▾▼]/g, "").trim();
+  if (raw.length > 0 && raw.length < 25) {
+    if (/^(en|english|🇺🇸|🇬🇧)/i.test(raw) || /\bEN\b/.test(raw)) window._pickedLang = "en";
+    else if (/^(ru|рус|🇷🇺)/i.test(raw) || /\bRU\b/.test(raw)) window._pickedLang = "ru";
+    else if (/^(uz|o['’ʻ`]zb|🇺🇿)/i.test(raw) || /\bUZ\b/.test(raw)) window._pickedLang = "uz";
+  }
   _fixNode(document.body);
-  setTimeout(() => _fixNode(document.body), 20);
-  setTimeout(() => _fixNode(document.body), 100);
+  setTimeout(() => _fixNode(document.body), 15);
+  setTimeout(() => _fixNode(document.body), 80);
 });
 </script>
 <style>
