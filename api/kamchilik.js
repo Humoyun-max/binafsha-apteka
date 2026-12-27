@@ -2,11 +2,13 @@ const REPO = process.env.GH_REPO || "Humoyun-max/binafsha-apteka";
 const GH_TOKEN = process.env.GH_ISSUE_TOKEN;
 const BOT_TOKEN = process.env.KAMCHILIK_BOT_TOKEN;
 const BOT_PASS = process.env.KAMCHILIK_BOT_PASSWORD || process.env.STATS_BOT_PASSWORD;
+const GEMINI_KEY = process.env.GEMINI_API_KEY_2 || process.env.GEMINI_API_KEY;
+const OWNER_PHONE_SUFFIX = "939368020";
 const GH_API = "https://api." + "github.com";
 const TG_API = "https://api." + "telegram.org";
 
-async function ghGetState() {
-  const r = await fetch(`${GH_API}/repos/${REPO}/contents/.kamchilik_state.json?t=${Date.now()}`, {
+async function ghGetJson(path, fallback) {
+  const r = await fetch(`${GH_API}/repos/${REPO}/contents/${path}?t=${Date.now()}`, {
     headers: {
       Authorization: `Bearer ${GH_TOKEN}`,
       Accept: "application/vnd.github+json",
@@ -14,27 +16,23 @@ async function ghGetState() {
       "User-Agent": "binafsha-kamchilik"
     }
   });
-  if (!r.ok) return { state: { adminChatId: null, waiting: [] }, sha: null };
+  if (!r.ok) return { data: fallback, sha: null };
   const j = await r.json();
   try {
     const txt = Buffer.from(j.content || "", "base64").toString("utf8").trim();
-    const parsed = txt ? JSON.parse(txt) : {};
-    return {
-      state: { adminChatId: parsed.adminChatId || null, waiting: Array.isArray(parsed.waiting) ? parsed.waiting : [] },
-      sha: j.sha
-    };
+    return { data: txt ? JSON.parse(txt) : fallback, sha: j.sha };
   } catch {
-    return { state: { adminChatId: null, waiting: [] }, sha: j.sha };
+    return { data: fallback, sha: j.sha };
   }
 }
 
-async function ghPutState(state, sha, message) {
+async function ghPutJson(path, data, sha, message) {
   const body = {
     message,
-    content: Buffer.from(JSON.stringify(state, null, 2), "utf8").toString("base64")
+    content: Buffer.from(JSON.stringify(data, null, 2), "utf8").toString("base64")
   };
   if (sha) body.sha = sha;
-  await fetch(`${GH_API}/repos/${REPO}/contents/.kamchilik_state.json`, {
+  await fetch(`${GH_API}/repos/${REPO}/contents/${path}`, {
     method: "PUT",
     headers: {
       Authorization: `Bearer ${GH_TOKEN}`,
@@ -55,7 +53,57 @@ async function tgCall(method, payload) {
   });
 }
 
+async function moderateWithGemini(text, base64Image) {
+  if (!GEMINI_KEY) return { bad: false, censored: text, reason: "" };
+  try {
+    const prompt = `Sen onlayn dorixona saytining moderatorisan. Foydalanuvchi yuborgan xabar (va rasm bo'lsa rasm) sayt/xizmatni yaxshilash bo'yicha oddiy taklif yoki kamchilikmi, yoki haqorat, so'kinish, uyatsiz, behayo, tahdid, jinsiy yoki spam xabarmi?
+Faqat JSON formatda javob ber:
+{"bad": true/false, "censored": "agar bad=true bo'lsa yomon/uyatsiz so'zlarni *** bilan berkitilgan matn, aks holda asl matn", "reason": "qisqa sabab o'zbek tilida"}
+Xabar: ${text}`;
+
+    const parts = [{ text: prompt }];
+    if (typeof base64Image === "string" && base64Image.startsWith("data:image/")) {
+      const m = base64Image.match(/^data:(image\/[a-zA-Z]+);base64,(.+)$/);
+      if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
+    }
+
+    const gemUrl = atob("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy9nZW1pbmktMi41LWZsYXNoOmdlbmVyYXRlQ29udGVudD9rZXk9") + GEMINI_KEY;
+    const r = await fetch(gemUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts }],
+        generationConfig: { responseMimeType: "application/json" }
+      })
+    });
+    const j = await r.json();
+    const raw = j?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+    const parsed = JSON.parse(raw);
+    return {
+      bad: Boolean(parsed.bad),
+      censored: String(parsed.censored || text),
+      reason: String(parsed.reason || "Nomaqbul mazmun")
+    };
+  } catch {
+    return { bad: false, censored: text, reason: "" };
+  }
+}
+
 module.exports = async function handler(req, res) {
+  if (req.method === "GET") {
+    const phoneDigits = String(req.query.phone || "").replace(/\D/g, "");
+    if (!phoneDigits || phoneDigits.endsWith(OWNER_PHONE_SUFFIX)) {
+      return res.status(200).json({ banned: false });
+    }
+    const { data: bans } = await ghGetJson(".kamchilik_bans.json", {});
+    const key = phoneDigits.slice(-9);
+    const entry = bans[key];
+    if (entry && entry.until > Date.now()) {
+      return res.status(200).json({ banned: true, until: entry.until, reason: entry.reason || "" });
+    }
+    return res.status(200).json({ banned: false });
+  }
+
   if (req.method !== "POST") {
     return res.status(405).json({ ok: false });
   }
@@ -66,16 +114,54 @@ module.exports = async function handler(req, res) {
   }
   body = body || {};
 
-  // 1. Telegram botdan kelgan xabar (/start yoki parol)
+  if (body.callback_query && body.callback_query.message) {
+    const cb = body.callback_query;
+    const chatId = cb.message.chat.id;
+    const messageId = cb.message.message_id;
+    const data = String(cb.data || "");
+
+    await tgCall("answerCallbackQuery", { callback_query_id: cb.id });
+
+    if (data.startsWith("ban_")) {
+      const phoneKey = data.replace("ban_", "");
+      const until = Date.now() + 7 * 24 * 60 * 60 * 1000;
+      const { data: bans, sha } = await ghGetJson(".kamchilik_bans.json", {});
+      bans[phoneKey] = { until, reason: "Nomaqbul xabar yuborilgani uchun" };
+      await ghPutJson(".kamchilik_bans.json", bans, sha, `Ban user ${phoneKey} for 7 days`);
+
+      const isOwner = phoneKey.endsWith(OWNER_PHONE_SUFFIX);
+      await tgCall("sendSticker", {
+        chat_id: chatId,
+        sticker: "CAACAgIAAxkBAAEL5xpmxX7bK7q3m8Y9L2vQ4zR1wN0pAAIBAQACVp29CiK-Nw64BVY0BA"
+      });
+      await tgCall("editMessageReplyMarkup", {
+        chat_id: chatId,
+        message_id: messageId,
+        reply_markup: { inline_keyboard: [[{ text: isOwner ? "🛡️ Bloklandi (Admin himoyasi faol)" : "🚫 7 kunga bloklandi", callback_data: "noop" }]] }
+      });
+      return res.status(200).json({ ok: true });
+    }
+
+    if (data.startsWith("forgive_")) {
+      await tgCall("editMessageReplyMarkup", {
+        chat_id: chatId,
+        message_id: messageId,
+        reply_markup: { inline_keyboard: [[{ text: "✅ Kechirildi (Ban berilmadi)", callback_data: "noop" }]] }
+      });
+      return res.status(200).json({ ok: true });
+    }
+
+    return res.status(200).json({ ok: true });
+  }
+
   if (body.message && body.message.chat && BOT_TOKEN) {
     const chatId = body.message.chat.id;
     const text = String(body.message.text || "").trim();
-    const { state, sha } = await ghGetState();
+    const { data: state, sha } = await ghGetJson(".kamchilik_state.json", { adminChatId: null, waiting: [] });
     const isAdmin = state.adminChatId && String(state.adminChatId) === String(chatId);
 
     if (isAdmin) {
       if (text === "/start") {
-        // Stiker + xabar
         await tgCall("sendSticker", {
           chat_id: chatId,
           sticker: "CAACAgIAAxkBAAEL5xpmxX7bK7q3m8Y9L2vQ4zR1wN0pAAIBAQACVp29CiK-Nw64BVY0BA"
@@ -91,8 +177,8 @@ module.exports = async function handler(req, res) {
     if (text && BOT_PASS && text === BOT_PASS) {
       await tgCall("deleteMessage", { chat_id: chatId, message_id: body.message.message_id });
       state.adminChatId = chatId;
-      state.waiting = state.waiting.filter((id) => String(id) !== String(chatId));
-      await ghPutState(state, sha, "Authorize kamchilik admin");
+      state.waiting = (state.waiting || []).filter((id) => String(id) !== String(chatId));
+      await ghPutJson(".kamchilik_state.json", state, sha, "Authorize kamchilik admin");
       await tgCall("sendMessage", {
         chat_id: chatId,
         text: "✅ Parol toʻgʻri! Siz tizimga kirdingiz."
@@ -100,7 +186,7 @@ module.exports = async function handler(req, res) {
     } else {
       if (!state.waiting.includes(chatId)) {
         state.waiting.push(chatId);
-        await ghPutState(state, sha, "Add waiting user");
+        await ghPutJson(".kamchilik_state.json", state, sha, "Add waiting user");
       }
       await tgCall("sendMessage", {
         chat_id: chatId,
@@ -110,7 +196,6 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
-  // 2. Saytdan kelgan kamchilik xabari
   const { name, phone, msg, image } = body;
   const cleanName = String(name || "").trim();
   const cleanPhone = String(phone || "").trim();
@@ -120,8 +205,45 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ ok: false });
   }
 
-  if (!GH_TOKEN) return res.status(500).json({ ok: false });
+  const digits = cleanPhone.replace(/\D/g, "");
+  const phoneKey = digits.slice(-9);
 
+  if (!digits.endsWith(OWNER_PHONE_SUFFIX)) {
+    const { data: bans } = await ghGetJson(".kamchilik_bans.json", {});
+    if (bans[phoneKey] && bans[phoneKey].until > Date.now()) {
+      return res.status(403).json({ ok: false, banned: true });
+    }
+  }
+
+  const mod = await moderateWithGemini(cleanMsg, image);
+  const { data: state } = await ghGetJson(".kamchilik_state.json", { adminChatId: null, waiting: [] });
+
+  if (mod.bad && state.adminChatId && BOT_TOKEN) {
+    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const warnText =
+      `⚠️ <b>Nomaqbul xabar aniqlandi (AI filtri)!</b>\n\n` +
+      `👤 <b>Ism:</b> ${esc(cleanName)}\n` +
+      `📞 <b>Telefon:</b> ${esc(cleanPhone)}\n` +
+      `🚫 <b>Sabab:</b> ${esc(mod.reason)}\n` +
+      `💬 <b>Xat (yashirilgan):</b> <i>${esc(mod.censored || "(yashirilgan rasm)")}</i>`;
+
+    await tgCall("sendMessage", {
+      chat_id: state.adminChatId,
+      text: warnText,
+      parse_mode: "HTML",
+      reply_markup: {
+        inline_keyboard: [
+          [
+            { text: "🚫 Bloklash (7 kun)", callback_data: `ban_${phoneKey}` },
+            { text: "✅ Kechirish", callback_data: `forgive_${phoneKey}` }
+          ]
+        ]
+      }
+    });
+    return res.status(200).json({ ok: true, flagged: true });
+  }
+
+  if (!GH_TOKEN) return res.status(500).json({ ok: false });
   const ghHeaders = {
     Authorization: `Bearer ${GH_TOKEN}`,
     Accept: "application/vnd.github+json",
@@ -133,6 +255,7 @@ module.exports = async function handler(req, res) {
   if (typeof image === "string" && image.startsWith("data:image/")) {
     const m = image.match(/^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=]+)$/);
     if (m && m[2].length < 4_500_000) {
+      const ext = m[1] === "jpeg" ? "jpg" : m[1];
       const ext = m[1] === "jpeg" ? "jpg" : m[1];
       const filePath = `kamchilik-rasmlar/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
       const putRes = await fetch(`${GH_API}/repos/${REPO}/contents/${filePath}`, {
@@ -159,4 +282,4 @@ module.exports = async function handler(req, res) {
 
   if (!ghRes.ok) return res.status(502).json({ ok: false });
   return res.status(200).json({ ok: true });
-}
+};
