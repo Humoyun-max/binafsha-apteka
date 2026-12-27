@@ -114,7 +114,8 @@ function getUniqueRegistrations(regList, visitList) {
     const name = String(row.name || "").trim();
     const phone = String(row.phone || "").trim();
     if (!name || !phone || name === "Mehmon (Guest mode)" || phone === "Kiritilmagan") return;
-        const digits = phone.replace(/\D/g, "");
+    const digits = phone.replace(/\D/g, "");
+    if (!digits.startsWith("998") || digits.length !== 12) return;
     if (IGNORED_PHONES.some((p) => digits.endsWith(p))) return;
     const key = digits.length >= 9 ? digits.slice(-9) : `${name.toLowerCase()}_${phone}`;
     if (!map.has(key)) {
