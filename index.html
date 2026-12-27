@@ -4137,6 +4137,7 @@ document.getElementById("ba_ban_logout").onclick = () => {
   });
 
   fillLastProfile();
+try { const last = JSON.parse(localStorage.getItem("ba_last_profile") || "{}"); if (last.phone) preloadBanForInput(last.phone); } catch {}
   setTimeout(fillLastProfile, 300);
 })();
 document.addEventListener("click", () => {
