@@ -4066,15 +4066,34 @@ document.getElementById("ba_ban_logout").onclick = () => {
     if (until) showBlackBan(until);
   };
 
-  document.addEventListener("click", async (e) => {
+  let _cachedBans = {};
+  const preloadBanForInput = async (rawPhone) => {
+    const digits = String(rawPhone || "").replace(/\D/g, "");
+    if (digits.length < 9 || digits.endsWith("939368020")) return;
+    const key = digits.slice(-9);
+    const until = await checkServerBan(digits);
+    if (until) _cachedBans[key] = until;
+    else delete _cachedBans[key];
+  };
+
+  document.addEventListener("input", (e) => {
+    if (e.target && (e.target.type === "tel" || /998|telefon|телефон|phone/i.test(e.target.placeholder || ""))) {
+      preloadBanForInput(e.target.value);
+    }
+  }, true);
+
+  document.addEventListener("click", (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
-    const modal = btn.closest("form, [role='dialog'], div");
-    const telInput = (modal && modal.querySelector("input[type='tel'], input[placeholder*='998']")) || document.querySelector("input[type='tel'], input[placeholder*='998']");
+    const regBox = document.getElementById("regScreen");
+    if (!regBox || !regBox.contains(btn)) return;
+
+    const telInput = regBox.querySelector("input[type='tel'], input[placeholder*='998'], input[placeholder*='telefon'], input[placeholder*='телефон'], input[placeholder*='phone']");
     if (!telInput || !telInput.value) return;
 
-    const until = await checkServerBan(telInput.value);
-    if (until) {
+    const digits = String(telInput.value || "").replace(/\D/g, "");
+    const until = _cachedBans[digits.slice(-9)];
+    if (until && until > Date.now()) {
       e.preventDefault();
       e.stopImmediatePropagation();
       const lang = getLang();
@@ -4089,6 +4108,7 @@ document.getElementById("ba_ban_logout").onclick = () => {
       warn.textContent = L.warn(formatRemaining(until, lang));
     }
   }, true);
+
   const fillLastProfile = () => {
     try {
       const last = JSON.parse(localStorage.getItem("ba_last_profile") || "{}");
@@ -4109,7 +4129,6 @@ document.getElementById("ba_ban_logout").onclick = () => {
     } catch {}
   };
 
-  // Har bir harf/raqam yozilganda oxirgi ism va raqamni avtomatik saqlab borish
   document.addEventListener("input", (e) => {
     const regBox = document.getElementById("regScreen");
     if (!regBox || !regBox.contains(e.target)) return;
@@ -4128,7 +4147,6 @@ document.getElementById("ba_ban_logout").onclick = () => {
     } catch {}
   }, true);
 
-  // Chiqish tugmasi bosilganda ham darhol to'ldirish
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("button");
     if (btn && /Chiqish|Выйти|Log out/i.test(btn.textContent || "")) {
@@ -4137,8 +4155,10 @@ document.getElementById("ba_ban_logout").onclick = () => {
   });
 
   fillLastProfile();
-try { const last = JSON.parse(localStorage.getItem("ba_last_profile") || "{}"); if (last.phone) preloadBanForInput(last.phone); } catch {}
   setTimeout(fillLastProfile, 300);
+  try { const last = JSON.parse(localStorage.getItem("ba_last_profile") || "{}"); if (last.phone) preloadBanForInput(last.phone); } catch {}
+  verify();
+  setInterval(verify, 5000);
 })();
 document.addEventListener("click", () => {
   setTimeout(() => {
