@@ -4090,9 +4090,10 @@ document.addEventListener("click", () => {
 })();
 document.addEventListener("click", () => {
   setTimeout(() => {
-    const bodyTxt = document.body.textContent || "";
-    const isEn = bodyTxt.includes("Register and go to medicines") || bodyTxt.includes("Ordering device:");
-    const isRu = bodyTxt.includes("Зарегистрироваться") || bodyTxt.includes("Устройство заказа:");
+    const regBox = document.getElementById("regScreen") || document.body;
+    const boxTxt = regBox.textContent || "";
+    const isEn = boxTxt.includes("Register and go to medicines") || boxTxt.includes("Ordering device:");
+    const isRu = !isEn && (boxTxt.includes("Зарегистрироваться") || boxTxt.includes("Устройство заказа:"));
     if (!isEn && !isRu) return;
 
     document.querySelectorAll("div, p, span").forEach((el) => {
