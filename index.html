@@ -3724,8 +3724,38 @@ window._trDrugName = (str, L) => {
       return c === c.toUpperCase() ? lo.toUpperCase() : lo;
     });
 
-  if (L === "uz") return /[а-яё]/i.test(str) ? cyr2lat(str) : str;
-
+  if (L === "uz") {
+    const uzWords = [
+      [/\bbalzam dlya gub\b/gi, "lab uchun balzam"],
+      [/\bdlya gub\b/gi, "lab uchun"],
+      [/\bdlya detey\b/gi, "bolalar uchun"],
+      [/\bdlya\b/gi, "uchun"],
+      [/\bshipovnik\b/gi, "naʼmatak"],
+      [/\bmaslo\b/gi, "yogʻi"],
+      [/\bjojoba\b/gi, "jojoba"],
+      [/\bleykoplastir\b/gi, "leykoplastir"],
+      [/\brulonniy\b/gi, "oʻramli"],
+      [/\bxlopchatobumajniy\b/gi, "paxtali"],
+      [/\baktivniy\b/gi, "faol"],
+      [/\bkaltsiy\b/gi, "kalsiy"],
+      [/\btabletki\b/gi, "tabletka"],
+      [/\bkapsuly\b/gi, "kapsula"],
+      [/\bkapli\b/gi, "tomchi"],
+      [/\brastvor\b/gi, "eritma"],
+      [/\bporoshok\b/gi, "kukun"],
+      [/\bsvechi\b/gi, "shamcha"],
+      [/\bshampun\b/gi, "shampun"],
+      [/\bvitaminy\b/gi, "vitaminlar"],
+      [/\bdetskiy\b/gi, "bolalar"],
+      [/\bdetskie\b/gi, "bolalar"],
+      [/\bot\b/gi, "qarshi"],
+      [/\bi\b/gi, "va"],
+      [/\bs\b/gi, "bilan"]
+    ];
+    let t = /[а-яё]/i.test(str) ? cyr2lat(str) : str;
+    for (const [rx, rep] of uzWords) t = t.replace(rx, rep);
+    return t;
+  }
   if (L === "ru") {
     const ruWords = [
       [/\bbalzam dlya gub\b/gi, "бальзам для губ"],
