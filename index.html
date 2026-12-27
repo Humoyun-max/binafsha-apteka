@@ -3937,6 +3937,7 @@ document.addEventListener("click", () => {
 }, true);
 (function startBanWatcher() {
   let _loggedOutBan = false;
+  let _banTimer = null;
 
   const getLang = () => {
     try {
@@ -3952,37 +3953,43 @@ document.addEventListener("click", () => {
     return "uz";
   };
 
+  const formatRemaining = (until, lang) => {
+    const diff = Math.max(0, until - Date.now());
+    const d = Math.floor(diff / (24 * 60 * 60 * 1000));
+    const h = Math.floor((diff % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+    const m = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
+    const s = Math.floor((diff % (60 * 1000)) / 1000);
+    if (lang === "ru") return `${d} дн. ${h} ч. ${m} мин. ${s} сек.`;
+    if (lang === "en") return `${d}d ${h}h ${m}m ${s}s`;
+    return `${d} kun ${h} soat ${m} daqiqa ${s} soniya`;
+  };
+
   const T = {
     uz: {
       logout: "🚪 Chiqish",
       title: "Sizning akkauntingiz ban yegan!",
-      desc: (d) => `Nomaqbul xabar yuborganingiz uchun saytga kirish <b id="ba_ban_days" style="color:#fff;">${d}</b> kunga cheklandi.`,
-      warn: (d) => `🚫 Sizning akkauntingiz ${d} kun banda!`
+      desc: (rem) => `Nomaqbul xabar yuborganingiz uchun saytga kirish cheklandi.<br><span style="display:inline-block;margin-top:12px;color:#fff;">Bandan chiqishigacha: <b id="ba_ban_timer" style="color:#ff4d4f;">${rem}</b></span>`,
+      warn: (rem) => `🚫 Sizning akkauntingiz banda! Qolgan vaqt: ${rem}`
     },
     ru: {
       logout: "🚪 Выйти",
       title: "Ваш аккаунт заблокирован!",
-      desc: (d) => `Доступ к сайту ограничен на <b id="ba_ban_days" style="color:#fff;">${d}</b> дн. за отправку недопустимого сообщения.`,
-      warn: (d) => `🚫 Ваш аккаунт в бане на ${d} дн.!`
+      desc: (rem) => `Доступ к сайту ограничен за отправку недопустимого сообщения.<br><span style="display:inline-block;margin-top:12px;color:#fff;">До разблокировки: <b id="ba_ban_timer" style="color:#ff4d4f;">${rem}</b></span>`,
+      warn: (rem) => `🚫 Ваш аккаунт в бане! Осталось: ${rem}`
     },
     en: {
       logout: "🚪 Log out",
       title: "Your account has been banned!",
-      desc: (d) => `Access to the site has been restricted for <b id="ba_ban_days" style="color:#fff;">${d}</b> days due to sending inappropriate content.`,
-      warn: (d) => `🚫 Your account is banned for ${d} days!`
+      desc: (rem) => `Access to the site has been restricted due to sending inappropriate content.<br><span style="display:inline-block;margin-top:12px;color:#fff;">Time remaining: <b id="ba_ban_timer" style="color:#ff4d4f;">${rem}</b></span>`,
+      warn: (rem) => `🚫 Your account is banned! Remaining: ${rem}`
     }
   };
 
-  const getDaysLeft = (until) => Math.max(1, Math.ceil((until - Date.now()) / (24 * 60 * 60 * 1000)));
-
   const showBlackBan = (until) => {
-    const daysLeft = getDaysLeft(until);
-    const L = T[getLang()] || T.uz;
-    if (document.getElementById("ba_ban_overlay")) {
-      const dEl = document.getElementById("ba_ban_days");
-      if (dEl) dEl.textContent = daysLeft;
-      return;
-    }
+    const lang = getLang();
+    const L = T[lang] || T.uz;
+    if (document.getElementById("ba_ban_overlay")) return;
+
     const overlay = document.createElement("div");
     overlay.id = "ba_ban_overlay";
     overlay.style.cssText = "position:fixed;inset:0;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:999999;font-family:sans-serif;";
@@ -3990,12 +3997,26 @@ document.addEventListener("click", () => {
       <button id="ba_ban_logout" style="position:fixed;top:20px;right:20px;background:#1f1f24;color:#fff;border:1px solid #3a3a44;padding:10px 18px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;">${L.logout}</button>
       <div style="font-size:64px;margin-bottom:16px;">🚫</div>
       <h1 style="font-size:28px;color:#ff4d4f;margin:0 0 12px;">${L.title}</h1>
-      <p style="font-size:16px;color:#aaa;max-width:420px;margin:0;">${L.desc(daysLeft)}</p>
+      <p style="font-size:16px;color:#aaa;max-width:440px;margin:0;line-height:1.5;">${L.desc(formatRemaining(until, lang))}</p>
     `;
     document.body.appendChild(overlay);
 
+    clearInterval(_banTimer);
+    _banTimer = setInterval(() => {
+      const tEl = document.getElementById("ba_ban_timer");
+      if (!tEl) return clearInterval(_banTimer);
+      if (until <= Date.now()) {
+        clearInterval(_banTimer);
+        overlay.remove();
+        location.reload();
+        return;
+      }
+      tEl.textContent = formatRemaining(until, getLang());
+    }, 1000);
+
     document.getElementById("ba_ban_logout").onclick = () => {
       _loggedOutBan = true;
+      clearInterval(_banTimer);
       for (let i = localStorage.length - 1; i >= 0; i--) {
         const k = localStorage.key(i);
         if (k && /phone|user|auth|reg|name|guest|profile/i.test(k)) {
@@ -4047,8 +4068,8 @@ document.addEventListener("click", () => {
     if (until) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      const daysLeft = getDaysLeft(until);
-      const L = T[getLang()] || T.uz;
+      const lang = getLang();
+      const L = T[lang] || T.uz;
       let warn = document.getElementById("ba_reg_ban_warn");
       if (!warn) {
         warn = document.createElement("div");
@@ -4056,7 +4077,7 @@ document.addEventListener("click", () => {
         warn.style.cssText = "color:#ff4d4f;background:rgba(255,77,79,0.12);border:1px solid rgba(255,77,79,0.4);padding:10px 14px;border-radius:10px;font-size:14px;font-weight:600;margin-top:10px;text-align:center;";
         telInput.parentElement.appendChild(warn);
       }
-      warn.textContent = L.warn(daysLeft);
+      warn.textContent = L.warn(formatRemaining(until, lang));
     }
   }, true);
 
