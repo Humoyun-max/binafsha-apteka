@@ -3705,15 +3705,17 @@ const _fixNode = (root) => {
   let n;
   const pairs = L === "uz"
     ? [
-        ["Pasta from clipboard", "Nusxadan qo‘yish"],
-        ["Paste from clipboard", "Nusxadan qo‘yish"],
-        ["Choose file", "Fayldan tanlash"],
+        ["Медтовары", "Tibbiy buyumlar"],
+        ["Medical Supplies", "Tibbiy buyumlar"],
         ["Все", "Barchasi"],
         ["All", "Barchasi"],
         ["Install app", "O‘rnatish"],
         ["Установить", "O‘rnatish"],
         ["Топ лекарства", "Top dorilar"],
-        ["Top medicines", "Top dorilar"]
+        ["Top medicines", "Top dorilar"],
+        ["Pasta from clipboard", "Nusxadan qo‘yish"],
+        ["Paste from clipboard", "Nusxadan qo‘yish"],
+        ["Choose file", "Fayldan tanlash"]
       ]
     : (_extraDict[L] || []);
   const loadTxt = L === "ru" ? "Загрузка данных..." : "Loading data...";
