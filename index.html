@@ -916,7 +916,7 @@
     q.placeholder = "Dori nomi yoki ishlab chiqaruvchi (masalan: Akva Maris)...";
     q.title = 'Qidirish uchun "/" bosing';
     const st = mk("button", "pill", "🔥 Top dorilar");
-    st.style.cssText = "cursor:pointer !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:6px !important;height:40px !important;padding:0 15px !important;background:rgba(15,10,31,.88) !important;border:1px solid rgba(168,85,247,.38) !important;border-radius:14px !important;font-size:14px !important;font-weight:700 !important;color:#f5f3ff !important;transition:none !important;";
+    st.style.cssText = "cursor:pointer !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:6px !important;height:40px !important;padding:0 15px !important;background:var(--card, var(--bg-card, rgba(255,255,255,.92))) !important;color:var(--text, inherit) !important;border:1px solid var(--border, rgba(168,85,247,.38)) !important;border-radius:14px !important;font-weight:700 !important;";
 
     let sym = "Barchasi", sortBy = "default", country = "Barchasi";
 
@@ -3822,6 +3822,12 @@ document.addEventListener("click", () => {
     color: #1e1b2e !important;
     border: 1px solid rgba(0, 0, 0, 0.12) !important;
   }
+<style>
+  .controls button.pill { background: var(--card, rgba(15,10,31,.88)) !important; color: var(--text, #fff) !important; }
+  body:has(.controls select[style*="255"]) .controls button.pill,
+  [data-theme="light"] .controls button.pill,
+  .light .controls button.pill { background: #ffffff !important; color: #1e1b2e !important; border-color: rgba(0,0,0,.14) !important; }
+</style>
 </style>
 </body>
 </html>
