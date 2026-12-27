@@ -6,6 +6,21 @@ const GH_API = "https://api." + "github.com";
 const TG_API = "https://api." + "telegram.org";
 const IGNORED_PHONES = [];
 
+const MAIN_MENU = {
+  inline_keyboard: [
+    [{ text: "👥 Registratsiyalar", callback_data: "m_regs" }, { text: "💵 Bugungi savdo", callback_data: "m_day" }],
+    [{ text: "💰 Oylik savdo", callback_data: "m_month" }, { text: "💎 Yillik savdo", callback_data: "m_year" }],
+    [{ text: "🔥 Top dorilar", callback_data: "m_top" }, { text: "📦 Oxirgi buyurtmalar", callback_data: "m_recent" }],
+    [{ text: "👑 Doimiy mijozlar", callback_data: "m_clients" }]
+  ]
+};
+
+const BACK_MENU = {
+  inline_keyboard: [
+    [{ text: "⬅️ Orqaga", callback_data: "m_back" }]
+  ]
+};
+
 async function ghGet(path) {
   const r = await fetch(`${GH_API}/repos/${REPO}/contents/${path}?t=${Date.now()}`, {
     headers: {
@@ -61,32 +76,31 @@ async function ghPut(path, data, sha, message) {
   });
 }
 
-async function tgSend(chatId, text, withMenu = false) {
-  const payload = { chat_id: chatId, text };
-  if (withMenu) {
-    payload.reply_markup = {
-      keyboard: [
-        [{ text: "👥 Registratsiyalar" }, { text: "💵 Bugungi savdo" }],
-        [{ text: "💰 Oylik savdo" }, { text: "💎 Yillik savdo" }],
-        [{ text: "🔥 Top dorilar" }, { text: "📦 Oxirgi buyurtmalar" }],
-        [{ text: "👑 Doimiy mijozlar" }]
-      ],
-      resize_keyboard: true
-    };
-  }
-  await fetch(`${TG_API}/bot${BOT_TOKEN}/sendMessage`, {
+async function tgCall(method, payload) {
+  await fetch(`${TG_API}/bot${BOT_TOKEN}/${method}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
   });
 }
 
-const fmtSum = (n) => `${Number(n || 0).toLocaleString("en-US")} soʻm`;
-
-function formatVisit(v, idx) {
-  const prefix = idx !== null ? `${idx + 1}. ` : "";
-  return `${prefix}Ism: ${v.name}\nTel: ${v.phone}\nKirgan vaqti: ${v.date} ${v.time}`;
+async function tgSend(chatId, text, replyMarkup = null) {
+  const payload = { chat_id: chatId, text };
+  if (replyMarkup) payload.reply_markup = replyMarkup;
+  await tgCall("sendMessage", payload);
 }
+
+async function tgEdit(chatId, messageId, text, replyMarkup = BACK_MENU) {
+  const safeText = text.length > 4000 ? text.slice(0, 3980) + "\n..." : text;
+  await tgCall("editMessageText", {
+    chat_id: chatId,
+    message_id: messageId,
+    text: safeText,
+    reply_markup: replyMarkup
+  });
+}
+
+const fmtSum = (n) => `${Number(n || 0).toLocaleString("en-US")} soʻm`;
 
 function formatReg(r, idx) {
   const prefix = idx !== null ? `${idx + 1}. ` : "";
@@ -120,21 +134,15 @@ function getUniqueRegistrations(regList, visitList) {
   return [...map.values()];
 }
 
-async function sendChunked(chatId, header, items, formatter = formatVisit) {
-  if (!items.length) {
-    await tgSend(chatId, `${header}\n\nHozircha maʼlumot yoʻq.`, true);
-    return;
-  }
+function buildListText(header, items, formatter) {
+  if (!items.length) return `${header}\n\nHozircha maʼlumot yoʻq.`;
   let buf = `${header}\n\n`;
   for (let i = 0; i < items.length; i++) {
     const line = `${formatter(items[i], i)}\n\n`;
-    if (buf.length + line.length > 3500) {
-      await tgSend(chatId, buf.trim(), true);
-      buf = "";
-    }
+    if (buf.length + line.length > 3900) break;
     buf += line;
   }
-  if (buf.trim()) await tgSend(chatId, buf.trim(), true);
+  return buf.trim();
 }
 
 function tashkentNow() {
@@ -155,12 +163,124 @@ function tashkentNow() {
   return { date, time };
 }
 
+async function getSectionText(action) {
+  const { date } = tashkentNow();
+  const curMonth = date.slice(0, 7);
+  const curYear = date.slice(0, 4);
+
+  if (action === "m_regs") {
+    const [regsFile, visitsFile] = await Promise.all([
+      ghGet("registrations.json"),
+      ghGet("visits.json")
+    ]);
+    const uniqueList = getUniqueRegistrations(regsFile.data, visitsFile.data);
+    return buildListText(
+      `👥 Jami registratsiya qilganlar: ${uniqueList.length} ta`,
+      uniqueList,
+      formatReg
+    );
+  }
+
+  if (action === "m_day") {
+    const ordersFile = await ghGet("orders.json");
+    const list = ordersFile.data.filter((o) => String(o.date || "") === date);
+    const totalSum = list.reduce((s, o) => s + (Number(o.sum) || 0), 0);
+    return buildListText(
+      `💵 Bugungi (${date}) savdo:\nBuyurtmalar: ${list.length} ta\nJami summa: ${fmtSum(totalSum)}`,
+      list,
+      (o, i) => `${i + 1}. ${o.name} (${o.phone})\n   Summa: ${fmtSum(o.sum)}\n   Dorilar: ${o.items}\n   Vaqt: ${o.time}`
+    );
+  }
+
+  if (action === "m_month") {
+    const ordersFile = await ghGet("orders.json");
+    const list = ordersFile.data.filter((o) => String(o.date || "").startsWith(curMonth));
+    const totalSum = list.reduce((s, o) => s + (Number(o.sum) || 0), 0);
+    return buildListText(
+      `💰 Shu oyda (${curMonth}) savdo:\nBuyurtmalar: ${list.length} ta\nJami summa: ${fmtSum(totalSum)}`,
+      list,
+      (o, i) => `${i + 1}. ${o.name} (${o.phone})\n   Summa: ${fmtSum(o.sum)}\n   Dorilar: ${o.items}\n   Vaqt: ${o.date} ${o.time}`
+    );
+  }
+
+  if (action === "m_year") {
+    const ordersFile = await ghGet("orders.json");
+    const list = ordersFile.data.filter((o) => String(o.date || "").startsWith(curYear));
+    const totalSum = list.reduce((s, o) => s + (Number(o.sum) || 0), 0);
+    return buildListText(
+      `💎 Shu yilda (${curYear}) savdo:\nBuyurtmalar: ${list.length} ta\nJami summa: ${fmtSum(totalSum)}`,
+      list,
+      (o, i) => `${i + 1}. ${o.name} (${o.phone})\n   Summa: ${fmtSum(o.sum)}\n   Dorilar: ${o.items}\n   Vaqt: ${o.date} ${o.time}`
+    );
+  }
+
+  if (action === "m_top") {
+    const ordersFile = await ghGet("orders.json");
+    const counts = new Map();
+    for (const o of ordersFile.data) {
+      const lines = String(o.items || "").split(/\n+/);
+      for (const raw of lines) {
+        const cleaned = raw
+          .replace(/^-\s*/, "")
+          .replace(/\s*[—–-]\s*\d+.*$/, "")
+          .trim();
+        if (cleaned.length >= 2) {
+          counts.set(cleaned, (counts.get(cleaned) || 0) + 1);
+        }
+      }
+    }
+    const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+    return buildListText(
+      `🔥 Eng koʻp sotilgan Top-${top.length} dorilar:`,
+      top,
+      (item, i) => `${i + 1}. ${item[0]} — ${item[1]} marta`
+    );
+  }
+
+  if (action === "m_recent") {
+    const ordersFile = await ghGet("orders.json");
+    const recent = [...ordersFile.data].reverse().slice(0, 10);
+    return buildListText(
+      `📦 Eng soʻnggi ${recent.length} ta buyurtma:`,
+      recent,
+      (o, i) => `${i + 1}. ${o.name} (${o.phone})\n   Summa: ${fmtSum(o.sum)}\n   Dorilar: ${o.items}\n   Vaqt: ${o.date} ${o.time}`
+    );
+  }
+
+  if (action === "m_clients") {
+    const ordersFile = await ghGet("orders.json");
+    const clients = new Map();
+    for (const o of ordersFile.data) {
+      const name = String(o.name || "").trim();
+      const phone = String(o.phone || "").trim();
+      if (!phone) continue;
+      const digits = phone.replace(/\D/g, "");
+      const key = digits.length >= 9 ? digits.slice(-9) : phone;
+      const prev = clients.get(key) || { name, phone, count: 0, total: 0 };
+      prev.name = name || prev.name;
+      prev.count += 1;
+      prev.total += Number(o.sum) || 0;
+      clients.set(key, prev);
+    }
+    const topClients = [...clients.values()]
+      .sort((a, b) => b.count - a.count || b.total - a.total)
+      .slice(0, 10);
+    return buildListText(
+      `👑 Eng faol Top-${topClients.length} doimiy mijozlar:`,
+      topClients,
+      (c, i) => `${i + 1}. ${c.name} (${c.phone})\n   Buyurtmalar: ${c.count} marta\n   Jami xarid: ${fmtSum(c.total)}`
+    );
+  }
+
+  return "📊 Binafsha Apteka — Statistika menyusi:";
+}
+
 module.exports = async function handler(req, res) {
   if (req.method === "GET") {
     try {
       const repo = process.env.GITHUB_REPO || "Humoyun-max/binafsha-apteka";
       const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
-      const gh = await fetch(`https://github.com{repo}/contents/orders.json`, {
+      const gh = await fetch(`${GH_API}/repos/${repo}/contents/orders.json`, {
         headers: {
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
           Accept: "application/vnd.github+json"
@@ -203,6 +323,30 @@ module.exports = async function handler(req, res) {
     }
     body = body || {};
 
+    if (body.callback_query && body.callback_query.message) {
+      const cb = body.callback_query;
+      const chatId = cb.message.chat.id;
+      const messageId = cb.message.message_id;
+      const action = String(cb.data || "");
+
+      await tgCall("answerCallbackQuery", { callback_query_id: cb.id });
+
+      const authFile = await ghGet("stats-auth.json");
+      if (!authFile.data.includes(chatId)) {
+        await tgSend(chatId, "Botdan foydalanish uchun parolni kiriting:");
+        return res.status(200).json({ ok: true });
+      }
+
+      if (action === "m_back") {
+        await tgEdit(chatId, messageId, "📊 Binafsha Apteka — Statistika menyusi:", MAIN_MENU);
+        return res.status(200).json({ ok: true });
+      }
+
+      const sectionText = await getSectionText(action);
+      await tgEdit(chatId, messageId, sectionText, BACK_MENU);
+      return res.status(200).json({ ok: true });
+    }
+
     if (body.message && body.message.chat) {
       const chatId = body.message.chat.id;
       const text = String(body.message.text || "").trim();
@@ -214,238 +358,32 @@ module.exports = async function handler(req, res) {
         if (text && BOT_PASS && text === BOT_PASS) {
           authFile.data.push(chatId);
           await ghPut("stats-auth.json", authFile.data, authFile.sha, "Authorize stats chat");
-          await tgSend(chatId, "Parol toʻgʻri. Quyidagi menyudan tanlang:", true);
+          await tgSend(chatId, "✅ Parol toʻgʻri.", { remove_keyboard: true });
+          await tgSend(chatId, "📊 Binafsha Apteka — Statistika menyusi:", MAIN_MENU);
         } else {
           await tgSend(chatId, "Botdan foydalanish uchun parolni kiriting:");
         }
         return res.status(200).json({ ok: true });
       }
 
-      const { date } = tashkentNow();
-      const curMonth = date.slice(0, 7);
-      const curYear = date.slice(0, 4);
+      const legacyMap = {
+        "👥 Registratsiyalar": "m_regs",
+        "💵 Bugungi savdo": "m_day",
+        "💰 Oylik savdo": "m_month",
+        "💎 Yillik savdo": "m_year",
+        "🔥 Top dorilar": "m_top",
+        "📦 Oxirgi buyurtmalar": "m_recent",
+        "👑 Doimiy mijozlar": "m_clients"
+      };
 
-      if (text === "👥 Registratsiyalar") {
-        const [regsFile, visitsFile] = await Promise.all([
-          ghGet("registrations.json"),
-          ghGet("visits.json")
-        ]);
-        const uniqueList = getUniqueRegistrations(regsFile.data, visitsFile.data);
-        await sendChunked(
-          chatId,
-          `👥 Jami registratsiya qilganlar: ${uniqueList.length} ta`,
-          uniqueList,
-          formatReg
-        );
+      if (legacyMap[text]) {
+        await tgSend(chatId, "⌨️ Pastki menyu yopildi.", { remove_keyboard: true });
+        const sectionText = await getSectionText(legacyMap[text]);
+        await tgSend(chatId, sectionText, BACK_MENU);
         return res.status(200).json({ ok: true });
       }
 
-            if (text === "💵 Bugungi savdo") {
-        const ordersFile = await ghGet("orders.json");
-        const list = ordersFile.data.filter((o) => String(o.date || "") === date);
-        const totalSum = list.reduce((s, o) => s + (Number(o.sum) || 0), 0);
-        await sendChunked(
-          chatId,
-          `💵 Bugungi (${date}) savdo:\nBuyurtmalar: ${list.length} ta\nJami summa: ${fmtSum(totalSum)}`,
-          list,
-          (o, i) => `${i + 1}. ${o.name} (${o.phone})\n   Summa: ${fmtSum(o.sum)}\n   Dorilar: ${o.items}\n   Vaqt: ${o.time}`
-        );
-        return res.status(200).json({ ok: true });
-      }
-
-      if (text === "💰 Oylik savdo") {
-        const ordersFile = await ghGet("orders.json");
-        const list = ordersFile.data.filter((o) => String(o.date || "").startsWith(curMonth));
-        const totalSum = list.reduce((s, o) => s + (Number(o.sum) || 0), 0);
-        await sendChunked(
-          chatId,
-          `💰 Shu oyda (${curMonth}) savdo:\nBuyurtmalar: ${list.length} ta\nJami summa: ${fmtSum(totalSum)}`,
-          list,
-          (o, i) => `${i + 1}. ${o.name} (${o.phone})\n   Summa: ${fmtSum(o.sum)}\n   Dorilar: ${o.items}\n   Vaqt: ${o.date} ${o.time}`
-        );
-        return res.status(200).json({ ok: true });
-      }
-
-      if (text === "💎 Yillik savdo") {
-        const ordersFile = await ghGet("orders.json");
-        const list = ordersFile.data.filter((o) => String(o.date || "").startsWith(curYear));
-        const totalSum = list.reduce((s, o) => s + (Number(o.sum) || 0), 0);
-        await sendChunked(
-          chatId,
-          `💎 Shu yilda (${curYear}) savdo:\nBuyurtmalar: ${list.length} ta\nJami summa: ${fmtSum(totalSum)}`,
-          list,
-          (o, i) => `${i + 1}. ${o.name} (${o.phone})\n   Summa: ${fmtSum(o.sum)}\n   Dorilar: ${o.items}\n   Vaqt: ${o.date} ${o.time}`
-        );
-        return res.status(200).json({ ok: true });
-      }
-
-            if (text === "📦 Oxirgi buyurtmalar") {
-        const ordersFile = await ghGet("orders.json");
-        const recent = [...ordersFile.data].reverse().slice(0, 10);
-        await sendChunked(
-          chatId,
-          `📦 Eng soʻnggi ${recent.length} ta buyurtma:`,
-          recent,
-          (o, i) => `${i + 1}. ${o.name} (${o.phone})\n   Summa: ${fmtSum(o.sum)}\n   Dorilar: ${o.items}\n   Vaqt: ${o.date} ${o.time}`
-        );
-        return res.status(200).json({ ok: true });
-      }
-
-      if (text === "👑 Doimiy mijozlar") {
-        const ordersFile = await ghGet("orders.json");
-        const clients = new Map();
-        for (const o of ordersFile.data) {
-          const name = String(o.name || "").trim();
-          const phone = String(o.phone || "").trim();
-          if (!phone) continue;
-          const digits = phone.replace(/\D/g, "");
-          const key = digits.length >= 9 ? digits.slice(-9) : phone;
-          const prev = clients.get(key) || { name, phone, count: 0, total: 0 };
-          prev.name = name || prev.name;
-          prev.count += 1;
-          prev.total += Number(o.sum) || 0;
-          clients.set(key, prev);
-        }
-        const topClients = [...clients.values()]
-          .sort((a, b) => b.count - a.count || b.total - a.total)
-          .slice(0, 10);
-        await sendChunked(
-          chatId,
-          `👑 Eng faol Top-${topClients.length} doimiy mijozlar:`,
-          topClients,
-          (c, i) => `${i + 1}. ${c.name} (${c.phone})\n   Buyurtmalar: ${c.count} marta\n   Jami xarid: ${fmtSum(c.total)}`
-        );
-        return res.status(200).json({ ok: true });
-      }
-
-      if (text === "🔥 Top dorilar") {
-        const ordersFile = await ghGet("orders.json");
-        const counts = new Map();
-        for (const o of ordersFile.data) {
-          const lines = String(o.items || "").split(/\n+/);
-          for (const raw of lines) {
-            const cleaned = raw
-              .replace(/^-\s*/, "")
-              .replace(/\s*[—–-]\s*\d+.*$/, "")
-              .trim();
-            if (cleaned.length >= 2) {
-              counts.set(cleaned, (counts.get(cleaned) || 0) + 1);
-            }
-          }
-        }
-        const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
-        await sendChunked(
-          chatId,
-          `🔥 Eng koʻp sotilgan Top-${top.length} dorilar:`,
-          top,
-          (item, i) => `${i + 1}. ${item[0]} — ${item[1]} marta`
-        );
-        return res.status(200).json({ ok: true });
-      }
-
-      if (text === "📦 Oxirgi buyurtmalar") {
-        const ordersFile = await ghGet("orders.json");
-        const recent = [...ordersFile.data].reverse().slice(0, 5);
-        await sendChunked(
-          chatId,
-          `📦 Eng soʻnggi ${recent.length} ta buyurtma:`,
-          recent,
-          (o, i) => `${i + 1}. ${o.name} (${o.phone})\n   Summa: ${fmtSum(o.sum)}\n   Dorilar:\n${o.items}\n   Vaqt: ${o.date} ${o.time}`
-        );
-        return res.status(200).json({ ok: true });
-      }
-
-      if (text === "👑 Doimiy mijozlar") {
-        const ordersFile = await ghGet("orders.json");
-        const clients = new Map();
-        for (const o of ordersFile.data) {
-          const name = String(o.name || "").trim();
-          const phone = String(o.phone || "").trim();
-          if (!phone) continue;
-          const digits = phone.replace(/\D/g, "");
-          const key = digits.length >= 9 ? digits.slice(-9) : phone;
-          const prev = clients.get(key) || { name, phone, count: 0, total: 0 };
-          prev.name = name || prev.name;
-          prev.count += 1;
-          prev.total += Number(o.sum) || 0;
-          clients.set(key, prev);
-        }
-        const topClients = [...clients.values()]
-          .sort((a, b) => b.count - a.count || b.total - a.total)
-          .slice(0, 3);
-        await sendChunked(
-          chatId,
-          `👑 Eng faol Top-${topClients.length} doimiy mijozlar:`,
-          topClients,
-          (c, i) => `${i + 1}. ${c.name} (${c.phone})\n   Buyurtmalar: ${c.count} marta\n   Jami xarid: ${fmtSum(c.total)}`
-        );
-        return res.status(200).json({ ok: true });
-      }
-
-
-
-      if (text === "📊 Statistika") {
-        const visitsFile = await ghGet("visits.json");
-        const rows = visitsFile.data;
-        if (!rows.length) {
-          await tgSend(chatId, "📊 Statistika\n\nHozircha tashriflar yoʻq.", true);
-          return res.status(200).json({ ok: true });
-        }
-
-        const people = new Map();
-        const hours = new Map();
-        let guestCount = 0;
-
-        for (const v of rows) {
-          const vName = String(v.name || "").trim();
-          const vPhone = String(v.phone || "").trim();
-          if (vName === "Mehmon (Guest mode)" || vPhone === "Kiritilmagan") {
-            guestCount++;
-          } else if (vName || vPhone) {
-            const pKey = `${vName}|||${vPhone}`;
-            people.set(pKey, (people.get(pKey) || 0) + 1);
-          }
-
-          const hMatch = String(v.time || "").match(/^(\d{1,2}):/);
-          if (hMatch) {
-            const h = parseInt(hMatch[1], 10);
-            if (h >= 0 && h <= 23) hours.set(h, (hours.get(h) || 0) + 1);
-          }
-        }
-
-        let topPersonLine = "Hozircha yoʻq";
-        let topPersonCount = 0;
-        for (const [k, cnt] of people.entries()) {
-          if (cnt > topPersonCount) {
-            topPersonCount = cnt;
-            const [n, p] = k.split("|||");
-            topPersonLine = `${n} (${p}) — ${cnt} marta`;
-          }
-        }
-
-        let topHourLine = "Aniqlanmadi";
-        let topHourCount = 0;
-        for (const [h, cnt] of hours.entries()) {
-          if (cnt > topHourCount) {
-            topHourCount = cnt;
-            const start = String(h).padStart(2, "0") + ":00";
-            const end = String((h + 1) % 24).padStart(2, "0") + ":00";
-            topHourLine = `${start} dan ${end} gacha (${cnt} marta)`;
-          }
-        }
-
-        const statMsg =
-          `📊 Sayt statistikasi\n\n` +
-          `Jami tashriflar: ${rows.length} ta\n` +
-          `Mehmon rejimida: ${guestCount} ta\n` +
-          `Eng koʻp kirgan odam: ${topPersonLine}\n` +
-          `Eng koʻp kirilgan vaqt: ${topHourLine}`;
-
-        await tgSend(chatId, statMsg, true);
-        return res.status(200).json({ ok: true });
-      }
-
-      await tgSend(chatId, "Menyudan tanlang:", true);
+      await tgSend(chatId, "📊 Binafsha Apteka — Statistika menyusi:", MAIN_MENU);
       return res.status(200).json({ ok: true });
     }
 
