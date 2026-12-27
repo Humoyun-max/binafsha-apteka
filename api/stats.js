@@ -435,6 +435,7 @@ module.exports = async function handler(req, res) {
     if (alertText) {
       for (const cid of authFile.data) {
         await tgSend(cid, alertText);
+        await tgSend(cid, "📊 Binafsha Apteka — Statistika menyusi:", MAIN_MENU);
       }
     }
 
