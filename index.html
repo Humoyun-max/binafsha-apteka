@@ -3938,10 +3938,46 @@ document.addEventListener("click", () => {
 (function startBanWatcher() {
   let _loggedOutBan = false;
 
+  const getLang = () => {
+    try {
+      if (typeof curLang !== "undefined" && ["uz", "ru", "en"].includes(curLang)) return curLang;
+    } catch {}
+    for (let i = 0; i < localStorage.length; i++) {
+      const v = String(localStorage.getItem(localStorage.key(i)) || "").trim().toLowerCase();
+      if (v === "ru" || v === "en" || v === "uz") return v;
+    }
+    const htmlLang = (document.documentElement.lang || "").toLowerCase();
+    if (htmlLang.startsWith("ru")) return "ru";
+    if (htmlLang.startsWith("en")) return "en";
+    return "uz";
+  };
+
+  const T = {
+    uz: {
+      logout: "🚪 Chiqish",
+      title: "Sizning akkauntingiz ban yegan!",
+      desc: (d) => `Nomaqbul xabar yuborganingiz uchun saytga kirish <b id="ba_ban_days" style="color:#fff;">${d}</b> kunga cheklandi.`,
+      warn: (d) => `🚫 Sizning akkauntingiz ${d} kun banda!`
+    },
+    ru: {
+      logout: "🚪 Выйти",
+      title: "Ваш аккаунт заблокирован!",
+      desc: (d) => `Доступ к сайту ограничен на <b id="ba_ban_days" style="color:#fff;">${d}</b> дн. за отправку недопустимого сообщения.`,
+      warn: (d) => `🚫 Ваш аккаунт в бане на ${d} дн.!`
+    },
+    en: {
+      logout: "🚪 Log out",
+      title: "Your account has been banned!",
+      desc: (d) => `Access to the site has been restricted for <b id="ba_ban_days" style="color:#fff;">${d}</b> days due to sending inappropriate content.`,
+      warn: (d) => `🚫 Your account is banned for ${d} days!`
+    }
+  };
+
   const getDaysLeft = (until) => Math.max(1, Math.ceil((until - Date.now()) / (24 * 60 * 60 * 1000)));
 
   const showBlackBan = (until) => {
     const daysLeft = getDaysLeft(until);
+    const L = T[getLang()] || T.uz;
     if (document.getElementById("ba_ban_overlay")) {
       const dEl = document.getElementById("ba_ban_days");
       if (dEl) dEl.textContent = daysLeft;
@@ -3951,10 +3987,10 @@ document.addEventListener("click", () => {
     overlay.id = "ba_ban_overlay";
     overlay.style.cssText = "position:fixed;inset:0;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:999999;font-family:sans-serif;";
     overlay.innerHTML = `
-      <button id="ba_ban_logout" style="position:fixed;top:20px;right:20px;background:#1f1f24;color:#fff;border:1px solid #3a3a44;padding:10px 18px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;">🚪 Chiqish</button>
+      <button id="ba_ban_logout" style="position:fixed;top:20px;right:20px;background:#1f1f24;color:#fff;border:1px solid #3a3a44;padding:10px 18px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;">${L.logout}</button>
       <div style="font-size:64px;margin-bottom:16px;">🚫</div>
-      <h1 style="font-size:28px;color:#ff4d4f;margin:0 0 12px;">Sizning akkauntingiz ban yegan!</h1>
-      <p style="font-size:16px;color:#aaa;max-width:420px;margin:0;">Nomaqbul xabar yuborganingiz uchun saytga kirish <b id="ba_ban_days" style="color:#fff;">${daysLeft}</b> kunga cheklandi.</p>
+      <h1 style="font-size:28px;color:#ff4d4f;margin:0 0 12px;">${L.title}</h1>
+      <p style="font-size:16px;color:#aaa;max-width:420px;margin:0;">${L.desc(daysLeft)}</p>
     `;
     document.body.appendChild(overlay);
 
@@ -4000,7 +4036,6 @@ document.addEventListener("click", () => {
     if (until) showBlackBan(until);
   };
 
-  // Registratsiya / Kirish tugmasi bosilganda bloklangan raqamni tekshirish
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
@@ -4013,6 +4048,7 @@ document.addEventListener("click", () => {
       e.preventDefault();
       e.stopImmediatePropagation();
       const daysLeft = getDaysLeft(until);
+      const L = T[getLang()] || T.uz;
       let warn = document.getElementById("ba_reg_ban_warn");
       if (!warn) {
         warn = document.createElement("div");
@@ -4020,7 +4056,7 @@ document.addEventListener("click", () => {
         warn.style.cssText = "color:#ff4d4f;background:rgba(255,77,79,0.12);border:1px solid rgba(255,77,79,0.4);padding:10px 14px;border-radius:10px;font-size:14px;font-weight:600;margin-top:10px;text-align:center;";
         telInput.parentElement.appendChild(warn);
       }
-      warn.textContent = `🚫 Sizning akkauntingiz ${daysLeft} kun banda!`;
+      warn.textContent = L.warn(daysLeft);
     }
   }, true);
 
