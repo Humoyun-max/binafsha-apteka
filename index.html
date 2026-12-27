@@ -3821,6 +3821,8 @@ const _fixNode = (root) => {
   const loadTxt = L === "ru" ? "Загрузка данных..." : "Loading data...";
 
   while ((n = w.nextNode())) {
+    if (n.parentElement && /^(SCRIPT|STYLE|SVG|PATH|NOSCRIPT)$/.test(n.parentElement.tagName)) continue;
+    if (n.nodeValue.trim().length < 2) continue;
     const p = n.parentElement;
     if (!p) continue;
     let v = n.nodeValue;
@@ -3905,20 +3907,16 @@ const _bootFast = setInterval(() => {
   if (++_bootCount >= 25) clearInterval(_bootFast);
 }, 60);
 
-const _obs = new MutationObserver((muts) => {
-  _obs.disconnect();
-  for (const m of muts) {
-    if (m.type === "characterData" && m.target.parentElement) {
-      _fixNode(m.target.parentElement);
-    }
-    for (const node of m.addedNodes) {
-      if (node.nodeType === 1) _fixNode(node);
-    }
-  }
-  _obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+let _fixTimer = null;
+const _obs = new MutationObserver(() => {
+  clearTimeout(_fixTimer);
+  _fixTimer = setTimeout(() => {
+    _obs.disconnect();
+    _fixNode(document.body);
+    _obs.observe(document.body, { childList: true, subtree: true });
+  }, 80);
 });
-_obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-
+_obs.observe(document.body, { childList: true, subtree: true });
 document.addEventListener("pointerdown", () => setTimeout(() => _fixNode(document.body), 0));
 document.addEventListener("click", () => {
   setTimeout(() => _fixNode(document.body), 20);
