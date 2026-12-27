@@ -4040,6 +4040,7 @@ document.getElementById("ba_ban_logout").onclick = () => {
   const findUserPhone = () => {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
+      if (k === "ba_last_profile") continue;
       const val = String(localStorage.getItem(k) || "");
       const m = val.match(/998[\s\-()]*\d{2}[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}|\b01[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}/);
       if (m) return m[0];
