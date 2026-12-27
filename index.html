@@ -3697,7 +3697,7 @@ const _getLang = () => {
   return "uz";
 };
 
-const _trDrugName = (str, L) => {
+window._trDrugName = (str, L) => {
   if (!str) return str;
   const lat2cyr = (s) => s
     .replace(/shch/gi, (m) => m[0] === "S" ? "Щ" : "щ")
@@ -3885,11 +3885,15 @@ const _fixNode = (root) => {
       }
     });
   }
-  root.querySelectorAll?.("h3[data-orig-name]").forEach((el) => {
-    const trName = window._trDrugName(el.dataset.origName, L);
-    if (el.textContent !== trName) el.textContent = trName;
+  root.querySelectorAll?.("h3").forEach((el) => {
+    if (el.children.length === 0 && el.textContent.trim().length > 2) {
+      if (!el.dataset.origName) el.dataset.origName = el.textContent;
+      if (window._trDrugName) {
+        const trName = window._trDrugName(el.dataset.origName, L);
+        if (el.textContent !== trName) el.textContent = trName;
+      }
+    }
   });
-};
 
 _fixNode(document.body);
 let _bootCount = 0;
