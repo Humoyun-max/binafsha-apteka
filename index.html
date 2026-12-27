@@ -2040,7 +2040,8 @@
         }
         const bot = mk("div", "row");
         bot.style.justifyContent = "space-between";
-        const h3 = mk("h3", "", p.name);
+        const h3 = mk("h3", "", window._trDrugName ? window._trDrugName(p.name, localStorage.getItem("ba_lang") || "uz") : p.name);
+        h3.dataset.origName = p.name;
         h3.style.cursor = "pointer";
         h3.onclick = () => openProdModal(p);
         const outOfStock = p.stock === 0 || p.qty === 0 || p.available === false;
@@ -3884,12 +3885,9 @@ const _fixNode = (root) => {
       }
     });
   }
-  root.querySelectorAll?.(".card h3, .card h4, .card .title, .card .name, .prod-title, [class*='title']").forEach((el) => {
-    if (el.children.length === 0 && el.textContent.trim().length > 2) {
-      if (!el.dataset.origName) el.dataset.origName = el.textContent;
-      const trName = _trDrugName(el.dataset.origName, L);
-      if (el.textContent !== trName) el.textContent = trName;
-    }
+  root.querySelectorAll?.("h3[data-orig-name]").forEach((el) => {
+    const trName = window._trDrugName(el.dataset.origName, L);
+    if (el.textContent !== trName) el.textContent = trName;
   });
 };
 
