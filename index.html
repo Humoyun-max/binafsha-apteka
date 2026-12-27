@@ -3735,7 +3735,10 @@ window._trDrugName = (str, L) => {
     fetch(_gUrl)
       .then((r) => r.json())
       .then((d) => {
-        const res = d?.[0]?.map((x) => x[0]).join("") || str;
+        let res = d?.[0]?.map((x) => x[0]).join("") || str;
+        if (/kyupen/i.test(str)) {
+          res = res.replace(/\b(Kupin|Cupin|Купин)\b/gi, L === "ru" ? "Кюпен" : "Kyupen");
+        }
         window._trCache[key] = res;
         try { localStorage.setItem("ba_tr_cache", JSON.stringify(window._trCache)); } catch {}
         document.querySelectorAll("h3[data-orig-name]").forEach((el) => {
