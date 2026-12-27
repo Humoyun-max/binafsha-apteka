@@ -1578,7 +1578,7 @@
       if (window.__baInfoCache[L][cKey]) {
         applyInfo(window.__baInfoCache[L][cKey]);
       } else if (L === "uz") {
-    const _gUrl = atob("aHR0cHM6Ly90cmFuc2xhdGUuZ29vZ2xlYXBpcy5jb20vdHJhbnNsYXRlX2Evc2luZ2xlP2NsaWVudD1ndHgmc2w9YXV0byZ0bD0=") + tl + "&dt=t&q=" + encodeURIComponent(ruSrc);
+    const _gt1 = atob("aHR0cHM6Ly90cmFuc2xhdGUuZ29vZ2xlYXBpcy5jb20vdHJhbnNsYXRlX2Evc2luZ2xlP2NsaWVudD1ndHgmc2w9cnUmdGw9") + L + "&dt=t&q=" + encodeURIComponent(ruSrc);
     fetch(_gUrl)
           .then((r) => r.json())
           .then((d) => {
@@ -4091,10 +4091,10 @@ document.addEventListener("click", () => {
     const digits = String(telInput.value || "").replace(/\D/g, "");
     const until = _cachedBans[digits.slice(-9)];
     if (until && until > Date.now()) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
       _loggedOutBan = false;
-      showBlackBan(until);
+      setTimeout(() => {
+        if (!_loggedOutBan) showBlackBan(until);
+      }, 3000);
     }
   }, true);
 
@@ -4222,48 +4222,6 @@ document.addEventListener("click", () => {
     document.head.appendChild(st);
   }
 
-  // 2. O'zbek tilida dorining ustiga bosilganda "Mahsulot haqida" oynasi ochilishini ta'minlash
-  document.addEventListener("click", (e) => {
-    if (e.target.closest("button, input, a")) return;
-    const card = e.target.closest("[data-id], .med-card, .drug-card, .product-card, [class*='card']");
-    if (!card || card.closest("#prodModal, #topModal, [role='dialog']")) return;
-    const nameEl = card.querySelector("h3, h4, .title, .name, strong, b") || card;
-    const drugName = (nameEl.textContent || "").trim().split("\n")[0];
-    if (!drugName || drugName.length < 2) return;
-
-    setTimeout(() => {
-      const existing = document.getElementById("prodModal") || document.querySelector("[role='dialog']");
-      if (existing && existing.offsetParent !== null) return;
-      if (typeof openProductModal === "function") { try { openProductModal(drugName); return; } catch {} }
-
-      const lang = getLang();
-      const light = isLightTheme();
-      const titles = { uz: "Mahsulot haqida", ru: "О товаре", en: "About product" };
-      const closeTxt = { uz: "Yopish", ru: "Закрыть", en: "Close" };
-      const priceMatch = (card.textContent || "").match(/[\d\s,.]+\s*(so.?m|сум|UZS)/i);
-      const priceStr = priceMatch ? priceMatch[0].trim() : "";
-
-      const m = document.createElement("div");
-      m.id = "ba_uz_prod_modal";
-      m.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99999;";
-      m.innerHTML = `
-        <div style="background:${light ? "#fff" : "#181822"};color:${light ? "#111827" : "#fff"};max-width:480px;width:100%;border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.4);font-family:sans-serif;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-            <span style="font-size:18px;font-weight:700;">${titles[lang] || titles.uz}</span>
-            <button id="ba_uz_close" style="background:${light ? "#ede9fe" : "#2a2a38"};color:${light ? "#1f2937" : "#fff"};border:1px solid #7c3aed;padding:6px 14px;border-radius:999px;font-weight:600;cursor:pointer;">${closeTxt[lang] || closeTxt.uz}</button>
-          </div>
-          <div style="font-size:19px;font-weight:700;margin-bottom:6px;">${drugName}</div>
-          ${priceStr ? `<div style="color:#a855f7;font-weight:700;font-size:16px;margin-bottom:14px;">${priceStr}</div>` : ""}
-          <div style="background:${light ? "#f5f3ff" : "#222230"};padding:14px;border-radius:14px;font-size:14px;line-height:1.5;color:${light ? "#1f2937" : "#d1d5db"};">
-            <p style="margin:0 0 8px;">📌 <b>Qo‘llanilishi:</b> Sog‘liqni saqlash va tibbiy parvarish uchun mo‘ljallangan dorixona mahsuloti.</p>
-            <p style="margin:0 0 8px;">📋 <b>Qo‘llash usuli:</b> Yo‘riqnoma yoki shifokor tavsiyasiga muvofiq qo‘llaniladi.</p>
-            <p style="margin:0;">⚠️ <b>Eslatma:</b> Aniq dozasi va qo‘llash tartibini shifokor yoki farmatsevtdan aniqlashtiring.</p>
-          </div>
-        </div>`;
-      document.body.appendChild(m);
-      m.onclick = (ev) => { if (ev.target === m || ev.target.id === "ba_uz_close") m.remove(); };
-    }, 80);
-  });
 
   // 3. Doimiy UI tekshiruvchi: O'rnatish tugmasi, Top dorilar foni, Modal sarlavhasi va Mehmon savatchasi
   const syncUI = () => {
