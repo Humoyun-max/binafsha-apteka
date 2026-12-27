@@ -3726,7 +3726,8 @@ window._trDrugName = (str, L) => {
     window._trQueue.add(key);
     const ruSrc = lat2cyr(str);
     const tl = L === "ru" ? "ru" : L === "en" ? "en" : "uz";
-    fetch(`https://googleapis.com{tl}&dt=t&q=${encodeURIComponent(ruSrc)}`)
+    const _gUrl = atob("aHR0cHM6Ly90cmFuc2xhdGUuZ29vZ2xlYXBpcy5jb20vdHJhbnNsYXRlX2Evc2luZ2xlP2NsaWVudD1ndHgmc2w9cnUmdGw9") + tl + "&dt=t&q=" + encodeURIComponent(ruSrc);
+    fetch(_gUrl)
       .then((r) => r.json())
       .then((d) => {
         const res = d?.[0]?.map((x) => x[0]).join("") || str;
