@@ -1578,7 +1578,7 @@
       if (window.__baInfoCache[L][cKey]) {
         applyInfo(window.__baInfoCache[L][cKey]);
       } else if (L === "uz") {
-        fetch("/api/info?name=" + encodeURIComponent(p.name || ""))
+    fetch("https://googleapis.com" + tl + "&dt=t&q=" + encodeURIComponent(ruSrc))
           .then((r) => r.json())
           .then((d) => {
             if (d && d.ok && d.useFor && d.howTo) {
