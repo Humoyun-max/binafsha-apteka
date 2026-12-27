@@ -2271,6 +2271,7 @@
       localStorage.removeItem(GUEST_KEY);
       sessionStorage.removeItem("ba_visit_sent");
       sessionStorage.removeItem("ba_guest_sent");
+      try { const u = localStorage.getItem("ba_saved_user"); if (u) localStorage.setItem("ba_last_profile", u); } catch {}
       localStorage.removeItem("ba_saved_user");
       localStorage.removeItem("b_name");
       localStorage.removeItem("b_number");
@@ -4018,18 +4019,22 @@ document.addEventListener("click", () => {
       tEl.textContent = formatRemaining(until, getLang());
     }, 1000);
 
-    document.getElementById("ba_ban_logout").onclick = () => {
-      _loggedOutBan = true;
-      clearInterval(_banTimer);
-      for (let i = localStorage.length - 1; i >= 0; i--) {
-        const k = localStorage.key(i);
-        if (k && /phone|user|auth|reg|name|guest|profile/i.test(k)) {
-          localStorage.removeItem(k);
-        }
-      }
-      overlay.remove();
-      location.reload();
-    };
+document.getElementById("ba_ban_logout").onclick = () => {
+  _loggedOutBan = true;
+  clearInterval(_banTimer);
+  try {
+    const u = localStorage.getItem("ba_saved_user");
+    if (u) localStorage.setItem("ba_last_profile", u);
+  } catch {}
+  for (let i = localStorage.length - 1; i >= 0; i--) {
+    const k = localStorage.key(i);
+    if (k && k !== "ba_last_profile" && /phone|user|auth|reg|name|guest|profile/i.test(k)) {
+      localStorage.removeItem(k);
+    }
+  }
+  overlay.remove();
+  location.reload();
+};
   };
 
   const findUserPhone = () => {
@@ -4084,7 +4089,21 @@ document.addEventListener("click", () => {
       warn.textContent = L.warn(formatRemaining(until, lang));
     }
   }, true);
-
+try {
+  const last = JSON.parse(localStorage.getItem("ba_last_profile") || "{}");
+  const regBox = document.getElementById("regScreen");
+  if (regBox && (last.name || last.phone)) {
+    regBox.querySelectorAll("input").forEach((inp) => {
+      const ph = (inp.placeholder || "").toLowerCase();
+      if (inp.type === "tel" || ph.includes("998") || ph.includes("telefon") || ph.includes("телефон") || ph.includes("phone")) {
+        if (last.phone && !inp.value) inp.value = last.phone;
+      } else if (last.name && !inp.value) {
+        inp.value = last.name;
+      }
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+} catch {}
   verify();
   setInterval(verify, 5000);
 })();
