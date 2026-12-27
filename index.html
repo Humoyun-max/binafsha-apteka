@@ -4089,23 +4089,55 @@ document.getElementById("ba_ban_logout").onclick = () => {
       warn.textContent = L.warn(formatRemaining(until, lang));
     }
   }, true);
-try {
-  const last = JSON.parse(localStorage.getItem("ba_last_profile") || "{}");
-  const regBox = document.getElementById("regScreen");
-  if (regBox && (last.name || last.phone)) {
-    regBox.querySelectorAll("input").forEach((inp) => {
-      const ph = (inp.placeholder || "").toLowerCase();
-      if (inp.type === "tel" || ph.includes("998") || ph.includes("telefon") || ph.includes("телефон") || ph.includes("phone")) {
-        if (last.phone && !inp.value) inp.value = last.phone;
-      } else if (last.name && !inp.value) {
-        inp.value = last.name;
-      }
-      inp.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-  }
-} catch {}
-  verify();
-  setInterval(verify, 5000);
+  const fillLastProfile = () => {
+    try {
+      const last = JSON.parse(localStorage.getItem("ba_last_profile") || "{}");
+      const regBox = document.getElementById("regScreen");
+      if (!regBox || (!last.name && !last.phone)) return;
+      regBox.querySelectorAll("input").forEach((inp) => {
+        const ph = (inp.placeholder || "").toLowerCase();
+        if (inp.type === "tel" || ph.includes("998") || ph.includes("telefon") || ph.includes("телефон") || ph.includes("phone")) {
+          if (last.phone && !inp.value) {
+            inp.value = last.phone;
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+        } else if (last.name && !inp.value) {
+          inp.value = last.name;
+          inp.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      });
+    } catch {}
+  };
+
+  // Har bir harf/raqam yozilganda oxirgi ism va raqamni avtomatik saqlab borish
+  document.addEventListener("input", (e) => {
+    const regBox = document.getElementById("regScreen");
+    if (!regBox || !regBox.contains(e.target)) return;
+    try {
+      const prev = JSON.parse(localStorage.getItem("ba_last_profile") || "{}");
+      regBox.querySelectorAll("input").forEach((inp) => {
+        const val = (inp.value || "").trim();
+        const ph = (inp.placeholder || "").toLowerCase();
+        if (inp.type === "tel" || ph.includes("998") || ph.includes("telefon") || ph.includes("телефон") || ph.includes("phone")) {
+          if (val.length >= 4) prev.phone = val;
+        } else if (val.length >= 2) {
+          prev.name = val;
+        }
+      });
+      localStorage.setItem("ba_last_profile", JSON.stringify(prev));
+    } catch {}
+  }, true);
+
+  // Chiqish tugmasi bosilganda ham darhol to'ldirish
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (btn && /Chiqish|Выйти|Log out/i.test(btn.textContent || "")) {
+      setTimeout(fillLastProfile, 30);
+    }
+  });
+
+  fillLastProfile();
+  setTimeout(fillLastProfile, 300);
 })();
 document.addEventListener("click", () => {
   setTimeout(() => {
