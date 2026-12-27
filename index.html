@@ -3697,6 +3697,9 @@ const _getLang = () => {
   return "uz";
 };
 
+window._trCache = JSON.parse(localStorage.getItem("ba_tr_cache") || "{}");
+window._trQueue = new Set();
+
 window._trDrugName = (str, L) => {
   if (!str) return str;
   const lat2cyr = (s) => s
@@ -3715,241 +3718,28 @@ window._trDrugName = (str, L) => {
       return c === c.toUpperCase() ? lo.toUpperCase() : lo;
     });
 
-  const cyr2lat = (s) => s
-    .replace(/щ/gi, "shch").replace(/ё/gi, "yo").replace(/ю/gi, "yu").replace(/я/gi, "ya")
-    .replace(/ж/gi, "j").replace(/ч/gi, "ch").replace(/ш/gi, "sh").replace(/ц/gi, "ts")
-    .replace(/[а-яё]/gi, (c) => {
-      const map = {а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"x",ъ:"'",ы:"i",ь:"",э:"e"};
-      const lo = map[c.toLowerCase()] ?? c;
-      return c === c.toUpperCase() ? lo.toUpperCase() : lo;
-    });
+  const key = L + ":" + str;
+  if (window._trCache[key]) return window._trCache[key];
 
-  if (L === "uz") {
-    const uzWords = [
-      [/\bbalzam dlya gub\b/gi, "lab uchun balzam"],
-      [/\bdlya gub\b/gi, "lab uchun"],
-      [/\bdlya detey\b/gi, "bolalar uchun"],
-      [/\bdlya\b/gi, "uchun"],
-      [/\bshipovnik\b/gi, "naʼmatak"],
-      [/\bmaslo\b/gi, "yogʻi"],
-      [/\bjojoba\b/gi, "jojoba"],
-      [/\bleykoplastir\b/gi, "leykoplastir"],
-      [/\brulonniy\b/gi, "oʻramli"],
-      [/\bxlopchatobumajniy\b/gi, "paxtali"],
-      [/\baktivniy\b/gi, "faol"],
-      [/\bkaltsiy\b/gi, "kalsiy"],
-      [/\btabletki\b/gi, "tabletka"],
-      [/\bkapsuly\b/gi, "kapsula"],
-      [/\bkapli\b/gi, "tomchi"],
-      [/\brastvor\b/gi, "eritma"],
-      [/\bporoshok\b/gi, "kukun"],
-      [/\bsvechi\b/gi, "shamcha"],
-      [/\bshampun\b/gi, "shampun"],
-      [/\bvitaminy\b/gi, "vitaminlar"],
-      [/\bdetskiy\b/gi, "bolalar"],
-      [/\bdetskie\b/gi, "bolalar"],
-      [/\bot\b/gi, "qarshi"],
-      [/\bi\b/gi, "va"],
-      [/\bs\b/gi, "bilan"]
-    ];
-    let t = /[а-яё]/i.test(str) ? cyr2lat(str) : str;
-    for (const [rx, rep] of uzWords) t = t.replace(rx, rep);
-    return t;
+  if (!window._trQueue.has(key)) {
+    window._trQueue.add(key);
+    const ruSrc = lat2cyr(str);
+    const tl = L === "ru" ? "ru" : L === "en" ? "en" : "uz";
+    fetch(`https://googleapis.com{tl}&dt=t&q=${encodeURIComponent(ruSrc)}`)
+      .then((r) => r.json())
+      .then((d) => {
+        const res = d?.[0]?.map((x) => x[0]).join("") || str;
+        window._trCache[key] = res;
+        try { localStorage.setItem("ba_tr_cache", JSON.stringify(window._trCache)); } catch {}
+        document.querySelectorAll("h3[data-orig-name]").forEach((el) => {
+          if (el.dataset.origName === str && (localStorage.getItem("ba_lang") || "uz") === L) {
+            el.textContent = res;
+          }
+        });
+      })
+      .catch(() => {});
   }
-  if (L === "ru") {
-    const ruWords = [
-      [/\bbalzam dlya gub\b/gi, "бальзам для губ"],
-      [/\bbalzam\b/gi, "бальзам"],
-      [/\bshipovnik\b/gi, "шиповник"],
-      [/\bmaslo\b/gi, "масло"],
-      [/\bjojoba\b/gi, "жожоба"],
-      [/\btabletki\b/gi, "таблетки"],
-      [/\btab\.?\b/gi, "таб."],
-      [/\bkapsuly\b/gi, "капсулы"],
-      [/\bkaps\.?\b/gi, "капс."],
-      [/\bsirop\b/gi, "сироп"],
-      [/\bmaz\b/gi, "мазь"],
-      [/\bkapli\b/gi, "капли"],
-      [/\brastvor\b/gi, "раствор"],
-      [/\br-r\b/gi, "р-р"],
-      [/\bporoshok\b/gi, "порошок"],
-      [/\bpor\.?\b/gi, "пор."],
-      [/\bsvechi\b/gi, "свечи"],
-      [/\bsuppozitorii\b/gi, "суппозитории"],
-      [/\bsusp\.?\b/gi, "сусп."],
-      [/\bsuspenziya\b/gi, "суспензия"],
-      [/\bemulsiya\b/gi, "эмульсия"],
-      [/\bnastoyka\b/gi, "настойка"],
-      [/\bekstrakt\b/gi, "экстракт"],
-      [/\bshampun\b/gi, "шампунь"],
-      [/\bkrem\b/gi, "крем"],
-      [/\bgel\b/gi, "гель"],
-      [/\bpasta\b/gi, "паста"],
-      [/\bsprey\b/gi, "спрей"],
-      [/\baerozol\b/gi, "аэрозоль"],
-      [/\bingalyator\b/gi, "ингалятор"],
-      [/\bplastyr\b/gi, "пластырь"],
-      [/\bleykoplastir\b/gi, "лейкопластырь"],
-      [/\brulonniy\b/gi, "рулонный"],
-      [/\bxlopchatobumajniy\b/gi, "хлопчатобумажный"],
-      [/\bbint\b/gi, "бинт"],
-      [/\bmarleviy\b/gi, "марлевый"],
-      [/\bsterilniy\b/gi, "стерильный"],
-      [/\bnesterilniy\b/gi, "нестерильный"],
-      [/\bvata\b/gi, "вата"],
-      [/\bshprits\b/gi, "шприц"],
-      [/\bsistema\b/gi, "система"],
-      [/\bperchatki\b/gi, "перчатки"],
-      [/\bmaska\b/gi, "маска"],
-      [/\btermometr\b/gi, "термометр"],
-      [/\btonometr\b/gi, "тонометр"],
-      [/\baktivniy\b/gi, "активный"],
-      [/\bkaltsiy\b/gi, "кальций"],
-      [/\bmagniy\b/gi, "магний"],
-      [/\btsink\b/gi, "цинк"],
-      [/\bjelezo\b/gi, "железо"],
-      [/\byod\b/gi, "йод"],
-      [/\bselen\b/gi, "селен"],
-      [/\bvitamin\b/gi, "витамин"],
-      [/\bvitaminy\b/gi, "витамины"],
-      [/\bkompleks\b/gi, "комплекс"],
-      [/\bforte\b/gi, "форте"],
-      [/\bplyus\b/gi, "плюс"],
-      [/\bjunior\b/gi, "джуниор"],
-      [/\bkids\b/gi, "кидс"],
-      [/\bbaby\b/gi, "бэби"],
-      [/\bdetskiy\b/gi, "детский"],
-      [/\bdetskie\b/gi, "детские"],
-      [/\bbanan\b/gi, "банан"],
-      [/\bapelsin\b/gi, "апельсин"],
-      [/\blimon\b/gi, "лимон"],
-      [/\bklubnika\b/gi, "клубника"],
-      [/\bmalina\b/gi, "малина"],
-      [/\bmyata\b/gi, "мята"],
-      [/\bromashka\b/gi, "ромашка"],
-      [/\bmed\b/gi, "мёд"],
-      [/\bdlya\b/gi, "для"],
-      [/\bot\b/gi, "от"],
-      [/\bpri\b/gi, "при"],
-      [/\bbez\b/gi, "без"],
-      [/\bi\b/gi, "и"],
-      [/\bs\b/gi, "с"],
-      [/\bv\b/gi, "в"],
-      [/\bna\b/gi, "на"],
-      [/\bamp\.?\b/gi, "амп."],
-      [/\bfl\.?\b/gi, "фл."],
-      [/\btuba\b/gi, "туба"],
-      [/\bup\.?\b/gi, "уп."],
-      [/\bsht\.?\b/gi, "шт."],
-      [/\bmg\b/gi, "мг"],
-      [/\bml\b/gi, "мл"],
-      [/\bmkg\b/gi, "мкг"],
-      [/\bsm\b/gi, "см"],
-      [/\bmm\b/gi, "мм"],
-      [/\bg\b/gi, "г"]
-    ];
-    return str.replace(/("[^"]+"|[^"]+)/g, (part) => {
-      if (part.startsWith('"')) return part;
-      let t = part;
-      for (const [rx, rep] of ruWords) t = t.replace(rx, rep);
-      return lat2cyr(t);
-    });
-  }
-
-  if (L === "en") {
-    const enWords = [
-      [/\bbalzam dlya gub\b/gi, "Lip balm"],
-      [/\bbalzam\b/gi, "balm"],
-      [/\bshipovnik\b/gi, "rosehip"],
-      [/\bmaslo\b/gi, "oil"],
-      [/\bjojoba\b/gi, "jojoba"],
-      [/\btabletki\b/gi, "tablets"],
-      [/\btab\.?\b/gi, "tab."],
-      [/\bkapsuly\b/gi, "capsules"],
-      [/\bkaps\.?\b/gi, "caps."],
-      [/\bsirop\b/gi, "syrup"],
-      [/\bmaz\b/gi, "ointment"],
-      [/\bkapli\b/gi, "drops"],
-      [/\brastvor\b/gi, "solution"],
-      [/\br-r\b/gi, "sol."],
-      [/\bporoshok\b/gi, "powder"],
-      [/\bpor\.?\b/gi, "powd."],
-      [/\bsvechi\b/gi, "suppositories"],
-      [/\bsuppozitorii\b/gi, "suppositories"],
-      [/\bsusp\.?\b/gi, "suspension"],
-      [/\bsuspenziya\b/gi, "suspension"],
-      [/\bemulsiya\b/gi, "emulsion"],
-      [/\bnastoyka\b/gi, "tincture"],
-      [/\bekstrakt\b/gi, "extract"],
-      [/\bshampun\b/gi, "shampoo"],
-      [/\bkrem\b/gi, "cream"],
-      [/\bgel\b/gi, "gel"],
-      [/\bpasta\b/gi, "paste"],
-      [/\bsprey\b/gi, "spray"],
-      [/\baerozol\b/gi, "aerosol"],
-      [/\bingalyator\b/gi, "inhaler"],
-      [/\bplastyr\b/gi, "plaster"],
-      [/\bleykoplastir\b/gi, "adhesive plaster"],
-      [/\brulonniy\b/gi, "roll"],
-      [/\bxlopchatobumajniy\b/gi, "cotton"],
-      [/\bbint\b/gi, "bandage"],
-      [/\bmarleviy\b/gi, "gauze"],
-      [/\bsterilniy\b/gi, "sterile"],
-      [/\bnesterilniy\b/gi, "non-sterile"],
-      [/\bvata\b/gi, "cotton wool"],
-      [/\bshprits\b/gi, "syringe"],
-      [/\bsistema\b/gi, "IV set"],
-      [/\bperchatki\b/gi, "gloves"],
-      [/\bmaska\b/gi, "mask"],
-      [/\btermometr\b/gi, "thermometer"],
-      [/\btonometr\b/gi, "blood pressure monitor"],
-      [/\baktivniy\b/gi, "active"],
-      [/\bkaltsiy\b/gi, "calcium"],
-      [/\bmagniy\b/gi, "magnesium"],
-      [/\btsink\b/gi, "zinc"],
-      [/\bjelezo\b/gi, "iron"],
-      [/\byod\b/gi, "iodine"],
-      [/\bselen\b/gi, "selenium"],
-      [/\bvitamin\b/gi, "vitamin"],
-      [/\bvitaminy\b/gi, "vitamins"],
-      [/\bkompleks\b/gi, "complex"],
-      [/\bforte\b/gi, "forte"],
-      [/\bplyus\b/gi, "plus"],
-      [/\bdetskiy\b/gi, "kids"],
-      [/\bdetskie\b/gi, "kids"],
-      [/\bbanan\b/gi, "banana"],
-      [/\bapelsin\b/gi, "orange"],
-      [/\blimon\b/gi, "lemon"],
-      [/\bklubnika\b/gi, "strawberry"],
-      [/\bmalina\b/gi, "raspberry"],
-      [/\bmyata\b/gi, "mint"],
-      [/\bromashka\b/gi, "chamomile"],
-      [/\bmed\b/gi, "honey"],
-      [/\bdlya gub\b/gi, "for lips"],
-      [/\bdlya detey\b/gi, "for kids"],
-      [/\bdlya\b/gi, "for"],
-      [/\bot\b/gi, "for"],
-      [/\bpri\b/gi, "for"],
-      [/\bbez\b/gi, "without"],
-      [/\bi\b/gi, "and"],
-      [/\bs\b/gi, "with"],
-      [/\bamp\.?\b/gi, "amp."],
-      [/\bfl\.?\b/gi, "bottle"],
-      [/\btuba\b/gi, "tube"],
-      [/\bup\.?\b/gi, "pack"],
-      [/\bsht\.?\b/gi, "pcs"],
-      [/\bmg\b/gi, "mg"],
-      [/\bml\b/gi, "ml"],
-      [/\bmkg\b/gi, "mcg"],
-      [/\bsm\b/gi, "cm"],
-      [/\bmm\b/gi, "mm"],
-      [/\bg\b/gi, "g"]
-    ];
-    let t = /[а-яё]/i.test(str) ? cyr2lat(str) : str;
-    for (const [rx, rep] of enWords) t = t.replace(rx, rep);
-    return t;
-  }
-  return str;
+  return L === "ru" ? lat2cyr(str) : str;
 };
 
 const _fixNode = (root) => {
