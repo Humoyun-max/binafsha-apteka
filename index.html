@@ -3340,6 +3340,8 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+    ["Upload photo (optional)", "Загрузить фото (необязательно)"],
+    ["Rasm yuklash (ixtiyoriy)", "Загрузить фото (необязательно)"],
     ["Rasm yuklash (ixtiyoriy)", "Загрузить фото (необязательно)"],
     ["Xabaringiz yuborildi!", "Ваше сообщение отправлено!"],
     ["Yuborilmoqda...", "Отправка..."],
@@ -3510,6 +3512,8 @@ const _extraDict = {
     ["soʻm", "сум"]
   ],
   en: [
+    ["Загрузить фото (необязательно)", "Upload photo (optional)"],
+    ["Rasm yuklash (ixtiyoriy)", "Upload photo (optional)"],
     ["Rasm yuklash (ixtiyoriy)", "Upload photo (optional)"],
     ["Xabaringiz yuborildi!", "Your message has been sent!"],
     ["Yuborilmoqda...", "Sending..."],
@@ -3917,6 +3921,7 @@ document.addEventListener("click", () => {
   setTimeout(() => _fixNode(document.body), 250);
   setTimeout(() => _fixNode(document.body), 800);
 }, true);
+setInterval(() => _fixNode(document.body), 400);
 </script>
 <style>
   header .row > * { order: 10; }
