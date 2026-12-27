@@ -356,6 +356,7 @@ module.exports = async function handler(req, res) {
 
       if (!isAuth) {
         if (text && BOT_PASS && text === BOT_PASS) {
+          await tgCall("deleteMessage", { chat_id: chatId, message_id: body.message.message_id });
           authFile.data.push(chatId);
           await ghPut("stats-auth.json", authFile.data, authFile.sha, "Authorize stats chat");
           await tgSend(chatId, "✅ Parol toʻgʻri.", { remove_keyboard: true });
