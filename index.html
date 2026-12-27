@@ -3696,6 +3696,100 @@ const _getLang = () => {
   return "uz";
 };
 
+const _trDrugName = (str, L) => {
+  if (!str) return str;
+  const lat2cyr = (s) => s
+    .replace(/shch/gi, (m) => m[0] === "S" ? "Щ" : "щ")
+    .replace(/yo['’ʻ`]?/gi, (m) => m[0] === "Y" ? "Ё" : "ё")
+    .replace(/yu/gi, (m) => m[0] === "Y" ? "Ю" : "ю")
+    .replace(/ya/gi, (m) => m[0] === "Y" ? "Я" : "я")
+    .replace(/zh/gi, (m) => m[0] === "Z" ? "Ж" : "ж")
+    .replace(/kh/gi, (m) => m[0] === "K" ? "Х" : "х")
+    .replace(/ts/gi, (m) => m[0] === "T" ? "Ц" : "ц")
+    .replace(/ch/gi, (m) => m[0] === "C" ? "Ч" : "ч")
+    .replace(/sh/gi, (m) => m[0] === "S" ? "Ш" : "ш")
+    .replace(/[a-z]/gi, (c) => {
+      const map = {a:"а",b:"б",c:"с",d:"д",e:"е",f:"ф",g:"г",h:"х",i:"и",j:"ж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"к",r:"р",s:"с",t:"т",u:"у",v:"в",w:"в",x:"кс",y:"й",z:"з"};
+      const lo = map[c.toLowerCase()] || c;
+      return c === c.toUpperCase() ? lo.toUpperCase() : lo;
+    });
+
+  const cyr2lat = (s) => s
+    .replace(/щ/gi, "shch").replace(/ё/gi, "yo").replace(/ю/gi, "yu").replace(/я/gi, "ya")
+    .replace(/ж/gi, "j").replace(/ч/gi, "ch").replace(/ш/gi, "sh").replace(/ц/gi, "ts")
+    .replace(/[а-яё]/gi, (c) => {
+      const map = {а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"x",ъ:"'",ы:"i",ь:"",э:"e"};
+      const lo = map[c.toLowerCase()] ?? c;
+      return c === c.toUpperCase() ? lo.toUpperCase() : lo;
+    });
+
+  if (L === "uz") return /[а-яё]/i.test(str) ? cyr2lat(str) : str;
+
+  if (L === "ru") {
+    const ruWords = [
+      [/\bbalzam dlya gub\b/gi, "бальзам для губ"],
+      [/\bshipovnik\b/gi, "шиповник"],
+      [/\bmaslo\b/gi, "масло"],
+      [/\bjojoba\b/gi, "жожоба"],
+      [/\btabletki\b/gi, "таблетки"],
+      [/\bkapsuly\b/gi, "капсулы"],
+      [/\bsirop\b/gi, "сироп"],
+      [/\bmaz\b/gi, "мазь"],
+      [/\bkapli\b/gi, "капли"],
+      [/\brastvor\b/gi, "раствор"],
+      [/\bporoshok\b/gi, "порошок"],
+      [/\bsvechi\b/gi, "свечи"],
+      [/\bshampun\b/gi, "шампунь"],
+      [/\bkrem\b/gi, "крем"],
+      [/\bgel\b/gi, "гель"],
+      [/\bsprey\b/gi, "спрей"],
+      [/\bvitamin\b/gi, "витамин"],
+      [/\bekstrakt\b/gi, "экстракт"],
+      [/\bdlya\b/gi, "для"],
+      [/\bot\b/gi, "от"],
+      [/\bi\b/gi, "и"],
+      [/\bs\b/gi, "с"],
+      [/\bmg\b/gi, "мг"],
+      [/\bml\b/gi, "мл"],
+      [/\bg\b/gi, "г"]
+    ];
+    return str.replace(/("[^"]+"|[^"]+)/g, (part) => {
+      if (part.startsWith('"')) return part;
+      let t = part;
+      for (const [rx, rep] of ruWords) t = t.replace(rx, rep);
+      return lat2cyr(t);
+    });
+  }
+
+  if (L === "en") {
+    const enWords = [
+      [/\bbalzam dlya gub\b/gi, "Lip balm"],
+      [/\bshipovnik\b/gi, "rosehip"],
+      [/\bmaslo\b/gi, "oil"],
+      [/\btabletki\b/gi, "tablets"],
+      [/\bkapsuly\b/gi, "capsules"],
+      [/\bsirop\b/gi, "syrup"],
+      [/\bmaz\b/gi, "ointment"],
+      [/\bkapli\b/gi, "drops"],
+      [/\brastvor\b/gi, "solution"],
+      [/\bporoshok\b/gi, "powder"],
+      [/\bsvechi\b/gi, "suppositories"],
+      [/\bshampun\b/gi, "shampoo"],
+      [/\bkrem\b/gi, "cream"],
+      [/\bgel\b/gi, "gel"],
+      [/\bsprey\b/gi, "spray"],
+      [/\bvitamin\b/gi, "vitamin"],
+      [/\bekstrakt\b/gi, "extract"],
+      [/\bdlya\b/gi, "for"],
+      [/\bi\b/gi, "and"]
+    ];
+    let t = /[а-яё]/i.test(str) ? cyr2lat(str) : str;
+    for (const [rx, rep] of enWords) t = t.replace(rx, rep);
+    return t;
+  }
+  return str;
+};
+
 const _fixNode = (root) => {
   if (!root || root.nodeType !== 1) return;
   const L = _getLang();
@@ -3790,6 +3884,13 @@ const _fixNode = (root) => {
       }
     });
   }
+  root.querySelectorAll?.(".card h3, .card h4, .card .title, .card .name, .prod-title, [class*='title']").forEach((el) => {
+    if (el.children.length === 0 && el.textContent.trim().length > 2) {
+      if (!el.dataset.origName) el.dataset.origName = el.textContent;
+      const trName = _trDrugName(el.dataset.origName, L);
+      if (el.textContent !== trName) el.textContent = trName;
+    }
+  });
 };
 
 _fixNode(document.body);
