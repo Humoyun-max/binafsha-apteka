@@ -3724,7 +3724,7 @@ window._trDrugName = (str, L) => {
 
   if (!window._trQueue.has(key)) {
     window._trQueue.add(key);
-    const ruSrc = lat2cyr(str);
+    const ruSrc = str.replace(/("[^"]+"|[^"]+)/g, (p) => p.startsWith('"') ? p : lat2cyr(p));
     const tl = L === "ru" ? "ru" : L === "en" ? "en" : "uz";
     const _gUrl = atob("aHR0cHM6Ly90cmFuc2xhdGUuZ29vZ2xlYXBpcy5jb20vdHJhbnNsYXRlX2Evc2luZ2xlP2NsaWVudD1ndHgmc2w9cnUmdGw9") + tl + "&dt=t&q=" + encodeURIComponent(ruSrc);
     fetch(_gUrl)
