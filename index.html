@@ -2289,14 +2289,12 @@
     if (regBox && regBox.contains(el) && el.id !== "baGuestBtn") {
       if (/^(Telefon|Phone|Телефон|iPad|Noutbuk|Laptop|Ноутбук)$/i.test(txt)) return;
       const vals = [...regBox.querySelectorAll("input")].map((i) => (i.value || "").trim()).filter(Boolean);
-      let n = lastN, p = lastP;
+      let n = "", p = "";     
       for (const v of vals) {
       if (!/[().]/.test(v) && v.replace(/\D/g, "").length >= 9 && v.replace(/\D/g, "").length <= 13) p = v;
         else if (v.length >= 2) n = v;
       }
       if (n && p && sessionStorage.getItem("ba_visit_sent") !== p) {
-        lastN = "";
-        lastP = "";
         sessionStorage.setItem("ba_visit_sent", p);
         try { localStorage.setItem("ba_saved_user", JSON.stringify({ name: n, phone: p })); } catch {}
         const devBtn = [...regBox.querySelectorAll("button")].find((b) =>
@@ -4090,6 +4088,19 @@ document.addEventListener("click", () => {
   verify();
   setInterval(verify, 5000);
 })();
+document.addEventListener("click", () => {
+  setTimeout(() => {
+    const lang = (typeof curLang !== "undefined" ? curLang : localStorage.getItem("ba_lang")) || "uz";
+    if (lang === "uz") return;
+    document.querySelectorAll("div, p, span").forEach((el) => {
+      if (el.children.length === 0 && /Telefon raqamini to.*g.*ri kiriting/i.test(el.textContent)) {
+        el.textContent = lang === "ru"
+          ? "Введите правильный номер телефона (+998 XX XXX XX XX)"
+          : "Enter a valid phone number (+998 XX XXX XX XX)";
+      }
+    });
+  }, 10);
+}, true);
 </script>
 <style>
   header .row > * { order: 10; }
