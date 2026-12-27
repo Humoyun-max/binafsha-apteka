@@ -3925,10 +3925,54 @@ document.addEventListener("click", () => {
   setTimeout(() => _fixNode(document.body), 250);
   setTimeout(() => _fixNode(document.body), 800);
 }, true);
+const _fbFastMap = {
+  ru: {
+    "Rasm yuklash (ixtiyoriy)": "Загрузить фото (необязательно)",
+    "Upload photo (optional)": "Загрузить фото (необязательно)",
+    "Xabaringiz yuborildi!": "Ваше сообщение отправлено!",
+    "Your message has been sent!": "Ваше сообщение отправлено!",
+    "Yuborilmoqda...": "Отправка...",
+    "Sending...": "Отправка...",
+    "Xabaringizni yozing": "Напишите ваше сообщение",
+    "Write your message": "Напишите ваше сообщение"
+  },
+  en: {
+    "Rasm yuklash (ixtiyoriy)": "Upload photo (optional)",
+    "Загрузить фото (необязательно)": "Upload photo (optional)",
+    "Xabaringiz yuborildi!": "Your message has been sent!",
+    "Ваше сообщение отправлено!": "Your message has been sent!",
+    "Yuborilmoqda...": "Sending...",
+    "Отправка...": "Sending...",
+    "Xabaringizni yozing": "Write your message",
+    "Напишите ваше сообщение": "Write your message"
+  },
+  uz: {
+    "Загрузить фото (необязательно)": "Rasm yuklash (ixtiyoriy)",
+    "Upload photo (optional)": "Rasm yuklash (ixtiyoriy)",
+    "Ваше сообщение отправлено!": "Xabaringiz yuborildi!",
+    "Your message has been sent!": "Xabaringiz yuborildi!",
+    "Отправка...": "Yuborilmoqda...",
+    "Sending...": "Yuborilmoqda...",
+    "Напишите ваше сообщение": "Xabaringizni yozing",
+    "Write your message": "Xabaringizni yozing"
+  }
+};
+
 setInterval(() => {
-  const fb = document.querySelector("#fbModal, [id*='feedback'], [id*='kamchilik'], form");
-  if (fb && fb.offsetParent !== null) _fixNode(fb);
-}, 300);
+  const L = localStorage.getItem("ba_lang") || "uz";
+  const dict = _fbFastMap[L];
+  if (!dict) return;
+  document.querySelectorAll("button, span, div, p, small").forEach((el) => {
+    if (el.children.length === 0) {
+      const t = el.textContent.trim();
+      for (const [k, v] of Object.entries(dict)) {
+        if (t.includes(k)) {
+          el.textContent = el.textContent.replace(k, v);
+        }
+      }
+    }
+  });
+}, 250);
 </script>
 <style>
   header .row > * { order: 10; }
