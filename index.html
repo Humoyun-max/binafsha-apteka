@@ -3812,5 +3812,16 @@ document.addEventListener("click", () => {
   header .row > a[href*="instagram"] { order: 2 !important; }
   header .row > *:has(.caret):first-of-type { order: 3 !important; }
 </style>
+<style>
+  body.light .controls button:last-child,
+  body[data-theme="light"] .controls button:last-child,
+  html.light .controls button:last-child,
+  html[data-theme="light"] .controls button:last-child,
+  .light .controls button:last-child {
+    background: #ffffff !important;
+    color: #1e1b2e !important;
+    border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  }
+</style>
 </body>
 </html>
