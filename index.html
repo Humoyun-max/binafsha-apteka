@@ -3705,6 +3705,9 @@ const _fixNode = (root) => {
   let n;
   const pairs = L === "uz"
     ? [
+        ["Kosmetika va Hygiene", "Kosmetika va gigiyena"],
+        ["Cosmetics & Hygiene", "Kosmetika va gigiyena"],
+        ["Косметика и гигиена", "Kosmetika va gigiyena"],
         ["Медтовары", "Tibbiy buyumlar"],
         ["Medical Supplies", "Tibbiy buyumlar"],
         ["Все", "Barchasi"],
@@ -3842,6 +3845,17 @@ document.addEventListener("click", () => {
   [data-theme="light"] .controls button.pill,
   .light .controls button.pill { background: #ffffff !important; color: #1e1b2e !important; border-color: rgba(0,0,0,.14) !important; }
 </style>
+</style>
+<style>
+  [style*="pointer-events:none"],
+  [style*="pointer-events: none"],
+  .bg-anim, .bg-float, .float-pill, .particles {
+    z-index: 0 !important;
+  }
+  header, main, section, .controls, .tabs, .grid, .card, .pill, .chip {
+    position: relative;
+    z-index: 2;
+  }
 </style>
 </body>
 </html>
