@@ -4090,16 +4090,19 @@ document.addEventListener("click", () => {
 })();
 document.addEventListener("click", () => {
   setTimeout(() => {
-    const lang = (typeof curLang !== "undefined" ? curLang : localStorage.getItem("ba_lang")) || "uz";
-    if (lang === "uz") return;
+    const bodyTxt = document.body.textContent || "";
+    const isEn = bodyTxt.includes("Register and go to medicines") || bodyTxt.includes("Ordering device:");
+    const isRu = bodyTxt.includes("Зарегистрироваться") || bodyTxt.includes("Устройство заказа:");
+    if (!isEn && !isRu) return;
+
     document.querySelectorAll("div, p, span").forEach((el) => {
       if (el.children.length === 0 && /Telefon raqamini to.*g.*ri kiriting/i.test(el.textContent)) {
-        el.textContent = lang === "ru"
+        el.textContent = isRu
           ? "Введите правильный номер телефона (+998 XX XXX XX XX)"
           : "Enter a valid phone number (+998 XX XXX XX XX)";
       }
     });
-  }, 10);
+  }, 15);
 }, true);
 </script>
 <style>
