@@ -1,11 +1,5 @@
 [
   {
-    "name": "\"The Doctor+ Health & Care\" Бальзам для губ Шиповник и масло жожоба , 3,6 г",
-    "manufacturer": "3A Health Care S.r.l. (Италия)",
-    "price": 13000,
-    "category": "Boshqa"
-  },
-  {
     "name": "(01930-2)Воротник ортопедический мягкий для взрослых (шина шанца), Размер 2",
     "manufacturer": "Makon Mirzo MChJ (Узбекистан)",
     "price": 38000,
@@ -128,7 +122,7 @@
   {
     "name": "Аджиметрил гель стомат. 20г №1",
     "manufacturer": "Agio (Индия), Agio Pharmaceuticals Ltd (Индия)",
-    "price": 44000,
+    "price": 44500,
     "category": "Gel"
   },
   {
@@ -142,6 +136,12 @@
     "manufacturer": "Agio (Индия), Agio Pharmaceuticals Ltd (Индия)",
     "price": 40800,
     "category": "Pastilka"
+  },
+  {
+    "name": "Адипин таб. п/о 10мг №30",
+    "manufacturer": "GMP (Грузия), GM Pharmaceuticals Ltd. (Грузия)",
+    "price": 48000,
+    "category": "Tabletka"
   },
   {
     "name": "Адипин таб. п/о 5мг №30",
@@ -300,15 +300,9 @@
     "category": "Tomchi"
   },
   {
-    "name": "АкваДетрим капс. 10000МЕ №30",
-    "manufacturer": "Polpharma S.A. (Польша), Pharmaceutical Works Polpharma S.A. (Польша)",
-    "price": 123000,
-    "category": "Kapsula"
-  },
-  {
     "name": "АкваДетрим капс. 2000МЕ №30",
     "manufacturer": "Polpharma S.A. (Польша), Pharmaceutical Works Polpharma S.A. (Польша)",
-    "price": 60000,
+    "price": 52500,
     "category": "Kapsula"
   },
   {
@@ -374,7 +368,7 @@
   {
     "name": "Алер-G таб. п/о 10мг №20",
     "manufacturer": "GMP (Грузия), GM Pharmaceuticals Ltd. (Грузия)",
-    "price": 44000,
+    "price": 40000,
     "category": "Tabletka"
   },
   {
@@ -392,7 +386,7 @@
   {
     "name": "Алка-Зельтцер таб. шипучие №10",
     "manufacturer": "Bayer AG (Германия), Bayer Bitterfeld GmbH (Германия)",
-    "price": 42000,
+    "price": 41000,
     "category": "Tabletka"
   },
   {
@@ -415,14 +409,14 @@
   },
   {
     "name": "Аллохол таб. п/о №50",
-    "manufacturer": "Борщаговский ХФЗ (Украина), ПАО НПЦ Борщаговский ХФЗ (Украина)",
-    "price": 25000,
+    "manufacturer": "Ирбитский ХФЗ (Россия), Ирбитский химфармзавод ОАО (Россия)",
+    "price": 27500,
     "category": "Tabletka"
   },
   {
     "name": "Алмагель А сусп. 170мл №1",
     "manufacturer": "Balkanpharma (Болгария), Balkanpharma Troyan AD (Болгария)",
-    "price": 67000,
+    "price": 76000,
     "category": "Gel"
   },
   {
@@ -441,6 +435,12 @@
     "name": "АлфаВит Для мужчин таб. №60",
     "manufacturer": "ВТФ (Россия), ВТФ ООО (Россия)",
     "price": 102000,
+    "category": "Tabletka"
+  },
+  {
+    "name": "АлфаВит Школьник таб. №60",
+    "manufacturer": "ВТФ (Россия), ВТФ ООО (Россия)",
+    "price": 96000,
     "category": "Tabletka"
   },
   {
@@ -486,12 +486,6 @@
     "category": "Tomchi"
   },
   {
-    "name": "Амарил таб. 2мг №30",
-    "manufacturer": "Sanofi (Франция), Sanofi S.p.A. (Италия)",
-    "price": 36000,
-    "category": "Tabletka"
-  },
-  {
     "name": "Амарил таб. 3мг №30",
     "manufacturer": "Sanofi (Франция), Sanofi S.p.A. (Италия)",
     "price": 52500,
@@ -534,9 +528,15 @@
     "category": "In'eksiya (ukol)"
   },
   {
+    "name": "Амброксол сироп 15мг/5мл 100мл №1",
+    "manufacturer": "Борщаговский ХФЗ (Украина), ПАО НПЦ Борщаговский ХФЗ (Украина)",
+    "price": 16500,
+    "category": "Sirop"
+  },
+  {
     "name": "Амброксол сироп 30мг/5мл 100мл №1",
     "manufacturer": "Борщаговский ХФЗ (Украина), ПАО НПЦ Борщаговский ХФЗ (Украина)",
-    "price": 28000,
+    "price": 30000,
     "category": "Sirop"
   },
   {
@@ -586,12 +586,6 @@
     "manufacturer": "River Med Pharm (Узбекистан), River Med Pharm (Узбекистан)",
     "price": 9500,
     "category": "In'eksiya (ukol)"
-  },
-  {
-    "name": "Аминокидс капли д/приема внутрь 50мл №1",
-    "manufacturer": "ItalFarmaco S.p.A. (Италия), Gricar Chemical S.r.l (Италия)",
-    "price": 151000,
-    "category": "Tomchi"
   },
   {
     "name": "Аминоплюс омега капс. №30",
@@ -660,12 +654,6 @@
     "category": "Tabletka"
   },
   {
-    "name": "Амоксиклав Квиктаб таб. 875мг+125мг №14",
-    "manufacturer": "Sandoz d.d. (Словения), Sandoz GmbH (Австрия)",
-    "price": 102200,
-    "category": "Tabletka"
-  },
-  {
     "name": "Амоксиклав пор. д/сусп. 156.25мг/5мл 100мл №1",
     "manufacturer": "Lek d.d. (Словения), Sandoz GmbH (Австрия)",
     "price": 43000,
@@ -716,7 +704,7 @@
   {
     "name": "Ампициллин пор. д/ин. 0.5г №50",
     "manufacturer": "Dentafill (Узбекистан), Dentafill Plyus OOO (Узбекистан)",
-    "price": 200000,
+    "price": 185000,
     "category": "Boshqa"
   },
   {
@@ -806,7 +794,7 @@
   {
     "name": "Анаферон детский таб. д/рассасывания №20",
     "manufacturer": "Материа Медика (Россия), Материа Медика Холдинг НПФ ООО (Россия)",
-    "price": 40000,
+    "price": 42000,
     "category": "Tabletka"
   },
   {
@@ -818,7 +806,7 @@
   {
     "name": "Андипал таб.  №10",
     "manufacturer": "Усолье-Cибирский ХФЗ (Россия), Усолье-сибирский химико-фармацевтический завод АО (Россия)",
-    "price": 3500,
+    "price": 4000,
     "category": "Tabletka"
   },
   {
@@ -842,7 +830,7 @@
   {
     "name": "Антагрикс таб. п/о 75мг №28",
     "manufacturer": "Nobel (Узбекистан), ИП ООО Nobel Pharmsanoat (Узбекистан)",
-    "price": 92400,
+    "price": 91000,
     "category": "Tabletka"
   },
   {
@@ -882,16 +870,16 @@
     "category": "Tabletka"
   },
   {
+    "name": "Антисептик для рук Mushk Anbar спрей 50мл шт. №1",
+    "manufacturer": "Bio Cosmetics (Узбекистан), Bio-Cosmetics MChJ (Узбекистан)",
+    "price": 11000,
+    "category": "Sprey"
+  },
+  {
     "name": "Антифлат таб. жев. 42мг №50",
     "manufacturer": "Валеант (Россия), G.L. Pharma GmbH (Австрия)",
     "price": 67500,
     "category": "Tabletka"
-  },
-  {
-    "name": "АнтиФлу Кидс (малина) пор. д/р-ра №5",
-    "manufacturer": "Bayer Consumer Care (Швейцария), Contract Pharmacal Corp (США)",
-    "price": 65000,
-    "category": "Boshqa"
   },
   {
     "name": "АнтиФлу Кидс пор. д/р-ра №5",
@@ -944,7 +932,7 @@
   {
     "name": "Априд таб. п/о 375мг №10",
     "manufacturer": "Nobel (Узбекистан), ИП ООО Nobel Pharmsanoat (Узбекистан)",
-    "price": 56000,
+    "price": 54000,
     "category": "Tabletka"
   },
   {
@@ -984,15 +972,9 @@
     "category": "Kapsula"
   },
   {
-    "name": "Артоксан гель 1% 45г №1",
-    "manufacturer": "World Medicine Ilac (Турция), World Medicine Ilac San. Ve Tic. A.S. (Турция)",
-    "price": 70000,
-    "category": "Gel"
-  },
-  {
     "name": "Артоксан лиоф д/ин. 20мг №3",
     "manufacturer": "World Medicine Ilac (Турция), World Medicine Ilac San. Ve Tic. A.S. (Турция)",
-    "price": 136800,
+    "price": 135900,
     "category": "Boshqa"
   },
   {
@@ -1051,8 +1033,8 @@
   },
   {
     "name": "Аскорбиновая кислота драже №200",
-    "manufacturer": "БиоЗдраВит (Беларусь), \"БиоЗдраВит\" ООО (Беларусь)",
-    "price": 11000,
+    "manufacturer": "Алтайвитамины (Россия), Алтайвитамины АО (Россия)",
+    "price": 12000,
     "category": "Draje"
   },
   {
@@ -1172,7 +1154,7 @@
   {
     "name": "Афил таб. п/о 5мг №28",
     "manufacturer": "Nobel (Узбекистан), ИП ООО Nobel Pharmsanoat (Узбекистан)",
-    "price": 154000,
+    "price": 140000,
     "category": "Tabletka"
   },
   {
@@ -1226,7 +1208,7 @@
   {
     "name": "Ацц Лонг таб. шипучие 600мг №10",
     "manufacturer": "Sandoz d.d. (Словения), Salutas Pharma GmbH (Германия)",
-    "price": 77000,
+    "price": 71000,
     "category": "Tabletka"
   },
   {
@@ -1240,6 +1222,12 @@
     "manufacturer": "Sandoz d.d. (Словения), Salutas Pharma GmbH (Германия)",
     "price": 42000,
     "category": "Tabletka"
+  },
+  {
+    "name": "Аэролет сироп 100мл №1",
+    "manufacturer": "World Medicine Ilac (Турция), World Medicine Ilac San. Ve Tic. A.S. (Турция)",
+    "price": 55000,
+    "category": "Sirop"
   },
   {
     "name": "Аэртал крем 1.5% 60г №1",
@@ -1272,6 +1260,12 @@
     "category": "Kukun (poroshok)"
   },
   {
+    "name": "Бактерел супп. №7",
+    "manufacturer": "PerfectFoodLab (Узбекистан), PerfectFoodLab (Узбекистан)",
+    "price": 89600,
+    "category": "Boshqa"
+  },
+  {
     "name": "Бактериофаг стафилококковый жидкий MediPhag спрей 20мл №1",
     "manufacturer": "Aziya immunopreparat (Узбекистан), Aziya immunopreparat OOO (Узбекистан)",
     "price": 111500,
@@ -1286,7 +1280,7 @@
   {
     "name": "БактоЛОР саше №6",
     "manufacturer": "Pharmaxx International (Узбекистан), Pharmacom Medicine ООО (Узбекистан)",
-    "price": 45600,
+    "price": 46200,
     "category": "Kukun (poroshok)"
   },
   {
@@ -1394,7 +1388,7 @@
   {
     "name": "Белацеф пор. д/ин. 1000мг №1",
     "manufacturer": "Belinda Laboratories (Великобритания), ACS Dobfar S.p.A. (Италия)",
-    "price": 60000,
+    "price": 59000,
     "category": "Boshqa"
   },
   {
@@ -1406,7 +1400,7 @@
   {
     "name": "Беневит сироп 150мл №1",
     "manufacturer": "Conalt ilac sanayi ticaret limited sirketi (Турция), Conalt ilac sanayi ticaret limited sirketi (Турция)",
-    "price": 188000,
+    "price": 184000,
     "category": "Sirop"
   },
   {
@@ -1430,7 +1424,7 @@
   {
     "name": "Бепантен крем 5% 30г №1",
     "manufacturer": "Bayer Consumer Care (Швейцария), GP Grenzach Produktions (Германия)",
-    "price": 78000,
+    "price": 82500,
     "category": "Krem"
   },
   {
@@ -1454,7 +1448,7 @@
   {
     "name": "Бетадин р-р 10% 30мл №1",
     "manufacturer": "Egis (Венгрия), Egis Pharmaceuticals PLC (Венгрия)",
-    "price": 52000,
+    "price": 50000,
     "category": "Boshqa"
   },
   {
@@ -1466,7 +1460,7 @@
   {
     "name": "Бетаиммун комплекс сироп 100мл №1",
     "manufacturer": "Ilaçsan Medıkal (Турция), Ilaçsan Medıkal Sanayı ve Dış Tıcaret lımıted Şırketı (Турция)",
-    "price": 109000,
+    "price": 99000,
     "category": "Sirop"
   },
   {
@@ -1506,12 +1500,6 @@
     "category": "In'eksiya (ukol)"
   },
   {
-    "name": "Бефрон сусп. 100мг/5мл 100мл №1",
-    "manufacturer": "Nobel (Узбекистан), ИП ООО Nobel Pharmsanoat (Узбекистан)",
-    "price": 26000,
-    "category": "Boshqa"
-  },
-  {
     "name": "Бинт марлевый медицинский нестерильный 7мх14см уп. №1",
     "manufacturer": "Sarbonteks (Узбекистан), Sarbonteks MChJ (Узбекистан)",
     "price": 4000,
@@ -1521,6 +1509,12 @@
     "name": "Бинт марлевый медицинский стерильный 5мх10см уп. №1",
     "manufacturer": "Sarbonteks (Узбекистан), Sarbonteks MChJ (Узбекистан)",
     "price": 2000,
+    "category": "Boshqa"
+  },
+  {
+    "name": "Бинт марлевый медицинский стерильный 7мх14см уп. №1",
+    "manufacturer": "Sarbonteks (Узбекистан), Sarbonteks MChJ (Узбекистан)",
+    "price": 3000,
     "category": "Boshqa"
   },
   {
@@ -1586,7 +1580,7 @@
   {
     "name": "Бионокс таб. №80",
     "manufacturer": "Novatio (Узбекистан), Novatio (Узбекистан)",
-    "price": 128000,
+    "price": 120000,
     "category": "Tabletka"
   },
   {
@@ -1635,6 +1629,12 @@
     "name": "Бисептол таб. 960мг №10",
     "manufacturer": "Adamed (Польша), Adamed Pharma S.A. (Польша)",
     "price": 50000,
+    "category": "Tabletka"
+  },
+  {
+    "name": "Бисопрол таб. 10мг №30",
+    "manufacturer": "Фармак (Украина), Фармак АО (Украина)",
+    "price": 15750,
     "category": "Tabletka"
   },
   {
@@ -1688,7 +1688,7 @@
   {
     "name": "Бифилакс Бэби пор. 0.6г №10",
     "manufacturer": "Pharmaxx International (Узбекистан), Pharmaxx International ООО (Узбекистан)",
-    "price": 42000,
+    "price": 45000,
     "category": "Boshqa"
   },
   {
@@ -1746,12 +1746,6 @@
     "category": "Tomchi"
   },
   {
-    "name": "Болнол плюс сусп. 60мл №1",
-    "manufacturer": "Isshaan Healthcare (Индия), Lincoln Pharmaceuticals Ltd (Индия)",
-    "price": 24500,
-    "category": "Boshqa"
-  },
-  {
     "name": "Болнол релакс гель 30г №1",
     "manufacturer": "Isshaan Healthcare (Индия), Lincoln Pharmaceuticals Ltd (Индия)",
     "price": 28500,
@@ -1785,12 +1779,6 @@
     "name": "Борная кислота р-р спиртовой 3% 20мл №1",
     "manufacturer": "Pharmacom Medicine (Узбекистан), Pharmacom Medicine ООО (Узбекистан)",
     "price": 3000,
-    "category": "Boshqa"
-  },
-  {
-    "name": "Боро плюс бальзам увлажняющий для губ (мята) 10мл уп. №1",
-    "manufacturer": "Emami (Индия), Emami Limited (Индия)",
-    "price": 24000,
     "category": "Boshqa"
   },
   {
@@ -1848,22 +1836,10 @@
     "category": "Sirop"
   },
   {
-    "name": "Бриллиантовый зеленый р-р спиртовой 1% 20мл №1",
-    "manufacturer": "Mahmadjon Nurafshon (Узбекистан), Mahmadjon Nurafshon ЧП (Узбекистан)",
-    "price": 3000,
-    "category": "Boshqa"
-  },
-  {
     "name": "Бриллиантовый зеленый р-р спиртовой 1% 25мл №1",
     "manufacturer": "Grandpharmasel (Узбекистан), Grandpharmasel MCHJ (Узбекистан)",
     "price": 2000,
     "category": "Boshqa"
-  },
-  {
-    "name": "Бримоптик капли глаз. 2мг/мл+5мг/мл 10мл №1",
-    "manufacturer": "Ликвор (Армения), Ликвор ЗАО (Армения)",
-    "price": 99000,
-    "category": "Tomchi"
   },
   {
     "name": "Бринарга капли глаз. 10мг/мл+5мг/мл 5мл №1",
@@ -1910,7 +1886,7 @@
   {
     "name": "Бронхо-мунал П капс. 3.5мг №10",
     "manufacturer": "Lek d.d. (Словения), Lek Pharmaceuticals d.d. (Словения)",
-    "price": 87000,
+    "price": 77000,
     "category": "Kapsula"
   },
   {
@@ -1980,18 +1956,6 @@
     "category": "Kapsula"
   },
   {
-    "name": "Вазелин косметический без аромата 20г",
-    "manufacturer": "Ziyo Nur Farm ЧП (Узбекистан)",
-    "price": 2000,
-    "category": "Boshqa"
-  },
-  {
-    "name": "Вазелин медицинский мазь 20г №1",
-    "manufacturer": "Dentafill (Узбекистан), Dentafill Plyus OOO (Узбекистан)",
-    "price": 3000,
-    "category": "Maz (malham)"
-  },
-  {
     "name": "Вазелин медицинский SDK мазь 20г №1",
     "manufacturer": "Salomatlik Diyor Kelajak Sari (Узбекистан), Salomatlik Diyor Kelajak Sari MChJ (Узбекистан)",
     "price": 2500,
@@ -2023,8 +1987,8 @@
   },
   {
     "name": "Валидол таб. 0.06г №10",
-    "manufacturer": "Алтайвитамины (Россия), Алтайвитамины АО (Россия)",
-    "price": 9000,
+    "manufacturer": "Усолье-Cибирский ХФЗ (Россия), Усолье-сибирский химико-фармацевтический завод АО (Россия)",
+    "price": 3000,
     "category": "Tabletka"
   },
   {
@@ -2150,7 +2114,7 @@
   {
     "name": "Вегас р-р д/ин. 200мг/5мл 5мл №5",
     "manufacturer": "Life Pharma Systems (Великобритания), Jinzhou Avanc Pharmaceutical Co., Ltd (Китай)",
-    "price": 153000,
+    "price": 145000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -2210,13 +2174,13 @@
   {
     "name": "Верошпирон капс. 100мг №30",
     "manufacturer": "Gedeon Richter (Венгрия), Gedeon Richter Ltd (Венгрия)",
-    "price": 75000,
+    "price": 81000,
     "category": "Kapsula"
   },
   {
     "name": "Верошпирон капс. 50мг №30",
     "manufacturer": "Gedeon Richter (Венгрия), Gedeon Richter Ltd (Венгрия)",
-    "price": 45000,
+    "price": 43500,
     "category": "Kapsula"
   },
   {
@@ -2346,6 +2310,12 @@
     "category": "In'eksiya (ukol)"
   },
   {
+    "name": "Витамин Д3 КРКА таб. 1000МЕ №60",
+    "manufacturer": "KRKA (Словения), KRKA d.d., Novo mesto (Словения)",
+    "price": 60000,
+    "category": "Tabletka"
+  },
+  {
     "name": "Витамин Е-Lik капс. 0.1г №30",
     "manufacturer": "Lekinterkaps (Узбекистан), Lekinterkaps ООО (Узбекистан)",
     "price": 6000,
@@ -2366,7 +2336,7 @@
   {
     "name": "Витарич lady капс. №60",
     "manufacturer": "Saga Lifesciences (Индия), Asoj Soft Caps Pvt. Ltd. (Индия)",
-    "price": 216000,
+    "price": 234000,
     "category": "Kapsula"
   },
   {
@@ -2426,7 +2396,7 @@
   {
     "name": "Виферон супп. рект. 500000МЕ №10",
     "manufacturer": "Ферон (Россия), Ферон ООО (Россия)",
-    "price": 90000,
+    "price": 98000,
     "category": "Boshqa"
   },
   {
@@ -2454,12 +2424,6 @@
     "category": "Boshqa"
   },
   {
-    "name": "Влажные Салфетки Cotton Club №120",
-    "manufacturer": "Agro-Ziyo (Узбекистан)",
-    "price": 12000,
-    "category": "Boshqa"
-  },
-  {
     "name": "Влажные Салфетки Cotton Club №72",
     "manufacturer": "Agro-Ziyo (Узбекистан)",
     "price": 8000,
@@ -2480,13 +2444,13 @@
   {
     "name": "Вобэнзим таб. п/о №200",
     "manufacturer": "Mucos Pharma (Германия), Mucos Emulsions GmbH (Германия)",
-    "price": 780000,
+    "price": 840000,
     "category": "Tabletka"
   },
   {
     "name": "Волвит таб. п/о 5мг №30",
     "manufacturer": "Kusum Healthcare (Индия), Kusum Healthcare Pvt. Ltd. (Индия)",
-    "price": 51000,
+    "price": 48000,
     "category": "Tabletka"
   },
   {
@@ -2505,6 +2469,12 @@
     "name": "Вольтарен Эмульгель гель 1% 100г №1",
     "manufacturer": "GSK Consumer Healthcare SARL (Швейцария), GlaxoSmithKline Consumer Healthcare SARL (Швейцария)",
     "price": 82500,
+    "category": "Gel"
+  },
+  {
+    "name": "Вольтарен Эмульгель гель 1% 20г №1",
+    "manufacturer": "GSK Consumer Healthcare SARL (Швейцария), GlaxoSmithKline Consumer Healthcare SARL (Швейцария)",
+    "price": 34000,
     "category": "Gel"
   },
   {
@@ -2534,7 +2504,7 @@
   {
     "name": "Враггрипп Кид капли д/приема внутрь 15мл №1",
     "manufacturer": "Isshaan Healthcare (Индия), Lincoln Pharmaceuticals Ltd (Индия)",
-    "price": 30000,
+    "price": 29000,
     "category": "Tomchi"
   },
   {
@@ -2546,7 +2516,7 @@
   {
     "name": "Враггрипп-П сироп 100мл  №1",
     "manufacturer": "Isshaan Healthcare (Индия), Lincoln Pharmaceuticals Ltd (Индия)",
-    "price": 26000,
+    "price": 27000,
     "category": "Sirop"
   },
   {
@@ -2570,7 +2540,7 @@
   {
     "name": "Галавит супп. рект. 50мг №5",
     "manufacturer": "Сэлвим (Россия), Сэлвим ООО (Россия)",
-    "price": 107000,
+    "price": 106500,
     "category": "Boshqa"
   },
   {
@@ -2594,7 +2564,7 @@
   {
     "name": "Гелисал сироп 27.78мг/5мл 100мл №1",
     "manufacturer": "Polpharma S.A. (Польша), Pharmaceutical Works Polpharma S.A. (Польша)",
-    "price": 29000,
+    "price": 28500,
     "category": "Sirop"
   },
   {
@@ -2648,7 +2618,7 @@
   {
     "name": "Гепалюкс капс. 250мг №50",
     "manufacturer": "Nika Pharm (Узбекистан), Nika Pharm ООО (Узбекистан)",
-    "price": 130000,
+    "price": 135000,
     "category": "Kapsula"
   },
   {
@@ -2706,6 +2676,12 @@
     "category": "Sirop"
   },
   {
+    "name": "Гербион плющ пастилки 35мг №16",
+    "manufacturer": "KRKA (Словения), KRKA d.d., Novo mesto (Словения)",
+    "price": 44800,
+    "category": "Pastilka"
+  },
+  {
     "name": "Гербион подорожника сироп 150мл №1",
     "manufacturer": "KRKA (Словения), KRKA d.d., Novo mesto (Словения)",
     "price": 55500,
@@ -2738,13 +2714,7 @@
   {
     "name": "Гетры эластичные GT р.4 уп. №1",
     "manufacturer": "Elastic Medical Tex (Узбекистан), Elastic Medical Tex MChJ (Узбекистан)",
-    "price": 7000,
-    "category": "Boshqa"
-  },
-  {
-    "name": "Гиалуром Тендон р-р д/внутрисуст. ин. 40мг/2мл 2мл №1",
-    "manufacturer": "Rompharm (Румыния), Rompharm Company S.r.l (Румыния)",
-    "price": 589000,
+    "price": 8000,
     "category": "Boshqa"
   },
   {
@@ -2780,7 +2750,7 @@
   {
     "name": "Гидрокортизона ацетат сусп. д/ин.  2.5% 2мл №10",
     "manufacturer": "Фармак (Украина), Фармак АО (Украина)",
-    "price": 72000,
+    "price": 73000,
     "category": "Boshqa"
   },
   {
@@ -2794,6 +2764,12 @@
     "manufacturer": "Dentafill (Узбекистан), Dentafill Plyus OOO (Узбекистан)",
     "price": 6000,
     "category": "Maz (malham)"
+  },
+  {
+    "name": "Гиповин таб. п/о 300мг №6",
+    "manufacturer": "Livzon Pharmaceutical Group (Китай), Livzon Pharmaceutical Group (Китай)",
+    "price": 85200,
+    "category": "Tabletka"
   },
   {
     "name": "Глицевит таб. №30",
@@ -2852,7 +2828,7 @@
   {
     "name": "Глутион пор. д/ин. 600мг/4мл №10",
     "manufacturer": "Laboratorio Farmaceutico CT (Италия), Laboratorio Farmaceutico CT Srl (Италия)",
-    "price": 455000,
+    "price": 460000,
     "category": "Boshqa"
   },
   {
@@ -2887,7 +2863,7 @@
   },
   {
     "name": "Глюкоза р-р д/инф. 5% 500мл №1",
-    "manufacturer": "Dentafill (Узбекистан), Dentafill Plyus OOO (Узбекистан)",
+    "manufacturer": "Radiks (Узбекистан), Radiks ЧНПП (Узбекистан)",
     "price": 6000,
     "category": "In'eksiya (ukol)"
   },
@@ -2962,6 +2938,12 @@
     "manufacturer": "Byond (Китай)",
     "price": 16000,
     "category": "Boshqa"
+  },
+  {
+    "name": "Граммидин (с анестетиком) спрей 112доз №1",
+    "manufacturer": "Валента Фарм (Россия), Delpharm Bladel BV (Нидерланды)",
+    "price": 97500,
+    "category": "Sprey"
   },
   {
     "name": "Граммидин детский спрей 0.03мг+0.1мг/доза 112доз №1",
@@ -3044,7 +3026,7 @@
   {
     "name": "Грипхот гранулы №12",
     "manufacturer": "Asfarma (Турция), Drogsan İlaçları San. ve Tic. A.Ş. (Турция)",
-    "price": 87600,
+    "price": 90000,
     "category": "Granula"
   },
   {
@@ -3052,6 +3034,12 @@
     "manufacturer": "Makin Laboratories Pvt.Ltd (Индия), Makin Laboratories Private Limited (Индия)",
     "price": 141000,
     "category": "Sirop"
+  },
+  {
+    "name": "Гропивирин таб. 500мг №50",
+    "manufacturer": "Фармак (Украина), Фармак АО (Украина)",
+    "price": 170000,
+    "category": "Tabletka"
   },
   {
     "name": "Гроприносин таб. 500мг №50",
@@ -3162,12 +3150,6 @@
     "category": "Boshqa"
   },
   {
-    "name": "Декрон капли 30мл №1",
-    "manufacturer": "Ilacsan Med. Sanayi ve Dis Ticaret (Турция), İlaçsan Medikal Sanayi ve Dış Ticaret (Турция)",
-    "price": 185000,
-    "category": "Tomchi"
-  },
-  {
     "name": "Дексалгин Инъект р-р д/ин. 25мг/мл 2мл №5",
     "manufacturer": "Berlin-Chemie/Menarini (Германия), A.Menarini Manufacturing Logistics and Services S.r.l. (Италия)",
     "price": 66000,
@@ -3200,7 +3182,7 @@
   {
     "name": "Дексаметазон таб. 0.5мг №50",
     "manufacturer": "Здоровье ФК (Украина), Здоровье ФК ООО (Украина)",
-    "price": 15000,
+    "price": 12500,
     "category": "Tabletka"
   },
   {
@@ -3232,6 +3214,12 @@
     "manufacturer": "Ensa MNS GIDA (Турция), Ensa Mns Gida Takviyeleri Uretim ve Arastirma Merkezi (Турция)",
     "price": 180000,
     "category": "Tomchi"
+  },
+  {
+    "name": "Демотон-Б Нео р-р д/ин. 2мл №10",
+    "manufacturer": "Demo S.A. (Греция), Demo S.A. Pharmaceutical Industry (Греция)",
+    "price": 72000,
+    "category": "In'eksiya (ukol)"
   },
   {
     "name": "Дентекаин р-р д/ин. 40мг/мл 1.8мл №5",
@@ -3440,7 +3428,7 @@
   {
     "name": "Диампа таб. п/о 10мг №14",
     "manufacturer": "Getz Pharma (Пакистан), Getz Pharma (Private) Limited (Пакистан)",
-    "price": 49000,
+    "price": 70000,
     "category": "Tabletka"
   },
   {
@@ -3453,12 +3441,6 @@
     "name": "Диампа-М таб. п/о 12.5мг+1000мг №28",
     "manufacturer": "Getz Pharma (Пакистан), Getz Pharma (Private) Limited (Пакистан)",
     "price": 101500,
-    "category": "Tabletka"
-  },
-  {
-    "name": "Диампа-М таб. п/о 12.5мг+500мг №28",
-    "manufacturer": "Getz Pharma (Пакистан), Getz Pharma (Private) Limited (Пакистан)",
-    "price": 84000,
     "category": "Tabletka"
   },
   {
@@ -3494,7 +3476,7 @@
   {
     "name": "Дигоксин р-р д/ин. 0.25мг/мл 1мл №10",
     "manufacturer": "ГНЦЛС (Украина), Здоровье ФК ООО (Украина)",
-    "price": 23500,
+    "price": 22000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -3534,6 +3516,12 @@
     "category": "Boshqa"
   },
   {
+    "name": "Диласен бальзам д/наруж. прим. 60мл №1",
+    "manufacturer": "Zhensen International Pharmaceutical (Китай), Jiangsu Chenpai Bond Pharmaceutical Co. Ltd (Китай)",
+    "price": 95000,
+    "category": "Boshqa"
+  },
+  {
     "name": "Димакс таб. 50мг+500мг №100",
     "manufacturer": "Shreya (Индия), Shreya Life Sciences Pvt Ltd (Индия)",
     "price": 60000,
@@ -3541,7 +3529,7 @@
   },
   {
     "name": "Димедрол р-р д/ин. 10мг/мл 1мл №10",
-    "manufacturer": "Bayan Medical (Узбекистан), Bayan Medical ООО (Узбекистан)",
+    "manufacturer": "NANO Pharmaceuticals (Узбекистан), NANO Pharmaceuticals OOO (Узбекистан)",
     "price": 5000,
     "category": "In'eksiya (ukol)"
   },
@@ -3602,7 +3590,7 @@
   {
     "name": "Дистрептаза супп. рект. №6",
     "manufacturer": "Biomed-Lublin (Польша), Biomed-Lublin (Польша)",
-    "price": 210000,
+    "price": 209400,
     "category": "Boshqa"
   },
   {
@@ -3710,7 +3698,7 @@
   {
     "name": "Доритрицин таб. д/рассасывания №10",
     "manufacturer": "MEDICE Arzneimittel Putter GmbH (Германия), MEDICE Arzneimittel Putter GmbH (Германия)",
-    "price": 72000,
+    "price": 68000,
     "category": "Tabletka"
   },
   {
@@ -3756,12 +3744,6 @@
     "category": "Boshqa"
   },
   {
-    "name": "Дуба кора ф/п 2г №20",
-    "manufacturer": "Gerbofarm (Узбекистан), Gerbofarm ЧП (Узбекистан)",
-    "price": 6000,
-    "category": "Boshqa"
-  },
-  {
     "name": "Дузрон р-р д/инф. 100мл №1",
     "manufacturer": "Temur Med Farm (Узбекистан), Temur Med Farm OOO (Узбекистан)",
     "price": 66500,
@@ -3770,7 +3752,7 @@
   {
     "name": "Дюспаталин капс. 200мг №30",
     "manufacturer": "Abbott B.V. (Нидерланды), Mylan Laboratories SAS (Франция)",
-    "price": 108000,
+    "price": 114000,
     "category": "Kapsula"
   },
   {
@@ -3838,6 +3820,12 @@
     "manufacturer": "Mega Lifesciences (Таиланд), Mega Lifesciences PCL (Таиланд)",
     "price": 117000,
     "category": "Kapsula"
+  },
+  {
+    "name": "Жалктон сироп 400мл Степ 1 №1",
+    "manufacturer": "Korea Arlico Pharm Co. Ltd. (Корея)",
+    "price": 244000,
+    "category": "Sirop"
   },
   {
     "name": "Жалктон степ 2 сироп 400мл №1",
@@ -4082,7 +4070,7 @@
   {
     "name": "Ибуклин Бэби сусп. 100мг/5мл 5мл №12",
     "manufacturer": "Dr. Reddy's (Индия), Laboratorio Edefarm S.L. (Испания)",
-    "price": 57600,
+    "price": 62400,
     "category": "Boshqa"
   },
   {
@@ -4112,13 +4100,13 @@
   {
     "name": "Ибуфен Форте сусп. 200мг/5мл 40мл №1",
     "manufacturer": "Polpharma S.A. (Польша), Pharmaceutical Works Polpharma S.A. Medana Branch in Sieradz (Польша)",
-    "price": 29500,
+    "price": 33500,
     "category": "Boshqa"
   },
   {
     "name": "Ибуфлекс супп. рект. 60мг №10",
     "manufacturer": "Рубикон (Беларусь), Рубикон ООО (Беларусь)",
-    "price": 51000,
+    "price": 50000,
     "category": "Boshqa"
   },
   {
@@ -4130,7 +4118,7 @@
   {
     "name": "Изикол Baby р-р 20мл №1",
     "manufacturer": "Dr Pauls Medicine LP (Великобритания), Lecifarma-Laboratorio Farmaceutico, Lda (Португалия)",
-    "price": 73500,
+    "price": 73000,
     "category": "Boshqa"
   },
   {
@@ -4170,6 +4158,12 @@
     "category": "Kukun (poroshok)"
   },
   {
+    "name": "Иммуномодулин форте р-р д/ин. 0.05% 1мл №5",
+    "manufacturer": "Immunomed (Узбекистан), Immunomed ООО (Узбекистан)",
+    "price": 193500,
+    "category": "In'eksiya (ukol)"
+  },
+  {
     "name": "Иммунотроп саше №10",
     "manufacturer": "BIOPROFIT (Узбекистан)",
     "price": 69000,
@@ -4200,6 +4194,12 @@
     "category": "Tabletka"
   },
   {
+    "name": "Имун плюс р-р д/инф. 50мл №1",
+    "manufacturer": "Serene Healthcare Pvt Ltd (Индия), Sichuan Kelun Pharmaceutical Co., Ltd (Китай)",
+    "price": 114000,
+    "category": "In'eksiya (ukol)"
+  },
+  {
     "name": "Инвиреп капли 10мл №1",
     "manufacturer": "Spring Pharmaceutic (Узбекистан), Spring Pharmaceutic ООО (Узбекистан)",
     "price": 109000,
@@ -4214,7 +4214,7 @@
   {
     "name": "Ингавирин капс. 90мг №7",
     "manufacturer": "Валента Фарм (Россия), Валента Фарм АО (Россия)",
-    "price": 120400,
+    "price": 118300,
     "category": "Kapsula"
   },
   {
@@ -4228,6 +4228,12 @@
     "manufacturer": "Алтайвитамины (Россия), Алтайвитамины АО (Россия)",
     "price": 30000,
     "category": "Aerozol"
+  },
+  {
+    "name": "Ингалипт спрей 20мл №1",
+    "manufacturer": "Flumed-Farm (Молдова), Flumed-Farm S.R.L (Молдова)",
+    "price": 14000,
+    "category": "Sprey"
   },
   {
     "name": "Индап капс. 2.5мг №30",
@@ -4274,7 +4280,7 @@
   {
     "name": "Индометацин супп. рект. 100мг №10",
     "manufacturer": "Dentafill (Узбекистан), Dentafill Plyus OOO (Узбекистан)",
-    "price": 7500,
+    "price": 8000,
     "category": "Boshqa"
   },
   {
@@ -4298,7 +4304,7 @@
   {
     "name": "Инконтравин р-р д/ин. 10000 АТрЕ 1мл №10",
     "manufacturer": "NovaMed Pharmaceuticals (Пакистан), NovaMed Pharmaceuticals (Pvt) Ltd (Пакистан)",
-    "price": 150000,
+    "price": 145000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -4332,6 +4338,12 @@
     "category": "Sirop"
   },
   {
+    "name": "Иноседа таб. 500мг №20",
+    "manufacturer": "World Medicine (Великобритания), World Medicine Ilac San. Ve Tic. A.S. (Турция)",
+    "price": 90000,
+    "category": "Tabletka"
+  },
+  {
     "name": "Инстаклоп таб. п/о 75мг №30",
     "manufacturer": "Ajanta Pharma (Индия), Ajanta Pharma Limited (Индия)",
     "price": 39000,
@@ -4340,7 +4352,7 @@
   {
     "name": "Инсти (лимон) гранулы №10",
     "manufacturer": "Herbion (Пакистан), Herbion Pakistan (Pvt) Ltd. (Пакистан)",
-    "price": 42000,
+    "price": 44000,
     "category": "Granula"
   },
   {
@@ -4350,15 +4362,9 @@
     "category": "Granula"
   },
   {
-    "name": "Инсти для детей гранулы №10",
-    "manufacturer": "Herbion (Пакистан), Herbion Pakistan (Pvt) Ltd. (Пакистан)",
-    "price": 45000,
-    "category": "Granula"
-  },
-  {
     "name": "Инсти для детей гранулы №5",
     "manufacturer": "Herbion (Пакистан), Herbion Pakistan (Pvt) Ltd. (Пакистан)",
-    "price": 25000,
+    "price": 23000,
     "category": "Granula"
   },
   {
@@ -4424,7 +4430,7 @@
   {
     "name": "Исла-минт пастилки 100мг №30",
     "manufacturer": "Engelhard Arzneimittel (Германия), Engelhard Arzneimittel GmbH & Co. KG (Германия)",
-    "price": 75000,
+    "price": 72000,
     "category": "Pastilka"
   },
   {
@@ -4459,7 +4465,7 @@
   },
   {
     "name": "Йод р-р спиртовой 5% 20мл №1",
-    "manufacturer": "Muxammad dorishunos (Узбекистан), Muxammad dorishunos ООО (Узбекистан)",
+    "manufacturer": "Max and Top (Узбекистан), Max And Top MChJ (Узбекистан)",
     "price": 4000,
     "category": "Boshqa"
   },
@@ -4526,7 +4532,7 @@
   {
     "name": "Кавинтон р-р д/ин. 5мг/мл 5мл №10",
     "manufacturer": "Gedeon Richter (Венгрия), Gedeon Richter Ltd (Венгрия)",
-    "price": 62000,
+    "price": 64000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -4536,16 +4542,16 @@
     "category": "Tabletka"
   },
   {
-    "name": "Кавинтон форте таб. 10мг №30",
-    "manufacturer": "Gedeon Richter (Венгрия), Gedeon Richter Ltd (Венгрия)",
-    "price": 36000,
-    "category": "Tabletka"
-  },
-  {
     "name": "Кагоцел таб. 12мг №20",
     "manufacturer": "Ниармедик Плюс (Россия), Ниармедик фарма ООО (Россия)",
     "price": 118000,
     "category": "Tabletka"
+  },
+  {
+    "name": "КадиВИТ капли д/приема внутрь 20мл №1",
+    "manufacturer": "Biomind (Узбекистан), ALG İlaç Sanayi Tic. Ltd. (Турция)",
+    "price": 123000,
+    "category": "Tomchi"
   },
   {
     "name": "КадиВит таб. №120",
@@ -4616,7 +4622,7 @@
   {
     "name": "Кальцемин Адванс таб. п/о №120",
     "manufacturer": "Bayer Consumer Care (Швейцария), Contract Pharmacal Corp (США)",
-    "price": 180000,
+    "price": 174000,
     "category": "Tabletka"
   },
   {
@@ -4646,7 +4652,7 @@
   {
     "name": "Кальций-Д3 Никомед (апельсин) таб. жев. 500мг/200МЕ №100",
     "manufacturer": "Нижфарм (Россия), Takeda AS (Норвегия)",
-    "price": 125000,
+    "price": 115000,
     "category": "Tabletka"
   },
   {
@@ -4670,7 +4676,7 @@
   {
     "name": "Кальция глюконат р-р д/ин. 100мг/мл 10мл №10",
     "manufacturer": "Гротекс (Россия), Гротекс ООО (Россия)",
-    "price": 38000,
+    "price": 37000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -4684,6 +4690,12 @@
     "manufacturer": "Jurabek Laboratories (Узбекистан), Jurabek Laboratories СП ООО (Узбекистан)",
     "price": 12000,
     "category": "In'eksiya (ukol)"
+  },
+  {
+    "name": "Кальция хлорид с аскорбиновой кислотой пор. д/сусп. 10% №1",
+    "manufacturer": "Narpay Vita Zone (Узбекистан), Narpay Vita Zone ООО (Узбекистан)",
+    "price": 10500,
+    "category": "Boshqa"
   },
   {
     "name": "Каметон спрей 20мл №1",
@@ -4796,13 +4808,13 @@
   {
     "name": "Кардиомагнил таб. п/о 150мг №100",
     "manufacturer": "Stada Arzneimittel AG (Германия), Takeda GmbH (Германия)",
-    "price": 92500,
+    "price": 90000,
     "category": "Tabletka"
   },
   {
     "name": "Кардиомагнил таб. п/о 75мг №100",
     "manufacturer": "Stada Arzneimittel AG (Германия), Takeda GmbH (Германия)",
-    "price": 60000,
+    "price": 57500,
     "category": "Tabletka"
   },
   {
@@ -4880,7 +4892,7 @@
   {
     "name": "Картан р-р д/ин. 1г/5мл 5мл №5",
     "manufacturer": "Demo S.A. (Греция), Demo S.A. Pharmaceutical Industry (Греция)",
-    "price": 125000,
+    "price": 120000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -4964,7 +4976,7 @@
   {
     "name": "Керофен Д пластырь трансдермальный №7",
     "manufacturer": "TDS Pharm Co. Ltd (Корея)",
-    "price": 56000,
+    "price": 59500,
     "category": "Transdermal plastir"
   },
   {
@@ -4982,7 +4994,7 @@
   {
     "name": "Кетонал гель 2.5% 50г №1",
     "manufacturer": "Lek d.d. (Словения), Salutas Pharma GmbH (Германия)",
-    "price": 55000,
+    "price": 54000,
     "category": "Gel"
   },
   {
@@ -5000,7 +5012,7 @@
   {
     "name": "Кетонал крем 5% 30г №1",
     "manufacturer": "Lek d.d. (Словения), Salutas Pharma GmbH (Германия)",
-    "price": 62000,
+    "price": 56000,
     "category": "Krem"
   },
   {
@@ -5054,7 +5066,7 @@
   {
     "name": "Клабел пор. д/сусп. 250мг/5мл 70мл №1",
     "manufacturer": "Nobel (Узбекистан), ИП ООО Nobel Pharmsanoat (Узбекистан)",
-    "price": 95500,
+    "price": 98500,
     "category": "Boshqa"
   },
   {
@@ -5108,7 +5120,7 @@
   {
     "name": "Клацид СР таб. п/о 500мг №14",
     "manufacturer": "Abbott GmbH (Германия), AbbVie Srl (Италия)",
-    "price": 133000,
+    "price": 140000,
     "category": "Tabletka"
   },
   {
@@ -5132,7 +5144,7 @@
   {
     "name": "Климадинон таб. п/о №60",
     "manufacturer": "Bionorica (Германия), Bionorica SE (Германия)",
-    "price": 129000,
+    "price": 117000,
     "category": "Tabletka"
   },
   {
@@ -5158,6 +5170,12 @@
     "manufacturer": "Farmaprim (Молдова), Farmaprim S.R.L. (Молдова)",
     "price": 97500,
     "category": "Boshqa"
+  },
+  {
+    "name": "Клиндокс капс. вагин. №7",
+    "manufacturer": "Harasha Pharma (Индия), Applied Communication & Controls (Индия)",
+    "price": 114100,
+    "category": "Kapsula"
   },
   {
     "name": "Клининг Энема плюс р-р для клизмы 135мл №1",
@@ -5322,6 +5340,12 @@
     "category": "Kukun (poroshok)"
   },
   {
+    "name": "Коллаген крем для лица 40мл уп. №1",
+    "manufacturer": "Невская косметика (Россия), Невская косметика (Россия)",
+    "price": 20000,
+    "category": "Krem"
+  },
+  {
     "name": "Коллаген морской с витамином С таб. 6000мг №90",
     "manufacturer": "Эвалар (Россия), Эвалар ЗАО (Россия)",
     "price": 378000,
@@ -5330,7 +5354,7 @@
   {
     "name": "Коло Иммун капс №30",
     "manufacturer": "Biomed Pharmsanoat (Узбекистан)",
-    "price": 231000,
+    "price": 229500,
     "category": "Kapsula"
   },
   {
@@ -5408,7 +5432,7 @@
   {
     "name": "Конкор Кор таб. п/о 2.5мг №30",
     "manufacturer": "Merck (Германия), Merck Healthcare KGaA (Германия)",
-    "price": 43500,
+    "price": 42000,
     "category": "Tabletka"
   },
   {
@@ -5420,7 +5444,7 @@
   {
     "name": "Конкор таб. п/о 5мг №50",
     "manufacturer": "Merck (Германия), Merck Healthcare KGaA (Германия)",
-    "price": 80000,
+    "price": 82500,
     "category": "Tabletka"
   },
   {
@@ -5514,12 +5538,6 @@
     "category": "Tabletka"
   },
   {
-    "name": "Кофасма сироп 100мл  №1",
-    "manufacturer": "Agio (Индия), Agio Pharmaceuticals Ltd (Индия)",
-    "price": 50000,
-    "category": "Sirop"
-  },
-  {
     "name": "Кофеин-бензоат натрия р-р д/ин. 200мг/мл 1мл №10",
     "manufacturer": "Биофарм (Грузия), Биофарм АО (Грузия)",
     "price": 11000,
@@ -5528,7 +5546,7 @@
   {
     "name": "Коэнзим Q10 макс капс. №40",
     "manufacturer": "Pharmaxx International (Узбекистан), Pharmaxx International ООО (Узбекистан)",
-    "price": 120000,
+    "price": 124000,
     "category": "Kapsula"
   },
   {
@@ -5544,9 +5562,15 @@
     "category": "Boshqa"
   },
   {
+    "name": "Крезам 10000 капс. №10",
+    "manufacturer": "GMP (Грузия), GM Pharmaceuticals Ltd. (Грузия)",
+    "price": 45000,
+    "category": "Kapsula"
+  },
+  {
     "name": "Креон 10000 капс. 150мг №20",
     "manufacturer": "Abbott GmbH (Германия), Abbott Laboratories GmbH (Германия)",
-    "price": 64000,
+    "price": 60000,
     "category": "Kapsula"
   },
   {
@@ -5570,7 +5594,7 @@
   {
     "name": "Кретамин таб. №30",
     "manufacturer": "Rad Gida Laboratuvari ve Ilac Sanayi Ticaret Limited (Турция), Gricar Chemical S.r.l (Италия)",
-    "price": 189000,
+    "price": 198000,
     "category": "Tabletka"
   },
   {
@@ -5618,7 +5642,7 @@
   {
     "name": "Куленто таб. п/о 10мг №28",
     "manufacturer": "World Medicine (Великобритания), World Medicine Ilac San. Ve Tic. A.S. (Турция)",
-    "price": 84000,
+    "price": 82600,
     "category": "Tabletka"
   },
   {
@@ -5666,13 +5690,13 @@
   {
     "name": "Л Монтус Кид таб. 2.5мг/4мг №10",
     "manufacturer": "Fourrts (Индия), Fourrts India Laboratories Private Limited (Индия)",
-    "price": 35000,
+    "price": 34000,
     "category": "Tabletka"
   },
   {
     "name": "Л Монтус таб. п/о 10мг+5мг №10",
     "manufacturer": "Fourrts (Индия), Fourrts India Laboratories Private Limited (Индия)",
-    "price": 35500,
+    "price": 31000,
     "category": "Tabletka"
   },
   {
@@ -5700,12 +5724,6 @@
     "category": "Tomchi"
   },
   {
-    "name": "Лакома-Т капли глаз. 0.05мг/мл+5мг/мл 2.5мл №1",
-    "manufacturer": "Ajanta Pharma (Индия), Ajanta Pharma Limited (Индия)",
-    "price": 57000,
-    "category": "Tomchi"
-  },
-  {
     "name": "Лактидиар сусп. 2млрд/5мл 5мл №10",
     "manufacturer": "Isshaan Healthcare (Индия), Amspro Lifesciences Pvt. Ltd. (Индия)",
     "price": 91000,
@@ -5726,7 +5744,7 @@
   {
     "name": "Лактофильтрум таб. №60",
     "manufacturer": "АВВА РУС (Россия), АВВА РУС АО (Россия)",
-    "price": 78000,
+    "price": 75000,
     "category": "Tabletka"
   },
   {
@@ -5762,7 +5780,7 @@
   {
     "name": "Латрен р-р д/инф. 0.5мг/мл 200мл №1",
     "manufacturer": "Юрия-Фарм (Украина), Юрия-фарм ООО (Украина)",
-    "price": 48500,
+    "price": 47500,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -5820,6 +5838,12 @@
     "category": "Tomchi"
   },
   {
+    "name": "Левофлоксацин капс. 500мг №10",
+    "manufacturer": "Radiks (Узбекистан), Radiks ЧНПП (Узбекистан)",
+    "price": 18000,
+    "category": "Kapsula"
+  },
+  {
     "name": "Левофлоксацин р-р д/инф. 5мг/мл 100мл №1",
     "manufacturer": "Белмедпрепараты РУП (Беларусь), Белмедпрепараты РУП (Беларусь)",
     "price": 27000,
@@ -5844,6 +5868,12 @@
     "category": "Transdermal plastir"
   },
   {
+    "name": "Лейкопластырь тканевой GT 4см х 3м №1",
+    "manufacturer": "Elastic Medical Tex MChJ (Узбекистан)",
+    "price": 7000,
+    "category": "Transdermal plastir"
+  },
+  {
     "name": "Лейкопластырь MEDIK PLAST гипоаллер. бумажная 3cm x 5m №1",
     "manufacturer": "NA F УЗБЕКИСТОН",
     "price": 7000,
@@ -5858,7 +5888,7 @@
   {
     "name": "Леркамен таб. п/о 20мг №28",
     "manufacturer": "Berlin-Chemie/Menarini (Германия), Berlin-Chemie AG (Германия)",
-    "price": 84000,
+    "price": 85400,
     "category": "Tabletka"
   },
   {
@@ -5883,6 +5913,12 @@
     "name": "Летрозол - виста таб. п/о 2.5мг №30",
     "manufacturer": "Mistral Capital Management (Великобритания), Synthon Hispania S.L. (Испания)",
     "price": 162000,
+    "category": "Tabletka"
+  },
+  {
+    "name": "Летфиксим таб. 200мг №10",
+    "manufacturer": "Combitic Global Caplet (Индия), Combitic Global Caplet Private Limited (Индия)",
+    "price": 19000,
     "category": "Tabletka"
   },
   {
@@ -5942,7 +5978,7 @@
   {
     "name": "Лидокаина гидрохлорид р-р д/ин. 1% 5мл №10",
     "manufacturer": "Jurabek Laboratories (Узбекистан), Jurabek Laboratories СП ООО (Узбекистан)",
-    "price": 6000,
+    "price": 5000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -5954,7 +5990,7 @@
   {
     "name": "Лизинокор таб. 10мг №20",
     "manufacturer": "GMP (Грузия), GM Pharmaceuticals Ltd. (Грузия)",
-    "price": 29000,
+    "price": 31000,
     "category": "Tabletka"
   },
   {
@@ -5966,7 +6002,7 @@
   {
     "name": "Лизобакт таб. д/рассасывания №30",
     "manufacturer": "Bosnalijek (Босния и Герцеговина), Bosnalijek JSC (Босния и Герцеговина)",
-    "price": 66000,
+    "price": 54000,
     "category": "Tabletka"
   },
   {
@@ -6008,7 +6044,7 @@
   {
     "name": "Линекс капс. №16",
     "manufacturer": "Lek d.d. (Словения), Lek Pharmaceuticals d.d. (Словения)",
-    "price": 48000,
+    "price": 47200,
     "category": "Kapsula"
   },
   {
@@ -6042,6 +6078,12 @@
     "category": "Pastilka"
   },
   {
+    "name": "Линкас бальзам мазь 25г №1",
+    "manufacturer": "Herbion (Пакистан), Herbion Pakistan (Pvt) Ltd. (Пакистан)",
+    "price": 24000,
+    "category": "Maz (malham)"
+  },
+  {
     "name": "Линкас сироп 90мл №1",
     "manufacturer": "Herbion (Пакистан), Herbion Pakistan (Pvt) Ltd. (Пакистан)",
     "price": 31500,
@@ -6060,9 +6102,15 @@
     "category": "In'eksiya (ukol)"
   },
   {
+    "name": "Лиотон 1000 гель 30г №1",
+    "manufacturer": "Berlin-Chemie/Menarini (Германия), A.Menarini Manufacturing Logistics and Services S.r.l. (Италия)",
+    "price": 73000,
+    "category": "Gel"
+  },
+  {
     "name": "Липидра 40 таб. п/о 40мг №28",
     "manufacturer": "Nobel (Узбекистан), ИП ООО Nobel Pharmsanoat (Узбекистан)",
-    "price": 84000,
+    "price": 89600,
     "category": "Tabletka"
   },
   {
@@ -6086,13 +6134,19 @@
   {
     "name": "Логуфен таб. п/о 250мг №30",
     "manufacturer": "Kusum Healthcare (Индия), Kusum Healthcare Pvt. Ltd. (Индия)",
-    "price": 36000,
+    "price": 34500,
     "category": "Tabletka"
   },
   {
     "name": "Локсидол супп. рект. 15мг №6",
     "manufacturer": "World Medicine (Великобритания), World Medicine Ilac San. Ve Tic. A.S. (Турция)",
     "price": 61200,
+    "category": "Boshqa"
+  },
+  {
+    "name": "Лонгидаза лиоф д/ин. 3000МЕ №5",
+    "manufacturer": "Петровакс Фарм (Россия), Петровакс Фарм НПО (Россия)",
+    "price": 384000,
     "category": "Boshqa"
   },
   {
@@ -6134,7 +6188,7 @@
   {
     "name": "Лораталь таб. 10мг №30",
     "manufacturer": "Nobel (Узбекистан), ИП ООО Nobel Pharmsanoat (Узбекистан)",
-    "price": 81000,
+    "price": 60000,
     "category": "Tabletka"
   },
   {
@@ -6152,7 +6206,7 @@
   {
     "name": "Лордестин таб. п/о 5мг №10",
     "manufacturer": "Gedeon Richter (Венгрия), Gedeon Richter Ltd (Венгрия)",
-    "price": 39000,
+    "price": 39500,
     "category": "Tabletka"
   },
   {
@@ -6176,7 +6230,13 @@
   {
     "name": "Лориста Н таб. п/о 50мг/12.5мг №28",
     "manufacturer": "KRKA (Словения), KRKA d.d., Novo mesto (Словения)",
-    "price": 44800,
+    "price": 42000,
+    "category": "Tabletka"
+  },
+  {
+    "name": "Лориста НД таб. п/о 100мг/25мг №28",
+    "manufacturer": "KRKA (Словения), KRKA d.d., Novo mesto (Словения)",
+    "price": 70000,
     "category": "Tabletka"
   },
   {
@@ -6194,13 +6254,13 @@
   {
     "name": "Лориста таб. п/о 50мг №28",
     "manufacturer": "KRKA (Словения), KRKA d.d., Novo mesto (Словения)",
-    "price": 35000,
+    "price": 33600,
     "category": "Tabletka"
   },
   {
     "name": "Лоробен р-р д/полоскания 200мл №1",
     "manufacturer": "Drogsan İlaç (Турция), Drogsan İlaçları San. ve Tic. A.Ş. (Турция)",
-    "price": 69500,
+    "price": 63500,
     "category": "Chayish eritmasi"
   },
   {
@@ -6270,12 +6330,6 @@
     "category": "Boshqa"
   },
   {
-    "name": "Люкамонт таб. п/о 10мг №28",
-    "manufacturer": "Pharmactive Ilac (Турция), Pharmactive İlaç San. ve Tic. A.Ş. (Турция)",
-    "price": 103600,
-    "category": "Tabletka"
-  },
-  {
     "name": "Лютеин офтальмо ПРО капс. №20",
     "manufacturer": "Pharmaxis Ltd (Австралия)",
     "price": 72000,
@@ -6296,7 +6350,7 @@
   {
     "name": "Магне В6 форте таб. п/о №40",
     "manufacturer": "Sanofi (Франция), Chinoin Pharmaceutical and Chemical Works Private Co. Ltd (Венгрия)",
-    "price": 162000,
+    "price": 160000,
     "category": "Tabletka"
   },
   {
@@ -6512,13 +6566,13 @@
   {
     "name": "Мелатонин + В6 капс. 3мг №20",
     "manufacturer": "Bionorm (Узбекистан), Bionorm MChJ (Узбекистан)",
-    "price": 128000,
+    "price": 130000,
     "category": "Kapsula"
   },
   {
     "name": "Мелбек р-р д/ин. 15мг/1.5мл 1.5мл №3",
     "manufacturer": "Nobel (Узбекистан), Nobel Ilac Sanayii ve Ticaret A.S. (Турция)",
-    "price": 33900,
+    "price": 28800,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -6632,7 +6686,7 @@
   {
     "name": "Метостил супп. ваг. №7",
     "manufacturer": "Hubei Humanwell Chengtian Pharmaceutical (Китай), Hubei Humanwell Chengtian Pharmaceutical Co., Ltd (Китай)",
-    "price": 84000,
+    "price": 86100,
     "category": "Boshqa"
   },
   {
@@ -6669,6 +6723,12 @@
     "name": "Метфогамма таб. п/о 850мг №120",
     "manufacturer": "Wörwag Pharma (Германия), Dragenopharm Apotheker Püschl GmbH (Германия)",
     "price": 87000,
+    "category": "Tabletka"
+  },
+  {
+    "name": "Метфолипан таб. №30",
+    "manufacturer": "Sunmed (Турция), Sunmed İlaç Kozmetik ve Gıda Ürünleri San.Tic.Ltd.Şti. (Турция)",
+    "price": 180000,
     "category": "Tabletka"
   },
   {
@@ -6763,8 +6823,8 @@
   },
   {
     "name": "Миндаля горького масло 25мл №1",
-    "manufacturer": "Burgut Farm (Узбекистан), Burgut Farm ООО (Узбекистан)",
-    "price": 4000,
+    "manufacturer": "Green Quality Oil (Узбекистан), Green Quality Oil MChJ (Узбекистан)",
+    "price": 3500,
     "category": "Boshqa"
   },
   {
@@ -6894,21 +6954,9 @@
     "category": "Boshqa"
   },
   {
-    "name": "Мунис чай Ромашка уп. 30г №1",
-    "manufacturer": "Flora Uniprom (Узбекистан), Flora Uniprom (Узбекистан)",
-    "price": 3000,
-    "category": "Boshqa"
-  },
-  {
     "name": "Мунис чай Ромашка ф/п 1г №25",
     "manufacturer": "Flora Uniprom (Узбекистан), Flora Uniprom (Узбекистан)",
     "price": 9000,
-    "category": "Boshqa"
-  },
-  {
-    "name": "Мунис чай Череда уп. 30г №1",
-    "manufacturer": "Flora Uniprom (Узбекистан), Flora Uniprom (Узбекистан)",
-    "price": 2500,
     "category": "Boshqa"
   },
   {
@@ -6937,8 +6985,8 @@
   },
   {
     "name": "Мускомед р-р д/ин. 4мг/2мл 2мл №6",
-    "manufacturer": "World Medicine (Великобритания), Rompharm Ilac San. ve Tic. Ltd Sti. (Турция)",
-    "price": 87000,
+    "manufacturer": "World Medicine (Великобритания), World Medicine Ilac San. Ve Tic. A.S. (Турция)",
+    "price": 85200,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -6955,8 +7003,8 @@
   },
   {
     "name": "Набор гинекологический р.M уп. №1",
-    "manufacturer": "Shenzhen Acare International Industrial Co., Ltd. (Китай), Shenzhen Acare International Industrial Co., Ltd. (Китай)",
-    "price": 10000,
+    "manufacturer": "Health Line (Узбекистан), Health Line СП ООО (Узбекистан)",
+    "price": 5000,
     "category": "Boshqa"
   },
   {
@@ -6968,7 +7016,7 @@
   {
     "name": "Назисофт р-р д/ингаляций 4мл №10",
     "manufacturer": "Юрия-Фарм (Украина), Юрия-фарм ООО (Украина)",
-    "price": 65000,
+    "price": 67000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -7068,6 +7116,12 @@
     "category": "In'eksiya (ukol)"
   },
   {
+    "name": "Натрия хлорид р-р д/инф. 0.9% 100мл №1",
+    "manufacturer": "River Med Pharm (Узбекистан), River Med Pharm (Узбекистан)",
+    "price": 3300,
+    "category": "In'eksiya (ukol)"
+  },
+  {
     "name": "Натрия хлорид р-р д/инф. 0.9% 200мл №1",
     "manufacturer": "Dentafill (Узбекистан), Dentafill Plyus OOO (Узбекистан)",
     "price": 4500,
@@ -7122,6 +7176,12 @@
     "category": "Tabletka"
   },
   {
+    "name": "Небилет таб. 5мг №28",
+    "manufacturer": "Berlin-Chemie/Menarini (Германия), Berlin-Chemie AG (Германия)",
+    "price": 53200,
+    "category": "Tabletka"
+  },
+  {
     "name": "Небобета таб. 5мг №30",
     "manufacturer": "Agio (Индия), Agio Pharmaceuticals Ltd (Индия)",
     "price": 25500,
@@ -7132,6 +7192,12 @@
     "manufacturer": "Юрия-Фарм (Украина), Юрия-фарм ООО (Украина)",
     "price": 43000,
     "category": "In'eksiya (ukol)"
+  },
+  {
+    "name": "Небуфлюзон сусп. д/ингаляций 1мг/мл 2мл №10",
+    "manufacturer": "Юрия-Фарм (Украина), Юрия-фарм ООО (Украина)",
+    "price": 182000,
+    "category": "Boshqa"
   },
   {
     "name": "Невис Актив для детей капли д/приема внутрь 50мл №1",
@@ -7202,7 +7268,7 @@
   {
     "name": "Неокласт таб. жев. 5мг №28",
     "manufacturer": "Nobel (Узбекистан), ИП ООО Nobel Pharmsanoat (Узбекистан)",
-    "price": 56000,
+    "price": 53200,
     "category": "Tabletka"
   },
   {
@@ -7280,7 +7346,7 @@
   {
     "name": "Нимесил гранулы 100мг/2г 2г №30",
     "manufacturer": "Berlin-Chemie/Menarini (Германия), Fine Foods & Pharmaceuticals N.T.M. S.p.A. (Италия)",
-    "price": 69000,
+    "price": 66000,
     "category": "Granula"
   },
   {
@@ -7298,7 +7364,7 @@
   {
     "name": "Нимид таб. 100мг №100",
     "manufacturer": "Kusum Healthcare (Индия), Kusum Healthcare Pvt. Ltd. (Индия)",
-    "price": 80000,
+    "price": 85000,
     "category": "Tabletka"
   },
   {
@@ -7364,7 +7430,7 @@
   {
     "name": "Нитроксолин таб. п/о 50мг №50",
     "manufacturer": "Ирбитский ХФЗ (Россия), Ирбитский химфармзавод ОАО (Россия)",
-    "price": 27500,
+    "price": 25000,
     "category": "Tabletka"
   },
   {
@@ -7382,7 +7448,7 @@
   {
     "name": "Но-шпа р-р д/ин. 40мг/2мл 2мл №25",
     "manufacturer": "Opella Healthcare Commercial (Венгрия), Chinoin Pharmaceutical and Chemical Works Private Co. Ltd (Венгрия)",
-    "price": 135000,
+    "price": 137500,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -7412,14 +7478,8 @@
   {
     "name": "Новирин сироп 50мг/мл 120мл №1",
     "manufacturer": "Киевский витаминный завод (Украина), Киевский витаминный завод АО (Украина)",
-    "price": 73500,
+    "price": 74000,
     "category": "Sirop"
-  },
-  {
-    "name": "Новирин таб. 500мг №20",
-    "manufacturer": "Киевский витаминный завод (Украина), Киевский витаминный завод АО (Украина)",
-    "price": 136000,
-    "category": "Tabletka"
   },
   {
     "name": "Новирин таб. 500мг №40",
@@ -7436,7 +7496,7 @@
   {
     "name": "Новокаин р-р д/ин. 0.5% 5мл №10",
     "manufacturer": "Jurabek Laboratories (Узбекистан), Jurabek Laboratories СП ООО (Узбекистан)",
-    "price": 5000,
+    "price": 6000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -7450,6 +7510,12 @@
     "manufacturer": "Novo Nordisk (Дания), Novo Nordisk (Дания)",
     "price": 400000,
     "category": "In'eksiya (ukol)"
+  },
+  {
+    "name": "Новосалик мазь 30г №1",
+    "manufacturer": "Vegapharm (Великобритания), Replek Farm Ltd (Северная Македония)",
+    "price": 81000,
+    "category": "Maz (malham)"
   },
   {
     "name": "Новоферрин кидс саше №20",
@@ -7512,12 +7578,6 @@
     "category": "Tabletka"
   },
   {
-    "name": "Новэкс Цетиризин сироп 5мг/5мл 60мл №1",
-    "manufacturer": "Herbion (Пакистан), Herbion Pakistan (Pvt) Ltd. (Пакистан)",
-    "price": 25500,
-    "category": "Sirop"
-  },
-  {
     "name": "НовэксКолд пор. д/р-ра 22г №10",
     "manufacturer": "Herbion (Пакистан), Herbion Pakistan (Pvt) Ltd. (Пакистан)",
     "price": 55000,
@@ -7556,7 +7616,7 @@
   {
     "name": "Нолицин таб. п/о 400мг №20",
     "manufacturer": "KRKA (Словения), КРКА-РУС ООО (Россия)",
-    "price": 62000,
+    "price": 63500,
     "category": "Tabletka"
   },
   {
@@ -7622,7 +7682,7 @@
   {
     "name": "Нуклео нейро капс. №30",
     "manufacturer": "Hvara pharmaceuticals (Узбекистан), Hvara pharmaceuticals (Узбекистан)",
-    "price": 153000,
+    "price": 150000,
     "category": "Kapsula"
   },
   {
@@ -7706,13 +7766,13 @@
   {
     "name": "Окситоцин-МЭЗ р-р д/ин. 5МЕ/мл 1мл №10",
     "manufacturer": "Московский эндокринный завод ФГУП (Россия), Московский эндокринный завод ФГУП (Россия)",
-    "price": 21000,
+    "price": 22000,
     "category": "In'eksiya (ukol)"
   },
   {
     "name": "Оксолин мазь 0.25% 10г №1",
-    "manufacturer": "ДКП Фармфабрика (Украина), Фармацевтическая фабрика ДКП ООО (Украина)",
-    "price": 10000,
+    "manufacturer": "Зеленая дубрава (Россия), Зеленая Дубрава ЗАО (Россия)",
+    "price": 10500,
     "category": "Maz (malham)"
   },
   {
@@ -7783,8 +7843,8 @@
   },
   {
     "name": "Омепразол капс. 20мг №30",
-    "manufacturer": "Борисовский завод медицинских препаратов (Беларусь), Борисовский завод медицинских препаратов ОАО (Беларусь)",
-    "price": 10500,
+    "manufacturer": "Синтез (Россия), Синтез ОАО (Россия)",
+    "price": 9000,
     "category": "Kapsula"
   },
   {
@@ -7802,7 +7862,7 @@
   {
     "name": "Опеблок р-р д/ин. 3мл №5",
     "manufacturer": "Opes Healthcare (Индия), Opes Healthcare Private Limited (Индия)",
-    "price": 217500,
+    "price": 215000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -7810,12 +7870,6 @@
     "manufacturer": "Brawn Laboratories (Индия), Brawn Laboratories Limited (Индия)",
     "price": 120000,
     "category": "Boshqa"
-  },
-  {
-    "name": "Оптинол глубокое увлажнение капли глаз. 0,4% 10мл №1",
-    "manufacturer": "JGL (Хорватия), Jadran-galenski laboratorij d.d. (Хорватия)",
-    "price": 122000,
-    "category": "Tomchi"
   },
   {
     "name": "Оралсепт саше №10",
@@ -7838,7 +7892,7 @@
   {
     "name": "Орса р-р д/приема внутрь 250мл №1",
     "manufacturer": "Jurabek Laboratories (Узбекистан), Jurabek Laboratories СП ООО (Узбекистан)",
-    "price": 14000,
+    "price": 15000,
     "category": "Boshqa"
   },
   {
@@ -7886,7 +7940,7 @@
   {
     "name": "Осельвир капс. 75мг №10",
     "manufacturer": "Nobel (Узбекистан), ИП ООО Nobel Pharmsanoat (Узбекистан)",
-    "price": 96000,
+    "price": 85000,
     "category": "Kapsula"
   },
   {
@@ -7905,12 +7959,6 @@
     "name": "ОстеоКал-Д Ca.Mg.Zn.D3 таб. №30",
     "manufacturer": "Ensa MNS GIDA (Турция), Ensa Mns Gida Takviyeleri Uretim ve Arastirma Merkezi (Турция)",
     "price": 300000,
-    "category": "Tabletka"
-  },
-  {
-    "name": "Остеохард таб. 1800мг №30",
-    "manufacturer": "PRIMEA LIMITED (Великобритания)",
-    "price": 159000,
     "category": "Tabletka"
   },
   {
@@ -7988,7 +8036,7 @@
   {
     "name": "Пависин супп. ваг. №14",
     "manufacturer": "Zhensen International Pharmaceutical (Китай), Hainan Bikai Pharmaceutical Co. Ltd. (Китай)",
-    "price": 190400,
+    "price": 186200,
     "category": "Boshqa"
   },
   {
@@ -8054,7 +8102,7 @@
   {
     "name": "Панкреатин таб. п/о 25ЕД №60",
     "manufacturer": "Ирбитский ХФЗ (Россия), Ирбитский химфармзавод ОАО (Россия)",
-    "price": 25200,
+    "price": 30000,
     "category": "Tabletka"
   },
   {
@@ -8132,7 +8180,7 @@
   {
     "name": "Пантокальцин таб. 500мг №50",
     "manufacturer": "Валента Фарм (Россия), Валента Фарм АО (Россия)",
-    "price": 150000,
+    "price": 155000,
     "category": "Tabletka"
   },
   {
@@ -8140,6 +8188,12 @@
     "manufacturer": "Mega Lifesciences (Australia) Pty Ltd (Австралия), Inventia Healthcare Limited (Индия)",
     "price": 70000,
     "category": "Tabletka"
+  },
+  {
+    "name": "Папаверин супп. рект. 20мг №10",
+    "manufacturer": "Биосинтез (Россия), Биосинтез ПАО (Россия)",
+    "price": 11000,
+    "category": "Boshqa"
   },
   {
     "name": "Папаверина гидрохлорид р-р д/ин. 2% 2мл №10",
@@ -8186,7 +8240,7 @@
   {
     "name": "Парацетамол таб. 200мг №50",
     "manufacturer": "Борисовский завод медицинских препаратов (Беларусь), Борисовский завод медицинских препаратов ОАО (Беларусь)",
-    "price": 7500,
+    "price": 10000,
     "category": "Tabletka"
   },
   {
@@ -8262,6 +8316,12 @@
     "category": "Boshqa"
   },
   {
+    "name": "Пертуссин сироп 90мл №1",
+    "manufacturer": "Salomatlik Diyor Kelajak Sari (Узбекистан), Salomatlik Diyor Kelajak Sari MChJ (Узбекистан)",
+    "price": 5000,
+    "category": "Sirop"
+  },
+  {
     "name": "Перца стручкового настойка 25мл №1",
     "manufacturer": "Radiks (Узбекистан), Radiks ООО (Узбекистан)",
     "price": 4000,
@@ -8300,8 +8360,14 @@
   {
     "name": "Пиколакс таб. 7.5мг №30",
     "manufacturer": "Фармак (Украина), Фармак АО (Украина)",
-    "price": 84000,
+    "price": 85500,
     "category": "Tabletka"
+  },
+  {
+    "name": "Пиксим пор. д/сусп. 100мг/5мл 60мл №1",
+    "manufacturer": "Oxford Laboratories (Индия), Oxford Laboratories Pvt. Ltd (Индия)",
+    "price": 28000,
+    "category": "Boshqa"
   },
   {
     "name": "Пипетка медицинская полимерная 0.3мл уп. №100",
@@ -8324,7 +8390,7 @@
   {
     "name": "Пирацетам капс. 200мг №60",
     "manufacturer": "УкрФармЭкспорт (Украина), Medipharco Pharmaceutical JSC (Вьетнам)",
-    "price": 21000,
+    "price": 18000,
     "category": "Kapsula"
   },
   {
@@ -8350,12 +8416,6 @@
     "manufacturer": "Planta Medical (Узбекистан), Toshkent farmatsevtika instituti (Узбекистан)",
     "price": 79000,
     "category": "Tomchi"
-  },
-  {
-    "name": "Пластмассовый цепочка держатель для соски (RBT-129) 7,30,011",
-    "manufacturer": "ХИТОЙ",
-    "price": 10000,
-    "category": "Boshqa"
   },
   {
     "name": "Пластмассовый цепочка держатель для соски (RBT-130) 7,30,003",
@@ -8396,19 +8456,19 @@
   {
     "name": "Полижен капс. №12",
     "manufacturer": "World Medicine (Великобритания), E.I.P.I.Co. (Египет)",
-    "price": 120000,
+    "price": 123600,
     "category": "Kapsula"
   },
   {
     "name": "Полижинакс капс. вагин. №12",
     "manufacturer": "Laboratoire Innotech International (Франция), Innothera Chouzy (Франция)",
-    "price": 102000,
+    "price": 100800,
     "category": "Kapsula"
   },
   {
     "name": "Поликарсол р-р д/инф. 100мл  №1",
     "manufacturer": "Zefer Pharma (Великобритания), Remedy Group СП ООО (Узбекистан)",
-    "price": 42500,
+    "price": 43000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -8456,7 +8516,13 @@
   {
     "name": "Презерватив Ours Classic №3",
     "manufacturer": "BONYAN POUSHESH CASPIAN (Иран)",
-    "price": 7500,
+    "price": 9000,
+    "category": "Boshqa"
+  },
+  {
+    "name": "ПРЕЗЕРВАТИВЫ ИЗ НАТУРАЛЬНОГО ЛАТЕКСА \"INDIGO\" Relax №5",
+    "manufacturer": "ХИТОЙ",
+    "price": 45000,
     "category": "Boshqa"
   },
   {
@@ -8472,6 +8538,12 @@
     "category": "Boshqa"
   },
   {
+    "name": "Презервативы INDIGO Anatomic анатомические №5",
+    "manufacturer": "ХИТОЙ",
+    "price": 45000,
+    "category": "Boshqa"
+  },
+  {
     "name": "Презервативы Moods №3",
     "manufacturer": "LIFECARE LIMITED (Индия)",
     "price": 6000,
@@ -8481,6 +8553,24 @@
     "name": "Презервативы TIPSY №3",
     "manufacturer": "ООО Фармацевтическая компания Китайского фармацевтического университета (Китай)",
     "price": 7500,
+    "category": "Boshqa"
+  },
+  {
+    "name": "Презервативы VIZIT Classic №3",
+    "manufacturer": "МАЛАЙЗИЯ (Малайзия)",
+    "price": 40000,
+    "category": "Boshqa"
+  },
+  {
+    "name": "Презервативы Vizit Ribbed (Ребристые) №3",
+    "manufacturer": "CPR GmbH (Германия), CPR GmbH (Германия)",
+    "price": 40000,
+    "category": "Boshqa"
+  },
+  {
+    "name": "Презервативы VIZIT Ultra light (Ультрат.) №3",
+    "manufacturer": "Визит-А ООО (Россия)",
+    "price": 40000,
     "category": "Boshqa"
   },
   {
@@ -8532,9 +8622,15 @@
     "category": "Boshqa"
   },
   {
+    "name": "Прокладки Послеродовые Lalaku №10",
+    "manufacturer": "Sof Gigienik (Узбекистан)",
+    "price": 35000,
+    "category": "Boshqa"
+  },
+  {
     "name": "Пролак нова беби пор. д/р-ра №10",
     "manufacturer": "Orzu Med Global (Узбекистан)",
-    "price": 51000,
+    "price": 52000,
     "category": "Boshqa"
   },
   {
@@ -8548,6 +8644,12 @@
     "manufacturer": "Novugen (Узбекистан), Novugen Pharma ИП ООО (Узбекистан)",
     "price": 92400,
     "category": "Kapsula"
+  },
+  {
+    "name": "Проспан сироп 100мл  №1",
+    "manufacturer": "Engelhard Arzneimittel (Германия), Engelhard Arzneimittel GmbH & Co. KG (Германия)",
+    "price": 70000,
+    "category": "Sirop"
   },
   {
     "name": "Простамол Уно капс. 320мг №30",
@@ -8619,12 +8721,6 @@
     "name": "Пулмоксол сироп 15мг/5мл 150мл №1",
     "manufacturer": "Asfarma (Турция), Drogsan İlaçları San. ve Tic. A.Ş. (Турция)",
     "price": 33000,
-    "category": "Sirop"
-  },
-  {
-    "name": "Пулмоксол сироп 30мг/5мл 150мл №1",
-    "manufacturer": "Asfarma (Турция), Drogsan İlaçları San. ve Tic. A.Ş. (Турция)",
-    "price": 35000,
     "category": "Sirop"
   },
   {
@@ -8712,12 +8808,6 @@
     "category": "Sirop"
   },
   {
-    "name": "Расторопша  Green-GF ф/п 2г №15",
-    "manufacturer": "Gerbofarm (Узбекистан), Gerbofarm ЧП (Узбекистан)",
-    "price": 6000,
-    "category": "Boshqa"
-  },
-  {
     "name": "Расторопша и черный чай ф/п 2г №20",
     "manufacturer": "Gerbofarm (Узбекистан), Gerbofarm ЧП (Узбекистан)",
     "price": 6000,
@@ -8768,7 +8858,7 @@
   {
     "name": "Ревмоксикам таб. 15мг №20",
     "manufacturer": "Фармак (Украина), Фармак АО (Украина)",
-    "price": 27000,
+    "price": 26000,
     "category": "Tabletka"
   },
   {
@@ -8822,13 +8912,7 @@
   {
     "name": "Релиф Ультра супп. рект. №12",
     "manufacturer": "Bayer Consumer Care (Швейцария), Istituto De Angeli Srl (Италия)",
-    "price": 105600,
-    "category": "Boshqa"
-  },
-  {
-    "name": "Ренгалин р-р д/приема внутрь 100мл №1",
-    "manufacturer": "Материа Медика (Россия), Материа Медика Холдинг НПФ ООО (Россия)",
-    "price": 37000,
+    "price": 106800,
     "category": "Boshqa"
   },
   {
@@ -8918,7 +9002,7 @@
   {
     "name": "Риназолин капли наз. 0.01% 10мл №1",
     "manufacturer": "Фармак (Украина), Фармак АО (Украина)",
-    "price": 27500,
+    "price": 24000,
     "category": "Tomchi"
   },
   {
@@ -9012,6 +9096,12 @@
     "category": "Sprey"
   },
   {
+    "name": "Риномакс Актив Таб таб.  №10",
+    "manufacturer": "Nika Pharm (Узбекистан), Nika Pharm ООО (Узбекистан)",
+    "price": 22000,
+    "category": "Tabletka"
+  },
+  {
     "name": "Риномакс Хот  (лимон) пор. д/р-ра 22г №15",
     "manufacturer": "Nika Pharm (Узбекистан), Nika Pharm ООО (Узбекистан)",
     "price": 75000,
@@ -9030,12 +9120,6 @@
     "category": "Boshqa"
   },
   {
-    "name": "Ринотин Кидс капли 40мл №1",
-    "manufacturer": "Rad Gida Laboratuvari ve Ilac Sanayi Ticaret Limited (Турция), Gricar Chemical S.r.l (Италия)",
-    "price": 173000,
-    "category": "Tomchi"
-  },
-  {
     "name": "Ринотин Кидс капли 50мл №1",
     "manufacturer": "Rad Gida Laboratuvari ve Ilac Sanayi Ticaret Limited (Турция), Gricar Chemical S.r.l (Италия)",
     "price": 174000,
@@ -9045,6 +9129,12 @@
     "name": "Ринт с ментолом спрей наз. 0.05% 10мл №1",
     "manufacturer": "Фармак (Украина), Фармак АО (Украина)",
     "price": 59500,
+    "category": "Sprey"
+  },
+  {
+    "name": "Ринт увлажняющий спрей наз. 0.05% 10мл №1",
+    "manufacturer": "Фармак (Украина), Фармак АО (Украина)",
+    "price": 58500,
     "category": "Sprey"
   },
   {
@@ -9104,7 +9194,7 @@
   {
     "name": "Ролепласт лейкопластырь фиксирующий тканевый 2см*500см №1",
     "manufacturer": "Биотекфарм (Россия), Новые перевязочные материалы ООО (Россия)",
-    "price": 7500,
+    "price": 8000,
     "category": "Transdermal plastir"
   },
   {
@@ -9134,7 +9224,7 @@
   {
     "name": "Ронофлор Релиф пор. д/р-ра 4.1г №6",
     "manufacturer": "Pharmaxx International (Узбекистан), Pharmaxx International ООО (Узбекистан)",
-    "price": 36000,
+    "price": 33600,
     "category": "Boshqa"
   },
   {
@@ -9182,7 +9272,7 @@
   {
     "name": "Руферон-Рн супп. 250000МЕ №10",
     "manufacturer": "Рубикон (Беларусь), Рубикон ООО (Беларусь)",
-    "price": 87000,
+    "price": 86000,
     "category": "Boshqa"
   },
   {
@@ -9211,7 +9301,7 @@
   },
   {
     "name": "Салициловая кислота р-р спиртовой 1% 20мл №1",
-    "manufacturer": "Biomed Pharmsanoat (Узбекистан), Biomed Pharmsanoat ЧП (Узбекистан)",
+    "manufacturer": "Pharmacom Medicine (Узбекистан), Pharmacom Medicine ООО (Узбекистан)",
     "price": 3000,
     "category": "Boshqa"
   },
@@ -9236,7 +9326,7 @@
   {
     "name": "Салфетки марлевые медицинские стерильные 16х14см уп. №10",
     "manufacturer": "Sarbonteks (Узбекистан), Sarbonteks MChJ (Узбекистан)",
-    "price": 4000,
+    "price": 5000,
     "category": "Boshqa"
   },
   {
@@ -9296,7 +9386,7 @@
   {
     "name": "Семилакт таб. п/о 50мг/20мг №10",
     "manufacturer": "Rotapharm Ltd. (Великобритания), Sedico Pharmaceutical Co. (Египет)",
-    "price": 52000,
+    "price": 50000,
     "category": "Tabletka"
   },
   {
@@ -9332,7 +9422,7 @@
   {
     "name": "Септолете тотал (лимон и бузина) пастилки №16",
     "manufacturer": "KRKA (Словения), KRKA d.d., Novo mesto (Словения)",
-    "price": 44800,
+    "price": 62400,
     "category": "Pastilka"
   },
   {
@@ -9344,7 +9434,7 @@
   {
     "name": "Септолете тотал спрей 30мл №1",
     "manufacturer": "KRKA (Словения), KRKA d.d., Novo mesto (Словения)",
-    "price": 59000,
+    "price": 59500,
     "category": "Sprey"
   },
   {
@@ -9434,7 +9524,7 @@
   {
     "name": "Синглон таб. жев. 4мг №28",
     "manufacturer": "Gedeon Richter (Венгрия), Gedeon Richter Poland (Польша)",
-    "price": 42000,
+    "price": 89600,
     "category": "Tabletka"
   },
   {
@@ -9476,7 +9566,7 @@
   {
     "name": "Синосан А таб. №60",
     "manufacturer": "Alpen Pharma GmbH (Германия), Dr. Gustav Klein GmbH & Co. KG (Германия)",
-    "price": 81000,
+    "price": 84000,
     "category": "Tabletka"
   },
   {
@@ -9532,6 +9622,12 @@
     "manufacturer": "Synergy Pharmco (Узбекистан), Pharmasade İlaç Sanayi ve Ticaret Ltd. Şti. (Турция)",
     "price": 238000,
     "category": "Tomchi"
+  },
+  {
+    "name": "Сиофор таб. п/о 1000мг №60",
+    "manufacturer": "Berlin-Chemie/Menarini (Германия), Berlin-Chemie AG (Германия)",
+    "price": 42000,
+    "category": "Tabletka"
   },
   {
     "name": "Сиофор таб. п/о 500мг №60",
@@ -9596,7 +9692,7 @@
   {
     "name": "Слидерон лиоф д/ин. 500мг №1",
     "manufacturer": "Spey Medical Pvt. Ltd. (Индия), United Biotech Private Limited (Индия)",
-    "price": 89500,
+    "price": 80500,
     "category": "Boshqa"
   },
   {
@@ -9614,7 +9710,7 @@
   {
     "name": "Снуп спрей наз. 45мкг/доза 150доз №1",
     "manufacturer": "Stada Arzneimittel AG (Германия), Hemomont d.o.o. (Черногория)",
-    "price": 57500,
+    "price": 59000,
     "category": "Sprey"
   },
   {
@@ -9660,6 +9756,12 @@
     "category": "Sirop"
   },
   {
+    "name": "Соль Для Ванн \"Морская\" упак 500г №1",
+    "manufacturer": "Cliff Group ИДП (Узбекистан)",
+    "price": 10000,
+    "category": "Boshqa"
+  },
+  {
     "name": "Сомазина р-р д/приема внутрь 100мг/мл 30мл №1",
     "manufacturer": "Ferrer (Испания), Ferrer Internacional, S.A. (Испания)",
     "price": 174500,
@@ -9670,12 +9772,6 @@
     "manufacturer": "Bless Laboratories (Пакистан), Bless Laboratories (Пакистан)",
     "price": 144000,
     "category": "Sirop"
-  },
-  {
-    "name": "Сонайт капли 30мл №1",
-    "manufacturer": "PerfectFoodLab (Узбекистан)",
-    "price": 103000,
-    "category": "Tomchi"
   },
   {
     "name": "Сонапакс таб. п/о 10мг №60",
@@ -9732,6 +9828,12 @@
     "category": "Boshqa"
   },
   {
+    "name": "СофаВит таб. п/о №20",
+    "manufacturer": "Sopharma (Болгария), Sopharma AD (Болгария)",
+    "price": 32000,
+    "category": "Tabletka"
+  },
+  {
     "name": "Спазмалгон р-р д/ин. 5мл  №5",
     "manufacturer": "Sopharma (Болгария), Sopharma AD (Болгария)",
     "price": 62000,
@@ -9770,7 +9872,7 @@
   {
     "name": "Спеман таб. №100",
     "manufacturer": "Himalaya (Индия), Himalaya Drug Company (Индия)",
-    "price": 130000,
+    "price": 100000,
     "category": "Tabletka"
   },
   {
@@ -9818,7 +9920,7 @@
   {
     "name": "Стоморад спрей 20мл №1",
     "manufacturer": "Pharmasade Ilaç Sanayi Ve Ticaret (Турция) (Турция)",
-    "price": 122500,
+    "price": 127000,
     "category": "Sprey"
   },
   {
@@ -9948,9 +10050,27 @@
     "category": "In'eksiya (ukol)"
   },
   {
+    "name": "Супрадин Кидс волшебные драже №60",
+    "manufacturer": "Bayer Consumer Care (Швейцария), Vidal Golosinas S.A. (Испания)",
+    "price": 156000,
+    "category": "Draje"
+  },
+  {
+    "name": "Супрадин Кидс Иммуно жевательные пастилки №60",
+    "manufacturer": "Bayer Consumer Care (Швейцария), F. Hunziker + Co AG (Швейцария)",
+    "price": 168000,
+    "category": "Pastilka"
+  },
+  {
+    "name": "Супрадин Кидс Мишки пастилки №60",
+    "manufacturer": "Bayer Consumer Care (Швейцария), Amapharma, GmbH (Германия)",
+    "price": 174000,
+    "category": "Pastilka"
+  },
+  {
     "name": "Супрастин р-р д/ин. 20мг/мл 1мл №5",
     "manufacturer": "Egis (Венгрия), Egis Pharmaceuticals PLC (Венгрия)",
-    "price": 51000,
+    "price": 51500,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -10020,12 +10140,6 @@
     "category": "Tabletka"
   },
   {
-    "name": "Таллитон таб. 25мг №28",
-    "manufacturer": "Egis (Венгрия), Egis Pharmaceuticals PLC (Венгрия)",
-    "price": 46200,
-    "category": "Tabletka"
-  },
-  {
     "name": "Тамсол капс. 0.4мг №30",
     "manufacturer": "Gedeon Richter (Венгрия), Gedeon Richter Romania (Румыния)",
     "price": 96000,
@@ -10046,7 +10160,7 @@
   {
     "name": "Текназол капс. 100мг №30",
     "manufacturer": "Nobel (Узбекистан), ИП ООО Nobel Pharmsanoat (Узбекистан)",
-    "price": 264000,
+    "price": 255000,
     "category": "Kapsula"
   },
   {
@@ -10083,6 +10197,18 @@
     "name": "Телмиста Н40 таб. 40мг/12.5мг №28",
     "manufacturer": "KRKA (Словения), KRKA d.d., Novo mesto (Словения)",
     "price": 67200,
+    "category": "Tabletka"
+  },
+  {
+    "name": "Телмиста Н80 таб. 80мг/12.5мг №28",
+    "manufacturer": "KRKA (Словения), KRKA d.d., Novo mesto (Словения)",
+    "price": 93800,
+    "category": "Tabletka"
+  },
+  {
+    "name": "Телмиста таб. 40мг №28",
+    "manufacturer": "KRKA (Словения), KRKA d.d., Novo mesto (Словения)",
+    "price": 47600,
     "category": "Tabletka"
   },
   {
@@ -10124,7 +10250,7 @@
   {
     "name": "Тералиджен таб. п/о 5мг №50",
     "manufacturer": "Валента Фарм (Россия), Валента Фарм АО (Россия)",
-    "price": 150000,
+    "price": 175000,
     "category": "Tabletka"
   },
   {
@@ -10148,7 +10274,7 @@
   {
     "name": "Терафлю (лимон) пор. д/р-ра №10",
     "manufacturer": "GSK Consumer Healthcare SARL (Швейцария), Delpharm Orleans (Франция)",
-    "price": 85000,
+    "price": 90000,
     "category": "Boshqa"
   },
   {
@@ -10166,14 +10292,8 @@
   {
     "name": "Терикс таб. п/о 10мг №10",
     "manufacturer": "Ali Raif İlaç Sanayi (Турция), Ali Raif İlaç Sanayi A.Ş. (Турция)",
-    "price": 38000,
+    "price": 39000,
     "category": "Tabletka"
-  },
-  {
-    "name": "Термометр ртутный медицинский шт. №1",
-    "manufacturer": "Shenjen Jiacom (Китай), Shenzhen Jiacom Technology Co., Ltd. (Китай)",
-    "price": 18000,
-    "category": "Boshqa"
   },
   {
     "name": "Терфалин таб. 250мг №14",
@@ -10208,7 +10328,7 @@
   {
     "name": "Тетрациклин-АКОС мазь 3% 15г №1",
     "manufacturer": "Синтез (Россия), Синтез ОАО (Россия)",
-    "price": 13500,
+    "price": 14000,
     "category": "Maz (malham)"
   },
   {
@@ -10232,7 +10352,7 @@
   {
     "name": "Тиворель р-р д/инф. 100мл  №1",
     "manufacturer": "Юрия-Фарм (Украина), Юрия-фарм ООО (Украина)",
-    "price": 90000,
+    "price": 91500,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -10298,7 +10418,7 @@
   {
     "name": "Тиоцетам р-р д/ин. 5мл  №10",
     "manufacturer": "Артериум (Украина), Галичфарм АТ (Украина)",
-    "price": 67000,
+    "price": 56000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -10310,7 +10430,7 @@
   {
     "name": "Тирозол таб. п/о 5мг №50",
     "manufacturer": "Merck (Германия), Merck Healthcare KGaA (Германия)",
-    "price": 65000,
+    "price": 62500,
     "category": "Tabletka"
   },
   {
@@ -10338,6 +10458,12 @@
     "category": "Kapsula"
   },
   {
+    "name": "Толкимадо р-р д/ин. 1мл №5",
+    "manufacturer": "Dr. Sertus (Турция), Rompharm Ilac San. ve Tic. Ltd Sti. (Турция)",
+    "price": 60000,
+    "category": "In'eksiya (ukol)"
+  },
+  {
     "name": "Толкимадо таб. п/о 150мг №30",
     "manufacturer": "Dr. Sertus (Турция), World Medicine Ilac San. Ve Tic. A.S. (Турция)",
     "price": 66000,
@@ -10352,7 +10478,7 @@
   {
     "name": "Тонзилгон Н таб. п/о №50",
     "manufacturer": "Bionorica (Германия), Bionorica SE (Германия)",
-    "price": 80000,
+    "price": 85000,
     "category": "Tabletka"
   },
   {
@@ -10364,13 +10490,25 @@
   {
     "name": "Тонопрост капс. 0.4мг №30",
     "manufacturer": "Nika Pharm (Узбекистан), Nika Pharm ООО (Узбекистан)",
-    "price": 60000,
+    "price": 79500,
+    "category": "Kapsula"
+  },
+  {
+    "name": "Торвазин плюс капс. 20мг+10мг №30",
+    "manufacturer": "Egis (Венгрия), Egis Pharmaceuticals PLC (Венгрия)",
+    "price": 222000,
     "category": "Kapsula"
   },
   {
     "name": "Торпедо 100 DX таб. п/о 100мг/60мг №4",
     "manufacturer": "Shreya (Индия), Shreya Life Sciences Pvt Ltd (Индия)",
     "price": 36000,
+    "category": "Tabletka"
+  },
+  {
+    "name": "Торпедо 50 DX таб. п/о 50мг/30мг №20",
+    "manufacturer": "Shreya (Индия), Shreya Life Sciences Pvt Ltd (Индия)",
+    "price": 180000,
     "category": "Tabletka"
   },
   {
@@ -10396,6 +10534,12 @@
     "manufacturer": "Biostandart (Узбекистан), Biostandart XK (Узбекистан)",
     "price": 57500,
     "category": "Sirop"
+  },
+  {
+    "name": "Траврелакс гранулы 5г №6",
+    "manufacturer": "Isshaan Healthcare (Индия), Isshaan Healthcare Private Limited (Индия)",
+    "price": 19200,
+    "category": "Granula"
   },
   {
     "name": "Трайкор таб. п/о 145мг №30",
@@ -10424,7 +10568,7 @@
   {
     "name": "Трибестан таб. п/о 250мг №60",
     "manufacturer": "Sopharma (Болгария), Sopharma AD (Болгария)",
-    "price": 354000,
+    "price": 360000,
     "category": "Tabletka"
   },
   {
@@ -10442,7 +10586,7 @@
   {
     "name": "Тридерм крем 15г №1",
     "manufacturer": "Organon Central East GmbH (Швейцария), Organon Heist BV (Бельгия)",
-    "price": 86000,
+    "price": 85500,
     "category": "Krem"
   },
   {
@@ -10472,7 +10616,7 @@
   {
     "name": "Тримедат форте таб. п/о 300мг №20",
     "manufacturer": "Валента Фарм (Россия), Валента Фарм АО (Россия)",
-    "price": 150000,
+    "price": 174000,
     "category": "Tabletka"
   },
   {
@@ -10526,7 +10670,7 @@
   {
     "name": "Трихопол таб. 250мг №20",
     "manufacturer": "Polpharma S.A. (Польша), Pharmaceutical Works Polpharma S.A. (Польша)",
-    "price": 22000,
+    "price": 21000,
     "category": "Tabletka"
   },
   {
@@ -10598,7 +10742,7 @@
   {
     "name": "Туджео СолоСтар р-р д/ин. 300ЕД/мл 1.5мл №3",
     "manufacturer": "Sanofi (Франция), Sanofi-Aventis Deutschland GmbH (Германия)",
-    "price": 525000,
+    "price": 552000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -10610,7 +10754,7 @@
   {
     "name": "Турбо микрон G таб. п/о №60",
     "manufacturer": "GMP (Грузия), Kern Pharma, S.L. (Испания)",
-    "price": 222000,
+    "price": 225000,
     "category": "Tabletka"
   },
   {
@@ -10700,7 +10844,7 @@
   {
     "name": "Урсокер капс. 500мг №100",
     "manufacturer": "Eurodrug Laboratories (Бельгия), ABC Farmaceutici S.p.A. (Италия)",
-    "price": 880000,
+    "price": 860000,
     "category": "Kapsula"
   },
   {
@@ -10722,6 +10866,12 @@
     "category": "Kapsula"
   },
   {
+    "name": "Урсосан капс. 250мг №100",
+    "manufacturer": "PRO.MED.CS Praha a.s. (Чехия), PRO.MED.CS Praha a.s. (Чехия)",
+    "price": 290000,
+    "category": "Kapsula"
+  },
+  {
     "name": "Урсосан капс. 250мг №50",
     "manufacturer": "PRO.MED.CS Praha a.s. (Чехия), PRO.MED.CS Praha a.s. (Чехия)",
     "price": 165000,
@@ -10730,7 +10880,7 @@
   {
     "name": "Урсосан форте таб. п/о 500мг №60",
     "manufacturer": "PRO.MED.CS Praha a.s. (Чехия), PRO.MED.CS Praha a.s. (Чехия)",
-    "price": 528000,
+    "price": 519000,
     "category": "Tabletka"
   },
   {
@@ -10934,7 +11084,7 @@
   {
     "name": "Фенкарол таб. 25мг №20",
     "manufacturer": "Olainfarm (Латвия), Olainfarm AS (Латвия)",
-    "price": 70000,
+    "price": 68000,
     "category": "Tabletka"
   },
   {
@@ -10970,13 +11120,13 @@
   {
     "name": "Фервекс (лимонный с сахаром) пор. д/р-ра 13.1г №8",
     "manufacturer": "UPSA (Франция), UPSA SAS (Франция)",
-    "price": 89600,
+    "price": 80000,
     "category": "Boshqa"
   },
   {
     "name": "Фервекс (малиновый с сахаром) пор. д/р-ра 12.75г №8",
     "manufacturer": "UPSA (Франция), UPSA SAS (Франция)",
-    "price": 86000,
+    "price": 88000,
     "category": "Boshqa"
   },
   {
@@ -10989,12 +11139,6 @@
     "name": "Ферментаза Био капс. №20",
     "manufacturer": "Macleods (Индия), Macleods Pharmaceutical Limited (Индия)",
     "price": 70000,
-    "category": "Kapsula"
-  },
-  {
-    "name": "Феромакс капс. №30",
-    "manufacturer": "Saga Lifesciences (Индия), Saga Lifesciences Limited (Индия)",
-    "price": 27000,
     "category": "Kapsula"
   },
   {
@@ -11018,7 +11162,7 @@
   {
     "name": "Ферсикард таб. №30",
     "manufacturer": "Synergy Pharmco (Узбекистан), Gricar Chemical S.r.l (Италия)",
-    "price": 192000,
+    "price": 196500,
     "category": "Tabletka"
   },
   {
@@ -11132,7 +11276,7 @@
   {
     "name": "Фленокс р-р д/ин. 6000 анти-Ха МЕ/0.6мл №10",
     "manufacturer": "Фармак (Украина), Фармак АО (Украина)",
-    "price": 698000,
+    "price": 758000,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -11172,12 +11316,6 @@
     "category": "In'eksiya (ukol)"
   },
   {
-    "name": "Флуконазол таб. 150мг №1",
-    "manufacturer": "УкрФармЭкспорт (Украина), Medipharco Pharmaceutical JSC (Вьетнам)",
-    "price": 4000,
-    "category": "Tabletka"
-  },
-  {
     "name": "Флунол капс. 50мг №7",
     "manufacturer": "Nobel (Узбекистан), ИП ООО Nobel Pharmsanoat (Узбекистан)",
     "price": 29400,
@@ -11186,7 +11324,7 @@
   {
     "name": "Флунол сироп 25мг/5мл 70мл №1",
     "manufacturer": "Nobel (Узбекистан), Нобель Алматинская фармацевтическая фабрика АО (Казахстан)",
-    "price": 77000,
+    "price": 79000,
     "category": "Sirop"
   },
   {
@@ -11268,15 +11406,9 @@
     "category": "Kapsula"
   },
   {
-    "name": "Фордоксон пор. д/ин. 1г+0.5г №1",
-    "manufacturer": "New Pharma (Индия), New Pharma Pvt. Ltd. (Индия)",
-    "price": 28500,
-    "category": "Boshqa"
-  },
-  {
     "name": "Фордоксон-С пор. д/ин. 1г+0.5г №1",
     "manufacturer": "Salomat Bio Pharm (Узбекистан), Affordmed Foundation (Индия)",
-    "price": 28000,
+    "price": 28500,
     "category": "Boshqa"
   },
   {
@@ -11390,7 +11522,7 @@
   {
     "name": "Фурасол пор. д/р-ра 100мг/1г №5",
     "manufacturer": "Olainfarm (Латвия), Olainfarm AS (Латвия)",
-    "price": 58000,
+    "price": 60000,
     "category": "Boshqa"
   },
   {
@@ -11426,7 +11558,7 @@
   {
     "name": "Фуцис Дт таб. 50мг №4",
     "manufacturer": "Kusum Healthcare (Индия), Kusum Healthcare Pvt. Ltd. (Индия)",
-    "price": 39600,
+    "price": 42000,
     "category": "Tabletka"
   },
   {
@@ -11434,12 +11566,6 @@
     "manufacturer": "Kusum Healthcare (Индия), Kusum Healthcare Pvt. Ltd. (Индия)",
     "price": 25000,
     "category": "Tabletka"
-  },
-  {
-    "name": "Халисол актив  гель стомат. 10г №1",
-    "manufacturer": "Wilson Pharm Tech (Узбекистан), Wilson Pharm Tech MCHJ (Узбекистан)",
-    "price": 62000,
-    "category": "Gel"
   },
   {
     "name": "Хасса (трость) подлокотная №1 Серия - 1, Срок годности 01/2030",
@@ -11462,7 +11588,7 @@
   {
     "name": "Хепилор спрей 20мл №1",
     "manufacturer": "Фармак (Украина), Фармак АО (Украина)",
-    "price": 58000,
+    "price": 59500,
     "category": "Sprey"
   },
   {
@@ -11510,7 +11636,7 @@
   {
     "name": "Хлорофиллипт р-р спиртовой 1% 100мл №1",
     "manufacturer": "Вифитех (Россия), Вифитех ЗАО (Россия)",
-    "price": 22000,
+    "price": 21000,
     "category": "Boshqa"
   },
   {
@@ -11542,12 +11668,6 @@
     "manufacturer": "World Medicine Ilac (Турция), World Medicine Ilac San. Ve Tic. A.S. (Турция)",
     "price": 118000,
     "category": "Kapsula"
-  },
-  {
-    "name": "Холудексан сусп. 250мг/5мл 100мл №1",
-    "manufacturer": "World Medicine Ilac (Турция), World Medicine Ilac San. Ve Tic. A.S. (Турция)",
-    "price": 124500,
-    "category": "Boshqa"
   },
   {
     "name": "Хона градусник",
@@ -11606,7 +11726,7 @@
   {
     "name": "Храпик мармелад №60",
     "manufacturer": "GH Yildiz İlaç ve Kozmetik (Турция), GH Yildiz İlaç ve Kozmetik San. Tic. Ltd. (Турция)",
-    "price": 156000,
+    "price": 153000,
     "category": "Boshqa"
   },
   {
@@ -11712,6 +11832,12 @@
     "category": "Boshqa"
   },
   {
+    "name": "Цефексол пор. д/сусп. 100мг/5мл №1",
+    "manufacturer": "Nabiqasim Industries (Пакистан), Nabiqasim Industries Pvt. Ltd. (Пакистан)",
+    "price": 32000,
+    "category": "Boshqa"
+  },
+  {
     "name": "Цефепим пор. д/ин. 1г №10",
     "manufacturer": "Борисовский завод медицинских препаратов (Беларусь), Борисовский завод медицинских препаратов ОАО (Беларусь)",
     "price": 130000,
@@ -11720,7 +11846,7 @@
   {
     "name": "Цефотаксим пор. д/ин. 1г №50",
     "manufacturer": "Dentafill (Узбекистан), Dentafill Plyus OOO (Узбекистан)",
-    "price": 200000,
+    "price": 190000,
     "category": "Boshqa"
   },
   {
@@ -11754,12 +11880,6 @@
     "category": "Boshqa"
   },
   {
-    "name": "Цефтриаксон пор. д/ин. 1г №1",
-    "manufacturer": "Биосинтез (Россия), Биосинтез ПАО (Россия)",
-    "price": 7000,
-    "category": "Boshqa"
-  },
-  {
     "name": "Цефтриаксон пор. д/ин. 1г №50",
     "manufacturer": "Компания ДЕКО (Россия), Компания ДЕКО ООО (Россия)",
     "price": 210000,
@@ -11774,7 +11894,7 @@
   {
     "name": "Цианокобаламин р-р д/ин. 500мкг/мл 1мл №5",
     "manufacturer": "Radiks (Узбекистан), Radiks ООО (Узбекистан)",
-    "price": 5000,
+    "price": 5500,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -11894,7 +12014,7 @@
   {
     "name": "Цитокарнит БММ саше 10г №14",
     "manufacturer": "Munosal (Узбекистан), Munosal MCHJ (Узбекистан)",
-    "price": 151200,
+    "price": 165200,
     "category": "Kukun (poroshok)"
   },
   {
@@ -11966,7 +12086,7 @@
   {
     "name": "Шиповника плоды ф/п 3г №25",
     "manufacturer": "Zamona Rano (Узбекистан), Zamona Rano ООО (Узбекистан)",
-    "price": 19000,
+    "price": 20000,
     "category": "Boshqa"
   },
   {
@@ -11996,19 +12116,13 @@
   {
     "name": "Шприц инъекционный 20мл уп. №1",
     "manufacturer": "Health Line (Узбекистан), Health Line СП ООО (Узбекистан)",
-    "price": 1500,
+    "price": 1000,
     "category": "In'eksiya (ukol)"
   },
   {
     "name": "Шприц инъекционный 20мл №1",
     "manufacturer": "Uz-Korea Medical (Узбекистан), Uz-Korea Medical СП ООО (Узбекистан)",
     "price": 1000,
-    "category": "In'eksiya (ukol)"
-  },
-  {
-    "name": "Шприц инъекционный 2мл уп. №1",
-    "manufacturer": "Health Line (Узбекистан), Health Line СП ООО (Узбекистан)",
-    "price": 500,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -12046,12 +12160,6 @@
     "manufacturer": "Herbion (Пакистан), Herbion Pakistan (Pvt) Ltd. (Пакистан)",
     "price": 99000,
     "category": "Kapsula"
-  },
-  {
-    "name": "Эвказолин Аква спрей наз. 1мг/г 10г №1",
-    "manufacturer": "Фармак (Украина), Фармак АО (Украина)",
-    "price": 48000,
-    "category": "Sprey"
   },
   {
     "name": "Эгилок таб. 100мг №60",
@@ -12140,7 +12248,7 @@
   {
     "name": "Элевит  зачатие капс. №60",
     "manufacturer": "Bayer Consumer Care (Швейцария), ВТФ ООО (Россия)",
-    "price": 174000,
+    "price": 171000,
     "category": "Kapsula"
   },
   {
@@ -12158,7 +12266,7 @@
   {
     "name": "Элевит планирование и первый триместр таб. п/о №30",
     "manufacturer": "Bayer Consumer Care (Швейцария), Delpharm Gaillard (Франция)",
-    "price": 111000,
+    "price": 126000,
     "category": "Tabletka"
   },
   {
@@ -12218,7 +12326,7 @@
   {
     "name": "Эмкор таб. п/о 5мг №30",
     "manufacturer": "GMP (Грузия), GM Pharmaceuticals Ltd. (Грузия)",
-    "price": 34500,
+    "price": 39000,
     "category": "Tabletka"
   },
   {
@@ -12294,6 +12402,12 @@
     "category": "Tabletka"
   },
   {
+    "name": "Энап-Н таб. 10мг/25мг №20",
+    "manufacturer": "KRKA (Словения), KRKA d.d., Novo mesto (Словения)",
+    "price": 38000,
+    "category": "Tabletka"
+  },
+  {
     "name": "Энзилак капли д/приема внутрь 15мл №1",
     "manufacturer": "Farmaflor s.r.l (Италия), Farmaflor s.r.l (Италия)",
     "price": 90000,
@@ -12314,13 +12428,13 @@
   {
     "name": "Энтерожермина сусп. 2млрд/5мл 5мл №10",
     "manufacturer": "Sanofi S.p.A. (Италия), Sanofi S.p.A. (Италия)",
-    "price": 105000,
+    "price": 107000,
     "category": "Boshqa"
   },
   {
     "name": "Энтерожермина форте сусп. 4млрд/5мл 5мл №10",
     "manufacturer": "Sanofi S.p.A. (Италия), Sanofi S.p.A. (Италия)",
-    "price": 132000,
+    "price": 133000,
     "category": "Boshqa"
   },
   {
@@ -12332,7 +12446,7 @@
   {
     "name": "Энтеросгель паста 22.5г №10",
     "manufacturer": "ТНК СИЛМА (Россия), ТНК Силма ООО (Россия)",
-    "price": 319000,
+    "price": 340000,
     "category": "Pasta"
   },
   {
@@ -12374,7 +12488,7 @@
   {
     "name": "Эргоферон таб. д/рассасывания №20",
     "manufacturer": "Материа Медика (Россия), Материа Медика Холдинг НПФ ООО (Россия)",
-    "price": 56000,
+    "price": 57000,
     "category": "Tabletka"
   },
   {
@@ -12428,7 +12542,7 @@
   {
     "name": "Эслотин сироп 2.5мг/5мл 60мл №1",
     "manufacturer": "World Medicine Ilac (Турция), World Medicine Ilac San. Ve Tic. A.S. (Турция)",
-    "price": 46500,
+    "price": 47500,
     "category": "Sirop"
   },
   {
@@ -12451,8 +12565,8 @@
   },
   {
     "name": "Эссенциале Н р-р д/ин. 250мг/5мл 5мл №5",
-    "manufacturer": "Опелла (Россия), Famar Health Care Services (Испания)",
-    "price": 222500,
+    "manufacturer": "Sanofi (Франция), Famar Health Care Services (Испания)",
+    "price": 202500,
     "category": "In'eksiya (ukol)"
   },
   {
@@ -12566,7 +12680,7 @@
   {
     "name": "Юниэнзим с МПС таб. п/о №20",
     "manufacturer": "Skin Concept AG (Швейцария), Unichem Laboratories Ltd (Индия)",
-    "price": 26000,
+    "price": 28000,
     "category": "Tabletka"
   },
   {
@@ -12591,12 +12705,6 @@
     "name": "Accu-Chek Active тест-полоски №100",
     "manufacturer": "Roche Diabetes Care GmbH (Германия), Roche Diabetes Care GmbH (Германия)",
     "price": 330000,
-    "category": "Boshqa"
-  },
-  {
-    "name": "Adras gloves перчатки медицинские диагностические нитриловые неопудренные нестерильные без латекса р.L  уп. №100",
-    "manufacturer": "Zhonghong Pulin Medical Products Co., Ltd. (Китай), Zhonghong Pulin Medical Products Co., Ltd. (Китай)",
-    "price": 55000,
     "category": "Boshqa"
   },
   {
@@ -12696,12 +12804,6 @@
     "category": "Boshqa"
   },
   {
-    "name": "Bella Cotton ватные палочки гигиенические в полипропиленовой уп. №200",
-    "manufacturer": "TZMO SA (Польша), TZMO SA (Польша)",
-    "price": 23000,
-    "category": "Boshqa"
-  },
-  {
     "name": "Bella Cotton ватные палочки гигиенические в полиэтиленовой уп. №100",
     "manufacturer": "TZMO SA (Польша), TZMO SA (Польша)",
     "price": 12000,
@@ -12770,7 +12872,7 @@
   {
     "name": "Bella for teens ultra relax прокладки гигиенические ультратонкие шт. №10",
     "manufacturer": "TZMO SA (Польша), TZMO SA (Польша)",
-    "price": 26000,
+    "price": 25000,
     "category": "Boshqa"
   },
   {
@@ -12836,7 +12938,7 @@
   {
     "name": "Bella Panty soft tilia прокладки ежедневные гигиенические шт. №60",
     "manufacturer": "TZMO SA (Польша), TZMO SA (Польша)",
-    "price": 21000,
+    "price": 25500,
     "category": "Boshqa"
   },
   {
@@ -12924,12 +13026,6 @@
     "category": "Kapsula"
   },
   {
-    "name": "Betargin р-р д/приема внутрь 10мл №10",
-    "manufacturer": "MedPro Nutraceuticals (Латвия), MedPro Nutraceuticals SIA (Латвия)",
-    "price": 156000,
-    "category": "Boshqa"
-  },
-  {
     "name": "Bifidus саше 10млрд. спор №10",
     "manufacturer": "Bio Nihol (Узбекистан), Bio Nihol (Узбекистан)",
     "price": 65000,
@@ -12944,7 +13040,7 @@
   {
     "name": "Bifolak Active пор. д/р-ра 1.5г №10",
     "manufacturer": "Biotact (Германия), Biotact Deutschland GmbH (Германия)",
-    "price": 73000,
+    "price": 71000,
     "category": "Boshqa"
   },
   {
@@ -13053,12 +13149,6 @@
     "name": "Boss Baby совун",
     "manufacturer": "Byond (Китай)",
     "price": 9000,
-    "category": "Boshqa"
-  },
-  {
-    "name": "Caillin соска пустышка уп. №1",
-    "manufacturer": "Kala Koodak Toos (Иран), Kala Koodak Toos Co (Иран)",
-    "price": 3000,
     "category": "Boshqa"
   },
   {
@@ -13302,6 +13392,12 @@
     "category": "Boshqa"
   },
   {
+    "name": "Dr.Frei T-10 термометр электронный уп. №1",
+    "manufacturer": "Kangfu Medical Equipment Factory (Китай), Kangfu Medical Equipment Factory (Китай)",
+    "price": 20000,
+    "category": "Boshqa"
+  },
+  {
     "name": "Dry Ru Ultra антиперспирант 50мл №1",
     "manufacturer": "КосмоПроф (Россия), Химсинтез АО НПО (Россия)",
     "price": 112000,
@@ -13322,7 +13418,7 @@
   {
     "name": "Eco Dry спрей-антиперспирант 35мл шт. №1",
     "manufacturer": "Leeches export (Узбекистан), Leeches export (Узбекистан)",
-    "price": 36000,
+    "price": 35000,
     "category": "Sprey"
   },
   {
@@ -13360,12 +13456,6 @@
     "manufacturer": "Avitale GmbH (Германия), Avitale GmbH (Германия)",
     "price": 330000,
     "category": "Boshqa"
-  },
-  {
-    "name": "Fum Plast перцовый пластырь 10см*18 уп. №1",
-    "manufacturer": "Fortuna Urgut Medical (Узбекистан), Fortuna Urgut Medical ООО (Узбекистан)",
-    "price": 6000,
-    "category": "Transdermal plastir"
   },
   {
     "name": "GABA капс. 500мг №100",
@@ -13412,7 +13502,7 @@
   {
     "name": "Honeymoon паста 15 г №10",
     "manufacturer": "ТУРКИЯ",
-    "price": 380000,
+    "price": 420000,
     "category": "Pasta"
   },
   {
@@ -13461,6 +13551,12 @@
     "name": "Huggies Dry expert детские подгузники р.5 уп. №42",
     "manufacturer": "Kimberly-Clark Corporation (США), Кимберли-Кларк ООО (Россия)",
     "price": 109200,
+    "category": "Boshqa"
+  },
+  {
+    "name": "Huggies Dry expert детские трусики-подгузники р.6 уп. №28",
+    "manufacturer": "Kimberly-Clark Corporation (США), Кимберли-Кларк ООО (Россия)",
+    "price": 95200,
     "category": "Boshqa"
   },
   {
@@ -13634,7 +13730,7 @@
   {
     "name": "Kodomo Детская присыпка (Gentle Soft) 50гр",
     "manufacturer": "IE Corparation (Китай)",
-    "price": 15000,
+    "price": 28000,
     "category": "Boshqa"
   },
   {
@@ -13659,6 +13755,12 @@
     "name": "Kotex Extra protect night прокладки гигиенические уп. №5",
     "manufacturer": "Кимберли-Кларк (Россия), Guangxi Shuya Health Care-Products Co. Ltd. (Китай)",
     "price": 24000,
+    "category": "Boshqa"
+  },
+  {
+    "name": "Kotex Maxi protect прокладки гигиенические уп. №9",
+    "manufacturer": "PT Softex (Индонезия), PT Softex (Индонезия)",
+    "price": 22500,
     "category": "Boshqa"
   },
   {
@@ -13736,7 +13838,7 @@
   {
     "name": "L-Цет таб. п/о 5мг №100",
     "manufacturer": "Kusum Healthcare (Индия), Kusum Healthcare Pvt. Ltd. (Индия)",
-    "price": 250000,
+    "price": 240000,
     "category": "Tabletka"
   },
   {
@@ -13862,7 +13964,7 @@
   {
     "name": "Magnesium glycinate таб. 200мг №180",
     "manufacturer": "Now Foods (США), Now Foods (США)",
-    "price": 414000,
+    "price": 360000,
     "category": "Tabletka"
   },
   {
@@ -13882,6 +13984,12 @@
     "manufacturer": "Imkonplus Pharm (Узбекистан), Imkonplus Pharm ООО (Узбекистан)",
     "price": 3000,
     "category": "Boshqa"
+  },
+  {
+    "name": "Medik plast лейкопластырь гипоаллергенный на тканевой основе 3смх500см уп. №1",
+    "manufacturer": "Imkonplus Pharm (Узбекистан), Imkonplus Pharm ООО (Узбекистан)",
+    "price": 7000,
+    "category": "Transdermal plastir"
   },
   {
     "name": "Mediosink  капли д/приема внутрь 30мл №1",
@@ -13936,12 +14044,6 @@
     "manufacturer": "Byond (Китай)",
     "price": 19000,
     "category": "Boshqa"
-  },
-  {
-    "name": "MR Натрия хлорид р-р д/ин. 0.9% 5мл №50",
-    "manufacturer": "Merrymed (Узбекистан), Merrymed Farm ООО (Узбекистан)",
-    "price": 20000,
-    "category": "In'eksiya (ukol)"
   },
   {
     "name": "Mummy зубогрызки 1100 (3мес+) уп. №1",
@@ -14000,12 +14102,6 @@
   {
     "name": "NESTLE ЯблокоБанан Пюре Пауч 8x90г",
     "manufacturer": "БЕЛГЕЙТС ООО (Беларусь)",
-    "price": 11000,
-    "category": "Boshqa"
-  },
-  {
-    "name": "NESTLE ЯблокоЧерника Пюре Пауч 8x90г",
-    "manufacturer": "Nestlé Polska S.A. (Польша)",
     "price": 11000,
     "category": "Boshqa"
   },
@@ -14110,12 +14206,6 @@
     "manufacturer": "Procter & Gamble (США), Gillette UK Ltd (Великобритания)",
     "price": 38000,
     "category": "Boshqa"
-  },
-  {
-    "name": "Omega 3-6-9 капс. 1000мг №100",
-    "manufacturer": "Now Foods (США), Now Foods (США)",
-    "price": 200000,
-    "category": "Kapsula"
   },
   {
     "name": "Omega-3 fish oil капс. 1000мг №100",
@@ -14265,12 +14355,6 @@
     "name": "Pipitto детские трусики-подгузники р.5 шт. №19",
     "manufacturer": "Betonplita (Узбекистан), Betonplita MChJ (Узбекистан)",
     "price": 45600,
-    "category": "Boshqa"
-  },
-  {
-    "name": "Pipitto детские трусики-подгузники р.6 шт. №17",
-    "manufacturer": "Betonplita (Узбекистан), Betonplita MChJ (Узбекистан)",
-    "price": 44200,
     "category": "Boshqa"
   },
   {
