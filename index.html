@@ -4019,23 +4019,19 @@ document.addEventListener("click", () => {
       tEl.textContent = formatRemaining(until, getLang());
     }, 1000);
 
-document.getElementById("ba_ban_logout").onclick = () => {
-  _loggedOutBan = true;
-  clearInterval(_banTimer);
-  try {
-    const u = localStorage.getItem("ba_saved_user");
-    if (u) localStorage.setItem("ba_last_profile", u);
-  } catch {}
-  for (let i = localStorage.length - 1; i >= 0; i--) {
-    const k = localStorage.key(i);
-    if (k && k !== "ba_last_profile" && /phone|user|auth|reg|name|guest|profile/i.test(k)) {
-      localStorage.removeItem(k);
-    }
-  }
-  overlay.remove();
-  location.reload();
-};
-  };
+    document.getElementById("ba_ban_logout").onclick = () => {
+      _loggedOutBan = true;
+      clearInterval(_banTimer);
+      try {
+        const u = localStorage.getItem("ba_saved_user");
+        if (u) localStorage.setItem("ba_last_profile", u);
+      } catch {}
+      const keepLast = localStorage.getItem("ba_last_profile");
+      localStorage.clear();
+      if (keepLast) localStorage.setItem("ba_last_profile", keepLast);
+      overlay.remove();
+      location.reload();
+    };
 
   const findUserPhone = () => {
     for (let i = 0; i < localStorage.length; i++) {
