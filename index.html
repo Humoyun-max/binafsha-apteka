@@ -1578,7 +1578,7 @@
       if (window.__baInfoCache[L][cKey]) {
         applyInfo(window.__baInfoCache[L][cKey]);
       } else if (L === "uz") {
-    const _gUrl = ["https://translate", ".googleapis.com", "/translate_a/single?client=gtx&sl=auto&tl="].join("") + tl + "&dt=t&q=" + encodeURIComponent(ruSrc);
+    const _gUrl = "https://googleapis.com" + tl + "&dt=t&q=" + encodeURIComponent(ruSrc);
     fetch(_gUrl)
           .then((r) => r.json())
           .then((d) => {
