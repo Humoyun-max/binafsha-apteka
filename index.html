@@ -4166,6 +4166,57 @@ document.addEventListener("click", () => {
     });
   }, 15);
 }, true);
+(function fixThemeAndGuestUI() {
+  const applyFixes = () => {
+    const isLight =
+      document.body.classList.contains("light") ||
+      document.documentElement.classList.contains("light") ||
+      document.documentElement.getAttribute("data-theme") === "light" ||
+      /light/i.test(localStorage.getItem("theme") || localStorage.getItem("ba_theme") || "");
+
+    const isGuest =
+      localStorage.getItem("ba_guest") === "1" ||
+      localStorage.getItem("guest") === "true" ||
+      (() => {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k === "ba_last_profile") continue;
+          const v = String(localStorage.getItem(k) || "");
+          if (/998[\s\-()]*\d{2}[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}/.test(v)) return false;
+        }
+        return true;
+      })();
+
+    document.querySelectorAll("button, a").forEach((el) => {
+      const txt = (el.textContent || "").trim();
+
+      // 1. Yorug' fonda "O'rnatish / Установить / Install" tugmasi matnini aniq ko'rsatish
+      if (/^(O.?rnatish|Установить|Install)$/i.test(txt)) {
+        if (isLight) {
+          el.style.setProperty("color", "#1f2937", "important");
+          el.style.setProperty("background", "#ede9fe", "important");
+          el.style.setProperty("border", "1px solid #7c3aed", "important");
+        } else {
+          el.style.removeProperty("color");
+          el.style.removeProperty("background");
+          el.style.removeProperty("border");
+        }
+      }
+
+      // 2. Gostevoy (mehmon) rejimida savatcha tugmasini yashirish
+      if (/Savat|Корзина|Cart|🛒/i.test(txt) || /cart/i.test(el.id || "")) {
+        if (isGuest) {
+          el.style.setProperty("display", "none", "important");
+        } else {
+          el.style.removeProperty("display");
+        }
+      }
+    });
+  };
+
+  applyFixes();
+  setInterval(applyFixes, 600);
+})();
 </script>
 <style>
   header .row > * { order: 10; }
