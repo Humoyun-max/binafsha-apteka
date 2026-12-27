@@ -3725,6 +3725,7 @@ window._trDrugName = (str, L) => {
   if (!window._trQueue.has(key)) {
     window._trQueue.add(key);
     const ruSrc = str
+      .replace(/\bkyupen\b/gi, "Кюпен")
       .replace(/\btab\./gi, "таблетки")
       .replace(/\bd\/in\./gi, "для инъекций")
       .replace(/\bsusp\./gi, "суспензия")
