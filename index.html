@@ -3342,6 +3342,10 @@ const _extraDict = {
   ru: [
     ["Pasta from clipboard", "Вставить из буфера"],
     ["Paste from clipboard", "Вставить из буфера"],
+    ["Yuborilmoqda...", "Отправка..."],
+    ["Xabaringiz yuborildi!", "Ваше сообщение отправлено!"],
+    ["Pasta from clipboard", "Вставить из буфера"],
+    ["Paste from clipboard", "Вставить из буфера"],
     ["Choose file", "Выбрать файл"],
     ["Masofa va dostavka", "Расстояние и доставка"],
     ["Bizga xat va kamchiliklar", "Недостатки и предложения"],
@@ -3501,6 +3505,10 @@ const _extraDict = {
     ["soʻm", "сум"]
   ],
   en: [
+    ["Pasta from clipboard", "Paste from clipboard"],
+    ["Вставить из буфера", "Paste from clipboard"],
+    ["Yuborilmoqda...", "Sending..."],
+    ["Xabaringiz yuborildi!", "Your message has been sent!"],
     ["Вставить из буфера", "Paste from clipboard"],
     ["Nusxadan qo‘yish", "Paste from clipboard"],
     ["Nusxadan qo'yish", "Paste from clipboard"],
@@ -3761,6 +3769,12 @@ const _fixNode = (root) => {
   let n;
   const pairs = L === "uz"
     ? [
+        ["Pasta from clipboard", "Nusxadan qo‘yish"],
+        ["Paste from clipboard", "Nusxadan qo‘yish"],
+        ["Отправка...", "Yuborilmoqda..."],
+        ["Sending...", "Yuborilmoqda..."],
+        ["Ваше сообщение отправлено!", "Xabaringiz yuborildi!"],
+        ["Your message has been sent!", "Xabaringiz yuborildi!"],
         ["Медтовары", "Tibbiy buyumlar"],
         ["Medical Supplies", "Tibbiy buyumlar"],
         ["Все", "Barchasi"],
