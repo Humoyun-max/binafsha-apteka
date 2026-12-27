@@ -244,8 +244,6 @@ module.exports = async function handler(req, res) {
         reply_markup: {
           inline_keyboard: [
             [
-          inline_keyboard: [
-            [
               { text: "🚫 Bloklash (7 kun)", callback_data: `ban_${phoneKey}` },
               { text: "✅ Kechirish", callback_data: `forgive_${phoneKey}` }
             ]
