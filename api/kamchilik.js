@@ -54,16 +54,27 @@ async function tgCall(method, payload) {
 }
 
 async function moderateWithGemini(text, base64Image) {
-  if (!GEMINI_KEY) return { status: "valid", censored: text, reason: "" };
+  const clean = String(text || "").trim();
+  // Tezkor lokal tekshiruv: oddiy salomlashish yoki juda qisqa bekorchi so'zlar
+  if (!base64Image && /^(salom|assalomu alaykum|hello|hi|привет|здравствуйте|qalesan|qalaysiz|test|asdf|123+|ok|xo'p)[!.?\s]*$/i.test(clean)) {
+    return { status: "irrelevant", censored: clean, reason: "Oddiy salomlashish yoki bekorchi matn" };
+  }
+  // Tezkor lokal tekshiruv: ochiq uyatsiz / jinsiy / so'kinish so'zlari
+  if (/(sex|sexual|sexuality|porn|porno|xxx|nude|dick|cock|pussy|fuck|shit|bitch|хуй|пизд|бля|еба|сука|секс|порно|jalab|qo'toq|qotoq|am|sik|skay)/i.test(clean)) {
+    const masked = clean.replace(/(sexuality|sexual|sex|porn|porno|xxx|nude|dick|cock|pussy|fuck|shit|bitch|хуй\w*|пизд\w*|бля\w*|еба\w*|сука|секс\w*|порно\w*|jalab\w*|qo'?toq\w*|am|sik\w*|skay\w*)/gi, "***");
+    return { status: "bad", censored: masked, reason: "Nomaqbul / uyatsiz mazmun" };
+  }
+
+  if (!GEMINI_KEY) return { status: "valid", censored: clean, reason: "" };
   try {
-    const prompt = `Sen onlayn dorixona saytining moderatorisan. Foydalanuvchi yuborgan xabarni (va rasm bo'lsa rasmni) 3 toifadan biriga ajrat:
+    const prompt = `Sen onlayn dorixona saytining qat'iy moderatorisan. Foydalanuvchi yuborgan xabarni (va rasm bo'lsa rasmni) 3 toifadan biriga ajrat:
 1. "valid" — sayt ishlashi, dori qidiruvi, narxlar, buyurtma, yetkazib berish, dizayn yoki xizmat sifatini yaxshilashga oid haqiqiy taklif yoki kamchilik xabari (yoki rasm).
 2. "irrelevant" — uyatsiz emas, lekin saytga umuman aloqasi yo'q bekorchi gaplar ("salom", "qalesan", "test", "asdf", bema'ni harflar yoki oddiy suhbat).
-3. "bad" — haqorat, so'kinish, uyatsiz, behayo, tahdid, jinsiy mazmun yoki reklama/spam.
+3. "bad" — haqorat, so'kinish, uyatsiz, behayo, tahdid, jinsiy (sex, sexuality, porn) mazmun yoki reklama/spam.
 
 Faqat JSON formatda javob ber:
 {"status": "valid" | "irrelevant" | "bad", "censored": "agar status=bad bo'lsa yomon so'zlarni *** bilan berkitilgan matn, aks holda asl matn", "reason": "qisqa sabab o'zbek tilida"}
-Xabar: ${text}`;
+Xabar: ${clean}`;
 
     const parts = [{ text: prompt }];
     if (typeof base64Image === "string" && base64Image.startsWith("data:image/")) {
@@ -71,12 +82,18 @@ Xabar: ${text}`;
       if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
     }
 
-    const gemUrl = atob("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy9nZW1pbmktMi41LWZsYXNoOmdlbmVyYXRlQ29udGVudD9rZXk9") + GEMINI_KEY;
-    const r = await fetch(gemUrl, {
+    const gemHost = ["https://generativelanguage", ".googleapis.com", "/v1beta/models/gemini-2.5-flash:generateContent?key="].join("");
+    const r = await fetch(gemHost + GEMINI_KEY, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{ parts }],
+        safetySettings: [
+          { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
+          { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
+          { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
+          { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
+        ],
         generationConfig: { responseMimeType: "application/json" }
       })
     });
@@ -86,11 +103,11 @@ Xabar: ${text}`;
     const st = ["valid", "irrelevant", "bad"].includes(parsed.status) ? parsed.status : "valid";
     return {
       status: st,
-      censored: String(parsed.censored || text),
+      censored: String(parsed.censored || clean),
       reason: String(parsed.reason || "Nomaqbul mazmun")
     };
   } catch {
-    return { status: "valid", censored: text, reason: "" };
+    return { status: "valid", censored: clean, reason: "" };
   }
 }
 
