@@ -56,25 +56,25 @@ async function tgCall(method, payload) {
 async function moderateWithGemini(text, base64Image) {
   const clean = String(text || "").trim();
   // Tezkor lokal tekshiruv: oddiy salomlashish yoki juda qisqa bekorchi so'zlar
-  if (!base64Image && /^(salom|assalomu alaykum|hello|hi|привет|здравствуйте|qalesan|qalaysiz|test|asdf|123+|ok|xo'p)[!.?\s]*$/i.test(clean)) {
-    return { status: "irrelevant", censored: clean, reason: "Oddiy salomlashish yoki bekorchi matn" };
-  }
-  // Tezkor lokal tekshiruv: ochiq uyatsiz / jinsiy / so'kinish so'zlari
-  if (/(sex|sexual|sexuality|porn|porno|xxx|nude|dick|cock|pussy|fuck|shit|bitch|хуй|пизд|бля|еба|сука|секс|порно|jalab|qo'toq|qotoq|am|sik|skay)/i.test(clean)) {
-    const masked = clean.replace(/(sexuality|sexual|sex|porn|porno|xxx|nude|dick|cock|pussy|fuck|shit|bitch|хуй\w*|пизд\w*|бля\w*|еба\w*|сука|секс\w*|порно\w*|jalab\w*|qo'?toq\w*|am|sik\w*|skay\w*)/gi, "***");
-    return { status: "bad", censored: masked, reason: "Nomaqbul / uyatsiz mazmun" };
-  }
+  const SPAM_RE = /^(salom|assalomu\s*alaykum|privet|привет|здравствуйте|hello|hi|hey|yo|qalesan|qalaysiz|nima\s*gap|kak\s*dela|как\s*дела|test|тест|ok|хм|hm+|\d+|[a-z]{1,3})[!?. ]*$/i;
+  const TOXIC_RE = /(jalab|qotoq|qo'toq|sik|kot|ko't|dalbayob|yeban|chich|suka|сука|бля|блять|пизд|хуй|ебан|нахуй|fuck|shit|bitch|asshole|what\s+the\s+heck|wtf|stfu|idiot|stupid)/i;
 
+  if (SPAM_RE.test(clean.trim())) return { status: "spam", censored: clean, reason: "spam" };
+  if (TOXIC_RE.test(clean)) {
+    const masked = clean.replace(TOXIC_RE, (m) => "*".repeat(m.length));
+    return { status: "toxic", censored: masked, reason: "toxic" };
+  }
   if (!GEMINI_KEY) return { status: "valid", censored: clean, reason: "" };
-  try {
-    const prompt = `Sen onlayn dorixona saytining qat'iy moderatorisan. Foydalanuvchi yuborgan xabarni (va rasm bo'lsa rasmni) 3 toifadan biriga ajrat:
-1. "valid" — sayt ishlashi, dori qidiruvi, narxlar, buyurtma, yetkazib berish, dizayn yoki xizmat sifatini yaxshilashga oid haqiqiy taklif yoki kamchilik xabari (yoki rasm).
-2. "irrelevant" — uyatsiz emas, lekin saytga umuman aloqasi yo'q bekorchi gaplar ("salom", "qalesan", "test", "asdf", bema'ni harflar yoki oddiy suhbat).
-3. "bad" — haqorat, so'kinish, uyatsiz, behayo, tahdid, jinsiy (sex, sexuality, porn) mazmun yoki reklama/spam.
 
-Faqat JSON formatda javob ber:
-{"status": "valid" | "irrelevant" | "bad", "censored": "agar status=bad bo'lsa yomon so'zlarni *** bilan berkitilgan matn, aks holda asl matn", "reason": "qisqa sabab o'zbek tilida"}
-Xabar: ${clean}`;
+  try {
+    const prompt = `Sen Binafsha Apteka saytining moderatori bo'lasan. Foydalanuvchi xabarini 3 toifadan biriga ajrat:
+1) "spam" — salomlashishlar (Salom, Privet, Hello, Hi, Assalomu alaykum, Qalesan, Kak dela, What's up), test so'zlar (test, 123, asd), ma'nosiz yoki dorixona/saytga aloqasi yo'q bekorchi gaplar.
+2) "toxic" — so'kinishlar, haqoratlar, qo'pol va tajovuzkor iboralar o'zbek, rus yoki ingliz tillarida (masalan: jalab, qotoq, suka, blyat, fuck, shit, bitch, what the heck, wtf va h.k.). Yomon so'zlarni *** bilan yashirib "censored" maydoniga yoz.
+3) "valid" — sayt xatosi, dori qidiruvi, narx, dostavka yoki xizmatni yaxshilash bo'yicha haqiqiy taklif yoki shikoyat.
+
+Faqat JSON qaytar: {"status":"spam|toxic|valid","censored":"..."}
+Xabar: ${JSON.stringify(clean)}`;
+
 
     const parts = [{ text: prompt }];
     if (typeof base64Image === "string" && base64Image.startsWith("data:image/")) {
