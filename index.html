@@ -3339,6 +3339,9 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+    ["Tungi", "Тёмная"],
+    ["Yorug‘", "Светлая"],
+    ["Yorug'", "Светлая"],
     ["Махсулот хакида", "О товаре"],
     ["Mahsulot haqida", "О товаре"],
     ["Telefon raqamini to‘g‘ri kiriting (+998 XX XXX XX XX)", "Введите правильный номер телефона (+998 XX XXX XX XX)"],
@@ -3520,6 +3523,9 @@ const _extraDict = {
     ["soʻm", "сум"]
   ],
   en: [
+    ["Tungi", "Dark"],
+    ["Yorug‘", "Light"],
+    ["Yorug'", "Light"],
     ["Махсулот хакида", "About product"],
     ["Mahsulot haqida", "About product"],
     ["Telefon raqamini to‘g‘ri kiriting (+998 XX XXX XX XX)", "Enter a valid phone number (+998 XX XXX XX XX)"],
@@ -3798,6 +3804,10 @@ const _fixNode = (root) => {
   let n;
   const pairs = L === "uz"
     ? [
+        ["Dark", "Tungi"],
+        ["Light", "Yorug‘"],
+        ["Тёмная", "Tungi"],
+        ["Светлая", "Yorug‘"],
         ["О товаре", "Mahsulot haqida"],
         ["About product", "Mahsulot haqida"],
         ["Махсулот хакида", "Mahsulot haqida"],
@@ -4192,49 +4202,51 @@ document.addEventListener("click", () => {
     return true;
   };
 
-  // 1. Yorug' rejimda barcha modallar ("Top dorilar" va "Mahsulot haqida") uchun aniq oq fon va qora matn
+  // 1. Yorug' rejim uchun barcha ranglar (Top 3/5/10, Mahsulot haqida ichidagi matnlar, O'rnatish)
   if (!document.getElementById("ba_light_fix_css")) {
     const st = document.createElement("style");
     st.id = "ba_light_fix_css";
     st.textContent = `
+      body.light [role="dialog"], html.light [role="dialog"], [data-theme="light"] [role="dialog"],
       body.light .modal-box, html.light .modal-box, [data-theme="light"] .modal-box,
-      body.light .modal-card, html.light .modal-card, [data-theme="light"] .modal-card,
-      body.light [role="dialog"], html.light [role="dialog"], [data-theme="light"] [role="dialog"] {
+      body.light .modal-card, html.light .modal-card, [data-theme="light"] .modal-card {
         background: #ffffff !important;
         color: #111827 !important;
       }
-      body.light .modal-box *, html.light .modal-box *, [data-theme="light"] .modal-box *,
-      body.light .modal-card *, html.light .modal-card *, [data-theme="light"] .modal-card *,
-      body.light [role="dialog"] *, html.light [role="dialog"] *, [data-theme="light"] [role="dialog"] * {
+      body.light [role="dialog"] p, html.light [role="dialog"] p, [data-theme="light"] [role="dialog"] p,
+      body.light [role="dialog"] div, html.light [role="dialog"] div, [data-theme="light"] [role="dialog"] div,
+      body.light [role="dialog"] span, html.light [role="dialog"] span, [data-theme="light"] [role="dialog"] span {
         color: #111827 !important;
       }
     `;
     document.head.appendChild(st);
   }
 
-  // 2. O'zbek tilida dorining ustiga bosilganda ochilmay qolsa, karta ichidagi dorini topib modalni majburan ochish
+  // 2. O'zbek tilida dorining ustiga bosilganda ochilmay qolsa, karta indeksini topib majburan ochish
   document.addEventListener("click", (e) => {
     if (e.target.closest("button, input, a")) return;
-    const card = e.target.closest("[data-name], [data-id], .card, .med-card, .drug-card, .product-card, [class*='card']");
-    if (!card || card.closest("[role='dialog'], .modal, [style*='position: fixed'], [style*='position:fixed']")) return;
+    const card = e.target.closest("[data-idx], [data-id], .card, .med-card, .drug-card, .product-card, [class*='card']");
+    if (!card || card.closest("[role='dialog'], .modal")) return;
 
     setTimeout(() => {
-      // Agar saytning o'z modali allaqachon ochilgan bo'lsa tegmaymiz
-      const openModals = [...document.querySelectorAll("[role='dialog'], .modal, [id*='Modal'], [id*='modal']")].filter(
+      const hasOpenModal = [...document.querySelectorAll("[role='dialog'], .modal, [id*='Modal'], [id*='modal']")].some(
         (m) => m.offsetParent !== null && getComputedStyle(m).display !== "none"
       );
-      if (openModals.length > 0) return;
+      if (hasOpenModal) return;
 
-      // Karta ichidan dori nomini olib saytning ochuvchi funksiyasini chaqiramiz
-      const rawName = card.getAttribute("data-name") || (card.querySelector("h3, h4, .title, .name, strong, b")?.textContent || "").trim();
-      if (!rawName) return;
-      if (typeof openProdModal === "function") {
-        try { openProdModal({ name: rawName }); } catch {}
+      const idx = card.getAttribute("data-idx") || card.getAttribute("data-id");
+      if (idx !== null && typeof openProdModal === "function") {
+        try { openProdModal(Number(idx)); return; } catch {}
+      }
+      const cards = [...(card.parentElement ? card.parentElement.children : [])];
+      const pos = cards.indexOf(card);
+      if (pos >= 0 && typeof openProdModal === "function") {
+        try { openProdModal(pos); } catch {}
       }
     }, 60);
   });
 
-  // 3. Miltillamasdan faqat uslub va mehmon savatchasini boshqarish
+  // 3. Yengil (qotmaydigan) UI sinxronizatsiyasi
   const syncUI = () => {
     const light = isLightTheme();
     const guest = isGuestMode();
@@ -4254,6 +4266,13 @@ document.addEventListener("click", () => {
         }
       }
 
+      if (/Top\s*(5|10)/i.test(txt) && light) {
+        const bg = getComputedStyle(el).backgroundImage;
+        if (!bg || bg === "none") {
+          el.style.setProperty("color", "#374151", "important");
+        }
+      }
+
       if (/^(Yopish|Закрыть|Close)$/i.test(txt)) {
         el.style.setProperty("color", light ? "#1f2937" : "#ffffff", "important");
         el.style.setProperty("background", light ? "#ede9fe" : "#2d2b42", "important");
@@ -4270,28 +4289,17 @@ document.addEventListener("click", () => {
       }
     });
 
-    // Yorug' rejimda ochiq turgan har qanday modal (Top dorilar / Mahsulot haqida) foni va matnini o'qiladigan qilish
     if (light) {
-      document.querySelectorAll("div").forEach((box) => {
-        const st = getComputedStyle(box);
-        if (st.position === "fixed" && st.display !== "none" && box.offsetWidth > 200) {
-          const inner = box.firstElementChild || box;
-          if (inner && inner.offsetHeight < window.innerHeight * 0.95) {
-            inner.style.setProperty("background", "#ffffff", "important");
-            inner.style.setProperty("color", "#111827", "important");
-            inner.querySelectorAll("div, p, span, h1, h2, h3, h4, b, strong").forEach((ch) => {
-              if (!ch.closest("button")) {
-                ch.style.setProperty("color", "#111827", "important");
-              }
-            });
-          }
+      document.querySelectorAll("[role='dialog'] p, [role='dialog'] span, [role='dialog'] div").forEach((ch) => {
+        if (!ch.closest("button") && ch.children.length === 0 && ch.textContent.trim()) {
+          ch.style.setProperty("color", "#111827", "important");
         }
       });
     }
   };
 
   syncUI();
-  setInterval(syncUI, 400);
+  setInterval(syncUI, 1200);
 })();
 </script>
 <style>
