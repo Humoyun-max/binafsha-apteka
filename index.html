@@ -3946,7 +3946,7 @@ const _fixNode = (root) => {
       }
     });
   }
-  root.querySelectorAll?.("h3").forEach((el) => {
+  root.querySelectorAll?.(".card h3, #grid h3").forEach((el) => {
     if (el.children.length === 0 && el.textContent.trim().length > 2) {
       if (!el.dataset.origName) el.dataset.origName = el.textContent;
       if (window._trDrugName) {
@@ -4106,7 +4106,7 @@ const findUserPhone = () => {
     if (until) {
       setTimeout(() => {
         if (!_loggedOutBan) showBlackBan(until);
-      }, 3000);
+      }, 1000);
     }
   };
 
