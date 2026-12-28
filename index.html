@@ -3343,6 +3343,8 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+    ["Махсулот хакида", "О товаре"],
+    ["Mahsulot haqida", "О товаре"],
     ["Product details", "О товаре"],
     ["Продуст детаилс", "О товаре"],
     ["Tungi", "Тёмная"],
@@ -3529,6 +3531,8 @@ const _extraDict = {
     ["soʻm", "сум"]
   ],
   en: [
+    ["Махсулот хакида", "About product"],
+    ["Mahsulot haqida", "About product"],
     ["Tungi", "Dark"],
     ["Yorug‘", "Light"],
     ["Yorug'", "Light"],
@@ -4084,8 +4088,6 @@ const findUserPhone = () => {
 
   const verify = async () => {
     if (_loggedOutBan) return;
-    const regBox = document.getElementById("regScreen");
-    if (regBox && regBox.offsetParent !== null && getComputedStyle(regBox).display !== "none") return;
     const phone = findUserPhone();
     if (!phone) return;
     const until = await checkServerBan(phone);
@@ -4281,7 +4283,7 @@ document.addEventListener("click", () => {
         const card = box.querySelector("div");
         if (!card) return;
         const txt = card.textContent || "";
-        if (!/Top dorilar|Top medicines|Топ лекарств|Mahsulot haqida|О товаре|Product details|Продуст детаилс/i.test(txt)) return;
+        if (!/Top dorilar|Top medicines|Топ лекарств|Mahsulot haqida|Махсулот хакида|О товаре|About product|Product details|Продуст детаилс/i.test(txt)) return;
 
         if (light) {
           card.style.setProperty("background", "#ffffff", "important");
