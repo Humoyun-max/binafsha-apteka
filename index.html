@@ -4148,7 +4148,7 @@ document.addEventListener("click", () => {
   try { const last = JSON.parse(localStorage.getItem("ba_last_profile") || "{}"); if (last.phone) preloadBanForInput(last.phone); } catch {}
   verify();
   setInterval(verify, 5000);
-}}
+});
 document.addEventListener("click", () => {
   setTimeout(() => {
     const regBox = document.getElementById("regScreen") || document.body;
