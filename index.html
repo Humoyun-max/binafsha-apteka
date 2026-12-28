@@ -3343,6 +3343,7 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+        ["Yuborilmoqda...", "Отправка..."],
     ["Yuborishda xatolik. Qayta urinib ko‘ring.", "Ошибка при отправке. Попробуйте ещё раз."],
 ["Yuborishda xatolik. Qayta urinib ko'ring.", "Ошибка при отправке. Попробуйте ещё раз."],
     ["Product details", "О товаре"],
@@ -3536,6 +3537,7 @@ const _extraDict = {
     ["soʻm", "сум"]
   ],
   en: [
+        ["Yuborilmoqda...", "Sending..."],
   ["Yuborishda xatolik. Qayta urinib ko‘ring.", "Sending error. Please try again."],
 ["Yuborishda xatolik. Qayta urinib ko'ring.", "Sending error. Please try again."],
     ["Махсулот хакида", "About product"],
@@ -4070,6 +4072,7 @@ document.addEventListener("click", () => {
       overlay.remove();
       location.reload();
     };
+  };
 
 const findUserPhone = () => {
   for (let i = 0; i < localStorage.length; i++) {
@@ -4177,7 +4180,6 @@ const findUserPhone = () => {
 
   verify();
   setInterval(verify, 5000);
-};
 })();
 
 document.addEventListener("click", () => {
@@ -4198,38 +4200,14 @@ document.addEventListener("click", () => {
   }, 15);
 }, true);
 (function fixAllSiteUI() {
-  const getLang = () => {
-    try { if (typeof curLang !== "undefined" && ["uz", "ru", "en"].includes(curLang)) return curLang; } catch {}
-    for (let i = 0; i < localStorage.length; i++) {
-      const v = String(localStorage.getItem(localStorage.key(i)) || "").trim().toLowerCase();
-      if (v === "ru" || v === "en" || v === "uz") return v;
-    }
-    return "uz";
-  };
+  const getLang = () => localStorage.getItem("binafsha_lang") || localStorage.getItem("ba_lang") || "uz";
 
   const isLightTheme = () => {
-    const themeVal = (
-      document.documentElement.getAttribute("data-theme") ||
-      document.body.getAttribute("data-theme") ||
-      localStorage.getItem("ba_theme") ||
-      localStorage.getItem("theme") ||
-      ""
-    ).toLowerCase();
-    if (themeVal === "light") return true;
-    if (themeVal === "dark" || themeVal === "neon") return false;
-    return document.body.classList.contains("light") || document.documentElement.classList.contains("light");
+    const t = (document.documentElement.dataset.theme || localStorage.getItem("binafsha_theme") || "").toLowerCase();
+    return t === "light";
   };
 
-  const isGuestMode = () => {
-    if (localStorage.getItem("ba_guest") === "1" || localStorage.getItem("guest") === "true") return true;
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k === "ba_last_profile") continue;
-      const v = String(localStorage.getItem(k) || "");
-      if (/998[\s\-()]*\d{2}[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}/.test(v)) return false;
-    }
-    return true;
-  };
+  const isGuestMode = () => localStorage.getItem("binafsha_guest") === "1";
 
   const syncUI = () => {
     const light = isLightTheme();
@@ -4239,6 +4217,7 @@ document.addEventListener("click", () => {
     document.querySelectorAll("button, a").forEach((el) => {
       const txt = (el.textContent || "").trim();
 
+      // 1. Yorug' fonda "O'rnatish / Установить / Install" tugmasi matni aniq ko'rinsin
       if (/O.?rnatish|Установить|Install/i.test(txt) && txt.length < 25) {
         if (light) {
           el.style.setProperty("color", "#1f2937", "important");
@@ -4249,13 +4228,9 @@ document.addEventListener("click", () => {
           el.style.removeProperty("background");
           el.style.removeProperty("border");
         }
-            if (light) {
-      document.querySelectorAll("[style*='f5f3ff'], [style*='F5F3FF']").forEach((el) => {
-        el.style.setProperty("color", "#111827", "important");
-      });
-    }
       }
 
+      // 2. Top 5 / Top 10 tugmalari yorug' fonda
       if (/Top\s*(5|10)/i.test(txt)) {
         const bg = getComputedStyle(el).backgroundImage;
         if (light && (!bg || bg === "none")) {
@@ -4267,6 +4242,7 @@ document.addEventListener("click", () => {
         }
       }
 
+      // 3. Yopish / Close tugmasi
       if (/^(Yopish|Закрыть|Close)$/i.test(txt)) {
         el.style.setProperty("color", light ? "#1f2937" : "#ffffff", "important");
         el.style.setProperty("background", light ? "#ede9fe" : "#2d2b42", "important");
@@ -4274,7 +4250,8 @@ document.addEventListener("click", () => {
         el.style.setProperty("opacity", "1", "important");
       }
 
-      if (/Savat|Корзина|Cart|🛒/i.test(txt) || /cart/i.test(el.id || "")) {
+      // 4. Gostevoy (mehmon) rejimida savatcha tugmasini yashirish
+      if (/Savatcha|Корзина|Cart|🛒/i.test(txt)) {
         if (guest) {
           el.style.setProperty("display", "none", "important");
         } else {
@@ -4282,6 +4259,7 @@ document.addEventListener("click", () => {
         }
       }
 
+      // 5. Tema tugmasidagi Yorug' / Tungi matnini tilga moslash
       if (/Yorug|Tungi/i.test(txt) && lang !== "uz") {
         el.childNodes.forEach((n) => {
           if (n.nodeType === 3) {
@@ -4293,47 +4271,37 @@ document.addEventListener("click", () => {
       }
     });
 
-    document.querySelectorAll("div").forEach((box) => {
-      const st = getComputedStyle(box);
-      if (st.position === "fixed" && st.display !== "none" && box.offsetWidth > 250) {
-        const card = box.querySelector("div");
-        if (!card) return;
-        const txt = card.textContent || "";
-        if (!/Top dorilar|Top medicines|Топ лекарств|Mahsulot haqida|Махсулот хакида|О товаре|About product|Product details|Продуст детаилс/i.test(txt)) return;
-
-        if (light) {
-          card.style.setProperty("background", "#ffffff", "important");
-          card.style.setProperty("color", "#111827", "important");
-          card.querySelectorAll("div, p, span, h1, h2, h3, h4").forEach((ch) => {
-            if (!ch.closest("button")) {
-              ch.style.setProperty("color", "#111827", "important");
-            }
-          });
-          card.querySelectorAll("div").forEach((row) => {
-            const bg = getComputedStyle(row).backgroundColor;
-            if (bg && /rgb\(\s*(1[0-9]|2[0-9]|3[0-9]),/.test(bg)) {
-              row.style.setProperty("background", "#f5f3ff", "important");
-              row.style.setProperty("border", "1px solid #ddd6fe", "important");
-            }
-          });
-        } else {
-          card.style.removeProperty("background");
-          card.style.removeProperty("color");
-          card.querySelectorAll("div, p, span, h1, h2, h3, h4").forEach((ch) => {
-            if (!ch.closest("button")) ch.style.removeProperty("color");
-          });
-        }
+    // 6. Yorug' fonda "Top dorilar" va "Mahsulot haqida" modallarini oq fonga va to'q qora matnga o'tkazish
+    const topCard = document.querySelector("#baTopModal > div");
+    const prodCard = document.querySelector(".back.open .modal");
+    [topCard, prodCard].forEach((card) => {
+      if (!card) return;
+      if (light) {
+        card.style.setProperty("background", "#ffffff", "important");
+        card.style.setProperty("color", "#111827", "important");
+        card.querySelectorAll("div, p, span, h1, h2, h3, h4").forEach((ch) => {
+          if (!ch.closest("button")) ch.style.setProperty("color", "#111827", "important");
+        });
+        card.querySelectorAll("#baTopList > div").forEach((row) => {
+          row.style.setProperty("background", "#f5f3ff", "important");
+          row.style.setProperty("border", "1px solid #ddd6fe", "important");
+        });
+      } else {
+        card.style.removeProperty("background");
+        card.style.removeProperty("color");
+        card.querySelectorAll("div, p, span, h1, h2, h3, h4").forEach((ch) => {
+          if (!ch.closest("button")) ch.style.removeProperty("color");
+        });
+        card.querySelectorAll("#baTopList > div").forEach((row) => {
+          row.style.background = "rgba(168,85,247,.10)";
+          row.style.border = "1px solid rgba(168,85,247,.25)";
+        });
       }
     });
   };
-    if (light) {
-      document.querySelectorAll("[style*='f5f3ff'], [style*='F5F3FF']").forEach((el) => {
-        el.style.setProperty("color", "#111827", "important");
-      });
-    }
-  };
+
   syncUI();
-  setInterval(syncUI, 800);
+  setInterval(syncUI, 600);
 })();
 </script>
 <style>
@@ -4343,22 +4311,8 @@ document.addEventListener("click", () => {
   header .row > *:has(a[href*="instagram"]),
   header .row > a[href*="instagram"] { order: 2 !important; }
   header .row > *:has(.caret):first-of-type { order: 3 !important; }
-</style>
-<style>
-  body.light .controls button:last-child,
-  body[data-theme="light"] .controls button:last-child,
-  html.light .controls button:last-child,
-  html[data-theme="light"] .controls button:last-child,
-  .light .controls button:last-child {
-    background: #ffffff !important;
-    color: #1e1b2e !important;
-    border: 1px solid rgba(0, 0, 0, 0.12) !important;
-  }
-<style>
   .controls button.pill { background: var(--card, rgba(15,10,31,.88)) !important; color: var(--text, #fff) !important; }
-  body:has(.controls select[style*="255"]) .controls button.pill,
-  [data-theme="light"] .controls button.pill,
-  .light .controls button.pill { background: #ffffff !important; color: #1e1b2e !important; border-color: rgba(0,0,0,.14) !important; }
+  html[data-theme="light"] .controls button.pill { background: #ffffff !important; color: #1e1b2e !important; border-color: rgba(0,0,0,.14) !important; }
 </style>
 </body>
 </html>
