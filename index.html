@@ -3343,6 +3343,8 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+    ["Product details", "О товаре"],
+    ["Продуст детаилс", "О товаре"],
     ["Tungi", "Тёмная"],
     ["Yorug‘", "Светлая"],
     ["Yorug'", "Светлая"],
@@ -3808,6 +3810,8 @@ const _fixNode = (root) => {
   let n;
   const pairs = L === "uz"
     ? [
+        ["Product details", "Mahsulot haqida"],
+        ["Продуст детаилс", "Mahsulot haqida"],
         ["Dark", "Tungi"],
         ["Light", "Yorug‘"],
         ["Тёмная", "Tungi"],
@@ -4054,16 +4058,18 @@ document.addEventListener("click", () => {
       location.reload();
     };
 
-  const findUserPhone = () => {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k === "ba_last_profile") continue;
-      const val = String(localStorage.getItem(k) || "");
-      const m = val.match(/998[\s\-()]*\d{2}[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}|\b01[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}/);
-      if (m) return m[0];
-    }
-    return "";
-  };
+const findUserPhone = () => {
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k === "ba_last_profile") continue;
+    const val = String(localStorage.getItem(k) || "");
+    const m = val.match(/998[\s\-()]*\d{2}[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}|\b01[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}/);
+    if (m) return m[0];
+  }
+  const headerTxt = (document.querySelector("header, nav")?.textContent || "");
+  const hm = headerTxt.match(/998[\s\-()]*\d{2}[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}/);
+  return hm ? hm[0] : "";
+};
 
   const checkServerBan = async (rawPhone) => {
     const digits = String(rawPhone || "").replace(/\D/g, "");
@@ -4188,7 +4194,6 @@ document.addEventListener("click", () => {
     return "uz";
   };
 
-  // Faqat haqiqiy Yorug' rejim yoqilganda true qaytaradi (to'q fonda hech qachon true bo'lmaydi!)
   const isLightTheme = () => {
     const themeVal = (
       document.documentElement.getAttribute("data-theme") ||
@@ -4270,34 +4275,35 @@ document.addEventListener("click", () => {
       }
     });
 
-    // Modallar foni: faqat light rejimda oq, dark/neon rejimda esa asl qora rangini qaytaradi!
-    document.querySelectorAll("div, h2, h3").forEach((el) => {
-      if (el.children.length === 0 && /^(Top dorilar|Top medicines|Топ лекарств|Mahsulot haqida|Махсулот хакида|О товаре|About product|About the drug)$/i.test(el.textContent.trim())) {
-        let box = el.parentElement;
-        while (box && box !== document.body && box.offsetHeight < 180) box = box.parentElement;
-        if (box && box !== document.body && box.offsetHeight < window.innerHeight * 0.95) {
-          if (light) {
-            box.style.setProperty("background", "#ffffff", "important");
-            box.style.setProperty("color", "#111827", "important");
-            box.querySelectorAll("div, p, span, h1, h2, h3, h4").forEach((ch) => {
-              if (!ch.closest("button") && !/Nima uchun|Qanday ishlatiladi|Для чего|Способ применения|What it is|How to use/i.test(ch.textContent)) {
-                ch.style.setProperty("color", "#111827", "important");
-              }
-            });
-            box.querySelectorAll("div").forEach((row) => {
-              const bg = getComputedStyle(row).backgroundColor;
-              if (bg && /rgb\(\s*(1[0-9]|2[0-9]|3[0-9]),/.test(bg)) {
-                row.style.setProperty("background", "#f5f3ff", "important");
-                row.style.setProperty("border", "1px solid #ddd6fe", "important");
-              }
-            });
-          } else {
-            box.style.removeProperty("background");
-            box.style.removeProperty("color");
-            box.querySelectorAll("div, p, span, h1, h2, h3, h4").forEach((ch) => {
-              if (!ch.closest("button")) ch.style.removeProperty("color");
-            });
-          }
+    document.querySelectorAll("div").forEach((box) => {
+      const st = getComputedStyle(box);
+      if (st.position === "fixed" && st.display !== "none" && box.offsetWidth > 250) {
+        const card = box.querySelector("div");
+        if (!card) return;
+        const txt = card.textContent || "";
+        if (!/Top dorilar|Top medicines|Топ лекарств|Mahsulot haqida|О товаре|Product details|Продуст детаилс/i.test(txt)) return;
+
+        if (light) {
+          card.style.setProperty("background", "#ffffff", "important");
+          card.style.setProperty("color", "#111827", "important");
+          card.querySelectorAll("div, p, span, h1, h2, h3, h4").forEach((ch) => {
+            if (!ch.closest("button")) {
+              ch.style.setProperty("color", "#111827", "important");
+            }
+          });
+          card.querySelectorAll("div").forEach((row) => {
+            const bg = getComputedStyle(row).backgroundColor;
+            if (bg && /rgb\(\s*(1[0-9]|2[0-9]|3[0-9]),/.test(bg)) {
+              row.style.setProperty("background", "#f5f3ff", "important");
+              row.style.setProperty("border", "1px solid #ddd6fe", "important");
+            }
+          });
+        } else {
+          card.style.removeProperty("background");
+          card.style.removeProperty("color");
+          card.querySelectorAll("div, p, span, h1, h2, h3, h4").forEach((ch) => {
+            if (!ch.closest("button")) ch.style.removeProperty("color");
+          });
         }
       }
     });
