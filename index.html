@@ -4081,7 +4081,11 @@ document.addEventListener("click", () => {
     const phone = findUserPhone();
     if (!phone) return;
     const until = await checkServerBan(phone);
-    if (until) showBlackBan(until);
+    if (until) {
+      setTimeout(() => {
+        if (!_loggedOutBan) showBlackBan(until);
+      }, 3000);
+    }
   };
 
   let _cachedBans = {};
@@ -4198,11 +4202,19 @@ document.addEventListener("click", () => {
     return "uz";
   };
 
-  const isLightTheme = () =>
-    document.body.classList.contains("light") ||
-    document.documentElement.classList.contains("light") ||
-    document.documentElement.getAttribute("data-theme") === "light" ||
-    /light/i.test(localStorage.getItem("theme") || localStorage.getItem("ba_theme") || "");
+  const isLightTheme = () => {
+    const bg = getComputedStyle(document.body).backgroundColor || "";
+    const m = bg.match(/\d+/g);
+    if (m && m.length >= 3) {
+      const brightness = (Number(m[0]) + Number(m[1]) + Number(m[2])) / 3;
+      if (brightness > 170) return true;
+    }
+    return (
+      document.body.classList.contains("light") ||
+      document.documentElement.classList.contains("light") ||
+      /light/i.test(document.body.className + " " + (localStorage.getItem("theme") || localStorage.getItem("ba_theme") || ""))
+    );
+  };
 
   const isGuestMode = () => {
     if (localStorage.getItem("ba_guest") === "1" || localStorage.getItem("guest") === "true") return true;
