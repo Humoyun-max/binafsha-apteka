@@ -60,16 +60,13 @@ async function moderateWithGemini(text, base64Image) {
   const TOXIC_RE = /(jalab|qotoq|qo'toq|sik|kot|ko't|dalbayob|yeban|chich|suka|сука|бля|блять|пизд|хуй|ебан|нахуй|fuck|shit|bitch|asshole|what\s+the\s+heck|wtf|stfu|idiot|stupid)/i;
 
   if (SPAM_RE.test(clean.trim())) return { status: "spam", censored: clean, reason: "spam" };
-  if (TOXIC_RE.test(clean)) {
-    const masked = clean.replace(TOXIC_RE, (m) => "*".repeat(m.length));
-    return { status: "toxic", censored: masked, reason: "toxic" };
-  }
+  if (TOXIC_RE.test(clean)) return { status: "spam", censored: clean, reason: "toxic_ignored" };
   if (!GEMINI_KEY) return { status: "valid", censored: clean, reason: "" };
 
   try {
     const prompt = `Sen Binafsha Apteka saytining moderatori bo'lasan. Foydalanuvchi xabarini 3 toifadan biriga ajrat:
 1) "spam" — salomlashishlar (Salom, Privet, Hello, Hi, Assalomu alaykum, Qalesan, Kak dela, What's up), test so'zlar (test, 123, asd), ma'nosiz yoki dorixona/saytga aloqasi yo'q bekorchi gaplar.
-2) "toxic" — so'kinishlar, haqoratlar, qo'pol va tajovuzkor iboralar o'zbek, rus yoki ingliz tillarida (masalan: jalab, qotoq, suka, blyat, fuck, shit, bitch, what the heck, wtf va h.k.). Yomon so'zlarni *** bilan yashirib "censored" maydoniga yoz.
+2) "spam" — so'kinishlar, haqoratlar, qo'pol va tajovuzkor iboralar o'zbek, rus yoki ingliz tillarida (masalan: jalab, qotoq, suka, blyat, fuck, shit, bitch, what the heck, wtf va h.k.).
 3) "valid" — sayt xatosi, dori qidiruvi, narx, dostavka yoki xizmatni yaxshilash bo'yicha haqiqiy taklif yoki shikoyat.
 
 Faqat JSON qaytar: {"status":"spam|toxic|valid","censored":"..."}
