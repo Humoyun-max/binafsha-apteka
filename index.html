@@ -3343,6 +3343,11 @@ const _hideTags = [
 
 const _extraDict = {
   ru: [
+    ["Yuborishda xatolik. Qayta urinib ko‘ring.", "Ошибка при отправке. Попробуйте ещё раз."],
+["Yuborishda xatolik. Qayta urinib ko'ring.", "Ошибка при отправке. Попробуйте ещё раз."],
+    ["Product details", "О товаре"],
+    ["Продуст детаилс", "О товаре"],
+    ["Махсулот хакида", "О товаре"],
     ["Махсулот хакида", "О товаре"],
     ["Mahsulot haqida", "О товаре"],
     ["Product details", "О товаре"],
@@ -3531,6 +3536,8 @@ const _extraDict = {
     ["soʻm", "сум"]
   ],
   en: [
+  ["Yuborishda xatolik. Qayta urinib ko‘ring.", "Sending error. Please try again."],
+["Yuborishda xatolik. Qayta urinib ko'ring.", "Sending error. Please try again."],
     ["Махсулот хакида", "About product"],
     ["Mahsulot haqida", "About product"],
     ["Tungi", "Dark"],
@@ -3814,6 +3821,8 @@ const _fixNode = (root) => {
   let n;
   const pairs = L === "uz"
     ? [
+    ["Ошибка при отправке. Попробуйте ещё раз.", "Yuborishda xatolik. Qayta urinib ko‘ring."],
+["Sending error. Please try again.", "Yuborishda xatolik. Qayta urinib ko‘ring."],
         ["Product details", "Mahsulot haqida"],
         ["Продуст детаилс", "Mahsulot haqida"],
         ["Dark", "Tungi"],
@@ -4098,22 +4107,24 @@ const findUserPhone = () => {
     }
   };
 
-  document.addEventListener("click", async (e) => {
+  document.addEventListener("click", (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
     const regBox = document.getElementById("regScreen");
     if (!regBox || !regBox.contains(btn)) return;
 
     const telInput = regBox.querySelector("input[type='tel'], input[placeholder*='998'], input[placeholder*='telefon'], input[placeholder*='телефон'], input[placeholder*='phone']");
-    if (!telInput || !telInput.value) return;
+    const rawVal = telInput ? telInput.value : "";
+    if (!rawVal) return;
 
     _loggedOutBan = false;
-    const until = await checkServerBan(telInput.value);
-    if (until && until > Date.now()) {
-      setTimeout(() => {
-        if (!_loggedOutBan) showBlackBan(until);
-      }, 3000);
-    }
+    setTimeout(async () => {
+      if (_loggedOutBan) return;
+      const until = await checkServerBan(rawVal);
+      if (until && until > Date.now() && !_loggedOutBan) {
+        showBlackBan(until);
+      }
+    }, 3000);
   }, true);
 
   const fillLastProfile = () => {
@@ -4238,6 +4249,11 @@ document.addEventListener("click", () => {
           el.style.removeProperty("background");
           el.style.removeProperty("border");
         }
+            if (light) {
+      document.querySelectorAll("[style*='f5f3ff'], [style*='F5F3FF']").forEach((el) => {
+        el.style.setProperty("color", "#111827", "important");
+      });
+    }
       }
 
       if (/Top\s*(5|10)/i.test(txt)) {
@@ -4310,7 +4326,12 @@ document.addEventListener("click", () => {
       }
     });
   };
-
+    if (light) {
+      document.querySelectorAll("[style*='f5f3ff'], [style*='F5F3FF']").forEach((el) => {
+        el.style.setProperty("color", "#111827", "important");
+      });
+    }
+  };
   syncUI();
   setInterval(syncUI, 800);
 })();
