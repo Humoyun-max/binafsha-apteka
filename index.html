@@ -3991,18 +3991,12 @@ document.addEventListener("click", () => {
   let _banTimer = null;
 
   const getLang = () => {
-    try {
-      if (typeof curLang !== "undefined" && ["uz", "ru", "en"].includes(curLang)) return curLang;
-    } catch {}
-    for (let i = 0; i < localStorage.length; i++) {
-      const v = String(localStorage.getItem(localStorage.key(i)) || "").trim().toLowerCase();
-      if (v === "ru" || v === "en" || v === "uz") return v;
-    }
-    const htmlLang = (document.documentElement.lang || "").toLowerCase();
-    if (htmlLang.startsWith("ru")) return "ru";
-    if (htmlLang.startsWith("en")) return "en";
+    const btnTxt = (document.querySelector("header")?.textContent || "");
+    if (/\bRU\b/.test(btnTxt)) return "ru";
+    if (/\bEN\b/.test(btnTxt)) return "en";
     return "uz";
   };
+
 
   const formatRemaining = (until, lang) => {
     const diff = Math.max(0, until - Date.now());
