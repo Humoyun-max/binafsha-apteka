@@ -1577,19 +1577,22 @@
 
       if (window.__baInfoCache[L][cKey]) {
         applyInfo(window.__baInfoCache[L][cKey]);
-      } else if (L === "uz") {
-    const _gt1 = atob("aHR0cHM6Ly90cmFuc2xhdGUuZ29vZ2xlYXBpcy5jb20vdHJhbnNsYXRlX2Evc2luZ2xlP2NsaWVudD1ndHgmc2w9cnUmdGw9") + L + "&dt=t&q=" + encodeURIComponent(ruSrc);
-    fetch(_gUrl)
-          .then((r) => r.json())
-          .then((d) => {
-            if (d && d.ok && d.useFor && d.howTo) {
-              window.__baInfoCache[L][cKey] = d;
-              try { localStorage.setItem(LS_KEY, JSON.stringify(window.__baInfoCache[L])); } catch (_) {}
-              applyInfo(d);
-            }
-          })
-          .catch(() => {});
-      }
+  } else if (L === "uz") {
+    const _gt1 = atob("aHR0cHM6Ly90cmFuc2xhdGUuZ29vZ2xlYXBpcy5jb20vdHJhbnNsYXRlX2Evc2luZ2xlP2NsaWVudD1ndHgmc2w9cnUmdGw9dXomZHQ9dCZxPQ==") + encodeURIComponent(useFor + "\n|||\n" + howTo);
+    fetch(_gt1)
+      .then((r) => r.json())
+      .then((j) => {
+        const tr = ((j && j[0]) || []).map((x) => x[0] || "").join("");
+        const parts = tr.split("|||");
+        if (parts[0]) {
+          const d = { useFor: parts[0].trim(), howTo: (parts[1] || howTo).trim() };
+          window.__baInfoCache[L][cKey] = d;
+          try { localStorage.setItem(LS_KEY, JSON.stringify(window.__baInfoCache[L])); } catch (_) {}
+          applyInfo(d);
+        }
+      })
+      .catch(() => {});
+  }
 
       pModal.classList.add("open");
     };
