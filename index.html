@@ -4261,6 +4261,13 @@ document.addEventListener("click", () => {
 
       // 5. Tema tugmasidagi Yorug' / Tungi matnini tilga moslash
       if (/Yorug|Tungi/i.test(txt) && lang !== "uz") {
+        el.querySelectorAll("*").forEach((ch) => {
+          if (ch.children.length === 0 && /Yorug|Tungi/i.test(ch.textContent)) {
+            ch.textContent = ch.textContent
+              .replace(/Yorug[‘']/gi, lang === "ru" ? "Светлая" : "Light")
+              .replace(/Tungi/gi, lang === "ru" ? "Тёмная" : "Dark");
+          }
+        });
         el.childNodes.forEach((n) => {
           if (n.nodeType === 3) {
             n.nodeValue = n.nodeValue
@@ -4269,7 +4276,7 @@ document.addEventListener("click", () => {
           }
         });
       }
-    });
+
 
     // 6. Yorug' fonda "Top dorilar" va "Mahsulot haqida" modallarini oq fonga va to'q qora matnga o'tkazish
     const topCard = document.querySelector("#baTopModal > div");
