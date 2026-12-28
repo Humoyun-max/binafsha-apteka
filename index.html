@@ -3971,29 +3971,33 @@ const _bootFast = setInterval(() => {
 }, 60);
 
 let _fixTimer = null;
-const _obs = new MutationObserver(() => {
+const _obs = new MutationObserver((muts) => {
   clearTimeout(_fixTimer);
   _fixTimer = setTimeout(() => {
     _obs.disconnect();
-    _fixNode(document.body);
+    muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) _fixNode(n); }));
     _obs.observe(document.body, { childList: true, subtree: true });
-  }, 350);
+  }, 150);
 });
 _obs.observe(document.body, { childList: true, subtree: true });
-document.addEventListener("pointerdown", () => setTimeout(() => _fixNode(document.body), 0));
-document.addEventListener("click", () => {
-  setTimeout(() => _fixNode(document.body), 20);
-  setTimeout(() => _fixNode(document.body), 250);
-  setTimeout(() => _fixNode(document.body), 800);
+document.addEventListener("click", (e) => {
+  if (e.target.closest("header, .modal, #baTopModal")) {
+    setTimeout(() => _fixNode(document.body), 50);
+  }
 }, true);
 (function startBanWatcher() {
   let _loggedOutBan = false;
   let _banTimer = null;
 
   const getLang = () => {
+    if (window._pickedLang) return window._pickedLang;
     const btnTxt = (document.querySelector("header")?.textContent || "");
-    if (/\bRU\b/.test(btnTxt)) return "ru";
     if (/\bEN\b/.test(btnTxt)) return "en";
+    if (/\bRU\b/.test(btnTxt)) return "ru";
+    if (/\bUZ\b/.test(btnTxt)) return "uz";
+    const saved = String(localStorage.getItem("binafsha_lang") || localStorage.getItem("ba_lang") || localStorage.getItem("lang") || "").toLowerCase();
+    if (saved.startsWith("en")) return "en";
+    if (saved.startsWith("ru")) return "ru";
     return "uz";
   };
 
@@ -4207,7 +4211,7 @@ document.addEventListener("click", () => {
     const guest = isGuestMode();
     const lang = getLang();
 
-    document.querySelectorAll("button, a").forEach((el) => {
+    document.querySelectorAll("header button, header a, .controls button, .modal button, #baTopModal button").forEach((el) => {
       const txt = (el.textContent || "").trim();
 
       // 1. Yorug' fonda "O'rnatish / Установить / Install" tugmasi matni aniq ko'rinsin
@@ -4302,7 +4306,7 @@ document.addEventListener("click", () => {
 };
 
 syncUI();
-setInterval(syncUI, 600);
+setInterval(syncUI, 2000);
 })();
 </script>
 <style>
