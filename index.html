@@ -4078,6 +4078,8 @@ document.addEventListener("click", () => {
 
   const verify = async () => {
     if (_loggedOutBan) return;
+    const regBox = document.getElementById("regScreen");
+    if (regBox && regBox.offsetParent !== null && getComputedStyle(regBox).display !== "none") return;
     const phone = findUserPhone();
     if (!phone) return;
     const until = await checkServerBan(phone);
@@ -4088,23 +4090,7 @@ document.addEventListener("click", () => {
     }
   };
 
-  let _cachedBans = {};
-  const preloadBanForInput = async (rawPhone) => {
-    const digits = String(rawPhone || "").replace(/\D/g, "");
-    if (digits.length < 9 || digits.endsWith("939368020")) return;
-    const key = digits.slice(-9);
-    const until = await checkServerBan(digits);
-    if (until) _cachedBans[key] = until;
-    else delete _cachedBans[key];
-  };
-
-  document.addEventListener("input", (e) => {
-    if (e.target && (e.target.type === "tel" || /998|telefon|телефон|phone/i.test(e.target.placeholder || ""))) {
-      preloadBanForInput(e.target.value);
-    }
-  }, true);
-
-  document.addEventListener("click", (e) => {
+  document.addEventListener("click", async (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
     const regBox = document.getElementById("regScreen");
@@ -4113,10 +4099,9 @@ document.addEventListener("click", () => {
     const telInput = regBox.querySelector("input[type='tel'], input[placeholder*='998'], input[placeholder*='telefon'], input[placeholder*='телефон'], input[placeholder*='phone']");
     if (!telInput || !telInput.value) return;
 
-    const digits = String(telInput.value || "").replace(/\D/g, "");
-    const until = _cachedBans[digits.slice(-9)];
+    _loggedOutBan = false;
+    const until = await checkServerBan(telInput.value);
     if (until && until > Date.now()) {
-      _loggedOutBan = false;
       setTimeout(() => {
         if (!_loggedOutBan) showBlackBan(until);
       }, 3000);
@@ -4170,11 +4155,12 @@ document.addEventListener("click", () => {
 
   fillLastProfile();
   setTimeout(fillLastProfile, 300);
-  try { const last = JSON.parse(localStorage.getItem("ba_last_profile") || "{}"); if (last.phone) preloadBanForInput(last.phone); } catch {}
+
   verify();
   setInterval(verify, 5000);
 };
 })();
+
 document.addEventListener("click", () => {
   setTimeout(() => {
     const regBox = document.getElementById("regScreen") || document.body;
@@ -4202,18 +4188,18 @@ document.addEventListener("click", () => {
     return "uz";
   };
 
+  // Faqat haqiqiy Yorug' rejim yoqilganda true qaytaradi (to'q fonda hech qachon true bo'lmaydi!)
   const isLightTheme = () => {
-    const bg = getComputedStyle(document.body).backgroundColor || "";
-    const m = bg.match(/\d+/g);
-    if (m && m.length >= 3) {
-      const brightness = (Number(m[0]) + Number(m[1]) + Number(m[2])) / 3;
-      if (brightness > 170) return true;
-    }
-    return (
-      document.body.classList.contains("light") ||
-      document.documentElement.classList.contains("light") ||
-      /light/i.test(document.body.className + " " + (localStorage.getItem("theme") || localStorage.getItem("ba_theme") || ""))
-    );
+    const themeVal = (
+      document.documentElement.getAttribute("data-theme") ||
+      document.body.getAttribute("data-theme") ||
+      localStorage.getItem("ba_theme") ||
+      localStorage.getItem("theme") ||
+      ""
+    ).toLowerCase();
+    if (themeVal === "light") return true;
+    if (themeVal === "dark" || themeVal === "neon") return false;
+    return document.body.classList.contains("light") || document.documentElement.classList.contains("light");
   };
 
   const isGuestMode = () => {
@@ -4232,7 +4218,6 @@ document.addEventListener("click", () => {
     const guest = isGuestMode();
     const lang = getLang();
 
-    // 1. Tugmalar (O'rnatish, Yopish, Top 5/10, Savat, Yorug'/Tungi)
     document.querySelectorAll("button, a").forEach((el) => {
       const txt = (el.textContent || "").trim();
 
@@ -4253,7 +4238,7 @@ document.addEventListener("click", () => {
         if (light && (!bg || bg === "none")) {
           el.style.setProperty("color", "#374151", "important");
           el.style.setProperty("background", "#f3f4f6", "important");
-        } else if (!light) {
+        } else {
           el.style.removeProperty("color");
           el.style.removeProperty("background");
         }
@@ -4274,7 +4259,6 @@ document.addEventListener("click", () => {
         }
       }
 
-      // Tepa tema tugmasidagi "☀ Yorug‘" / "☾ Tungi" matnini tilga moslash
       if (/Yorug|Tungi/i.test(txt) && lang !== "uz") {
         el.childNodes.forEach((n) => {
           if (n.nodeType === 3) {
@@ -4286,36 +4270,32 @@ document.addEventListener("click", () => {
       }
     });
 
-    // 2. Modal sarlavhasi (Mahsulot haqida -> О товаре / About product) va yorug' fonda "Top dorilar" / "Mahsulot haqida" ranglari
-    document.querySelectorAll("div, h2, h3, span, p").forEach((el) => {
-      if (el.children.length === 0) {
-        const t = el.textContent.trim();
-        if (lang === "ru" && /^(Махсулот хакида|Mahsulot haqida)$/i.test(t)) el.textContent = "О товаре";
-        if (lang === "en" && /^(Махсулот хакида|Mahsulot haqida)$/i.test(t)) el.textContent = "About product";
-      }
-
-      if (light) {
-        // Inline oq rangli (#f5f3ff) yo'riqnoma matnlarini to'q qoraga o'tkazish
-        if (el.style && /f5f3ff|fff/i.test(el.style.color || "")) {
-          el.style.setProperty("color", "#111827", "important");
-        }
-        // "Top dorilar" va "Mahsulot haqida" oynalarini yorug' fonga o'tkazish
-        if (el.children.length === 0 && /^(Top dorilar|Top medicines|Топ лекарств|Mahsulot haqida|Махсулот хакида|О товаре|About product)$/i.test(el.textContent.trim())) {
-          let box = el.parentElement;
-          while (box && box !== document.body && box.offsetHeight < 180) box = box.parentElement;
-          if (box && box !== document.body && box.offsetHeight < window.innerHeight * 0.95) {
+    // Modallar foni: faqat light rejimda oq, dark/neon rejimda esa asl qora rangini qaytaradi!
+    document.querySelectorAll("div, h2, h3").forEach((el) => {
+      if (el.children.length === 0 && /^(Top dorilar|Top medicines|Топ лекарств|Mahsulot haqida|Махсулот хакида|О товаре|About product|About the drug)$/i.test(el.textContent.trim())) {
+        let box = el.parentElement;
+        while (box && box !== document.body && box.offsetHeight < 180) box = box.parentElement;
+        if (box && box !== document.body && box.offsetHeight < window.innerHeight * 0.95) {
+          if (light) {
             box.style.setProperty("background", "#ffffff", "important");
             box.style.setProperty("color", "#111827", "important");
             box.querySelectorAll("div, p, span, h1, h2, h3, h4").forEach((ch) => {
-              if (!ch.closest("button")) ch.style.setProperty("color", "#111827", "important");
+              if (!ch.closest("button") && !/Nima uchun|Qanday ishlatiladi|Для чего|Способ применения|What it is|How to use/i.test(ch.textContent)) {
+                ch.style.setProperty("color", "#111827", "important");
+              }
             });
-            // Ichidagi dori kartochkalari (Top 3 ichidagi qatorlar)
             box.querySelectorAll("div").forEach((row) => {
               const bg = getComputedStyle(row).backgroundColor;
               if (bg && /rgb\(\s*(1[0-9]|2[0-9]|3[0-9]),/.test(bg)) {
                 row.style.setProperty("background", "#f5f3ff", "important");
                 row.style.setProperty("border", "1px solid #ddd6fe", "important");
               }
+            });
+          } else {
+            box.style.removeProperty("background");
+            box.style.removeProperty("color");
+            box.querySelectorAll("div, p, span, h1, h2, h3, h4").forEach((ch) => {
+              if (!ch.closest("button")) ch.style.removeProperty("color");
             });
           }
         }
@@ -4324,7 +4304,7 @@ document.addEventListener("click", () => {
   };
 
   syncUI();
-  setInterval(syncUI, 700);
+  setInterval(syncUI, 800);
 })();
 </script>
 <style>
