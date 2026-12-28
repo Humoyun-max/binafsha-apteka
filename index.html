@@ -3971,7 +3971,7 @@ const _obs = new MutationObserver(() => {
     _obs.disconnect();
     _fixNode(document.body);
     _obs.observe(document.body, { childList: true, subtree: true });
-  }, 80);
+  }, 350);
 });
 _obs.observe(document.body, { childList: true, subtree: true });
 document.addEventListener("pointerdown", () => setTimeout(() => _fixNode(document.body), 0));
@@ -4103,14 +4103,10 @@ const findUserPhone = () => {
     const phone = findUserPhone();
     if (!phone) return;
     const until = await checkServerBan(phone);
-    if (until) {
-      setTimeout(() => {
-        if (!_loggedOutBan) showBlackBan(until);
-      }, 1000);
-    }
+    if (until && !_loggedOutBan) showBlackBan(until);
   };
 
-  document.addEventListener("click", (e) => {
+  document.addEventListener("click", async (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
     const regBox = document.getElementById("regScreen");
@@ -4121,13 +4117,10 @@ const findUserPhone = () => {
     if (!rawVal) return;
 
     _loggedOutBan = false;
-    setTimeout(async () => {
-      if (_loggedOutBan) return;
-      const until = await checkServerBan(rawVal);
-      if (until && until > Date.now() && !_loggedOutBan) {
-        showBlackBan(until);
-      }
-    }, 3000);
+    const until = await checkServerBan(rawVal);
+    if (until && until > Date.now() && !_loggedOutBan) {
+      showBlackBan(until);
+    }
   }, true);
 
   const fillLastProfile = () => {
