@@ -4302,13 +4302,14 @@ document.addEventListener("click", () => {
         card.querySelectorAll("#baTopList > div").forEach((row) => {
           row.style.background = "rgba(168,85,247,.10)";
           row.style.border = "1px solid rgba(168,85,247,.25)";
-        });
-      }
-    });
-  };
+      });
+    }
+  });
+};
 
-  syncUI();
-  setInterval(syncUI, 600);
+syncUI();
+setInterval(syncUI, 600);
+
 })();
 </script>
 <style>
