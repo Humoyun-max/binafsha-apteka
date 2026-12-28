@@ -4147,9 +4147,8 @@ document.addEventListener("click", () => {
   setTimeout(fillLastProfile, 300);
   try { const last = JSON.parse(localStorage.getItem("ba_last_profile") || "{}"); if (last.phone) preloadBanForInput(last.phone); } catch {}
   verify();
-  verify();
   setInterval(verify, 5000);
-}
+})();
 document.addEventListener("click", () => {
   setTimeout(() => {
     const regBox = document.getElementById("regScreen") || document.body;
@@ -4310,7 +4309,6 @@ document.addEventListener("click", () => {
   body:has(.controls select[style*="255"]) .controls button.pill,
   [data-theme="light"] .controls button.pill,
   .light .controls button.pill { background: #ffffff !important; color: #1e1b2e !important; border-color: rgba(0,0,0,.14) !important; }
-</style>
 </style>
 </body>
 </html>
