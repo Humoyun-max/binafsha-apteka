@@ -439,5 +439,18 @@
     "date": "2026-12-29",
     "time": "11:50:57",
     "status": "cancelled"
+  },
+  {
+    "id": "380226",
+    "name": "Humoyun",
+    "phone": "+998 93 936 80 20",
+    "delivery": "Dostavka",
+    "items": "- A.A.G. Aktivniy kaltsiy (banan) susp. 330ml №1 — 1 dona (12,000 soʻm)",
+    "sum": 12000,
+    "addr": "185, Farovon Turmush ko'chasi, Chekshoʻra mahallasi",
+    "loc": "https://www.google.com/maps?q=40.381648,71.727801",
+    "date": "2026-12-29",
+    "time": "12:13:00",
+    "status": "pending"
   }
 ]
