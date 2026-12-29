@@ -63,13 +63,20 @@ async function moderateWithGemini(text, base64Image) {
   if (TOXIC_RE.test(clean)) return { status: "spam", censored: clean, reason: "toxic_ignored" };
   if (!GEMINI_KEY) return { status: "valid", censored: clean, reason: "" };
 
-  try {
-    const prompt = `Sen Binafsha Apteka saytining qat'iy moderatorisan. Foydalanuvchi yuborgan matn VA rasmni tekshirib 3 toifadan biriga ajrat:
-1) "spam" — salomlashishlar (Salom, Privet, Hello, Hi, Assalomu alaykum, Qalesan, Kak dela, What's up), test so'zlar (test, 123, asd), ma'nosiz yoki dorixonaga aloqasi yo'q bekorchi gaplar.
-2) "bad" — so'kinishlar, haqoratlar, noo'rin/behayo/erotik matn yoki rasm (bikini, ichki kiyim, tanishuv, sexy, girl, 18+ va h.k.).
-3) "valid" — sayt xatosi, dori qidiruvi, narx, dostavka, chek/retsept rasmi yoki xizmatni yaxshilash bo'yicha haqiqiy taklif yoki shikoyat.
+async function moderateWithGemini(text, base64Image) {
+  const clean = String(text || "").trim();
+  const SPAM_RE = /^(salom|assalomu\s*alaykum|privet|привет|hello|hi|hey|yo|qalesan|qalaysiz|nima\s*gap|kak\s*dela|как\s*дела|test|тест|ok|xm|hm|\d+|[a-z]{1,3})[!?. ]*$/i;
 
-Faqat sof JSON qaytar (markdownsiz): {"status":"spam|bad|valid","censored":"...","reason":"..."}
+  if (SPAM_RE.test(clean)) return { status: "spam", censored: clean, reason: "spam" };
+  if (!GEMINI_KEY) return { status: "valid", censored: clean, reason: "" };
+
+  try {
+    const prompt = `Sen Binafsha Apteka saytining qat'iy moderatorisan. Foydalanuvchi xabari va rasmini 3 toifadan biriga ajrat:
+1) "spam" — salomlashish, test, ma'nosiz yoki dorixonaga aloqasi yo'q bekorchi gaplar.
+2) "bad" — har qanday tildagi (o'zbek, rus, ingliz) so'kinishlar, haqoratlar, kamsitishlar, tahdidlar, tanishuv yoki 18+/behayo/erotik matn va rasmlar.
+3) "valid" — sayt xatosi, dori qidiruvi, narx, dostavka, chek/retsept yoki xizmatni yaxshilash bo'yicha haqiqiy taklif yoki shikoyat.
+
+Faqat sof JSON qaytar: {"status":"spam|bad|valid","censored":"***","reason":"..."}
 Xabar: ${JSON.stringify(clean)}`;
 
     const parts = [{ text: prompt }];
@@ -85,15 +92,22 @@ Xabar: ${JSON.stringify(clean)}`;
       body: JSON.stringify({
         contents: [{ parts }],
         safetySettings: [
-          { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
-          { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
-          { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
-          { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
+          { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_LOW_AND_ABOVE" },
+          { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_LOW_AND_ABOVE" },
+          { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_LOW_AND_ABOVE" },
+          { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_LOW_AND_ABOVE" }
         ],
         generationConfig: { responseMimeType: "application/json" }
       })
     });
     const j = await r.json();
+
+    // Agar Gemini xabarni xavfsizlik filtri bilan bloklasa — demak 100% behayo yoki haqoratli xabar
+    const blockReason = j?.promptFeedback?.blockReason || j?.candidates?.[0]?.finishReason || "";
+    if (/SAFETY|PROHIBITED|BLOCKLIST|OTHER/i.test(blockReason)) {
+      return { status: "bad", censored: "***", reason: "Nomaqbul yoki haqoratli mazmun" };
+    }
+
     const raw = (j?.candidates?.[0]?.content?.parts?.[0]?.text || "{}")
       .replace(/```json/gi, "").replace(/```/g, "").trim();
     const parsed = JSON.parse(raw);
