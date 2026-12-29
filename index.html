@@ -3630,17 +3630,9 @@ const _hideTags = [
 window._pickedLang = "";
 const _getLang = () => {
   if (window._pickedLang) return window._pickedLang;
-  const btns = [...document.querySelectorAll("header button")];
-  for (const b of btns) {
-    if (b.offsetParent === null) continue;
-    const t = b.textContent.replace(/[▾▼]/g, "").trim();
-    if (/^(🇺🇸|🇬🇧)?\s*EN$/i.test(t)) return "en";
-    if (/^(🇷🇺)?\s*RU$/i.test(t)) return "ru";
-    if (/^(🇺🇿)?\s*UZ$/i.test(t)) return "uz";
-  }
-  const hdr = document.querySelector("header")?.textContent || "";
-  if (hdr.includes("Cart")) return "en";
-  if (hdr.includes("Корзина")) return "ru";
+  const saved = (localStorage.getItem("binafsha_lang") || localStorage.getItem("ba_lang") || localStorage.getItem("lang") || "").toLowerCase();
+  if (saved.startsWith("ru")) return "ru";
+  if (saved.startsWith("en")) return "en";
   return "uz";
 };
 
@@ -4037,6 +4029,30 @@ const _fixNode = (root) => {
       }
     }
     if (/Медицинские изделия/i.test(v)) v = v.replace(/Медицинские изделия/gi, L === "en" ? "Medical supplies" : L === "uz" ? "Tibbiy buyumlar" : "Медицинские изделия");
+    if (/Dostavka uchun avval manzilni kiriting!?/i.test(v)) {
+      v = v.replace(/Dostavka uchun avval manzilni kiriting!?/gi, L === "ru" ? "Для доставки сначала введите адрес!" : L === "en" ? "Please enter your address first for delivery!" : "Dostavka uchun avval manzilni kiriting!");
+    }
+    if (/Your order \(#(\d+)\) has been received! An operator will contact you shortly\./i.test(v)) {
+      v = v.replace(/Your order \(#(\d+)\) has been received! An operator will contact you shortly\./gi,
+        L === "ru" ? "Ваш заказ (#$1) принят! Оператор скоро свяжется с вами." :
+        L === "uz" ? "Buyurtmangiz (#$1) qabul qilindi! Operator tez orada bogʻlanadi." :
+        "Your order (#$1) has been received! An operator will contact you shortly.");
+    }
+    if (/Aptekagacha masofa:/i.test(v)) {
+      v = v.replace(/Aptekagacha masofa:/gi, L === "ru" ? "Расстояние до аптеки:" : L === "en" ? "Distance to pharmacy:" : "Aptekagacha masofa:");
+    }
+        if (/Xabaringiz yuborildi!?/i.test(v)) {
+      v = v.replace(/Xabaringiz yuborildi!?/gi, L === "ru" ? "Ваше сообщение отправлено!" : L === "en" ? "Your message has been sent!" : "Xabaringiz yuborildi!");
+    }
+    if (/Rasm yuklash \(ixtiyoriy\)/i.test(v)) {
+      v = v.replace(/Rasm yuklash \(ixtiyoriy\)/gi, L === "ru" ? "Загрузить фото (необязательно)" : L === "en" ? "Upload image (optional)" : "Rasm yuklash (ixtiyoriy)");
+    }
+    if (/Masofa:\s*~([\d.,]+\s*km)\s*·\s*Taxminiy taksi:/i.test(v)) {
+      v = v.replace(/Masofa:\s*~([\d.,]+\s*km)\s*·\s*Taxminiy taksi:/gi,
+        L === "ru" ? "Расстояние: ~$1 · Примерное такси:" :
+        L === "en" ? "Distance: ~$1 · Estimated taxi:" :
+        "Masofa: ~$1 · Taxminiy taksi:");
+    }
     if (/\b(Neon|Неон)\b/.test(v)) v = v.replace(/\b(Neon|Неон)\b/g, L === "ru" ? "Неон" : "Neon");
     if (/\b(Dark|Тёмная|Tungi)\b/.test(v)) v = v.replace(/\b(Dark|Тёмная|Tungi)\b/g, L === "ru" ? "Тёмная" : L === "en" ? "Dark" : "Tungi");
     if (/\b(Light|Светлая|Yorug[ʻ‘'’])\b/.test(v)) v = v.replace(/\b(Light|Светлая|Yorug[ʻ‘'’])\b/g, L === "ru" ? "Светлая" : L === "en" ? "Light" : "Yorugʻ");
@@ -4044,11 +4060,11 @@ const _fixNode = (root) => {
   if (v !== n.nodeValue) n.nodeValue = v;
   }
 
-  // Faqat ekranda ko'rinib turgan birinchi 45 ta kartochka va ochiq modallarni DARHOL (0 lag) tarjima qilish
+  // Faqat ekranda ko'rinib turgan birinchi 24 ta kartochka va ochiq modallarni tarjima qilish (0 lag)
   const cards = Array.from(root.querySelectorAll?.(
     ".card h3, #grid h3, #baTopList div[style*='font-weight'], #cartList div[style*='font-weight'], #mDrugName, #buyDrugName"
   ) || []);
-  const limit = Math.min(cards.length, 45);
+  const limit = Math.min(cards.length, 24);
   for (let i = 0; i < limit; i++) {
     const el = cards[i];
     if (el.children.length === 0 && el.textContent.trim().length > 2) {
@@ -4062,7 +4078,6 @@ const _fixNode = (root) => {
   }
 };
 
-// Pastga aylantirganda (scroll) yangi ko'ringan kartochkalarni ham yengil tarjima qilish
 let _scrollTrTimer = null;
 window.addEventListener("scroll", () => {
   clearTimeout(_scrollTrTimer);
@@ -4071,13 +4086,13 @@ window.addEventListener("scroll", () => {
     if (!window._trDrugName) return;
     document.querySelectorAll(".card h3, #grid h3").forEach((el) => {
       const r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight + 300 && r.bottom > -300) {
+      if (r.top < window.innerHeight + 250 && r.bottom > -250) {
         if (!el.dataset.origName) el.dataset.origName = el.textContent.replace(/^#\d+\.\s*/, "");
         const tr = window._trDrugName(el.dataset.origName, L);
         if (el.textContent !== tr) el.textContent = tr;
       }
     });
-  }, 80);
+  }, 100);
 }, { passive: true });
 
 setTimeout(() => _fixNode(document.body), 120);
@@ -4098,36 +4113,55 @@ const _obs = new MutationObserver((muts) => {
     muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) _fixNode(n); }));
     _obs.observe(document.body, { childList: true });
     _isFixing = false;
-  }, 150);
+  }, 180);
 });
 _obs.observe(document.body, { childList: true });
 
 document.addEventListener("click", (e) => {
-  if (e.target.closest("header")) {
-    setTimeout(() => _fixNode(document.body), 60);
-    setTimeout(() => _fixNode(document.body), 250);
+  const txt = (e.target.textContent || "").trim();
+  // Faqat til tugmasi bosilgandagina tilni saqlaymiz va darhol tarjima qilamiz
+  if (/^(🇺🇿\s*UZ|🇷🇺\s*RU|🇺🇸\s*EN|🇬🇧\s*EN|O['‘ʻ]zbek|Русский|English)$/i.test(txt)) {
+    const picked = /RU|Рус/i.test(txt) ? "ru" : /EN|Eng/i.test(txt) ? "en" : "uz";
+    window._pickedLang = picked;
+    localStorage.setItem("binafsha_lang", picked);
+    setTimeout(() => _fixNode(document.body), 50);
+    setTimeout(() => _fixNode(document.body), 220);
     return;
   }
-  const modal = e.target.closest(".modal, #baTopModal, .controls, #pills");
+  const modal = e.target.closest(".modal, #baTopModal");
   if (modal) {
-    setTimeout(() => _fixNode(document.querySelector(".back.open .modal, #baTopModal") || document.body), 50);
+    setTimeout(() => _fixNode(modal), 80);
+    setTimeout(() => _fixNode(modal), 450);
   }
 }, true);
+
 (function startBanWatcher() {
   let _loggedOutBan = false;
   let _banTimer = null;
 
   const getLang = () => {
     if (window._pickedLang) return window._pickedLang;
-    const btnTxt = (document.querySelector("header")?.textContent || "");
-    if (/\bEN\b/.test(btnTxt)) return "en";
-    if (/\bRU\b/.test(btnTxt)) return "ru";
-    if (/\bUZ\b/.test(btnTxt)) return "uz";
     const saved = String(localStorage.getItem("binafsha_lang") || localStorage.getItem("ba_lang") || localStorage.getItem("lang") || "").toLowerCase();
-    if (saved.startsWith("en")) return "en";
     if (saved.startsWith("ru")) return "ru";
+    if (saved.startsWith("en")) return "en";
+    if (saved.startsWith("uz")) return "uz";
+    const hdr = document.querySelector("header")?.textContent || "";
+    if (/Корзина|Меню|Выйти|Светлая|Тёмная|Неон/.test(hdr)) return "ru";
+    if (/Cart|Menu|Log out|Light|Dark/.test(hdr)) return "en";
     return "uz";
   };
+
+  // Mehmon rejimi bosilganda eski banlangan profilni tozalash
+  document.addEventListener("click", (e) => {
+    const t = (e.target.textContent || "").trim();
+    if (/Mehmon|Гост|Guest/i.test(t) && t.length < 40) {
+      localStorage.setItem("binafsha_guest", "1");
+      ["binafsha_user", "ba_user", "user", "profile", "binafsha_profile", "ba_profile"].forEach((k) => localStorage.removeItem(k));
+      const oldBan = document.getElementById("ba_ban_overlay");
+      if (oldBan) oldBan.remove();
+    }
+  }, true);
+
 
 
   const formatRemaining = (until, lang) => {
@@ -4163,6 +4197,7 @@ document.addEventListener("click", (e) => {
   };
 
   const showBlackBan = (until) => {
+      if (localStorage.getItem("binafsha_guest") === "1") return;
     const lang = getLang();
     const L = T[lang] || T.uz;
     if (document.getElementById("ba_ban_overlay")) return;
