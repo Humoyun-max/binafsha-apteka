@@ -4041,7 +4041,7 @@ const _fixNode = (root) => {
     if (/Aptekagacha masofa:/i.test(v)) {
       v = v.replace(/Aptekagacha masofa:/gi, L === "ru" ? "Расстояние до аптеки:" : L === "en" ? "Distance to pharmacy:" : "Aptekagacha masofa:");
     }
-        if (/Xabaringiz yuborildi!?/i.test(v)) {
+    if (/Xabaringiz yuborildi!?/i.test(v)) {
       v = v.replace(/Xabaringiz yuborildi!?/gi, L === "ru" ? "Ваше сообщение отправлено!" : L === "en" ? "Your message has been sent!" : "Xabaringiz yuborildi!");
     }
     if (/Rasm yuklash \(ixtiyoriy\)/i.test(v)) {
