@@ -4003,8 +4003,13 @@ const _fixNode = (root) => {
     if (/so[ʻ‘'’]m|\bсум\b|\bUZS\b/i.test(v)) v = v.replace(/so[ʻ‘'’]m|\bсум\b|\bUZS\b/gi, somRep);
     if (/Savatcha\s*\(|Корзина\s*\(|Cart\s*\(/i.test(v)) v = v.replace(/Savatcha\s*\(|Корзина\s*\(|Cart\s*\(/gi, cartRep);
     if (/O[ʻ‘'’]rnatish|Установить|Install/i.test(v)) v = v.replace(/O[ʻ‘'’]rnatish|Установить|Install/gi, L === "ru" ? "Установить" : L === "en" ? "Install" : "Oʻrnatish");
-    if (/Nusxadan qo[ʻ‘'’]yish|Вставить из буфера|Paste from clipboard/i.test(v)) v = v.replace(/Nusxadan qo[ʻ‘'’]yish|Вставить из буфера|Paste from clipboard/gi, L === "ru" ? "Вставить из буфера" : L === "en" ? "Paste from clipboard" : "Nusxadan qoʻyish");
+    if (/Nusxadan qo[ʻ‘'’]yish|Вставить из буфера|Paste from clipboard|Паста from clipboard/i.test(v)) {
+      v = v.replace(/Nusxadan qo[ʻ‘'’]yish|Вставить из буфера|Paste from clipboard|Паста from clipboard/gi, L === "ru" ? "Вставить из буфера" : L === "en" ? "Paste from clipboard" : "Nusxadan qoʻyish");
+    }
     if (/Fayldan tanlash|Выбрать из файла|Choose from file/i.test(v)) v = v.replace(/Fayldan tanlash|Выбрать из файла|Choose from file/gi, L === "ru" ? "Выбрать из файла" : L === "en" ? "Choose from file" : "Fayldan tanlash");
+    if (/Taxminiy dostavka \(taksi\):|Примерная доставка \(такси\):|Estimated delivery \(taxi\):/i.test(v)) {
+      v = v.replace(/Taxminiy dostavka \(taksi\):|Примерная доставка \(такси\):|Estimated delivery \(taxi\):/gi, L === "ru" ? "Примерная доставка (такси):" : L === "en" ? "Estimated delivery (taxi):" : "Taxminiy dostavka (taksi):");
+    }
     if (/Top dorilar|Топ лекарств|Top medicines/i.test(v)) v = v.replace(/Top dorilar|Топ лекарств|Top medicines/gi, L === "ru" ? "Топ лекарств" : L === "en" ? "Top medicines" : "Top dorilar");
     if (/\b(Barchasi|Все|All)\b/i.test(v)) v = v.replace(/\b(Barchasi|Все|All)\b/gi, L === "ru" ? "Все" : L === "en" ? "All" : "Barchasi");
     if (/Медицинские изделия/i.test(v)) v = v.replace(/Медицинские изделия/gi, L === "en" ? "Medical supplies" : L === "uz" ? "Tibbiy buyumlar" : "Медицинские изделия");
@@ -4015,7 +4020,7 @@ const _fixNode = (root) => {
   if (v !== n.nodeValue) n.nodeValue = v;
   }
 
-  // Faqat ekranda ko'rinib turgan birinchi 36 ta kartochka va ochiq modallarni DARHOL (0 lag) tarjima qilish
+  // Faqat ekranda ko'rinib turgan birinchi 45 ta kartochka va ochiq modallarni DARHOL (0 lag) tarjima qilish
   const cards = Array.from(root.querySelectorAll?.(
     ".card h3, #grid h3, #baTopList div[style*='font-weight'], #cartList div[style*='font-weight'], #mDrugName, #buyDrugName"
   ) || []);
@@ -4072,10 +4077,16 @@ const _obs = new MutationObserver((muts) => {
   }, 150);
 });
 _obs.observe(document.body, { childList: true });
+
 document.addEventListener("click", (e) => {
-  const modal = e.target.closest(".modal, #baTopModal, header");
+  if (e.target.closest("header")) {
+    setTimeout(() => _fixNode(document.body), 60);
+    setTimeout(() => _fixNode(document.body), 250);
+    return;
+  }
+  const modal = e.target.closest(".modal, #baTopModal, .controls, #pills");
   if (modal) {
-    setTimeout(() => _fixNode(document.querySelector(".back.open .modal, #baTopModal") || modal), 40);
+    setTimeout(() => _fixNode(document.querySelector(".back.open .modal, #baTopModal") || document.body), 50);
   }
 }, true);
 (function startBanWatcher() {
