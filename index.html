@@ -2510,6 +2510,13 @@
 
   const DICT = {
     ru: {
+      ["Select purchase unit", "Выберите единицу покупки"],
+      ["Селест пурчасе унит", "Выберите единицу покупки"],
+      ["Абоут продуст", "О товаре"],
+      ["O’rnatish", "Установить"],
+      ["so’m", "сум"],
+      ["Masofa: lokatsiya belgilanmagan", "Расстояние: локация не указана"],
+      ["Taxminiy dostavka (taksi):", "Примерная доставка (такси):"],
       "Qishki 24/7 xizmat · Binafsha Apteka": "Зимний сервис 24/7 · Binafsha Apteka",
       "Bahorgi 24/7 xizmat · Binafsha Apteka": "Весенний сервис 24/7 · Binafsha Apteka",
       "Yozgi 24/7 xizmat · Binafsha Apteka": "Летний сервис 24/7 · Binafsha Apteka",
@@ -2653,6 +2660,10 @@
       "Muhim eslatma: saytdagi maʼlumotlar tanishtiruv va buyurtma qoldirish uchun berilgan. Dori vositalarini qoʻllashdan oldin yoʻriqnomani oʻqing va shifokor yoki farmatsevt bilan maslahatlashing.": "Важное примечание: информация на сайте носит ознакомительный характер. Перед применением прочитайте инструкцию и проконсультируйтесь с врачом или фармацевтом."
     },
     en: {
+      ["O’rnatish", "Install"],
+      ["so’m", "UZS"],
+      ["Masofa: lokatsiya belgilanmagan", "Distance: location not set"],
+      ["Taxminiy dostavka (taksi):", "Estimated delivery (taxi):"],
       "Qishki 24/7 xizmat · Binafsha Apteka": "Winter 24/7 Service · Binafsha Apteka",
       "Bahorgi 24/7 xizmat · Binafsha Apteka": "Spring 24/7 Service · Binafsha Apteka",
       "Yozgi 24/7 xizmat · Binafsha Apteka": "Summer 24/7 Service · Binafsha Apteka",
@@ -3343,6 +3354,19 @@ const _hideTags = [
 
   const _extraDict = {
     ru: [
+      ["Avval savatchaga dori qo‘shing.", "Сначала добавьте лекарство в корзину."],
+      ["Avval savatchaga dori qo'shing.", "Сначала добавьте лекарство в корзину."],
+      ["Аввал саватчага дори ко‘шинг.", "Сначала добавьте лекарство в корзину."],
+      ["Dostavka uchun avval manzilni kiriting!", "Для доставки сначала введите адрес!"],
+      ["Buyurtma qilish", "Оформить заказ"],
+      ["Nusxadan qo‘yish", "Вставить из буфера"],
+      ["Nusxadan qo'yish", "Вставить из буфера"],
+      ["Fayldan tanlash", "Выбрать из файла"],
+      ["Infusion", "Инфузия (капельница)"],
+      ["Kukun (poroshok)", "Порошок"],
+      ["(poroshok)", ""],
+      ["Maz (malham)", "Мазь"],
+      ["(malham)", ""],
       ["Yorug‘", "Светлая"],
       ["Yorug'", "Светлая"],
       ["Tungi", "Тёмная"],
@@ -3463,6 +3487,18 @@ const _hideTags = [
       ["so'm", "сум"]
     ],
     en: [
+      ["Avval savatchaga dori qo‘shing.", "First add medicine to cart."],
+      ["Avval savatchaga dori qo'shing.", "First add medicine to cart."],
+      ["Avval sawatchaga dori ko‘shing.", "First add medicine to cart."],
+      ["Dostavka uchun avval manzilni kiriting!", "Please enter your address first for delivery!"],
+      ["Buyurtma qilish", "Place order"],
+      ["Nusxadan qo‘yish", "Paste from clipboard"],
+      ["Nusxadan qo'yish", "Paste from clipboard"],
+      ["Fayldan tanlash", "Choose from file"],
+      ["Kukun (poroshok)", "Powder"],
+      ["(poroshok)", ""],
+      ["Maz (malham)", "Ointment"],
+      ["(malham)", ""],
       ["Yorug‘", "Light"],
       ["Yorug'", "Light"],
       ["Светлая", "Light"],
@@ -3670,6 +3706,14 @@ const _fixNode = (root) => {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   let n;
   const pairs = L === "uz" ? [
+    ["Сначала добавьте лекарство в корзину.", "Avval savatchaga dori qo‘shing."],
+    ["First add medicine to cart.", "Avval savatchaga dori qo‘shing."],
+    ["Для доставки сначала введите адрес!", "Dostavka uchun avval manzilni kiriting!"],
+    ["Please enter your address first for delivery!", "Dostavka uchun avval manzilni kiriting!"],
+    ["Вставить из буфера", "Nusxadan qo‘yish"],
+    ["Paste from clipboard", "Nusxadan qo‘yish"],
+    ["Выбрать из файла", "Fayldan tanlash"],
+    ["Choose from file", "Fayldan tanlash"],
     ["Светлая", "Yorug‘"],
     ["Light", "Yorug‘"],
     ["Тёмная", "Tungi"],
@@ -3883,7 +3927,7 @@ const _fixNode = (root) => {
     });
   }
   const cards = Array.from(root.querySelectorAll?.(
-    ".card h3, #grid h3, #baTopList div[style*='font-weight'], .modal h2, .modal h3, .modal b, .modal strong, .modal div[style*='font-weight'], #cartList div[style*='font-weight']"
+    ".card h3, #grid h3, #baTopList div[style*='font-weight'], #cartList div[style*='font-weight'], #mDrugName, #buyDrugName"
   ) || []);
   let idx = 0;
   const runChunk = () => {
@@ -3903,26 +3947,26 @@ const _fixNode = (root) => {
   if (cards.length) runChunk();
 };
 
-_fixNode(document.body);
-let _bootCount = 0;
-const _bootFast = setInterval(() => {
-  _fixNode(document.body);
-  if (++_bootCount >= 25) clearInterval(_bootFast);
-}, 60);
+setTimeout(() => _fixNode(document.body), 120);
 
 let _fixTimer = null;
+let _isFixing = false;
 const _obs = new MutationObserver((muts) => {
+  if (_isFixing) return;
   clearTimeout(_fixTimer);
   _fixTimer = setTimeout(() => {
+    _isFixing = true;
     _obs.disconnect();
     muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) _fixNode(n); }));
     _obs.observe(document.body, { childList: true, subtree: true });
+    _isFixing = false;
   }, 150);
 });
 _obs.observe(document.body, { childList: true, subtree: true });
 document.addEventListener("click", (e) => {
-  if (e.target.closest("header, .modal, #baTopModal")) {
-    setTimeout(() => _fixNode(document.body), 50);
+  const modal = e.target.closest(".modal, #baTopModal, header");
+  if (modal) {
+    setTimeout(() => _fixNode(document.querySelector(".back.open .modal, #baTopModal") || modal), 40);
   }
 }, true);
 (function startBanWatcher() {
