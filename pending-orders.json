@@ -426,5 +426,18 @@
     "date": "2026-12-29",
     "time": "11:50:14",
     "status": "pending"
+  },
+  {
+    "id": "057733",
+    "name": "Humoyun",
+    "phone": "+998 93 936 80 20",
+    "delivery": "Oʻzim olib ketaman",
+    "items": "- Accu-Chek Active test-poloski №100 — 1 dona (330,000 soʻm)",
+    "sum": 330000,
+    "addr": "Oʻzim olib ketaman (Aptekadan)",
+    "loc": "",
+    "date": "2026-12-29",
+    "time": "11:50:57",
+    "status": "pending"
   }
 ]
