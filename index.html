@@ -4197,12 +4197,42 @@ document.addEventListener("click", () => {
   }, 15);
 }, true);
 (function fixAllSiteUI() {
-  const getLang = () => localStorage.getItem("binafsha_lang") || localStorage.getItem("ba_lang") || "uz";
+  // 1. 0 ms CSS: Yorug' rejimda barcha modallar va tugmalar kechikmasdan (darhol) moslashadi
+  if (!document.getElementById("ba_instant_light_css")) {
+    const st = document.createElement("style");
+    st.id = "ba_instant_light_css";
+    st.textContent = `
+      html[data-theme="light"] #baTopModal > div,
+      html[data-theme="light"] .back.open .modal {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      html[data-theme="light"] #baTopModal > div *:not(button),
+      html[data-theme="light"] .back.open .modal *:not(button) {
+        color: #111827 !important;
+      }
+      html[data-theme="light"] #baTopList > div {
+        background: #f5f3ff !important;
+        border: 1px solid #ddd6fe !important;
+      }
+      html[data-theme="light"] .baTopTab:not(.active) {
+        background: #f3f4f6 !important;
+        color: #1f2937 !important;
+      }
+    `;
+    document.head.appendChild(st);
+  }
 
-  const isLightTheme = () => {
-    const t = (document.documentElement.dataset.theme || localStorage.getItem("binafsha_theme") || "").toLowerCase();
-    return t === "light";
+  const getLang = () => {
+    if (window._pickedLang) return window._pickedLang;
+    const btnTxt = (document.querySelector("header")?.textContent || "");
+    if (/\bEN\b/.test(btnTxt)) return "en";
+    if (/\bRU\b/.test(btnTxt)) return "ru";
+    return "uz";
   };
+
+  const isLightTheme = () =>
+    (document.documentElement.dataset.theme || "").toLowerCase() === "light";
 
   const isGuestMode = () => localStorage.getItem("binafsha_guest") === "1";
 
@@ -4214,7 +4244,6 @@ document.addEventListener("click", () => {
     document.querySelectorAll("header button, header a, .controls button, .modal button, #baTopModal button").forEach((el) => {
       const txt = (el.textContent || "").trim();
 
-      // 1. Yorug' fonda "O'rnatish / Установить / Install" tugmasi matni aniq ko'rinsin
       if (/O.?rnatish|Установить|Install/i.test(txt) && txt.length < 25) {
         if (light) {
           el.style.setProperty("color", "#1f2937", "important");
@@ -4227,20 +4256,6 @@ document.addEventListener("click", () => {
         }
       }
 
-      // 2. Top 5 / Top 10 tugmalari yorug' fonda
-      if (/(Top|Топ)\s*(3|5|10)/i.test(txt)) {
-        const bg = getComputedStyle(el).backgroundImage;
-        if (light && (!bg || bg === "none")) {
-          el.style.setProperty("color", "#1f2937", "important");
-          el.style.setProperty("background", "#f3f4f6", "important");
-        } else {
-          el.style.removeProperty("color");
-          el.style.removeProperty("background");
-        }
-      }
-
-
-      // 3. Yopish / Close tugmasi
       if (/^(Yopish|Закрыть|Close)$/i.test(txt)) {
         el.style.setProperty("color", light ? "#1f2937" : "#ffffff", "important");
         el.style.setProperty("background", light ? "#ede9fe" : "#2d2b42", "important");
@@ -4248,7 +4263,6 @@ document.addEventListener("click", () => {
         el.style.setProperty("opacity", "1", "important");
       }
 
-      // 4. Gostevoy (mehmon) rejimida savatcha tugmasini yashirish
       if (/Savatcha|Корзина|Cart|🛒/i.test(txt)) {
         if (guest) {
           el.style.setProperty("display", "none", "important");
@@ -4257,7 +4271,7 @@ document.addEventListener("click", () => {
         }
       }
 
-      // 5. Tema tugmasidagi Yorug' / Tungi matnini tilga moslash
+      // Tepa tema tugmasi (☀ Yorug' / ☾ Tungi) tilga darhol moslashadi
       if (/Yorug|Tungi/i.test(txt) && lang !== "uz") {
         el.querySelectorAll("*").forEach((ch) => {
           if (ch.children.length === 0 && /Yorug|Tungi/i.test(ch.textContent)) {
@@ -4275,38 +4289,13 @@ document.addEventListener("click", () => {
         });
       }
     });
-    
-    // 6. Yorug' fonda "Top dorilar" va "Mahsulot haqida" modallarini oq fonga va to'q qora matnga o'tkazish
-    const topCard = document.querySelector("#baTopModal > div");
-    const prodCard = document.querySelector(".back.open .modal");
-    [topCard, prodCard].forEach((card) => {
-      if (!card) return;
-      if (light) {
-        card.style.setProperty("background", "#ffffff", "important");
-        card.style.setProperty("color", "#111827", "important");
-        card.querySelectorAll("div, p, span, h1, h2, h3, h4").forEach((ch) => {
-          if (!ch.closest("button")) ch.style.setProperty("color", "#111827", "important");
-        });
-        card.querySelectorAll("#baTopList > div").forEach((row) => {
-          row.style.setProperty("background", "#f5f3ff", "important");
-          row.style.setProperty("border", "1px solid #ddd6fe", "important");
-        });
-      } else {
-        card.style.removeProperty("background");
-        card.style.removeProperty("color");
-        card.querySelectorAll("div, p, span, h1, h2, h3, h4").forEach((ch) => {
-          if (!ch.closest("button")) ch.style.removeProperty("color");
-        });
-        card.querySelectorAll("#baTopList > div").forEach((row) => {
-          row.style.background = "rgba(168,85,247,.10)";
-          row.style.border = "1px solid rgba(168,85,247,.25)";
-      });
-    }
-  });
-};
+  };
 
-syncUI();
-setInterval(syncUI, 2000);
+  syncUI();
+  document.addEventListener("click", () => {
+    syncUI();
+    setTimeout(syncUI, 40);
+  }, true);
 })();
 </script>
 <style>
