@@ -66,8 +66,8 @@ async function moderateWithGemini(text, base64Image) {
   try {
     const prompt = `Sen Binafsha Apteka saytining moderatori bo'lasan. Foydalanuvchi xabarini 3 toifadan biriga ajrat:
 1) "spam" — salomlashishlar (Salom, Privet, Hello, Hi, Assalomu alaykum, Qalesan, Kak dela, What's up), test so'zlar (test, 123, asd), ma'nosiz yoki dorixona/saytga aloqasi yo'q bekorchi gaplar.
-2) "spam" — so'kinishlar, haqoratlar, qo'pol va tajovuzkor iboralar o'zbek, rus yoki ingliz tillarida (masalan: jalab, qotoq, suka, blyat, fuck, shit, bitch, what the heck, wtf va h.k.).
-3) "valid" — sayt xatosi, dori qidiruvi, narx, dostavka yoki xizmatni yaxshilash bo'yicha haqiqiy taklif yoki shikoyat.
+3) "bad" — noo'rin, behayo, tanishuv (sexy, girl, tanishaylik va h.k.) yoki dorixonaga umuman aloqasi yo'q xabarlar.
+4) "valid" — sayt xatosi, dori qidiruvi, narx, dostavka yoki xizmatni yaxshilash bo'yicha haqiqiy taklif yoki shikoyat.
 
 Faqat JSON qaytar: {"status":"spam|toxic|valid","censored":"..."}
 Xabar: ${JSON.stringify(clean)}`;
@@ -97,7 +97,7 @@ Xabar: ${JSON.stringify(clean)}`;
     const j = await r.json();
     const raw = j?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
     const parsed = JSON.parse(raw);
-    const st = ["valid", "irrelevant", "bad"].includes(parsed.status) ? parsed.status : "valid";
+      const st = ["valid", "irrelevant", "bad", "toxic"].includes(parsed.status) ? (parsed.status === "toxic" ? "bad" : parsed.status) : "valid";
     return {
       status: st,
       censored: String(parsed.censored || clean),
