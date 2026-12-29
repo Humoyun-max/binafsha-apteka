@@ -3912,32 +3912,89 @@ const _fixNode = (root) => {
           : "Cart is empty. Add medicines from the catalog.";
       }
     }
+  const dynRegexes = L === "ru" ? [
+    [/\bso[‘'’]m\b/gi, "сум"],
+    [/Savatcha\s*\(/gi, "Корзина ("],
+    [/Top dorilar/gi, "Топ лекарств"],
+    [/\bBarchasi\b/gi, "Все"],
+    [/O[‘'’]rnatish/gi, "Установить"],
+    [/Nusxadan qo[‘'’]yish/gi, "Вставить из буфера"],
+    [/Fayldan tanlash/gi, "Выбрать из файла"],
+    [/Masofa:\s*lokatsiya belgilanmagan/gi, "Расстояние: локация не указана"],
+    [/Taxminiy dostavka \(taksi\):/gi, "Примерная доставка (такси):"],
+    [/Yo[‘'’]l masofasi:/gi, "Расстояние по дороге:"],
+    [/Taxminiy taksi:/gi, "Примерное такси:"],
+    [/Avval sa[vw]atchaga dori qo[‘'’]shing\.?/gi, "Сначала добавьте лекарство в корзину."],
+    [/Dostavka uchun avval manzilni kiriting!?/gi, "Для доставки сначала введите адрес!"],
+    [/\bNeon\b/g, "Неон"],
+    [/\bDark\b/g, "Тёмная"],
+    [/\bLight\b/g, "Светлая"]
+  ] : L === "en" ? [
+    [/\bso[‘'’]m\b/gi, "UZS"],
+    [/Savatcha\s*\(/gi, "Cart ("],
+    [/Корзина\s*\(/gi, "Cart ("],
+    [/Top dorilar/gi, "Top medicines"],
+    [/\bBarchasi\b/gi, "All"],
+    [/O[‘'’]rnatish/gi, "Install"],
+    [/Nusxadan qo[‘'’]yish/gi, "Paste from clipboard"],
+    [/Fayldan tanlash/gi, "Choose from file"],
+    [/Masofa:\s*lokatsiya belgilanmagan/gi, "Distance: location not set"],
+    [/Taxminiy dostavka \(taksi\):/gi, "Estimated delivery (taxi):"],
+    [/Yo[‘'’]l masofasi:/gi, "Road distance:"],
+    [/Taxminiy taksi:/gi, "Estimated taxi:"],
+    [/Avval sa[vw]atchaga dori qo[‘'’]shing\.?/gi, "First add medicine to cart."],
+    [/Dostavka uchun avval manzilni kiriting!?/gi, "Please enter your address first for delivery!"],
+    [/\bYorug[‘'’]\b/g, "Light"],
+    [/\bTungi\b/g, "Dark"]
+  ] : [
+    [/\bсум\b|\bUZS\b/gi, "so‘m"],
+    [/Корзина\s*\(|Cart\s*\(/gi, "Savatcha ("],
+    [/Топ лекарств|Top medicines/gi, "Top dorilar"],
+    [/\bВсе\b|\bAll\b/gi, "Barchasi"],
+    [/Установить|Install/gi, "O‘rnatish"],
+    [/Вставить из буфера|Paste from clipboard/gi, "Nusxadan qo‘yish"],
+    [/Выбрать из файла|Choose from file/gi, "Fayldan tanlash"],
+    [/Расстояние: локация не указана|Distance: location not set/gi, "Masofa: lokatsiya belgilanmagan"],
+    [/Примерная доставка \(такси\):|Estimated delivery \(taxi\):/gi, "Taxminiy dostavka (taksi):"],
+    [/Расстояние по дороге:|Road distance:/gi, "Yo‘l masofasi:"],
+    [/Примерное такси:|Estimated taxi:/gi, "Taxminiy taksi:"],
+    [/Сначала добавьте лекарство в корзину\.?|First add medicine to cart\.?/gi, "Avval savatchaga dori qo‘shing."],
+    [/Для доставки сначала введите адрес!?|Please enter your address first for delivery!?/gi, "Dostavka uchun avval manzilni kiriting!"],
+    [/\bНеон\b/g, "Neon"],
+    [/\bТёмная\b/g, "Tungi"],
+    [/\bСветлая\b/g, "Yorug‘"]
+  ];
 
-    for (const [from, to] of pairs) {
-      if (v.includes(from)) v = v.split(from).join(to);
-    }
-    if (v !== n.nodeValue) n.nodeValue = v;
+  for (const [from, to] of pairs) {
+    if (v.includes(from)) v = v.split(from).join(to);
+  }
+  for (const [re, rep] of dynRegexes) {
+    v = v.replace(re, rep);
+  }
+  if (v !== n.nodeValue) n.nodeValue = v;
   }
 
   if (L === "en") {
     root.querySelectorAll?.("input[placeholder]").forEach((inp) => {
-      if (/Фергане|Farg/i.test(inp.placeholder)) {
+      if (/Окраина|Marg/i.test(inp.placeholder)) {
         inp.placeholder = "Your address in Fergana (street, house, apt)";
       }
     });
   }
+
   const cards = Array.from(root.querySelectorAll?.(
     ".card h3, #grid h3, #baTopList div[style*='font-weight'], #cartList div[style*='font-weight'], #mDrugName, #buyDrugName"
   ) || []);
   let idx = 0;
   const runChunk = () => {
-    const end = Math.min(idx + 250, cards.length);
+    const end = Math.min(idx + 350, cards.length);
     for (; idx < end; idx++) {
       const el = cards[idx];
       if (el.children.length === 0 && el.textContent.trim().length > 2) {
-        if (!el.dataset.origName) el.dataset.origName = el.textContent;
+        if (!el.dataset.origName) el.dataset.origName = el.textContent.replace(/^#\d+\.\s*/, "");
+        const prefix = (el.textContent.match(/^#\d+\.\s*/) || [""])[0];
         if (window._trDrugName) {
-          const tr = window._trDrugName(el.dataset.origName, L);
+          const tr = prefix + window._trDrugName(el.dataset.origName, L);
           if (el.textContent !== tr) el.textContent = tr;
         }
       }
