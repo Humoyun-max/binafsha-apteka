@@ -3912,64 +3912,100 @@ const _fixNode = (root) => {
           : "Cart is empty. Add medicines from the catalog.";
       }
     }
-  const dynRegexes = L === "ru" ? [
-    [/so[ʻ‘'’]m/gi, "сум"],
-    [/Savatcha\s*\(|Cart\s*\(/gi, "Корзина ("],
-    [/Top dorilar|Top medicines/gi, "Топ лекарств"],
-    [/\bBarchasi\b|\bAll\b/gi, "Все"],
-    [/O[ʻ‘'’]rnatish|Install/gi, "Установить"],
-    [/Nusxadan qo[ʻ‘'’]yish|Paste from clipboard/gi, "Вставить из буфера"],
-    [/Fayldan tanlash|Choose from file/gi, "Выбрать из файла"],
-    [/Masofa:\s*lokatsiya belgilanmagan|Distance:\s*location not set/gi, "Расстояние: локация не указана"],
-    [/Taxminiy dostavka \(taksi\):|Estimated delivery \(taxi\):/gi, "Примерная доставка (такси):"],
-    [/Yo[ʻ‘'’]l masofasi:|Road distance:/gi, "Расстояние по дороге:"],
-    [/Taxminiy taksi:|Estimated taxi:/gi, "Примерное такси:"],
-    [/Avval sa[vw]atchaga dori qo[ʻ‘'’]shing\.?|First add medicine to cart\.?/gi, "Сначала добавьте лекарство в корзину."],
-    [/Dostavka uchun avval manzilni kiriting!?|Please enter your address first for delivery!?/gi, "Для доставки сначала введите адрес!"],
-    [/\bNeon\b/g, "Неон"],
-    [/\bDark\b|\bTungi\b/g, "Тёмная"],
-    [/\bLight\b|\bYorug[ʻ‘'’]\b/g, "Светлая"]
-  ] : L === "en" ? [
-    [/so[ʻ‘'’]m|\bсум\b/gi, "UZS"],
-    [/Savatcha\s*\(|Корзина\s*\(/gi, "Cart ("],
-    [/Top dorilar|Топ лекарств/gi, "Top medicines"],
-    [/\bBarchasi\b|\bВсе\b/gi, "All"],
-    [/O[ʻ‘'’]rnatish|Установить/gi, "Install"],
-    [/Nusxadan qo[ʻ‘'’]yish|Вставить из буфера/gi, "Paste from clipboard"],
-    [/Fayldan tanlash|Выбрать из файла/gi, "Choose from file"],
-    [/Masofa:\s*lokatsiya belgilanmagan|Расстояние:\s*локация не указана/gi, "Distance: location not set"],
-    [/Taxminiy dostavka \(taksi\):|Примерная доставка \(такси\):/gi, "Estimated delivery (taxi):"],
-    [/Yo[ʻ‘'’]l masofasi:|Расстояние по дороге:/gi, "Road distance:"],
-    [/Taxminiy taksi:|Примерное такси:/gi, "Estimated taxi:"],
-    [/Avval sa[vw]atchaga dori qo[ʻ‘'’]shing\.?|Сначала добавьте лекарство в корзину\.?/gi, "First add medicine to cart."],
-    [/Dostavka uchun avval manzilni kiriting!?|Для доставки сначала введите адрес!?/gi, "Please enter your address first for delivery!"],
-    [/\bНеон\b/g, "Neon"],
-    [/\bYorug[ʻ‘'’]\b|\bСветлая\b/g, "Light"],
-    [/\bTungi\b|\bТёмная\b/g, "Dark"]
-  ] : [
-    [/\bсум\b|\bUZS\b/gi, "soʻm"],
-    [/Корзина\s*\(|Cart\s*\(/gi, "Savatcha ("],
-    [/Топ лекарств|Top medicines/gi, "Top dorilar"],
-    [/\bВсе\b|\bAll\b/gi, "Barchasi"],
-    [/Установить|Install/gi, "Oʻrnatish"],
-    [/Вставить из буфера|Paste from clipboard/gi, "Nusxadan qoʻyish"],
-    [/Выбрать из файла|Choose from file/gi, "Fayldan tanlash"],
-    [/Расстояние: локация не указана|Distance: location not set/gi, "Masofa: lokatsiya belgilanmagan"],
-    [/Примерная доставка \(такси\):|Estimated delivery \(taxi\):/gi, "Taxminiy dostavka (taksi):"],
-    [/Расстояние по дороге:|Road distance:/gi, "Yoʻl masofasi:"],
-    [/Примерное такси:|Estimated taxi:/gi, "Taxminiy taksi:"],
-    [/Сначала добавьте лекарство в корзину\.?|First add medicine to cart\.?/gi, "Avval savatchaga dori qoʻshing."],
-    [/Для доставки сначала введите адрес!?|Please enter your address first for delivery!?/gi, "Dostavka uchun avval manzilni kiriting!"],
-    [/\bНеон\b/g, "Neon"],
-    [/\bТёмная\b|\bDark\b/g, "Tungi"],
-    [/\bСветлая\b|\bLight\b/g, "Yorugʻ"]
-  ];
-
-  for (const [from, to] of pairs) {
-    if (v.includes(from)) v = v.split(from).join(to);
+  const quickMap = new Map(pairs);
+  if (L === "ru") {
+    quickMap.set("Neon", "Неон");
+    quickMap.set("Dark", "Тёмная");
+    quickMap.set("Light", "Светлая");
+    quickMap.set("Top medicines", "Топ лекарств");
+    quickMap.set("Top dorilar", "Топ лекарств");
+    quickMap.set("All", "Все");
+    quickMap.set("Barchasi", "Все");
+    quickMap.set("Infusion", "Инфузия (капельница)");
+    quickMap.set("About product", "О товаре");
+    quickMap.set("Mahsulot haqida", "О товаре");
+    quickMap.set("Oʻrnatish", "Установить");
+    quickMap.set("O‘rnatish", "Установить");
+    quickMap.set("Install", "Установить");
+    quickMap.set("Nusxadan qoʻyish", "Вставить из буфера");
+    quickMap.set("Nusxadan qo‘yish", "Вставить из буфера");
+    quickMap.set("Paste from clipboard", "Вставить из буфера");
+    quickMap.set("Fayldan tanlash", "Выбрать из файла");
+    quickMap.set("Choose from file", "Выбрать из файла");
+    quickMap.set("Masofa: lokatsiya belgilanmagan", "Расстояние: локация не указана");
+    quickMap.set("Distance: location not set", "Расстояние: локация не указана");
+    quickMap.set("Avval savatchaga dori qoʻshing.", "Сначала добавьте лекарство в корзину.");
+    quickMap.set("Avval savatchaga dori qo‘shing.", "Сначала добавьте лекарство в корзину.");
+    quickMap.set("First add medicine to cart.", "Сначала добавьте лекарство в корзину.");
+    quickMap.set("Dostavka uchun avval manzilni kiriting!", "Для доставки сначала введите адрес!");
+    quickMap.set("Please enter your address first for delivery!", "Для доставки сначала введите адрес!");
+  } else if (L === "en") {
+    quickMap.set("Неон", "Neon");
+    quickMap.set("Тёмная", "Dark");
+    quickMap.set("Tungi", "Dark");
+    quickMap.set("Светлая", "Light");
+    quickMap.set("Yorugʻ", "Light");
+    quickMap.set("Yorug‘", "Light");
+    quickMap.set("Топ лекарств", "Top medicines");
+    quickMap.set("Top dorilar", "Top medicines");
+    quickMap.set("Все", "All");
+    quickMap.set("Barchasi", "All");
+    quickMap.set("О товаре", "About product");
+    quickMap.set("Mahsulot haqida", "About product");
+    quickMap.set("Oʻrnatish", "Install");
+    quickMap.set("O‘rnatish", "Install");
+    quickMap.set("Установить", "Install");
+    quickMap.set("Nusxadan qoʻyish", "Paste from clipboard");
+    quickMap.set("Nusxadan qo‘yish", "Paste from clipboard");
+    quickMap.set("Вставить из буфера", "Paste from clipboard");
+    quickMap.set("Fayldan tanlash", "Choose from file");
+    quickMap.set("Выбрать из файла", "Choose from file");
+    quickMap.set("Masofa: lokatsiya belgilanmagan", "Distance: location not set");
+    quickMap.set("Расстояние: локация не указана", "Distance: location not set");
+    quickMap.set("Avval savatchaga dori qoʻshing.", "First add medicine to cart.");
+    quickMap.set("Avval savatchaga dori qo‘shing.", "First add medicine to cart.");
+    quickMap.set("Сначала добавьте лекарство в корзину.", "First add medicine to cart.");
+    quickMap.set("Dostavka uchun avval manzilni kiriting!", "Please enter your address first for delivery!");
+    quickMap.set("Для доставки сначала введите адрес!", "Please enter your address first for delivery!");
+  } else {
+    quickMap.set("Неон", "Neon");
+    quickMap.set("Тёмная", "Tungi");
+    quickMap.set("Dark", "Tungi");
+    quickMap.set("Светлая", "Yorugʻ");
+    quickMap.set("Light", "Yorugʻ");
+    quickMap.set("Топ лекарств", "Top dorilar");
+    quickMap.set("Top medicines", "Top dorilar");
+    quickMap.set("Все", "Barchasi");
+    quickMap.set("All", "Barchasi");
+    quickMap.set("О товаре", "Mahsulot haqida");
+    quickMap.set("About product", "Mahsulot haqida");
+    quickMap.set("Установить", "Oʻrnatish");
+    quickMap.set("Install", "Oʻrnatish");
+    quickMap.set("Вставить из буфера", "Nusxadan qoʻyish");
+    quickMap.set("Paste from clipboard", "Nusxadan qoʻyish");
+    quickMap.set("Выбрать из файла", "Fayldan tanlash");
+    quickMap.set("Choose from file", "Fayldan tanlash");
+    quickMap.set("Расстояние: локация не указана", "Masofa: lokatsiya belgilanmagan");
+    quickMap.set("Distance: location not set", "Masofa: lokatsiya belgilanmagan");
+    quickMap.set("Сначала добавьте лекарство в корзину.", "Avval savatchaga dori qoʻshing.");
+    quickMap.set("First add medicine to cart.", "Avval savatchaga dori qoʻshing.");
+    quickMap.set("Для доставки сначала введите адрес!", "Dostavka uchun avval manzilni kiriting!");
+    quickMap.set("Please enter your address first for delivery!", "Dostavka uchun avval manzilni kiriting!");
   }
-  for (const [re, rep] of dynRegexes) {
-    v = v.replace(re, rep);
+
+  const somRep = L === "ru" ? "сум" : L === "en" ? "UZS" : "soʻm";
+  const cartRep = L === "ru" ? "Корзина (" : L === "en" ? "Cart (" : "Savatcha (";
+
+  const trimmed = v.trim();
+  if (quickMap.has(trimmed)) {
+    v = v.replace(trimmed, quickMap.get(trimmed));
+  } else {
+    if (/so[ʻ‘'’]m|\bсум\b|\bUZS\b/i.test(v)) v = v.replace(/so[ʻ‘'’]m|\bсум\b|\bUZS\b/gi, somRep);
+    if (/Savatcha\s*\(|Корзина\s*\(|Cart\s*\(/i.test(v)) v = v.replace(/Savatcha\s*\(|Корзина\s*\(|Cart\s*\(/gi, cartRep);
+    if (/Yo[ʻ‘'’]l masofasi:|Расстояние по дороге:|Road distance:/i.test(v)) {
+      v = v.replace(/Yo[ʻ‘'’]l masofasi:|Расстояние по дороге:|Road distance:/gi, L === "ru" ? "Расстояние по дороге:" : L === "en" ? "Road distance:" : "Yoʻl masofasi:")
+           .replace(/Taxminiy taksi:|Примерное такси:|Estimated taxi:/gi, L === "ru" ? "Примерное такси:" : L === "en" ? "Estimated taxi:" : "Taxminiy taksi:");
+    }
   }
   if (v !== n.nodeValue) n.nodeValue = v;
   }
@@ -3987,7 +4023,7 @@ const _fixNode = (root) => {
   ) || []);
   let idx = 0;
   const runChunk = () => {
-    const end = Math.min(idx + 350, cards.length);
+    const end = Math.min(idx + 500, cards.length);
     for (; idx < end; idx++) {
       const el = cards[idx];
       if (el.children.length === 0 && el.textContent.trim().length > 2) {
@@ -3999,7 +4035,7 @@ const _fixNode = (root) => {
         }
       }
     }
-    if (idx < cards.length) requestAnimationFrame(runChunk);
+    if (idx < cards.length) setTimeout(runChunk, 10);
   };
   if (cards.length) runChunk();
 };
