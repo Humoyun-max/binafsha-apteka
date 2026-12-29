@@ -3952,15 +3952,23 @@ const _fixNode = (root) => {
       }
     });
   }
-  root.querySelectorAll?.(".card h3, #grid h3").forEach((el) => {
-    if (el.children.length === 0 && el.textContent.trim().length > 2) {
-      if (!el.dataset.origName) el.dataset.origName = el.textContent;
-      if (window._trDrugName) {
-        const tr = window._trDrugName(el.dataset.origName, L);
-        if (el.textContent !== tr) el.textContent = tr;
+  const cards = Array.from(root.querySelectorAll?.(".card h3, #grid h3") || []);
+  let idx = 0;
+  const runChunk = () => {
+    const end = Math.min(idx + 250, cards.length);
+    for (; idx < end; idx++) {
+      const el = cards[idx];
+      if (el.children.length === 0 && el.textContent.trim().length > 2) {
+        if (!el.dataset.origName) el.dataset.origName = el.textContent;
+        if (window._trDrugName) {
+          const tr = window._trDrugName(el.dataset.origName, L);
+          if (el.textContent !== tr) el.textContent = tr;
+        }
       }
     }
-  });
+    if (idx < cards.length) requestAnimationFrame(runChunk);
+  };
+  if (cards.length) runChunk();
 };
 
 _fixNode(document.body);
@@ -4271,27 +4279,33 @@ document.addEventListener("click", () => {
         }
       }
 
-      // Tepa tema tugmasi (☀ Yorug' / ☾ Tungi) tilga darhol moslashadi
-      if (/Yorug|Tungi/i.test(txt) && lang !== "uz") {
+      // Tepa tema tugmasi (☀ Yorug' / ☾ Dark / ✦ Neon) barcha tillarga moslashadi
+      if (/Yorug|Tungi|Neon|Dark|Light|Светлая|Тёмная|Неон/i.test(txt) && txt.length < 25) {
+        const mapTheme = (s) => {
+          if (lang === "ru") {
+            return s.replace(/Yorug[‘']|Light/gi, "Светлая").replace(/Tungi|Dark/gi, "Тёмная").replace(/Neon/gi, "Неон");
+          }
+          if (lang === "en") {
+            return s.replace(/Yorug[‘']|Светлая/gi, "Light").replace(/Tungi|Тёмная/gi, "Dark").replace(/Неон/gi, "Neon");
+          }
+          return s.replace(/Light|Светлая/gi, "Yorug‘").replace(/Dark|Тёмная/gi, "Tungi").replace(/Неон/gi, "Neon");
+        };
         el.querySelectorAll("*").forEach((ch) => {
-          if (ch.children.length === 0 && /Yorug|Tungi/i.test(ch.textContent)) {
-            ch.textContent = ch.textContent
-              .replace(/Yorug[‘']/gi, lang === "ru" ? "Светлая" : "Light")
-              .replace(/Tungi/gi, lang === "ru" ? "Тёмная" : "Dark");
+          if (ch.children.length === 0 && ch.textContent.trim()) {
+            const nv = mapTheme(ch.textContent);
+            if (ch.textContent !== nv) ch.textContent = nv;
           }
         });
         el.childNodes.forEach((n) => {
-          if (n.nodeType === 3) {
-            n.nodeValue = n.nodeValue
-              .replace(/Yorug[‘']/gi, lang === "ru" ? "Светлая" : "Light")
-              .replace(/Tungi/gi, lang === "ru" ? "Тёмная" : "Dark");
-          }
-        });
-      }
-    });
-  };
+          if (n.nodeType === 3 && n.nodeValue.trim()) {
+            const nv = mapTheme(n.nodeValue);
+            if (n.nodeValue !== nv) n.nodeValue = nv;
+      });
+    }
+  });
+};
 
-  syncUI();
+syncUI();
   document.addEventListener("click", () => {
     syncUI();
     setTimeout(syncUI, 40);
