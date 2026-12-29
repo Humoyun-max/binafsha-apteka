@@ -491,5 +491,18 @@
     "date": "2026-12-29",
     "time": "16:22:53",
     "status": "cancelled"
+  },
+  {
+    "id": "477182",
+    "name": "Binafsha Apteka",
+    "phone": "+998 50 810 48 58",
+    "delivery": "Oʻzim olib ketaman",
+    "items": "- Accu-Chek Active test-poloski №100 — 1 dona (330,000 soʻm)",
+    "sum": 330000,
+    "addr": "Oʻzim olib ketaman (Aptekadan)",
+    "loc": "",
+    "date": "2026-12-29",
+    "time": "16:24:37",
+    "status": "pending"
   }
 ]
