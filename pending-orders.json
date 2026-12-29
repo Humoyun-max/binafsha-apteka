@@ -465,5 +465,18 @@
     "date": "2026-12-29",
     "time": "13:24:06",
     "status": "cancelled"
+  },
+  {
+    "id": "888754",
+    "name": "BINAFSHA aPTEKA",
+    "phone": "+998 50 810 48 58",
+    "delivery": "Dostavka",
+    "items": "- A-Plast leykoplastir rulonniy xlopchatobumajniy 2x500sm up. №1 — 1 dona (6,000 soʻm)",
+    "sum": 6000,
+    "addr": "44, Sohibqiron Temur koʻchasi, Mash’al mahallasi",
+    "loc": "https://www.google.com/maps?q=40.375935,71.782821",
+    "date": "2026-12-29",
+    "time": "15:41:28",
+    "status": "pending"
   }
 ]
