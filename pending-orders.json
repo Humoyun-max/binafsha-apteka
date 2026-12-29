@@ -530,5 +530,18 @@
     "date": "2026-12-29",
     "time": "16:27:47",
     "status": "cancelled"
+  },
+  {
+    "id": "697516",
+    "name": "Binafsha Apteka",
+    "phone": "+998 50 810 48 58",
+    "delivery": "Oʻzim olib ketaman",
+    "items": "- Adipin tab. p/o 10mg №30 — 1 pachka (48,000 soʻm)",
+    "sum": 48000,
+    "addr": "Oʻzim olib ketaman (Aptekadan)",
+    "loc": "",
+    "date": "2026-12-29",
+    "time": "16:28:17",
+    "status": "pending"
   }
 ]
