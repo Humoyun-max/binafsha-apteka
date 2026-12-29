@@ -241,7 +241,7 @@ module.exports = async function handler(req, res) {
     }
 
     const mod = await moderateWithGemini(cleanMsg, image);
-    if (mod.status === "irrelevant") {
+    if (mod.status === "irrelevant" || mod.status === "spam") {
       return res.status(200).json({ ok: true, ignored: true });
     }
 
