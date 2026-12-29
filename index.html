@@ -4300,10 +4300,11 @@ document.addEventListener("click", () => {
           if (n.nodeType === 3 && n.nodeValue.trim()) {
             const nv = mapTheme(n.nodeValue);
             if (n.nodeValue !== nv) n.nodeValue = nv;
-      });
-    }
-  });
-};
+          }
+        });
+      }
+    });
+  };
 
 syncUI();
   document.addEventListener("click", () => {
