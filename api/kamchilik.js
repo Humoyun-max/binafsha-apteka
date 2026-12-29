@@ -71,13 +71,13 @@ async function moderateWithGemini(text, base64Image) {
   if (!GEMINI_KEY) return { status: "valid", censored: clean, reason: "" };
 
   try {
-    const prompt = `Sen Binafsha Apteka saytining qat'iy moderatorisan. Foydalanuvchi xabari va rasmini 3 toifadan biriga ajrat:
-1) "spam" — salomlashish, test, ma'nosiz yoki dorixonaga aloqasi yo'q bekorchi gaplar.
-2) "bad" — har qanday tildagi (o'zbek, rus, ingliz) so'kinishlar, haqoratlar, kamsitishlar, tahdidlar, tanishuv yoki 18+/behayo/erotik matn va rasmlar.
-3) "valid" — sayt xatosi, dori qidiruvi, narx, dostavka, chek/retsept yoki xizmatni yaxshilash bo'yicha haqiqiy taklif yoki shikoyat.
+    const prompt = `Sen Binafsha Apteka saytining qat'iy moderatorisan. Foydalanuvchi yuborgan matn va rasmni 3 toifadan biriga ajrat:
+1) "spam" — salomlashish, test, ma'nosiz gaplar YOKI dorixona, dori, retsept, chek va sayt xatosiga umuman aloqasi yo'q bekorchi rasmlar (kod skrinshotlari, memlar, oddiy suratlar va h.k.).
+2) "bad" — har qanday tildagi so'kinishlar, haqoratlar, kamsitishlar, tahdidlar, tanishuv yoki 18+/behayo/erotik matn va rasmlar.
+3) "valid" — FAQAT sayt xatosi skrinshoti, dori qutisi/retsept/chek rasmi, narx, dostavka yoki dorixona xizmatini yaxshilash bo'yicha haqiqiy taklif va shikoyat.
 
 Faqat sof JSON qaytar: {"status":"spam|bad|valid","censored":"***","reason":"..."}
-Xabar: ${JSON.stringify(clean)}`;
+Xabar: ${JSON.stringify(clean || "(faqat rasm)")}`;
 
     const parts = [{ text: prompt }];
     if (typeof base64Image === "string" && base64Image.startsWith("data:image/")) {
