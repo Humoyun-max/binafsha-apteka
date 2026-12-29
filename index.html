@@ -4131,7 +4131,9 @@ document.addEventListener("click", (e) => {
   const modal = e.target.closest(".modal, #baTopModal");
   if (modal) {
     setTimeout(() => _fixNode(modal), 80);
-    setTimeout(() => _fixNode(modal), 450);
+    setTimeout(() => _fixNode(modal), 500);
+    setTimeout(() => _fixNode(modal), 1500);
+    setTimeout(() => _fixNode(modal), 3000);
   }
 }, true);
 
