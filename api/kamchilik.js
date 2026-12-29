@@ -55,19 +55,9 @@ async function tgCall(method, payload) {
 
 async function moderateWithGemini(text, base64Image) {
   const clean = String(text || "").trim();
-  // Tezkor lokal tekshiruv: oddiy salomlashish yoki juda qisqa bekorchi so'zlar
-  const SPAM_RE = /^(salom|assalomu\s*alaykum|privet|привет|здравствуйте|hello|hi|hey|yo|qalesan|qalaysiz|nima\s*gap|kak\s*dela|как\s*дела|test|тест|ok|хм|hm+|\d+|[a-z]{1,3})[!?. ]*$/i;
-  const TOXIC_RE = /(jalab|qotoq|qo'toq|sik|kot|ko't|dalbayob|yeban|chich|suka|сука|бля|блять|пизд|хуй|ебан|нахуй|fuck|shit|bitch|asshole|what\s+the\s+heck|wtf|stfu|idiot|stupid)/i;
-
-  if (SPAM_RE.test(clean.trim())) return { status: "spam", censored: clean, reason: "spam" };
-  if (TOXIC_RE.test(clean)) return { status: "spam", censored: clean, reason: "toxic_ignored" };
-  if (!GEMINI_KEY) return { status: "valid", censored: clean, reason: "" };
-
-async function moderateWithGemini(text, base64Image) {
-  const clean = String(text || "").trim();
   const SPAM_RE = /^(salom|assalomu\s*alaykum|privet|привет|hello|hi|hey|yo|qalesan|qalaysiz|nima\s*gap|kak\s*dela|как\s*дела|test|тест|ok|xm|hm|\d+|[a-z]{1,3})[!?. ]*$/i;
 
-  if (SPAM_RE.test(clean)) return { status: "spam", censored: clean, reason: "spam" };
+  if (clean && SPAM_RE.test(clean)) return { status: "spam", censored: clean, reason: "spam" };
   if (!GEMINI_KEY) return { status: "valid", censored: clean, reason: "" };
 
   try {
@@ -102,7 +92,6 @@ Xabar: ${JSON.stringify(clean || "(faqat rasm)")}`;
     });
     const j = await r.json();
 
-    // Agar Gemini xabarni xavfsizlik filtri bilan bloklasa — demak 100% behayo yoki haqoratli xabar
     const blockReason = j?.promptFeedback?.blockReason || j?.candidates?.[0]?.finishReason || "";
     if (/SAFETY|PROHIBITED|BLOCKLIST|OTHER/i.test(blockReason)) {
       return { status: "bad", censored: "***", reason: "Nomaqbul yoki haqoratli mazmun" };
