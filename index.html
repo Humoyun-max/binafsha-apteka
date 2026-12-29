@@ -3667,7 +3667,9 @@ const _fixNode = (root) => {
       }
     });
   }
-  const cards = Array.from(root.querySelectorAll?.(".card h3, #grid h3") || []);
+  const cards = Array.from(root.querySelectorAll?.(
+    ".card h3, #grid h3, #baTopList div[style*='font-weight'], .modal h2, .modal h3, .modal b, .modal strong, .modal div[style*='font-weight'], #cartList div[style*='font-weight']"
+  ) || []);
   let idx = 0;
   const runChunk = () => {
     const end = Math.min(idx + 250, cards.length);
