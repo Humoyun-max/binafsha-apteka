@@ -4012,18 +4012,29 @@ const _fixNode = (root) => {
     }
     if (/Top dorilar|Топ лекарств|Top medicines/i.test(v)) v = v.replace(/Top dorilar|Топ лекарств|Top medicines/gi, L === "ru" ? "Топ лекарств" : L === "en" ? "Top medicines" : "Top dorilar");
     if (/(^|\s)(Barchasi|Все|All)(\s|$)/i.test(v)) v = v.replace(/(^|\s)(Barchasi|Все|All)(\s|$)/gi, `$1${L === "ru" ? "Все" : L === "en" ? "All" : "Barchasi"}$3`);
-    if (L === "ru") {
-      const formRu = {
+    if (L === "ru" || L === "en") {
+      const formMap = L === "ru" ? {
         "Tabletka": "Таблетки", "Kapsula": "Капсулы", "Sirop": "Сироп", "Sprey": "Спрей",
         "Aerozol": "Аэрозоль", "Tomchi": "Капли", "Suspenziya": "Суспензия", "Emulsiya": "Эмульсия",
         "Nastoyka": "Настойка", "Ekstrakt": "Экстракт", "In'eksiya (ukol)": "Инъекции (уколы)",
-        "Inyeksiya (ukol)": "Инъекции (уколы)", "Infuziya (kapelnitsa)": "Инфузия (капельница)",
+        "Inyeksiya (ukol)": "Инъекции (уколы)", "In’eksiya (ukol)": "Инъекции (уколы)",
+        "Infuziya (kapelnitsa)": "Инфузия (капельница)",
         "Maz / Gel / Krem": "Мазь / Гель / Крем", "Maz": "Мазь", "Gel": "Гель", "Krem": "Крем",
         "Svecha": "Свечи", "Kukun / Poroshok": "Порошок", "Poroshok": "Порошок",
         "Plastir": "Пластырь", "Tibbiy buyumlar": "Медицинские изделия", "Vitaminlar": "Витамины"
+      } : {
+        "Tabletka": "Tablets", "Kapsula": "Capsules", "Sirop": "Syrup", "Sprey": "Spray",
+        "Aerozol": "Aerosol", "Tomchi": "Drops", "Suspenziya": "Suspension", "Emulsiya": "Emulsion",
+        "Nastoyka": "Tincture", "Ekstrakt": "Extract", "In'eksiya (ukol)": "Injection (shot)",
+        "Inyeksiya (ukol)": "Injection (shot)", "In’eksiya (ukol)": "Injection (shot)",
+        "Infuziya (kapelnitsa)": "Infusion (IV drip)",
+        "Maz / Gel / Krem": "Ointment / Gel / Cream", "Maz": "Ointment", "Gel": "Gel", "Krem": "Cream",
+        "Svecha": "Suppository", "Kukun / Poroshok": "Powder", "Poroshok": "Powder",
+        "Plastir": "Patch", "Tibbiy buyumlar": "Medical supplies", "Vitaminlar": "Vitamins"
       };
-      const tForm = v.trim();
-      if (formRu[tForm]) v = v.replace(tForm, formRu[tForm]);
+      for (const [k, val] of Object.entries(formMap)) {
+        if (v.includes(k)) { v = v.split(k).join(val); break; }
+      }
     }
     if (/Медицинские изделия/i.test(v)) v = v.replace(/Медицинские изделия/gi, L === "en" ? "Medical supplies" : L === "uz" ? "Tibbiy buyumlar" : "Медицинские изделия");
     if (/\b(Neon|Неон)\b/.test(v)) v = v.replace(/\b(Neon|Неон)\b/g, L === "ru" ? "Неон" : "Neon");
