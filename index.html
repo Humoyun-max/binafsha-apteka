@@ -4047,6 +4047,9 @@ const _fixNode = (root) => {
     if (/Rasm yuklash \(ixtiyoriy\)/i.test(v)) {
       v = v.replace(/Rasm yuklash \(ixtiyoriy\)/gi, L === "ru" ? "Загрузить фото (необязательно)" : L === "en" ? "Upload image (optional)" : "Rasm yuklash (ixtiyoriy)");
     }
+    if (/Boshqa rasm tanlash/i.test(v)) {
+      v = v.replace(/Boshqa rasm tanlash/gi, L === "ru" ? "Выбрать другое фото" : L === "en" ? "Choose another image" : "Boshqa rasm tanlash");
+    }
     if (/Masofa:\s*~([\d.,]+\s*km)\s*·\s*Taxminiy taksi:/i.test(v)) {
       v = v.replace(/Masofa:\s*~([\d.,]+\s*km)\s*·\s*Taxminiy taksi:/gi,
         L === "ru" ? "Расстояние: ~$1 · Примерное такси:" :
@@ -4122,12 +4125,18 @@ document.addEventListener("click", (e) => {
   // Faqat til tugmasi bosilgandagina tilni saqlaymiz va darhol tarjima qilamiz
   if (/^(🇺🇿\s*UZ|🇷🇺\s*RU|🇺🇸\s*EN|🇬🇧\s*EN|O['‘ʻ]zbek|Русский|English)$/i.test(txt)) {
     const picked = /RU|Рус/i.test(txt) ? "ru" : /EN|Eng/i.test(txt) ? "en" : "uz";
-    window._pickedLang = picked;
-    localStorage.setItem("binafsha_lang", picked);
-    setTimeout(() => _fixNode(document.body), 50);
-    setTimeout(() => _fixNode(document.body), 220);
+  if (e.target.closest("header") || /^(🇺🇿\s*UZ|🇷🇺\s*RU|🇺🇸\s*EN|🇬🇧\s*EN|O['‘ʻ]zbek|Русский|English)$/i.test(txt)) {
+    const picked = /RU|Рус/i.test(txt) ? "ru" : /EN|Eng/i.test(txt) ? "en" : "uz";
+    if (/RU|Рус|EN|Eng|UZ|O['‘ʻ]zb/i.test(txt)) {
+      window._pickedLang = picked;
+      localStorage.setItem("binafsha_lang", picked);
+    }
+    setTimeout(() => _fixNode(document.body), 80);
+    setTimeout(() => _fixNode(document.body), 450);
+    setTimeout(() => _fixNode(document.body), 1100);
     return;
   }
+
   const modal = e.target.closest(".modal, #baTopModal");
   if (modal) {
     setTimeout(() => _fixNode(modal), 80);
@@ -4468,6 +4477,10 @@ syncUI();
     syncUI();
     setTimeout(syncUI, 40);
   }, true);
+document.addEventListener("change", (e) => {
+  const modal = e.target.closest(".modal, #baTopModal");
+  if (modal) setTimeout(() => _fixNode(modal), 80);
+}, true);
 })();
 </script>
 <style>
