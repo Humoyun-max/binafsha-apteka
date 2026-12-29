@@ -64,18 +64,17 @@ async function moderateWithGemini(text, base64Image) {
   if (!GEMINI_KEY) return { status: "valid", censored: clean, reason: "" };
 
   try {
-    const prompt = `Sen Binafsha Apteka saytining moderatori bo'lasan. Foydalanuvchi xabarini 3 toifadan biriga ajrat:
-1) "spam" — salomlashishlar (Salom, Privet, Hello, Hi, Assalomu alaykum, Qalesan, Kak dela, What's up), test so'zlar (test, 123, asd), ma'nosiz yoki dorixona/saytga aloqasi yo'q bekorchi gaplar.
-3) "bad" — noo'rin, behayo, tanishuv (sexy, girl, tanishaylik va h.k.) yoki dorixonaga umuman aloqasi yo'q xabarlar.
-4) "valid" — sayt xatosi, dori qidiruvi, narx, dostavka yoki xizmatni yaxshilash bo'yicha haqiqiy taklif yoki shikoyat.
+    const prompt = `Sen Binafsha Apteka saytining qat'iy moderatorisan. Foydalanuvchi yuborgan matn VA rasmni tekshirib 3 toifadan biriga ajrat:
+1) "spam" — salomlashishlar (Salom, Privet, Hello, Hi, Assalomu alaykum, Qalesan, Kak dela, What's up), test so'zlar (test, 123, asd), ma'nosiz yoki dorixonaga aloqasi yo'q bekorchi gaplar.
+2) "bad" — so'kinishlar, haqoratlar, noo'rin/behayo/erotik matn yoki rasm (bikini, ichki kiyim, tanishuv, sexy, girl, 18+ va h.k.).
+3) "valid" — sayt xatosi, dori qidiruvi, narx, dostavka, chek/retsept rasmi yoki xizmatni yaxshilash bo'yicha haqiqiy taklif yoki shikoyat.
 
-Faqat JSON qaytar: {"status":"spam|toxic|valid","censored":"..."}
+Faqat sof JSON qaytar (markdownsiz): {"status":"spam|bad|valid","censored":"...","reason":"..."}
 Xabar: ${JSON.stringify(clean)}`;
-
 
     const parts = [{ text: prompt }];
     if (typeof base64Image === "string" && base64Image.startsWith("data:image/")) {
-      const m = base64Image.match(/^data:(image\/[a-zA-Z]+);base64,(.+)$/);
+      const m = base64Image.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
       if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
     }
 
@@ -95,15 +94,18 @@ Xabar: ${JSON.stringify(clean)}`;
       })
     });
     const j = await r.json();
-    const raw = j?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+    const raw = (j?.candidates?.[0]?.content?.parts?.[0]?.text || "{}")
+      .replace(/```json/gi, "").replace(/```/g, "").trim();
     const parsed = JSON.parse(raw);
-      const st = ["valid", "irrelevant", "bad", "toxic"].includes(parsed.status) ? (parsed.status === "toxic" ? "bad" : parsed.status) : "valid";
+    const st = ["valid", "irrelevant", "bad", "toxic"].includes(parsed.status)
+      ? (parsed.status === "toxic" ? "bad" : parsed.status)
+      : "valid";
     return {
       status: st,
       censored: String(parsed.censored || clean),
       reason: String(parsed.reason || "Nomaqbul mazmun")
     };
-  } catch {
+  } catch (e) {
     return { status: "valid", censored: clean, reason: "" };
   }
 }
