@@ -4002,43 +4002,54 @@ const _fixNode = (root) => {
   } else {
     if (/so[ʻ‘'’]m|\bсум\b|\bUZS\b/i.test(v)) v = v.replace(/so[ʻ‘'’]m|\bсум\b|\bUZS\b/gi, somRep);
     if (/Savatcha\s*\(|Корзина\s*\(|Cart\s*\(/i.test(v)) v = v.replace(/Savatcha\s*\(|Корзина\s*\(|Cart\s*\(/gi, cartRep);
-    if (/Yo[ʻ‘'’]l masofasi:|Расстояние по дороге:|Road distance:/i.test(v)) {
-      v = v.replace(/Yo[ʻ‘'’]l masofasi:|Расстояние по дороге:|Road distance:/gi, L === "ru" ? "Расстояние по дороге:" : L === "en" ? "Road distance:" : "Yoʻl masofasi:")
-           .replace(/Taxminiy taksi:|Примерное такси:|Estimated taxi:/gi, L === "ru" ? "Примерное такси:" : L === "en" ? "Estimated taxi:" : "Taxminiy taksi:");
-    }
+    if (/O[ʻ‘'’]rnatish|Установить|Install/i.test(v)) v = v.replace(/O[ʻ‘'’]rnatish|Установить|Install/gi, L === "ru" ? "Установить" : L === "en" ? "Install" : "Oʻrnatish");
+    if (/Nusxadan qo[ʻ‘'’]yish|Вставить из буфера|Paste from clipboard/i.test(v)) v = v.replace(/Nusxadan qo[ʻ‘'’]yish|Вставить из буфера|Paste from clipboard/gi, L === "ru" ? "Вставить из буфера" : L === "en" ? "Paste from clipboard" : "Nusxadan qoʻyish");
+    if (/Fayldan tanlash|Выбрать из файла|Choose from file/i.test(v)) v = v.replace(/Fayldan tanlash|Выбрать из файла|Choose from file/gi, L === "ru" ? "Выбрать из файла" : L === "en" ? "Choose from file" : "Fayldan tanlash");
+    if (/Top dorilar|Топ лекарств|Top medicines/i.test(v)) v = v.replace(/Top dorilar|Топ лекарств|Top medicines/gi, L === "ru" ? "Топ лекарств" : L === "en" ? "Top medicines" : "Top dorilar");
+    if (/\b(Barchasi|Все|All)\b/i.test(v)) v = v.replace(/\b(Barchasi|Все|All)\b/gi, L === "ru" ? "Все" : L === "en" ? "All" : "Barchasi");
+    if (/Медицинские изделия/i.test(v)) v = v.replace(/Медицинские изделия/gi, L === "en" ? "Medical supplies" : L === "uz" ? "Tibbiy buyumlar" : "Медицинские изделия");
+    if (/\b(Neon|Неон)\b/.test(v)) v = v.replace(/\b(Neon|Неон)\b/g, L === "ru" ? "Неон" : "Neon");
+    if (/\b(Dark|Тёмная|Tungi)\b/.test(v)) v = v.replace(/\b(Dark|Тёмная|Tungi)\b/g, L === "ru" ? "Тёмная" : L === "en" ? "Dark" : "Tungi");
+    if (/\b(Light|Светлая|Yorug[ʻ‘'’])\b/.test(v)) v = v.replace(/\b(Light|Светлая|Yorug[ʻ‘'’])\b/g, L === "ru" ? "Светлая" : L === "en" ? "Light" : "Yorugʻ");
   }
   if (v !== n.nodeValue) n.nodeValue = v;
   }
 
-  if (L === "en") {
-    root.querySelectorAll?.("input[placeholder]").forEach((inp) => {
-      if (/Окраина|Marg/i.test(inp.placeholder)) {
-        inp.placeholder = "Your address in Fergana (street, house, apt)";
-      }
-    });
-  }
-
+  // Faqat ekranda ko'rinib turgan birinchi 36 ta kartochka va ochiq modallarni DARHOL (0 lag) tarjima qilish
   const cards = Array.from(root.querySelectorAll?.(
     ".card h3, #grid h3, #baTopList div[style*='font-weight'], #cartList div[style*='font-weight'], #mDrugName, #buyDrugName"
   ) || []);
-  let idx = 0;
-  const runChunk = () => {
-    const end = Math.min(idx + 500, cards.length);
-    for (; idx < end; idx++) {
-      const el = cards[idx];
-      if (el.children.length === 0 && el.textContent.trim().length > 2) {
-        if (!el.dataset.origName) el.dataset.origName = el.textContent.replace(/^#\d+\.\s*/, "");
-        const prefix = (el.textContent.match(/^#\d+\.\s*/) || [""])[0];
-        if (window._trDrugName) {
-          const tr = prefix + window._trDrugName(el.dataset.origName, L);
-          if (el.textContent !== tr) el.textContent = tr;
-        }
+  const limit = Math.min(cards.length, 45);
+  for (let i = 0; i < limit; i++) {
+    const el = cards[i];
+    if (el.children.length === 0 && el.textContent.trim().length > 2) {
+      if (!el.dataset.origName) el.dataset.origName = el.textContent.replace(/^#\d+\.\s*/, "");
+      const prefix = (el.textContent.match(/^#\d+\.\s*/) || [""])[0];
+      if (window._trDrugName) {
+        const tr = prefix + window._trDrugName(el.dataset.origName, L);
+        if (el.textContent !== tr) el.textContent = tr;
       }
     }
-    if (idx < cards.length) setTimeout(runChunk, 10);
-  };
-  if (cards.length) runChunk();
+  }
 };
+
+// Pastga aylantirganda (scroll) yangi ko'ringan kartochkalarni ham yengil tarjima qilish
+let _scrollTrTimer = null;
+window.addEventListener("scroll", () => {
+  clearTimeout(_scrollTrTimer);
+  _scrollTrTimer = setTimeout(() => {
+    const L = _getLang();
+    if (!window._trDrugName) return;
+    document.querySelectorAll(".card h3, #grid h3").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight + 300 && r.bottom > -300) {
+        if (!el.dataset.origName) el.dataset.origName = el.textContent.replace(/^#\d+\.\s*/, "");
+        const tr = window._trDrugName(el.dataset.origName, L);
+        if (el.textContent !== tr) el.textContent = tr;
+      }
+    });
+  }, 80);
+}, { passive: true });
 
 setTimeout(() => _fixNode(document.body), 120);
 
@@ -4046,16 +4057,21 @@ let _fixTimer = null;
 let _isFixing = false;
 const _obs = new MutationObserver((muts) => {
   if (_isFixing) return;
+  let hasNewEl = false;
+  for (let i = 0; i < muts.length; i++) {
+    if (muts[i].addedNodes.length > 0) { hasNewEl = true; break; }
+  }
+  if (!hasNewEl) return;
   clearTimeout(_fixTimer);
   _fixTimer = setTimeout(() => {
     _isFixing = true;
     _obs.disconnect();
     muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) _fixNode(n); }));
-    _obs.observe(document.body, { childList: true, subtree: true });
+    _obs.observe(document.body, { childList: true });
     _isFixing = false;
   }, 150);
 });
-_obs.observe(document.body, { childList: true, subtree: true });
+_obs.observe(document.body, { childList: true });
 document.addEventListener("click", (e) => {
   const modal = e.target.closest(".modal, #baTopModal, header");
   if (modal) {
