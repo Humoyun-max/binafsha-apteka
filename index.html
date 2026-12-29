@@ -4011,7 +4011,20 @@ const _fixNode = (root) => {
       v = v.replace(/Taxminiy dostavka \(taksi\):|Примерная доставка \(такси\):|Estimated delivery \(taxi\):/gi, L === "ru" ? "Примерная доставка (такси):" : L === "en" ? "Estimated delivery (taxi):" : "Taxminiy dostavka (taksi):");
     }
     if (/Top dorilar|Топ лекарств|Top medicines/i.test(v)) v = v.replace(/Top dorilar|Топ лекарств|Top medicines/gi, L === "ru" ? "Топ лекарств" : L === "en" ? "Top medicines" : "Top dorilar");
-    if (/\b(Barchasi|Все|All)\b/i.test(v)) v = v.replace(/\b(Barchasi|Все|All)\b/gi, L === "ru" ? "Все" : L === "en" ? "All" : "Barchasi");
+    if (/(^|\s)(Barchasi|Все|All)(\s|$)/i.test(v)) v = v.replace(/(^|\s)(Barchasi|Все|All)(\s|$)/gi, `$1${L === "ru" ? "Все" : L === "en" ? "All" : "Barchasi"}$3`);
+    if (L === "ru") {
+      const formRu = {
+        "Tabletka": "Таблетки", "Kapsula": "Капсулы", "Sirop": "Сироп", "Sprey": "Спрей",
+        "Aerozol": "Аэрозоль", "Tomchi": "Капли", "Suspenziya": "Суспензия", "Emulsiya": "Эмульсия",
+        "Nastoyka": "Настойка", "Ekstrakt": "Экстракт", "In'eksiya (ukol)": "Инъекции (уколы)",
+        "Inyeksiya (ukol)": "Инъекции (уколы)", "Infuziya (kapelnitsa)": "Инфузия (капельница)",
+        "Maz / Gel / Krem": "Мазь / Гель / Крем", "Maz": "Мазь", "Gel": "Гель", "Krem": "Крем",
+        "Svecha": "Свечи", "Kukun / Poroshok": "Порошок", "Poroshok": "Порошок",
+        "Plastir": "Пластырь", "Tibbiy buyumlar": "Медицинские изделия", "Vitaminlar": "Витамины"
+      };
+      const tForm = v.trim();
+      if (formRu[tForm]) v = v.replace(tForm, formRu[tForm]);
+    }
     if (/Медицинские изделия/i.test(v)) v = v.replace(/Медицинские изделия/gi, L === "en" ? "Medical supplies" : L === "uz" ? "Tibbiy buyumlar" : "Медицинские изделия");
     if (/\b(Neon|Неон)\b/.test(v)) v = v.replace(/\b(Neon|Неон)\b/g, L === "ru" ? "Неон" : "Neon");
     if (/\b(Dark|Тёмная|Tungi)\b/.test(v)) v = v.replace(/\b(Dark|Тёмная|Tungi)\b/g, L === "ru" ? "Тёмная" : L === "en" ? "Dark" : "Tungi");
